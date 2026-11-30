@@ -92,7 +92,7 @@ function createBody(t: SecretTexts): string {
   <p id="code_sent"></p>
   <form id="f2" autocomplete="off">
     <label for="code1">${esc(t.code)}</label>
-    <input id="code1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required />
+    <input id="code1" name="one-time-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required />
     <button id="b2" type="submit">${esc(t.create_btn)}</button>
     <p class="err" id="err2" role="alert"></p>
     <button id="restart" class="ghost" type="button" hidden>${esc(t.new_secret)}</button>
@@ -126,7 +126,7 @@ function openBody(t: SecretTexts): string {
     <div id="codebox" hidden>
       <p id="code_sent_open" class="mt16"></p>
       <label for="code2">${esc(t.code)}</label>
-      <input id="code2" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
+      <input id="code2" name="one-time-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
       <div id="keyrow" hidden><label for="key">${esc(t.key)}</label><input id="key" type="text" spellcheck="false" autocapitalize="off" /><p class="hint">${esc(t.key_hint)}</p></div>
       <div id="pwrow" hidden><label for="pw">${esc(t.password)}</label><input id="pw" type="password" autocomplete="off" /></div>
       <button id="b4" type="submit">${esc(t.show)}</button>
@@ -142,9 +142,14 @@ function openBody(t: SecretTexts): string {
 </section>`;
 }
 
+// The secrets pages are English for every visitor (Tom, 30 November 2026). The
+// mails follow the page language, so they are English too. The other languages
+// stay in texts.ts, ready if a language should come back.
+export const PAGE_LANG: Locale = 'en';
+
 export function renderSecretsPage(locale: Locale, view: SecretView, siteKey: string): { html: string; headers: Record<string, string> } {
-  const t = SECRET_TEXTS[locale];
-  const cfg = JSON.stringify({ view, lang: locale, siteKey: view === 'create' ? siteKey : '', t }).replace(/</g, '\\u003c');
+  const t = SECRET_TEXTS[PAGE_LANG];
+  const cfg = JSON.stringify({ view, lang: PAGE_LANG, siteKey: view === 'create' ? siteKey : '', t }).replace(/</g, '\\u003c');
   const ts = view === 'create' && siteKey ? ' https://challenges.cloudflare.com' : '';
   const csp = [
     "default-src 'none'",
@@ -160,7 +165,7 @@ export function renderSecretsPage(locale: Locale, view: SecretView, siteKey: str
   ].join('; ');
 
   const html = `<!DOCTYPE html>
-<html lang="${locale}">
+<html lang="${PAGE_LANG}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />

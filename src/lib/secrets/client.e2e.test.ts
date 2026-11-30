@@ -105,7 +105,7 @@ describe('secrets client end to end', () => {
     // second open: closed
     const again = await page('open', srv, `#s=${id}.${A}`);
     await until(again, () => !again.document.getElementById('state').hidden);
-    expect(again.document.getElementById('state').textContent).toMatch(/al geopend/);
+    expect(again.document.getElementById('state').textContent).toMatch(/already been opened/);
   }, 20000);
 
   it('a wrong password is refused without destroying the secret', async () => {
@@ -113,7 +113,7 @@ describe('secrets client end to end', () => {
     const { id, key } = await createSecret(srv, { text: 'met wachtwoord', pw: 'correct horse' });
     const A = 'A'.repeat(43);
     const bad = await openSecret(srv, `#s=${id}.${A}.${key}`, { pw: 'wrong pass' });
-    expect(bad.d.getElementById('err3').textContent).toMatch(/klopt niet/);
+    expect(bad.d.getElementById('err3').textContent).toMatch(/is not correct/);
     expect(srv.rows.get(id)!.status).toBe('sent');
     const good = await openSecret(srv, `#s=${id}.${A}.${key}`, { pw: 'correct horse' });
     expect(good.d.getElementById('plain').value).toBe('met wachtwoord');
@@ -123,7 +123,7 @@ describe('secrets client end to end', () => {
     const srv = fakeServer();
     const w = await page('open', srv, '#s=nonsense');
     await tick(w);
-    expect(w.document.getElementById('state').textContent).toMatch(/niet geldig/);
+    expect(w.document.getElementById('state').textContent).toMatch(/not valid/);
     expect(srv.calls).toHaveLength(0);
   });
 });
