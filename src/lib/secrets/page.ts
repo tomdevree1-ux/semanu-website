@@ -106,7 +106,6 @@ function createBody(t: SecretTexts): string {
     <div class="keyrow"><input id="keyOut" type="text" readonly /><button id="copyKey" class="ghost" type="button">${esc(t.copy)}</button></div>
   </div>
   <p class="note" id="done_pw" hidden>${esc(t.done_pw)}</p>
-  <p class="hint mt14">${esc(t.done_notice)}</p>
   <button id="again" class="ghost mt16" type="button">${esc(t.new_secret)}</button>
 </section>`;
 }
