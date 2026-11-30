@@ -64,7 +64,9 @@ const nextConfig = {
   eslint: { ignoreDuringBuilds: true },
   async headers() {
     return [
-      { source: '/:path*', headers: securityHeaders },
+      // Every page except the standalone secrets pages (/<locale>/secrets...),
+      // which send their own stricter CSP from src/lib/secrets/page.ts.
+      { source: '/:path((?!(?:nl|en|de|fr|es)/secrets(?:/|$)).*)', headers: securityHeaders },
       // robots.txt + sitemap.xml + llms.txt: let the CDN cache them for a day
       // (with a week of stale-while-revalidate) so crawlers always get an
       // instant answer. Pairs with `export const dynamic = 'force-static'`.

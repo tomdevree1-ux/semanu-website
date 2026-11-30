@@ -36,6 +36,8 @@ Nous ne traitons que les données nécessaires aux finalités ci-dessous. Nous n
 
 **3.7 Configurateurs sur les sites de clients.** Pour les configurateurs que nous développons et hébergeons pour des clients, nous traitons les demandes de leurs visiteurs pour le compte de ce client. Le client est alors responsable du traitement et SEMANU sous-traitant. La politique de confidentialité du client s'applique.
 
+**3.8 Partage sécurisé de secrets.** Via semanu.eu/secrets, vous pouvez échanger avec nous des mots de passe et d'autres données confidentielles. Le contenu est chiffré dans votre navigateur et SEMANU ne peut pas le lire. Nous traitons uniquement les adresses e-mail de l'expéditeur et du destinataire, la description, les horodatages et une adresse IP hachée, et nous envoyons par e-mail un code et le lien. Le contenu chiffré est supprimé dès sa lecture ou après 7 jours, les autres données après 90 jours. Base : exécution du contrat ou mesures précontractuelles (art. 6.1.b) et intérêt légitime pour la sécurité (art. 6.1.f).
+
 ## 4. Sous-traitants
 
 Nous travaillons avec des prestataires choisis avec soin, si possible dans l'UE et avec un contrat de sous-traitance :
@@ -80,4 +82,4 @@ Nous protégeons les données grâce au HTTPS, à un hébergement dans l'UE avec
 
 Nous adaptons cette politique lorsque notre façon de travailler change. La date en haut indique la dernière version.
 
-*Dernière mise à jour : 16 novembre 2026. Historique des modifications : 16 novembre 2026 politiques de semanu.eu et semanu.be fusionnées, section prospection commerciale (3.4) ajoutée, droit d'opposition précisé. 16 octobre 2026 (semanu.eu) et août 2026 (semanu.be) : versions précédentes.*
+*Dernière mise à jour : 30 novembre 2026. Historique des modifications : 30 novembre 2026 section partage sécurisé de secrets (3.8) ajoutée. 16 novembre 2026 politiques de semanu.eu et semanu.be fusionnées, section prospection commerciale (3.4) ajoutée, droit d'opposition précisé. 16 octobre 2026 (semanu.eu) et août 2026 (semanu.be) : versions précédentes.*

@@ -36,6 +36,8 @@ We only process the data we need for the purposes below. We do not sell personal
 
 **3.7 Configurators on client websites.** For configurators we build and host for clients, we process requests from their visitors on behalf of that client. The client is then the controller and SEMANU the processor. The client's privacy policy applies.
 
+**3.8 Sharing secrets securely.** Through semanu.eu/secrets you can exchange passwords and other confidential data with us. The content is encrypted in your browser and SEMANU cannot read it. We only process the sender's and recipient's email addresses, the description, timestamps and a hashed IP address, and we email a code and the link. The encrypted content is deleted as soon as it is read or after 7 days, the other data after 90 days. Legal basis: performance of the contract or steps prior to a contract (Art. 6.1.b) and legitimate interest in security (Art. 6.1.f).
+
 ## 4. Processors
 
 We work with carefully selected service providers, in the EU where possible and with a data processing agreement:
@@ -80,4 +82,4 @@ We protect data with HTTPS, hosting in the EU with a firewall, access control wi
 
 We update this policy when our way of working changes. The date at the top shows the latest version.
 
-*Last updated: 16 November 2026. Change history: 16 November 2026 policies of semanu.eu and semanu.be merged, section on business prospecting (3.4) added, right to object clarified. 16 October 2026 (semanu.eu) and August 2026 (semanu.be): previous versions.*
+*Last updated: 30 November 2026. Change history: 30 November 2026 section on sharing secrets securely (3.8) added. 16 November 2026 policies of semanu.eu and semanu.be merged, section on business prospecting (3.4) added, right to object clarified. 16 October 2026 (semanu.eu) and August 2026 (semanu.be): previous versions.*

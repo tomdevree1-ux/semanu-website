@@ -36,6 +36,8 @@ Wir verarbeiten nur die Daten, die wir für die unten genannten Zwecke benötige
 
 **3.7 Konfiguratoren auf Websites von Kunden.** Bei Konfiguratoren, die wir für Kunden bauen und hosten, verarbeiten wir Anfragen ihrer Besucher im Auftrag dieses Kunden. Der Kunde ist dann Verantwortlicher und SEMANU Auftragsverarbeiter. Es gilt die Datenschutzerklärung des Kunden.
 
+**3.8 Secrets sicher teilen.** Über semanu.eu/secrets können Sie Passwörter und andere vertrauliche Daten mit uns austauschen. Der Inhalt wird in Ihrem Browser verschlüsselt und ist für SEMANU nicht lesbar. Wir verarbeiten nur die E-Mail-Adressen von Absender und Empfänger, die Beschreibung, Zeitpunkte und eine gehashte IP-Adresse und senden per E-Mail einen Code und den Link. Der verschlüsselte Inhalt wird gelöscht, sobald er gelesen wurde oder nach 7 Tagen, die übrigen Daten nach 90 Tagen. Grundlage: Vertragserfüllung oder vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b) und berechtigtes Interesse an der Sicherheit (Art. 6 Abs. 1 lit. f).
+
 ## 4. Auftragsverarbeiter
 
 Wir arbeiten mit sorgfältig ausgewählten Dienstleistern, wo möglich in der EU und mit einem Auftragsverarbeitungsvertrag:
@@ -80,4 +82,4 @@ Wir schützen Daten mit HTTPS, Hosting in der EU mit Firewall, Zugriffskontrolle
 
 Wir passen diese Erklärung an, wenn sich unsere Arbeitsweise ändert. Das Datum oben zeigt die aktuelle Fassung.
 
-*Zuletzt aktualisiert: 16. November 2026. Änderungshistorie: 16. November 2026 Erklärungen von semanu.eu und semanu.be zusammengeführt, Abschnitt geschäftliche Akquise (3.4) ergänzt, Widerspruchsrecht verdeutlicht. 16. Oktober 2026 (semanu.eu) und August 2026 (semanu.be): frühere Fassungen.*
+*Zuletzt aktualisiert: 30. November 2026. Änderungshistorie: 30. November 2026 Abschnitt Secrets sicher teilen (3.8) ergänzt. 16. November 2026 Erklärungen von semanu.eu und semanu.be zusammengeführt, Abschnitt geschäftliche Akquise (3.4) ergänzt, Widerspruchsrecht verdeutlicht. 16. Oktober 2026 (semanu.eu) und August 2026 (semanu.be): frühere Fassungen.*

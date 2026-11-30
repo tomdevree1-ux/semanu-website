@@ -36,6 +36,8 @@ Solo tratamos los datos que necesitamos para los fines indicados a continuación
 
 **3.7 Configuradores en sitios web de clientes.** En los configuradores que desarrollamos y alojamos para clientes tratamos las solicitudes de sus visitantes por encargo de ese cliente. El cliente es entonces el responsable y SEMANU el encargado del tratamiento. Se aplica la política de privacidad del cliente.
 
+**3.8 Compartir secretos de forma segura.** A través de semanu.eu/secrets puede intercambiar con nosotros contraseñas y otros datos confidenciales. El contenido se cifra en su navegador y SEMANU no puede leerlo. Solo tratamos las direcciones de correo del remitente y del destinatario, la descripción, las horas y una dirección IP cifrada mediante hash, y enviamos por correo un código y el enlace. El contenido cifrado se elimina en cuanto se lee o a los 7 días, y los demás datos a los 90 días. Base: ejecución del contrato o medidas precontractuales (art. 6.1.b) e interés legítimo en la seguridad (art. 6.1.f).
+
 ## 4. Encargados del tratamiento
 
 Trabajamos con proveedores elegidos con cuidado, en la UE siempre que es posible y con un contrato de encargo del tratamiento:
@@ -80,4 +82,4 @@ Protegemos los datos con HTTPS, alojamiento en la UE con cortafuegos, control de
 
 Adaptamos esta política cuando cambia nuestra forma de trabajar. La fecha de arriba indica la versión más reciente.
 
-*Última actualización: 16 de noviembre de 2026. Historial de cambios: 16 de noviembre de 2026 políticas de semanu.eu y semanu.be unificadas, sección de prospección comercial (3.4) añadida, derecho de oposición aclarado. 16 de octubre de 2026 (semanu.eu) y agosto de 2026 (semanu.be): versiones anteriores.*
+*Última actualización: 30 de noviembre de 2026. Historial de cambios: 30 de noviembre de 2026 sección sobre compartir secretos de forma segura (3.8) añadida. 16 de noviembre de 2026 políticas de semanu.eu y semanu.be unificadas, sección de prospección comercial (3.4) añadida, derecho de oposición aclarado. 16 de octubre de 2026 (semanu.eu) y agosto de 2026 (semanu.be): versiones anteriores.*
