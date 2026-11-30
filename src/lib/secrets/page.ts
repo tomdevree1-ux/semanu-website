@@ -18,41 +18,44 @@ const esc = (s: string) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 
 const STYLE = `
-:root{--ink:#16233D;--dim:#576174;--line:#DADCE0;--bg:#F4F6FA;--acc:#0A7359;--accbg:#E9F3EE;--err:#B3261E}
+:root{--navy:#16233D;--navy-deep:#0E1830;--ink-soft:#5B667C;--paper:#F4F6FA;--paper-2:#E9EEF6;--mint:#93E6BE;--mint-deep:#0A7359;--wash:#E9F3EE;--line:#DFE4EC;--err:#D1453B}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:32px 18px 48px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.brand{font-weight:700;letter-spacing:.14em;font-size:15px;color:var(--ink);text-decoration:none}
-.lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--acc);background:var(--accbg);padding:3px 10px;border-radius:999px}
-.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 26px 22px;margin-bottom:16px}
-h1{font-size:23px;line-height:1.3;margin:0 0 10px}
-p{margin:0 0 14px;color:var(--dim)}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
-input[type=text],input[type=email],input[type=password],textarea{width:100%;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:9px 11px;background:#fff}
-textarea{min-height:140px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
-input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
-.hint{font-size:13px;color:var(--dim);margin:4px 0 0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--navy);font:16px/1.6 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(1100px 520px at 50% -180px,var(--wash) 0%,rgba(233,243,238,0) 70%),var(--paper)}
+.top{max-width:1120px;margin:0 auto;padding:26px 24px 0;display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:28px;letter-spacing:-.05em;color:var(--navy);text-decoration:none;line-height:1}
+.brand svg{width:.39em;height:.56em;flex-shrink:0}
+main{max-width:620px;margin:0 auto;padding:44px 20px 64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px 36px 32px;margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(22,35,61,.04),0 24px 60px -30px rgba(22,35,61,.28)}
+@media (max-width:560px){.card{padding:26px 20px 24px;border-radius:18px}main{padding-top:28px}}
+h1{font-size:clamp(26px,4vw,32px);line-height:1.12;letter-spacing:-.035em;font-weight:600;margin:0 0 8px}
+p{margin:0 0 14px;color:var(--ink-soft)}
+label{display:block;font-weight:600;font-size:14px;letter-spacing:-.01em;margin:18px 0 7px}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;font:inherit;font-size:15px;color:var(--navy);
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FAFBFD;transition:border-color .15s,box-shadow .15s,background .15s}
+input::placeholder,textarea::placeholder{color:#9AA3B4}
+textarea{min-height:150px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+input:focus,textarea:focus{outline:none;border-color:var(--mint-deep);background:#fff;box-shadow:0 0 0 4px rgba(147,230,190,.35)}
+.hint{font-size:13px;color:var(--ink-soft);margin:6px 0 0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 @media (max-width:560px){.row2{grid-template-columns:1fr}}
-.check{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:16px}
-.check input{margin-top:5px}
-fieldset{border:0;padding:0;margin:16px 0 0}
-legend{font-weight:600;font-size:14px;margin-bottom:6px}
-.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 8px;font-weight:500;cursor:pointer}
-.opt input{margin-top:5px}.opt span{display:block}.opt small{display:block;color:var(--dim);font-weight:400;font-size:13px}
-button{font:inherit;font-weight:600;border:0;border-radius:4px;padding:11px 18px;cursor:pointer;background:var(--ink);color:#fff;margin-top:18px}
-button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:0;padding:8px 14px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:20px;cursor:pointer}
+.check input{width:18px;height:18px;margin:0;accent-color:var(--mint-deep)}
+button{font:inherit;font-weight:600;font-size:15px;letter-spacing:-.01em;border:1px solid var(--navy);border-radius:999px;padding:13px 24px;
+  cursor:pointer;background:var(--navy);color:#fff;margin-top:24px;display:inline-flex;align-items:center;gap:10px;transition:background .16s,border-color .16s,color .16s}
+button:hover{background:var(--navy-deep);border-color:var(--navy-deep)}
+button[type=submit]::after{content:"";width:7px;height:7px;border-top:2px solid var(--mint);border-right:2px solid var(--mint);transform:rotate(45deg);margin-left:2px}
+button.ghost{background:#fff;color:var(--navy);border-color:var(--line);margin-top:0;padding:10px 18px}
+button.ghost:hover{border-color:var(--navy)}
 button:disabled{opacity:.6;cursor:wait}
-.err{color:var(--err);font-weight:500;margin:10px 0 0;min-height:1px}
+.err{color:var(--err);font-weight:500;font-size:14px;margin:12px 0 0}
 .err:empty{display:none}
-.keyrow{display:flex;gap:8px;align-items:center}.keyrow input{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
-.note{border-left:3px solid var(--acc);background:var(--accbg);padding:10px 14px;border-radius:0 4px 4px 0;color:var(--ink);font-size:14px;margin:14px 0 0}
-.tip{font-size:14px}.tip b{color:var(--ink)}
-footer{font-size:13px;color:var(--dim);text-align:center;margin-top:20px}
-footer a{color:var(--acc)}
-#ts{margin-top:12px}
+.keyrow{display:flex;gap:10px;align-items:center}.keyrow input{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.note{border-radius:14px;background:var(--wash);padding:12px 16px;color:var(--navy);font-size:14px;margin:16px 0 0}
 .mt14{margin-top:14px}.mt16{margin-top:16px}
+#ts{margin-top:14px}
 [hidden]{display:none!important}
 `;
 
@@ -60,13 +63,11 @@ function createBody(t: SecretTexts): string {
   return `
 <section class="card" id="step1">
   <h1>${esc(t.title)}</h1>
-  <p>${esc(t.intro)}</p>
   <form id="f1" autocomplete="off" novalidate>
     <div class="row2">
       <div><label for="sender">${esc(t.sender)}</label><input id="sender" type="email" required maxlength="254" autocomplete="email" /></div>
       <div><label for="recipient">${esc(t.recipient)}</label><input id="recipient" type="email" required maxlength="254" autocomplete="off" /></div>
     </div>
-    <p class="hint">${esc(t.rule)}</p>
     <label for="label">${esc(t.label)}</label>
     <input id="label" type="text" maxlength="120" placeholder="${esc(t.label_ph)}" />
     <p class="hint">${esc(t.label_hint)}</p>
@@ -81,18 +82,13 @@ function createBody(t: SecretTexts): string {
       </div>
       <p class="hint">${esc(t.pw_hint)}</p>
     </div>
-    <fieldset>
-      <legend>${esc(t.mode)}</legend>
-      <label class="opt"><input type="radio" name="mode" value="strict" checked /><span>${esc(t.mode_strict)}<small>${esc(t.mode_strict_hint)}</small></span></label>
-      <label class="opt"><input type="radio" name="mode" value="fast" /><span>${esc(t.mode_fast)}<small>${esc(t.mode_fast_hint)}</small></span></label>
-    </fieldset>
     <div id="ts"></div>
     <button id="b1" type="submit">${esc(t.send_code)}</button>
     <p class="err" id="err1" role="alert"></p>
   </form>
 </section>
 <section class="card" id="step2" hidden>
-  <h1>${esc(t.title)}</h1>
+  <h1>${esc(t.confirm_title)}</h1>
   <p id="code_sent"></p>
   <form id="f2" autocomplete="off">
     <label for="code1">${esc(t.code)}</label>
@@ -175,12 +171,10 @@ export function renderSecretsPage(locale: Locale, view: SecretView, siteKey: str
 <style>${STYLE}</style>
 </head>
 <body>
+<header class="top"><a class="brand" href="/${locale}" aria-label="semanu"><svg viewBox="0 0 14 20" fill="none" aria-hidden="true"><path d="M2.2 2.2L11.8 10L2.2 17.8" stroke="#0A7359" stroke-width="4.4" stroke-linejoin="miter" stroke-linecap="butt"/></svg>semanu</a></header>
 <main>
-  <header><a class="brand" href="/${locale}">SEMANU</a><span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>AES-256-GCM</span></header>
   <p class="card err" id="fatal" hidden></p>
   ${view === 'create' ? createBody(t) : openBody(t)}
-  ${view === 'create' ? `<section class="card tip"><b>${esc(t.tip_title)}.</b> ${esc(t.tip)}</section>` : ''}
-  <footer>${esc(t.footer)} <a href="/${locale}/privacy">${esc(t.privacy)}</a></footer>
 </main>
 <script type="application/json" id="cfg">${cfg}</script>
 <script>${CLIENT_SCRIPT}</script>

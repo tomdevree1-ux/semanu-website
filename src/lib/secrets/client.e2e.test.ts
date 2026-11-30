@@ -2,6 +2,7 @@
 // Runs the real browser script of /secrets in jsdom against an in-memory fake
 // of the edge function: encrypt in the create page, open in the open page.
 import { describe, it, expect } from 'vitest';
+// @ts-ignore jsdom ships without type declarations in this project
 import { JSDOM } from 'jsdom';
 import { webcrypto } from 'node:crypto';
 import { renderSecretsPage } from './page';
@@ -56,7 +57,7 @@ const tick = async (w: any, ms = 30) => { for (let i = 0; i < ms; i++) await new
 const submit = (w: any, id: string) => w.document.getElementById(id).dispatchEvent(new w.Event('submit', { cancelable: true }));
 async function until(w: any, cond: () => boolean, max = 400) { for (let i = 0; i < max && !cond(); i++) await tick(w, 2); }
 
-async function createSecret(srv: ReturnType<typeof fakeServer>, opts: { text: string; pw?: string; mode?: 'strict' | 'fast' }) {
+async function createSecret(srv: ReturnType<typeof fakeServer>, opts: { text: string; pw?: string }) {
   const w = await page('create', srv);
   const d = w.document;
   d.getElementById('sender').value = 'klant@firma.be';
@@ -64,7 +65,6 @@ async function createSecret(srv: ReturnType<typeof fakeServer>, opts: { text: st
   d.getElementById('label').value = 'WordPress';
   d.getElementById('secret').value = opts.text;
   if (opts.pw) { d.getElementById('use_pw').checked = true; d.getElementById('pw').value = opts.pw; d.getElementById('pw2').value = opts.pw; }
-  if (opts.mode === 'fast') d.querySelector('input[value=fast]').checked = true;
   submit(w, 'f1');
   await until(w, () => !d.getElementById('step2').hidden);
   expect(d.getElementById('secret').value).toBe(''); // plaintext cleared after encrypting
@@ -118,15 +118,6 @@ describe('secrets client end to end', () => {
     const good = await openSecret(srv, `#s=${id}.${A}.${key}`, { pw: 'correct horse' });
     expect(good.d.getElementById('plain').value).toBe('met wachtwoord');
   }, 30000);
-
-  it('fast mode sends the key along for the mail and still decrypts', async () => {
-    const srv = fakeServer();
-    const { id } = await createSecret(srv, { text: 'snel', mode: 'fast' });
-    const key = srv.rows.get(id)!.key;
-    expect(key).toMatch(/^[A-Za-z0-9_-]{43}$/);
-    const { d } = await openSecret(srv, `#s=${id}.${'A'.repeat(43)}.${key}`, {});
-    expect(d.getElementById('plain').value).toBe('snel');
-  }, 20000);
 
   it('rejects a broken link without calling the server', async () => {
     const srv = fakeServer();

@@ -97,7 +97,7 @@ if (cfg.view === 'create') {
       var k1 = rnd(32), salt = usePw ? rnd(16) : null, iv = rnd(12);
       var raw = await finalKey(k1, usePw ? pw : '', salt);
       var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: AAD }, await aesKey(raw, 'encrypt'), enc.encode(text)));
-      st = { id: r.id, session: r.session, recipient: recipient, mode: document.querySelector('input[name=mode]:checked').value,
+      st = { id: r.id, session: r.session, recipient: recipient, mode: 'strict',
         hasPw: usePw, k1: b64u(k1), payload: { ciphertext: b64u(ct), iv: b64u(iv), kdf_salt: salt ? b64u(salt) : null, has_password: usePw, key_check: await keyCheck(raw) } };
     } catch (x) { busy(btn, false); return err('err1', 'crypto'); }
     secret.value = ''; $('pw').value = ''; $('pw2').value = ''; count();
