@@ -36,7 +36,7 @@ Solo tratamos los datos que necesitamos para los fines indicados a continuación
 
 **3.7 Configuradores en sitios web de clientes.** En los configuradores que desarrollamos y alojamos para clientes tratamos las solicitudes de sus visitantes por encargo de ese cliente. El cliente es entonces el responsable y SEMANU el encargado del tratamiento. Se aplica la política de privacidad del cliente.
 
-**3.8 Compartir secretos de forma segura.** A través de semanu.eu/secrets puede intercambiar con nosotros contraseñas y otros datos confidenciales. El contenido se cifra en su navegador y SEMANU no puede leerlo. Solo tratamos las direcciones de correo del remitente y del destinatario, la descripción, las horas y una dirección IP cifrada mediante hash, y enviamos por correo un código y el enlace. El contenido cifrado se elimina en cuanto se lee o a los 7 días, y los demás datos a los 90 días. Base: ejecución del contrato o medidas precontractuales (art. 6.1.b) e interés legítimo en la seguridad (art. 6.1.f).
+**3.8 Compartir secretos de forma segura.** A través de semanu.eu/secrets puede intercambiar con nosotros contraseñas y otros datos confidenciales. El contenido se cifra en su navegador. La clave solo forma parte del enlace que el destinatario recibe por correo y SEMANU no la guarda en ningún sitio. Solo tratamos las direcciones de correo del remitente y del destinatario, la descripción, las horas y una dirección IP cifrada mediante hash, y enviamos por correo un código y el enlace. El contenido cifrado se elimina en cuanto se lee o a los 7 días, y los demás datos a los 90 días. Base: ejecución del contrato o medidas precontractuales (art. 6.1.b) e interés legítimo en la seguridad (art. 6.1.f).
 
 ## 4. Encargados del tratamiento
 

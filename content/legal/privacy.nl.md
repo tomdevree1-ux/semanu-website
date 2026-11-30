@@ -36,7 +36,7 @@ We verwerken enkel de gegevens die we nodig hebben voor het doel hieronder. We v
 
 **3.7 Configurators op websites van klanten.** Voor configurators die we voor klanten bouwen en hosten, verwerken we aanvragen van hun bezoekers in opdracht van die klant. De klant is dan verantwoordelijke en SEMANU verwerker. Zijn privacyverklaring is van toepassing.
 
-**3.8 Veilig secrets delen.** Via semanu.eu/secrets kunt u wachtwoorden en andere vertrouwelijke gegevens met ons uitwisselen. De inhoud wordt in uw browser versleuteld en is voor SEMANU onleesbaar. We verwerken enkel het e-mailadres van afzender en ontvanger, de omschrijving, tijdstippen en een gehasht IP-adres, en we sturen per e-mail een code en de link. De versleutelde inhoud wordt gewist zodra ze gelezen is of na 7 dagen, de overige gegevens na 90 dagen. Grond: uitvoering van de overeenkomst of precontractuele stappen (art. 6.1.b) en gerechtvaardigd belang voor beveiliging (art. 6.1.f).
+**3.8 Veilig secrets delen.** Via semanu.eu/secrets kunt u wachtwoorden en andere vertrouwelijke gegevens met ons uitwisselen. De inhoud wordt in uw browser versleuteld. De sleutel zit enkel in de link die de ontvanger per e-mail krijgt en wordt nergens door SEMANU bewaard. We verwerken enkel het e-mailadres van afzender en ontvanger, de omschrijving, tijdstippen en een gehasht IP-adres, en we sturen per e-mail een code en de link. De versleutelde inhoud wordt gewist zodra ze gelezen is of na 7 dagen, de overige gegevens na 90 dagen. Grond: uitvoering van de overeenkomst of precontractuele stappen (art. 6.1.b) en gerechtvaardigd belang voor beveiliging (art. 6.1.f).
 
 ## 4. Verwerkers
 

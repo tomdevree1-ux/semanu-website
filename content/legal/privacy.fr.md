@@ -36,7 +36,7 @@ Nous ne traitons que les données nécessaires aux finalités ci-dessous. Nous n
 
 **3.7 Configurateurs sur les sites de clients.** Pour les configurateurs que nous développons et hébergeons pour des clients, nous traitons les demandes de leurs visiteurs pour le compte de ce client. Le client est alors responsable du traitement et SEMANU sous-traitant. La politique de confidentialité du client s'applique.
 
-**3.8 Partage sécurisé de secrets.** Via semanu.eu/secrets, vous pouvez échanger avec nous des mots de passe et d'autres données confidentielles. Le contenu est chiffré dans votre navigateur et SEMANU ne peut pas le lire. Nous traitons uniquement les adresses e-mail de l'expéditeur et du destinataire, la description, les horodatages et une adresse IP hachée, et nous envoyons par e-mail un code et le lien. Le contenu chiffré est supprimé dès sa lecture ou après 7 jours, les autres données après 90 jours. Base : exécution du contrat ou mesures précontractuelles (art. 6.1.b) et intérêt légitime pour la sécurité (art. 6.1.f).
+**3.8 Partage sécurisé de secrets.** Via semanu.eu/secrets, vous pouvez échanger avec nous des mots de passe et d'autres données confidentielles. Le contenu est chiffré dans votre navigateur. La clé figure uniquement dans le lien que le destinataire reçoit par e-mail et SEMANU ne la conserve nulle part. Nous traitons uniquement les adresses e-mail de l'expéditeur et du destinataire, la description, les horodatages et une adresse IP hachée, et nous envoyons par e-mail un code et le lien. Le contenu chiffré est supprimé dès sa lecture ou après 7 jours, les autres données après 90 jours. Base : exécution du contrat ou mesures précontractuelles (art. 6.1.b) et intérêt légitime pour la sécurité (art. 6.1.f).
 
 ## 4. Sous-traitants
 

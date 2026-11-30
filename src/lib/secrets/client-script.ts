@@ -9,8 +9,9 @@
  *   cipher    AES-256-GCM, 12 byte IV, additional data "semanu-secret-v1"
  *   key_check first 16 bytes of SHA-256("semanu-secret-check|" || final key),
  *             lets the server refuse a wrong key without destroying the secret
- * The plaintext and the keys never leave the browser (except k1 in the email
- * when the sender picks "in the email").
+ * The plaintext never leaves the browser. Since 30 November 2026 k1 travels
+ * once to the server so the recipient email carries the full link; it is never
+ * stored. The optional password never leaves the browser.
  */
 export const CLIENT_SCRIPT = String.raw`(function () {
 'use strict';
@@ -97,7 +98,7 @@ if (cfg.view === 'create') {
       var k1 = rnd(32), salt = usePw ? rnd(16) : null, iv = rnd(12);
       var raw = await finalKey(k1, usePw ? pw : '', salt);
       var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: AAD }, await aesKey(raw, 'encrypt'), enc.encode(text)));
-      st = { id: r.id, session: r.session, recipient: recipient, mode: 'strict',
+      st = { id: r.id, session: r.session, recipient: recipient, mode: 'fast',
         hasPw: usePw, k1: b64u(k1), payload: { ciphertext: b64u(ct), iv: b64u(iv), kdf_salt: salt ? b64u(salt) : null, has_password: usePw, key_check: await keyCheck(raw) } };
     } catch (x) { busy(btn, false); return err('err1', 'crypto'); }
     secret.value = ''; $('pw').value = ''; $('pw2').value = ''; count();

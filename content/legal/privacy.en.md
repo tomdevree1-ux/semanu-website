@@ -36,7 +36,7 @@ We only process the data we need for the purposes below. We do not sell personal
 
 **3.7 Configurators on client websites.** For configurators we build and host for clients, we process requests from their visitors on behalf of that client. The client is then the controller and SEMANU the processor. The client's privacy policy applies.
 
-**3.8 Sharing secrets securely.** Through semanu.eu/secrets you can exchange passwords and other confidential data with us. The content is encrypted in your browser and SEMANU cannot read it. We only process the sender's and recipient's email addresses, the description, timestamps and a hashed IP address, and we email a code and the link. The encrypted content is deleted as soon as it is read or after 7 days, the other data after 90 days. Legal basis: performance of the contract or steps prior to a contract (Art. 6.1.b) and legitimate interest in security (Art. 6.1.f).
+**3.8 Sharing secrets securely.** Through semanu.eu/secrets you can exchange passwords and other confidential data with us. The content is encrypted in your browser. The key is only part of the link the recipient receives by email and SEMANU does not store it anywhere. We only process the sender's and recipient's email addresses, the description, timestamps and a hashed IP address, and we email a code and the link. The encrypted content is deleted as soon as it is read or after 7 days, the other data after 90 days. Legal basis: performance of the contract or steps prior to a contract (Art. 6.1.b) and legitimate interest in security (Art. 6.1.f).
 
 ## 4. Processors
 

@@ -72,7 +72,7 @@ async function createSecret(srv: ReturnType<typeof fakeServer>, opts: { text: st
   submit(w, 'f2');
   await until(w, () => !d.getElementById('step3').hidden);
   const id = [...srv.rows.keys()].pop()!;
-  return { w, id, key: d.getElementById('keyOut').value as string };
+  return { w, id, key: srv.rows.get(id)!.key as string };
 }
 
 async function openSecret(srv: ReturnType<typeof fakeServer>, hash: string, fill: { key?: string; pw?: string }) {
@@ -91,15 +91,14 @@ async function openSecret(srv: ReturnType<typeof fakeServer>, hash: string, fill
 }
 
 describe('secrets client end to end', () => {
-  it('strict mode: the server never sees the key, the recipient opens it once with the key', async () => {
+  it('the key travels only in the recipient link, never the plaintext; the secret opens once', async () => {
     const srv = fakeServer();
     const text = 'admin / Sup3r$geheim ✓ ünïcödé';
     const { id, key } = await createSecret(srv, { text });
     expect(key).toMatch(/^[A-Za-z0-9_-]{43}$/);
-    expect(JSON.stringify(srv.calls)).not.toContain(key);
     expect(JSON.stringify(srv.calls)).not.toContain('Sup3r');
     const A = 'A'.repeat(43);
-    const { d } = await openSecret(srv, `#s=${id}.${A}`, { key });
+    const { d } = await openSecret(srv, `#s=${id}.${A}.${key}`, {});
     expect(d.getElementById('plain').value).toBe(text);
     expect(srv.rows.get(id)!.status).toBe('read');
     // second open: closed
