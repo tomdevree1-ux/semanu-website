@@ -59,10 +59,23 @@
 	}
 }
 
+# Temporary preview of a client configurator (Tom, December 2026): a static, domain locked
+# build in /srv/preview/outdoorworld on the server, never in this repo. Always noindex.
+# Remove this snippet and its imports when the preview is no longer needed.
+(preview) {
+	redir /outdoorworld /outdoorworld/ 308
+	handle_path /outdoorworld/* {
+		header X-Robots-Tag "noindex, nofollow"
+		root * /srv/preview/outdoorworld
+		file_server
+	}
+}
+
 # Live: canonical host.
 www.semanu.eu {
 	import common semanu-eu-live
 	import metalsheet 3100
+	import preview
 	import node 3000
 }
 
@@ -77,5 +90,6 @@ acc.semanu.eu {
 	header X-Robots-Tag "noindex, nofollow"
 	# No password on staging (decision Tom, October 2026); noindex stays.
 	import metalsheet 3101
+	import preview
 	import node 3001
 }
