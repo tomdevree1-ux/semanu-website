@@ -61,6 +61,8 @@ Building it yourself and testing it professionally do not exclude each other. Th
 
 Does the app touch customers, money or personal data and do you want it on a solid foundation? Then you can also have [custom business software](/en/services/business-software) built that has validation, permissions and GDPR in place from the first line of code.
 
+Not sure whether to build with AI yourself or outsource? Our [literature review on building or outsourcing](/en/blog/build-or-outsource-software-ai) brings together 21 sources.
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Built it yourself and almost ready for go-live?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> builds custom business software with AI as the engine. Validation, permission checks and GDPR are part of it from the start. Tell us what you have built or want to build. Together we work out the next step.</p>

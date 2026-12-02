@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import { env } from '@/lib/env';
 
 /**
  * Minimal file-based blog: Markdown with frontmatter in `content/blog/`.
@@ -23,7 +24,25 @@ export type PostMeta = {
   author: string;
   authorImage: string;
   cover: string;
+  /** Optional extra schema.org type next to BlogPosting (frontmatter `articleType`). */
+  articleType: string;
+  /** Optional list of cited source URLs (frontmatter `citations`), for schema.org `citation`. */
+  citations: string[];
 };
+
+/**
+ * Scheduled publishing. The site is built at deploy time, so a post whose `date`
+ * lies in the future is left out of every list, the sitemap and llms.txt, and its
+ * page answers 404 until a build on or after that date (Europe/Brussels).
+ * Staging (acc.semanu.eu, noindex) shows scheduled posts so they can be checked.
+ */
+function today(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date());
+}
+
+function isPublishedDate(date: string): boolean {
+  return !env.isProduction || !date || date <= today();
+}
 
 function parseFilename(file: string): { slug: string; locale: string } | null {
   const m = file.match(/^(.+)\.([a-z]{2})\.md$/);
@@ -41,6 +60,8 @@ function toMeta(slug: string, locale: string, data: Record<string, unknown>): Po
     author: String(data.author ?? ''),
     authorImage: String(data.authorImage ?? ''),
     cover: String(data.cover ?? ''),
+    articleType: String(data.articleType ?? ''),
+    citations: Array.isArray(data.citations) ? data.citations.map(String) : [],
   };
 }
 
@@ -57,6 +78,7 @@ export function getAllPosts(locale: string): PostMeta[] {
       const { data } = matter(raw);
       return toMeta(parsed.slug, locale, data);
     })
+    .filter((p) => isPublishedDate(p.date))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
@@ -68,6 +90,28 @@ export async function getPost(
   if (!fs.existsSync(file)) return null;
   const raw = fs.readFileSync(file, 'utf8');
   const { data, content } = matter(raw);
-  const html = await marked.parse(content);
-  return { meta: toMeta(slug, locale, data), html };
+  const meta = toMeta(slug, locale, data);
+  if (!isPublishedDate(meta.date)) return null;
+  const html = unlinkUnpublished(await marked.parse(content), locale);
+  return { meta, html };
+}
+
+/** True when a post exists in this locale and its publication date has passed. */
+export function isPostPublished(locale: string, slug: string): boolean {
+  return getAllPosts(locale).some((p) => p.slug === slug);
+}
+
+/**
+ * A paragraph that links to a post that is not published yet is left out, so an
+ * older article can already point to a scheduled one without a 404 or a dangling
+ * reference. Any other link to such a post becomes plain text.
+ */
+function unlinkUnpublished(html: string, locale: string): string {
+  const published = new Set(getAllPosts(locale).map((p) => p.slug));
+  const link = /<a href="(?:\/[a-z]{2})?\/blog\/([^"#?/]+)"[^>]*>([\s\S]*?)<\/a>/g;
+  const pointsAtUnpublished = (fragment: string) =>
+    [...fragment.matchAll(link)].some((m) => !published.has(m[1]));
+  return html
+    .replace(/<p>[\s\S]*?<\/p>\n?/g, (para) => (pointsAtUnpublished(para) ? '' : para))
+    .replace(link, (match, slug: string, text: string) => (published.has(slug) ? match : text));
 }

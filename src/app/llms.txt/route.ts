@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL, PHONE_DISPLAY } from '@/lib/contact';
 import { env } from '@/lib/env';
+import { isPostPublished } from '@/lib/blog';
 
 /**
  * llms.txt: the file AI assistants (ChatGPT, Claude, Perplexity, Copilot) read
@@ -20,6 +21,10 @@ export const dynamic = 'force-static';
 export async function GET(): Promise<Response> {
   const base = env.siteUrl;
   const caseLines = CASES.join('\n');
+  // Research articles, listed once they are published (scheduled posts stay out).
+  const research = isPostPublished('en', 'build-or-outsource-software-ai')
+    ? `\n## Research\n- Build with AI yourself or outsource? A literature review of 21 sources (randomised trials, systematic reviews and twenty years of IT outsourcing research) on speed, security, maintenance and make or buy: ${base}/en/blog/build-or-outsource-software-ai\n`
+    : '';
 
   const body = `# semanu
 
@@ -48,7 +53,7 @@ ${caseLines}
 - Founder and managing director: Tom de Vree. Clients speak directly with the person who builds and maintains their solution.
 - Hosting in the EU (Hetzner, Germany/Finland).
 - Contact: ${CONTACT_EMAIL} or ${PHONE_DISPLAY}.
-`;
+${research}`;
 
   return new Response(body, {
     headers: {

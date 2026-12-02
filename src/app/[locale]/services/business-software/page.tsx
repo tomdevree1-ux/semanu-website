@@ -13,11 +13,23 @@ import { env } from '@/lib/env';
 import { getAiNativeFaq } from '@/content/aiNativeFaq';
 import { getBusinessSoftware } from '@/content/businessSoftware';
 import { AREA_SERVED } from '@/lib/seo/area-served';
+import { isPostPublished } from '@/lib/blog';
 
 // Business software service page. Same visual language as the 3D-configurators
 // page (fonts, colours, rounded corners, cards, dark blocks). Copy per locale in
 // src/content/businessSoftware.ts; the FAQ in src/content/aiNativeFaq.ts.
 const CTA_HREF = '/contact?interest=business-software';
+
+// Internal link to the literature review on building with AI versus outsourcing.
+// Rendered only once the post is published (it is scheduled), so it never 404s.
+const STUDY_SLUG = 'build-or-outsource-software-ai';
+const STUDY_LINK: Record<string, { lead: string; label: string }> = {
+  nl: { lead: 'Twijfel je tussen zelf bouwen met AI en uitbesteden?', label: 'Lees onze literatuurstudie op basis van 21 bronnen' },
+  en: { lead: 'Torn between building with AI yourself and outsourcing?', label: 'Read our literature review of 21 sources' },
+  de: { lead: 'Unsicher zwischen Eigenbau mit KI und Auslagern?', label: 'Lesen Sie unsere Literaturstudie mit 21 Quellen' },
+  fr: { lead: 'Vous hésitez entre développer avec l’IA et externaliser ?', label: 'Lisez notre revue de littérature de 21 sources' },
+  es: { lead: '¿Dudas entre desarrollar con IA y externalizar?', label: 'Lee nuestra revisión de literatura de 21 fuentes' },
+};
 
 const DARK_GRADIENT =
   'radial-gradient(120% 140% at 88% 8%, rgba(147,230,190,0.20), rgba(147,230,190,0) 55%), radial-gradient(90% 120% at 0% 100%, rgba(147,230,190,0.10), rgba(147,230,190,0) 50%)';
@@ -316,6 +328,14 @@ export default async function AiNativePage({
             {faq.title}
           </h2>
           <FaqAccordion items={faq.items} />
+          {isPostPublished(locale, STUDY_SLUG) && STUDY_LINK[locale] ? (
+            <p className="mt-10 text-[clamp(16px,1.2vw,18px)] text-ink-soft">
+              {STUDY_LINK[locale].lead}{' '}
+              <Link href={`/blog/${STUDY_SLUG}`} className="font-semibold text-mint-deep underline underline-offset-4">
+                {STUDY_LINK[locale].label}
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
 

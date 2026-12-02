@@ -61,6 +61,8 @@ Crear uno mismo y hacer revisar por profesionales no se excluyen. Van juntos. Un
 
 ¿La aplicación afecta a clientes, dinero o datos personales y quiere una base sólida? También puede encargar [software empresarial a medida](/es/services/business-software) que incluya validación, permisos y RGPD desde la primera línea de código.
 
+¿Dudas entre desarrollar por tu cuenta con IA o externalizar? Nuestra [revisión de literatura sobre desarrollar o externalizar](/es/blog/build-or-outsource-software-ai) reúne 21 fuentes.
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">¿Lo ha creado usted y está casi listo para producción?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> desarrolla software empresarial a medida impulsado por la IA. La validación, el control de permisos y el RGPD forman parte de él desde el principio. Cuéntenos qué ha creado o quiere crear. Juntos definimos el siguiente paso.</p>

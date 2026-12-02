@@ -71,7 +71,7 @@ export default async function BlogPostPage({
   const siteUrl = env.siteUrl;
   const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': meta.articleType ? ['BlogPosting', meta.articleType] : 'BlogPosting',
     headline: meta.title,
     description: meta.description,
     datePublished: meta.date,
@@ -86,7 +86,10 @@ export default async function BlogPostPage({
           : undefined,
     publisher: { '@id': `${siteUrl}/#organization` },
     mainEntityOfPage: `${siteUrl}/${locale}/blog/${slug}`,
-    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1'] },
+    // The short answer under the intro (`.blog-tldr`) is what voice and AI
+    // assistants should read out, next to the title.
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.blog-tldr'] },
+    ...(meta.citations.length ? { citation: meta.citations } : {}),
   };
 
   const breadcrumbLd = {

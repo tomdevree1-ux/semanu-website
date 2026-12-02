@@ -61,6 +61,8 @@ Zelf bouwen en professioneel toetsen sluiten elkaar niet uit. Ze horen juist sam
 
 Raakt de app klanten, geld of persoonsgegevens en wil je hem op een stevige basis? Dan kun je ook [bedrijfssoftware op maat](/nl/services/business-software) laten bouwen waarin validatie, rechten en GDPR vanaf de eerste regel code zitten.
 
+Twijfel je of je zelf moet bouwen met AI of beter uitbesteedt? In onze [literatuurstudie over zelf bouwen of uitbesteden](/nl/blog/build-or-outsource-software-ai) zetten we 21 bronnen op een rij.
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Zelf gebouwd en bijna klaar voor livegang?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> bouwt bedrijfssoftware op maat met AI als motor. Validatie, rechtencontrole en GDPR zitten er vanaf de start in. Vertel ons wat je gebouwd hebt of wilt bouwen. Samen bepalen we de volgende stap.</p>

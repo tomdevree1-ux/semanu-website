@@ -61,6 +61,8 @@ Construire soi-même et faire tester par des professionnels ne s'excluent pas. L
 
 L'application touche des clients, de l'argent ou des données personnelles et vous voulez une base solide ? Vous pouvez aussi faire développer un [logiciel d'entreprise sur mesure](/fr/services/business-software) qui intègre validation, droits d'accès et RGPD dès la première ligne de code.
 
+Vous hésitez entre développer vous-même avec l'IA et externaliser ? Notre [revue de littérature sur le développement interne ou externalisé](/fr/blog/build-or-outsource-software-ai) rassemble 21 sources.
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Construit vous-même et presque prêt pour la mise en ligne ?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> développe des logiciels d'entreprise sur mesure propulsés par l'IA. Validation, contrôle des droits et RGPD y sont intégrés dès le départ. Dites-nous ce que vous avez construit ou voulez construire. Ensemble, nous définissons la prochaine étape.</p>

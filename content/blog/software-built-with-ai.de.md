@@ -61,6 +61,8 @@ Selbst bauen und professionell prüfen schließen einander nicht aus. Sie gehör
 
 Berührt die App Kunden, Geld oder personenbezogene Daten und soll sie auf einem soliden Fundament stehen? Dann können Sie auch [maßgeschneiderte Unternehmenssoftware](/de/services/business-software) bauen lassen, in der Validierung, Rechte und DSGVO ab der ersten Codezeile stecken.
 
+Unsicher, ob Sie selbst mit KI bauen oder besser auslagern? Unsere [Literaturstudie zu Eigenbau oder Auslagern](/de/blog/build-or-outsource-software-ai) wertet 21 Quellen aus.
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Selbst gebaut und fast bereit für den Go-live?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> entwickelt maßgeschneiderte Unternehmenssoftware mit KI als Motor. Validierung, Rechteprüfung und DSGVO sind von Anfang an eingebaut. Erzählen Sie uns, was Sie gebaut haben oder bauen möchten. Gemeinsam klären wir den nächsten Schritt.</p>
