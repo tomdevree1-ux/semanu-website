@@ -112,8 +112,9 @@ export default async function ReferenzenPage({
           <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
             {cases.map((cs) => {
               const img = REF_IMAGES[cs.name]?.[0] ?? null;
-              const href = cs.href ?? '/contact';
-              const external = href.startsWith('http');
+              // A case without href is shown as a plain card, not a link.
+              const href = cs.href;
+              const external = href?.startsWith('http') ?? false;
               const inner = (
                 <>
                   <div className="relative aspect-[16/11] overflow-hidden rounded-[20px] bg-paper-2">
@@ -138,6 +139,13 @@ export default async function ReferenzenPage({
                   </p>
                 </>
               );
+              if (!href) {
+                return (
+                  <div key={cs.name} className="block">
+                    {inner}
+                  </div>
+                );
+              }
               return external ? (
                 <a key={cs.name} href={href} target="_blank" rel="noopener noreferrer" className="group block">
                   {inner}

@@ -96,7 +96,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         summary:
           "Poortland entwirft und montiert architektonische Tore und Überdachungen. semanu baute Unternehmenssoftware nach Maß, die den gesamten Ablauf in einer Übersicht bündelt: vom ersten Lead bis zu Planung und Produktion. Anfragen aus Instagram, Facebook, dem Kontaktformular, E-Mail oder Telefon landen in einem CRM. Von dort verfolgt das Team jedes Angebot und plant Produktion und Montage, ohne lose Listen oder E-Mail-Ketten. Die mehrsprachige Website mit Angebotstool und CMS speist diese Übersicht und hält Poortland in Google und AI-Assistenten sichtbar (SEO und GEO).",
         status: 'live',
-        href: 'https://www.poortland.be',
         company:
           'Poortland entwirft, fertigt und montiert architektonische Tore und Überdachungen für Wohnhäuser, bei denen Ausstrahlung, Sicherheit und Verarbeitung zusammenkommen.',
         challenge:
@@ -188,7 +187,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         summary:
           "Poortland conçoit et installe des portails et des auvents architecturaux. semanu a créé un logiciel d’entreprise sur mesure qui réunit tout le parcours dans une seule vue : du premier lead à la planification et à la production. Les demandes venant d’Instagram, de Facebook, du formulaire de contact, de l’e-mail ou du téléphone arrivent dans un seul CRM. L’équipe y suit chaque devis et planifie la production et la pose, sans listes éparses ni chaînes d’e-mails. Le site multilingue avec outil de devis et CMS alimente cette vue et garde Poortland visible dans Google et les assistants AI (SEO et GEO).",
         status: 'live',
-        href: 'https://www.poortland.be',
         company:
           'Poortland conçoit, fabrique et pose des portails et des couvertures architecturaux pour des habitations où allure, sécurité et finition se rejoignent.',
         challenge:
@@ -280,7 +278,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         summary:
           "Poortland designs and installs architectural gates and canopies. semanu built custom business software that brings the whole journey into one overview: from the first lead to planning and production. Requests from Instagram, Facebook, the contact form, email or phone land in one CRM. From there the team follows up every quote and plans production and installation, without loose lists or email threads. The multilingual website with quote tool and CMS feeds that overview and keeps Poortland visible in Google and AI assistants (SEO and GEO).",
         status: 'live',
-        href: 'https://www.poortland.be',
         company:
           'Poortland designs, builds and installs architectural gates and canopies for homes where looks, security and finish come together.',
         challenge:
@@ -372,7 +369,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         summary:
           "Poortland diseña e instala puertas y pérgolas arquitectónicas. semanu creó software empresarial a medida que reúne todo el recorrido en una sola vista: desde el primer lead hasta la planificación y la producción. Las solicitudes de Instagram, Facebook, el formulario de contacto, el correo o el teléfono llegan a un único CRM. Desde ahí el equipo sigue cada presupuesto y planifica la producción y la instalación, sin listas sueltas ni cadenas de correos. La web multilingüe con herramienta de presupuestos y CMS alimenta esa vista y mantiene a Poortland visible en Google y en los asistentes de AI (SEO y GEO).",
         status: 'live',
-        href: 'https://www.poortland.be',
         company:
           'Poortland diseña, fabrica e instala portones y cubiertas arquitectónicas para viviendas donde estética, seguridad y acabado se encuentran.',
         challenge:
@@ -464,7 +460,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         summary:
           "Poortland ontwerpt en plaatst architecturale poorten en overkappingen. semanu bouwde bedrijfssoftware op maat die het volledige traject in één overzicht brengt: van de eerste lead tot planning en productie. Aanvragen uit Instagram, Facebook, het contactformulier, e-mail of telefoon komen in één CRM terecht. Van daaruit volgt het team elke offerte op en plant het productie en plaatsing, zonder losse lijstjes of mailketens. De meertalige website met offertetool en CMS voedt dat overzicht en houdt Poortland zichtbaar in Google en AI-assistenten (SEO en GEO).",
         status: 'live',
-        href: 'https://www.poortland.be',
         company:
           'Poortland ontwerpt, maakt en plaatst architecturale poorten en overkappingen voor woningen waar uitstraling, veiligheid en afwerking samenkomen.',
         challenge:
