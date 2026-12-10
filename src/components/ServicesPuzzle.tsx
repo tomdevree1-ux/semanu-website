@@ -31,12 +31,9 @@ export function ServicesPuzzle({ services }: { services: ReturnType<typeof servi
           key={s.id}
           href={s.href}
           aria-label={s.title}
-          className={`group relative flex min-h-[240px] flex-col rounded-[12px] border border-ink/[0.06] bg-white p-8 transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_34px_56px_-30px_rgba(16,35,61,0.45)] sm:p-10 ${SPAN[i] ?? 'md:col-span-6'}`}
+          className={`group relative flex min-h-[240px] flex-col rounded-[12px] border border-ink/[0.06] bg-white p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)] sm:p-10 ${SPAN[i] ?? 'md:col-span-6'}`}
         >
-          <span className="font-mono text-sm font-bold tracking-[0.14em] text-mint-deep">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <h3 className="mt-3.5 font-mono text-[22px] font-extrabold leading-tight tracking-[-0.015em] text-navy sm:text-[26px]">
+          <h3 className="font-mono text-[22px] font-extrabold leading-tight tracking-[-0.015em] text-navy sm:text-[26px]">
             {s.title}
           </h3>
           <p className="mt-3.5 max-w-[48ch] text-[clamp(17px,1.6vw,20px)] leading-relaxed text-ink-soft">

@@ -49,7 +49,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
           width and is scaled down, so the desktop two-panel layout shows crisply
           at any size). Other services: a quiet editorial single text column. */}
       {isConfigurator ? (
-        <section className="relative isolate -mt-[72px] flex min-h-[calc(84vh+72px)] flex-col overflow-hidden bg-paper pb-[clamp(48px,7vw,100px)] pt-[72px] text-ink">
+        <section className="relative isolate -mt-[72px] flex min-h-[calc(84dvh+72px)] flex-col overflow-hidden bg-paper pb-[clamp(48px,7vw,100px)] pt-[72px] text-ink">
           <div aria-hidden className="absolute inset-0 -z-10">
             <Image
               src="/service-heroes/3d-configurators-bg.jpg"
@@ -85,7 +85,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
                 section's overflow-hidden) so the text column gets more room. */}
             <div className="lg:col-span-6">
               <div className="mx-auto w-full max-w-[840px] lg:ml-auto lg:mr-0 lg:max-w-[940px] lg:translate-x-[8%]">
-                <div className="rounded-[14px] bg-navy p-[1.4%] shadow-[0_34px_90px_-50px_rgba(16,35,61,0.55)]">
+                <div className="rounded-[14px] bg-navy p-[1.4%] shadow-[var(--shadow-device)]">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[7px] bg-white">
                     <iframe
                       src={`/configurator-tafel/index.html?locale=${locale}`}
@@ -95,8 +95,8 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
                     />
                   </div>
                 </div>
-                <div className="relative left-1/2 h-[14px] w-[112%] -translate-x-1/2 rounded-b-[12px] rounded-t-[2px] bg-gradient-to-b from-[#d8dde7] to-[#aeb6c6]">
-                  <span aria-hidden className="absolute left-1/2 top-0 h-[4px] w-[13%] -translate-x-1/2 rounded-b-[4px] bg-[#9aa3b5]" />
+                <div className="relative left-1/2 h-[14px] w-[112%] -translate-x-1/2 rounded-b-[12px] rounded-t-[2px] bg-gradient-to-b from-steel-light to-steel-mid">
+                  <span aria-hidden className="absolute left-1/2 top-0 h-[4px] w-[13%] -translate-x-1/2 rounded-b-[4px] bg-steel" />
                 </div>
               </div>
               <DemoNotice locale={locale} className="mx-auto mt-6 max-w-[840px] lg:ml-auto lg:mr-0" />
@@ -144,7 +144,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
                 <span
                   aria-hidden
                   className="w-[4px] shrink-0 self-stretch rounded-full"
-                  style={{ background: 'linear-gradient(180deg, #93E6BE 0%, #0A7359 100%)' }}
+                  style={{ background: 'linear-gradient(180deg, var(--color-mint) 0%, var(--color-mint-deep) 100%)' }}
                 />
                 <div>
                   <h2 className="font-display font-semibold tracking-[-0.03em] text-white text-[clamp(28px,3.4vw,48px)] lg:whitespace-nowrap">
@@ -247,14 +247,14 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
                   className="flex flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-white"
                 >
                   <div className="bg-navy px-[clamp(20px,1.6vw,28px)] py-4">
-                    <span className="font-mono text-[13px] font-semibold tracking-[0.14em] text-white">{docType}</span>
+                    <span className="text-sm font-semibold text-white">{docType}</span>
                   </div>
                   <div className="relative aspect-[3/4] w-full border-b border-[var(--line)] bg-paper">
                     <Image src={doc.img} alt={doc.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-contain p-4" />
                   </div>
                   <div className="p-[clamp(20px,1.6vw,28px)]">
                     {docFormat ? (
-                      <span className="font-mono text-[12px] font-medium tracking-[0.12em] text-mint-deep">{docFormat}</span>
+                      <span className="text-sm font-medium text-mint-deep">{docFormat}</span>
                     ) : null}
                     <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">
                       <BrandText>{doc.caption}</BrandText>
@@ -299,9 +299,9 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
                   className="semanu-marquee relative mt-[clamp(32px,4vw,56px)] overflow-hidden"
                   style={{
                     maskImage:
-                      'linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)',
+                      'linear-gradient(to right, transparent, var(--color-navy) 10%, var(--color-navy) 90%, transparent)',
                     WebkitMaskImage:
-                      'linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)',
+                      'linear-gradient(to right, transparent, var(--color-navy) 10%, var(--color-navy) 90%, transparent)',
                   }}
                 >
                   <div className="semanu-marquee-track flex w-max items-center gap-[clamp(32px,4vw,64px)] pr-[clamp(32px,4vw,64px)]">
@@ -384,7 +384,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
           <div className="mt-[clamp(44px,5vw,72px)] grid gap-x-16 gap-y-[clamp(40px,4vw,56px)] md:grid-cols-3">
             {(isConfigurator ? detail.useCases : detail.useCases.slice(0, 3)).map((c, i) => (
               <div key={c.title} className="border-t border-[var(--line)] pt-6">
-                <span className="font-mono text-[13px] tracking-[0.08em] text-mint-deep">
+                <span className="text-sm text-mint-deep">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-5 font-display text-[clamp(20px,1.6vw,24px)] font-semibold tracking-[-0.02em] text-navy">

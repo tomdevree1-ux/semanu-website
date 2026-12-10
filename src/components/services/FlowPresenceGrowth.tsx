@@ -42,7 +42,7 @@ export async function FlowPresenceGrowth({ service, detail, content, navServices
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border-[3px] border-navy/12" />
         <div className="container-site relative grid items-center gap-12 lg:grid-cols-[1.18fr_0.82fr]">
           <div className="max-w-2xl">
-            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-soft">
+            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-ink-soft">
               <Link href="/" className="transition-colors hover:text-navy">
                 <BrandText>{navServicesLabel}</BrandText>
               </Link>
@@ -113,7 +113,7 @@ export async function FlowPresenceGrowth({ service, detail, content, navServices
           <div className="container-site mt-10">
             <div className="semanu-reveal flex flex-col gap-5 rounded-2xl border border-mint/40 bg-hero-wash p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div className="max-w-2xl">
-                <span className="font-mono text-xs uppercase tracking-wider text-navy"><BrandText>{detail.example.label}</BrandText></span>
+                <span className="text-sm text-navy"><BrandText>{detail.example.label}</BrandText></span>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-soft"><BrandText>{detail.example.text}</BrandText></p>
               </div>
               <Link href="/references" className="btn btn-primary shrink-0">
@@ -183,7 +183,7 @@ export async function FlowPresenceGrowth({ service, detail, content, navServices
         <section className="flow-soft-white py-16 sm:py-20">
           <div className="container-site">
             <div className="semanu-reveal mx-auto max-w-3xl rounded-2xl border border-mint/50 bg-hero-wash p-7 sm:p-9">
-              <span className="font-mono text-xs uppercase tracking-wider text-navy"><BrandText>{detail.subTheme.label}</BrandText></span>
+              <span className="text-sm text-navy"><BrandText>{detail.subTheme.label}</BrandText></span>
               <h2 className="h3 mt-2 text-ink"><BrandText>{detail.subTheme.heading}</BrandText></h2>
               <p className="mt-3 leading-relaxed text-ink-soft"><BrandText>{detail.subTheme.body}</BrandText></p>
             </div>

@@ -115,7 +115,7 @@ export function Header() {
                 href={p.href}
                 aria-current={isActive(p.href) ? 'page' : undefined}
                 className={`group/pill inline-flex items-center gap-1.5 rounded-[10px] px-3 py-1.5 text-sm font-semibold text-navy transition-colors duration-150 ${
-                  isActive(p.href) ? 'bg-[#BDE9D2]' : 'bg-[#DDF4EA] hover:bg-[#CBEEDD]'
+                  isActive(p.href) ? 'bg-mint-soft' : 'bg-mint-wash hover:bg-mint-hover'
                 }`}
               >
                 {p.label}
@@ -220,7 +220,7 @@ export function Header() {
                   onClick={close}
                   aria-current={isActive(p.href) ? 'page' : undefined}
                   className={`flex items-center justify-between rounded-[10px] px-3 py-3 text-base font-semibold text-navy transition-colors ${
-                    isActive(p.href) ? 'bg-[#BDE9D2]' : 'bg-[#DDF4EA]'
+                    isActive(p.href) ? 'bg-mint-soft' : 'bg-mint-wash'
                   }`}
                 >
                   {p.label}

@@ -18,7 +18,7 @@ export async function BusinessAnalysisBox({ className = '' }: { className?: stri
           <ServiceIcon id="audit" className="h-5 w-5" />
         </span>
         <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-navy">{t('analysisEyebrow')}</span>
+          <span className="text-sm text-navy">{t('analysisEyebrow')}</span>
           <h2 className="h3 mt-1 text-ink">{t('analysisTitle')}</h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{t('analysisText')}</p>
         </div>

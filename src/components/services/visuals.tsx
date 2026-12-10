@@ -7,7 +7,7 @@ import { getTranslations } from 'next-intl/server';
 import type { DetailCard, ServiceDetail } from '@/content/serviceDetail';
 
 function Caption({ children }: { children: string }) {
-  return <p className="mt-4 text-center font-mono text-xs uppercase tracking-wider text-ink-soft">{children}</p>;
+  return <p className="mt-4 text-center text-sm text-ink-soft">{children}</p>;
 }
 
 /* ── Flow 1 · Websites ─────────────────────────────────────────────
@@ -95,7 +95,7 @@ export async function AutomationFlowVisual({ nodes, caption }: { nodes: string[]
               />
               <div className="flex flex-1 items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-white px-4 py-2.5">
                 <span className="text-sm font-semibold text-ink">{node}</span>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-navy">{tag}</span>
+                <span className="text-xs text-navy">{tag}</span>
               </div>
             </li>
           );
@@ -124,22 +124,22 @@ function FlowIcon({ name }: { name: 'lead' | 'mail' | 'wait' | 'bell' | 'check' 
   };
   switch (name) {
     case 'lead':
-      return (<svg {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>);
+      return (<svg aria-hidden="true" {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>);
     case 'mail':
-      return (<svg {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>);
+      return (<svg aria-hidden="true" {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>);
     case 'wait':
-      return (<svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>);
+      return (<svg aria-hidden="true" {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>);
     case 'bell':
-      return (<svg {...p}><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" /></svg>);
+      return (<svg aria-hidden="true" {...p}><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" /></svg>);
     case 'check':
-      return (<svg {...p}><circle cx="12" cy="12" r="9" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>);
+      return (<svg aria-hidden="true" {...p}><circle cx="12" cy="12" r="9" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>);
   }
 }
 
 export function WorkflowHeroFlow({ steps }: { steps: NonNullable<ServiceDetail['heroFlow']> }) {
   return (
     <figure className="semanu-reveal mx-auto w-full max-w-md lg:mx-0 lg:ml-auto">
-      <div className="rounded-2xl border border-white/10 bg-navy p-4 shadow-[0_24px_60px_-24px_rgba(7,34,31,0.55)] sm:p-5">
+      <div className="rounded-2xl border border-white/10 bg-navy p-4 shadow-[var(--shadow-panel)] sm:p-5">
         <div className="mb-4 flex items-center gap-3">
           <span aria-hidden className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
@@ -162,7 +162,7 @@ export function WorkflowHeroFlow({ steps }: { steps: NonNullable<ServiceDetail['
               </div>
               {i < steps.length - 1 ? (
                 <span aria-hidden className="flex justify-center py-1 text-paper/40">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
                 </span>
               ) : null}
             </li>
@@ -185,7 +185,7 @@ export async function BookingJourneyVisual({ steps, caption }: { steps: string[]
         {/* mock calendar */}
         <div aria-hidden className="rounded-2xl border border-[var(--line)] bg-white p-4">
           <div className="mb-3 flex items-center justify-between">
-            <span className="font-mono text-xs uppercase tracking-wider text-ink-soft">{t('calendar')}</span>
+            <span className="text-sm text-ink-soft">{t('calendar')}</span>
             <span className="h-2 w-2 rounded-full bg-mint" />
           </div>
           <div className="grid grid-cols-7 gap-1">

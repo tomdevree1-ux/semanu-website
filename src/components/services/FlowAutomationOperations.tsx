@@ -31,7 +31,7 @@ export async function FlowAutomationOperations({ service, detail, content, navSe
         <div aria-hidden className="pointer-events-none absolute -left-24 -bottom-24 h-80 w-80 rounded-full border-[3px] border-navy/12" />
         <div className="container-site relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="max-w-2xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-soft">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-ink-soft">
             <Link href="/" className="transition-colors hover:text-navy">
               <BrandText>{navServicesLabel}</BrandText>
             </Link>
@@ -94,7 +94,7 @@ export async function FlowAutomationOperations({ service, detail, content, navSe
         <section className="flow-soft-white py-16 sm:py-20">
           <div className="container-site">
             <div className="semanu-reveal mx-auto max-w-3xl rounded-2xl border border-mint/50 bg-hero-wash p-7 sm:p-9">
-              <span className="font-mono text-xs uppercase tracking-wider text-navy"><BrandText>{detail.subTheme.label}</BrandText></span>
+              <span className="text-sm text-navy"><BrandText>{detail.subTheme.label}</BrandText></span>
               <h2 className="h3 mt-2 text-ink"><BrandText>{detail.subTheme.heading}</BrandText></h2>
               <p className="mt-3 leading-relaxed text-ink-soft"><BrandText>{detail.subTheme.body}</BrandText></p>
               {detail.subTheme.cards ? (

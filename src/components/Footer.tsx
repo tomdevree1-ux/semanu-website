@@ -18,7 +18,7 @@ const LEGAL_LINKS = [
   { key: 'privacy', href: '/privacy' },
 ] as const;
 
-const headingCls = 'font-mono text-xs uppercase tracking-widest text-spark';
+const headingCls = 'text-sm text-spark';
 const linkCls = 'text-paper/80 transition-colors hover:text-white';
 
 /** Footer — bordeaux. Brand header, then four columns: Services, Company,

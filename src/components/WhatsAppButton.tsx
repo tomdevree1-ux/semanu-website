@@ -53,7 +53,7 @@ export function WhatsAppButton() {
         rel="noopener noreferrer"
         aria-label={aria}
         title={LABEL}
-        className="fixed bottom-4 right-4 z-[50] flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white shadow-[0_6px_24px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden"
+        className="fixed bottom-4 right-4 z-[50] flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white shadow-[var(--shadow-float)] transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden"
       >
         <Glyph size={14} />
       </a>
@@ -67,7 +67,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={aria}
       onClick={collapseAfterClick}
-      className={`fixed bottom-4 right-4 z-[50] flex items-center gap-1.5 rounded-pill bg-navy py-1 pl-1 pr-3 text-white shadow-[0_6px_24px_rgba(0,0,0,0.28)] transition-all duration-300 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden ${
+      className={`fixed bottom-4 right-4 z-[50] flex items-center gap-1.5 rounded-pill bg-navy py-1 pl-1 pr-3 text-white shadow-[var(--shadow-float)] transition-[opacity,transform] duration-300 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden ${
         leaving ? 'translate-y-28 opacity-0' : 'translate-y-0 opacity-100'
       }`}
     >

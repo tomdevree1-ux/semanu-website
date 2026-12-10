@@ -72,7 +72,7 @@ export default async function KontaktPage({
 
             <dl className="mt-8 space-y-4">
               <div>
-                <dt className="font-mono text-xs uppercase tracking-widest text-navy">
+                <dt className="text-sm text-navy">
                   {t('emailLabel')}
                 </dt>
                 <dd className="mt-1">
@@ -82,7 +82,7 @@ export default async function KontaktPage({
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase tracking-widest text-navy">
+                <dt className="text-sm text-navy">
                   {t('phoneLabel')}
                 </dt>
                 <dd className="mt-1">
@@ -92,13 +92,13 @@ export default async function KontaktPage({
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase tracking-widest text-navy">
+                <dt className="text-sm text-navy">
                   {t('cityLabel')}
                 </dt>
                 <dd className="mt-1">{t('city')}</dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase tracking-widest text-navy">
+                <dt className="text-sm text-navy">
                   {t('timeLabel')}
                 </dt>
                 <dd className="mt-1">{t('time')}</dd>

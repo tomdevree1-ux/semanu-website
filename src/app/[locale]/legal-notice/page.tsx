@@ -59,7 +59,7 @@ export default async function ImpressumPage({
         <div className="container-site max-w-3xl pb-20 pt-10">
           <h1 className="h2">{doc.title}</h1>
           {doc.updated ? (
-            <p className="mt-2 font-mono text-xs uppercase tracking-wider text-ink-soft">
+            <p className="mt-2 text-sm text-ink-soft">
               {UPDATED_LABEL[locale] ?? UPDATED_LABEL.de} {formatDate(doc.updated, locale)}
             </p>
           ) : null}

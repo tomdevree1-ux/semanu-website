@@ -338,7 +338,7 @@ export default async function HomePage({
       <JsonLd data={webPageLd} />
 
       {/* ── HERO: full-bleed photo (replaceable at /public/hero-home.jpg) ── */}
-      <section className="relative -mt-[72px] flex min-h-[88vh] items-end overflow-hidden text-ink">
+      <section className="relative -mt-[72px] flex min-h-[88dvh] items-end overflow-hidden text-ink">
         <div aria-hidden className="absolute inset-0">
           <Image src="/hero-home.jpg" alt="" fill priority sizes="100vw" className="hero-kenburns object-cover object-center" />
           {/* left scrim keeps the dark text legible over the light sky */}
@@ -429,7 +429,7 @@ export default async function HomePage({
                     alt={c.alt}
                     fill
                     sizes="(min-width: 768px) 46vw, 100vw"
-                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    className="object-cover object-center transition-transform duration-500 ease-out"
                   />
                 </div>
                 <div className="mt-6 flex items-start justify-between gap-6 border-t border-[var(--line)] pt-5">
@@ -472,12 +472,9 @@ export default async function HomePage({
           >
             <div className="relative">
               <h2 className="font-mono text-[clamp(34px,4.5vw,58px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-                <span className="text-mint">AI</span>-first
+                AI-first
               </h2>
               <p className="mt-5 text-[clamp(17px,1.6vw,20px)] leading-relaxed text-paper/80">{h.aiFirst.body}</p>
-              <Link href="/contact" className="btn btn-spark mt-8">
-                {h.aiFirst.cta} <span aria-hidden className="btn-arrow" />
-              </Link>
             </div>
           </div>
         </div>

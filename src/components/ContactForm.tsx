@@ -160,7 +160,7 @@ export function ContactForm() {
       onSubmit={onSubmit}
       onFocusCapture={markStarted}
       onChangeCapture={markStarted}
-      className="rounded-[28px] bg-white p-6 text-ink shadow-[0_30px_80px_-50px_rgba(16,35,61,0.35)] sm:p-8"
+      className="rounded-[28px] bg-white p-6 text-ink shadow-[var(--shadow-form)] sm:p-8"
     >
       <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
         <Field label={t('firstname')} name="firstname" required error={errors.firstname} />
@@ -197,7 +197,7 @@ export function ContactForm() {
                   defaultChecked={preselect.includes(o.value)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex items-center rounded-full border border-[var(--line)] bg-[#EEF1F6] px-4 py-2 text-[15px] text-ink transition-colors hover:border-navy/30 peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-navy/15">
+                <span className="inline-flex items-center rounded-full border border-[var(--line)] bg-mist px-4 py-2 text-[15px] text-ink transition-colors hover:border-navy/30 peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-navy/15">
                   {o.label}
                 </span>
               </label>
@@ -295,7 +295,7 @@ function toContactLang(v: string): (typeof CONTACT_LANGS)[number] {
 
 function fieldClass(hasError: boolean) {
   return [
-    'w-full rounded-2xl border bg-[#EEF1F6] px-4 py-3 text-[16px] text-ink outline-none transition',
+    'w-full rounded-2xl border bg-mist px-4 py-3 text-[16px] text-ink outline-none transition',
     'placeholder:text-ink-soft/70 focus:bg-white focus:ring-4 focus:ring-navy/10',
     hasError ? 'border-red' : 'border-transparent focus:border-navy/40',
   ].join(' ');

@@ -40,7 +40,7 @@ export function FaqAccordion({ items, topGap = true }: { items: FaqItem[]; topGa
                 </span>
                 <span
                   aria-hidden
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-2xl font-light leading-none transition-all duration-300 ease-out ${
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-2xl font-light leading-none transition-[color,background-color,border-color,transform] duration-300 ease-out ${
                     isOpen
                       ? 'rotate-45 border-mint-deep bg-mint/20 text-mint-deep'
                       : 'border-[var(--line)] text-mint-deep'

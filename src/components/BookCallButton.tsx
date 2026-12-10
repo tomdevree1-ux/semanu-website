@@ -34,8 +34,8 @@ export function BookCallButton({
             'cal-text-emphasis': '#07221F', // ink: headings / strong text
             'cal-text': '#2C4641', // ink-soft: body text
             'cal-text-muted': '#6E807B', // muted labels
-            'cal-border-booker': '#E2E8F2', // calendar grid lines
-            'cal-border': '#E2E8F2',
+            'cal-border-booker': 'var(--color-line-blue)', // calendar grid lines
+            'cal-border': 'var(--color-line-blue)',
             'cal-border-subtle': '#EEF1F6',
             'cal-border-emphasis': '#C9D4E2',
             'cal-bg-emphasis': '#E8F5EF', // mint tint: hover / selected backgrounds

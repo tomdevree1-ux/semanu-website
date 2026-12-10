@@ -122,7 +122,7 @@ export function ServicesMenu({ navLinkClass }: { navLinkClass: string }) {
                     href={s.href}
                     role="menuitem"
                     onClick={() => setOpen(false)}
-                    className="group/svc relative flex h-full flex-col rounded-[14px] bg-[#DDF4EA] p-6 transition-colors duration-150 hover:bg-[#CBEEDD]"
+                    className="group/svc relative flex h-full flex-col rounded-[14px] bg-mint-wash p-6 transition-colors duration-150 hover:bg-mint-hover"
                   >
                     <Arrow className="absolute right-5 top-5 text-mint-deep transition-transform duration-150 group-hover/svc:translate-x-1" />
                     <span className="block pr-7 text-[17px] font-semibold leading-tight text-ink">

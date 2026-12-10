@@ -1,3 +1,5 @@
+/* Hallmark · polish · brand: semanu.eu Marine + Mint (Huisstijlgids 2026), labels in the body face without capitals or tracking (Tom, December 2026) */
+/* Hallmark · pre-emit critique: polish run, composition kept · weakest: S, abstract hero imagery kept on request */
 @import "tailwindcss";
 
 /* ============================================================
@@ -27,6 +29,15 @@
   --color-portfolio: #f4f6fa;  /* portfolio / Beispiele background */
   --color-ok: #1f8a4c;         /* success (kept) */
   --color-danger: #d1453b;     /* error / danger (forms + portal) — stays red */
+  --color-white: #ffffff;
+  --color-mist: #eef1f6;       /* soft grey-blue field and chip background */
+  --color-mint-soft: #bde9d2;  /* nav pills */
+  --color-mint-wash: #ddf4ea;  /* menu card hover */
+  --color-line-blue: #e2e8f2;  /* image placeholders on the blog */
+  --color-steel-light: #d8dde7;/* device stand */
+  --color-steel: #9aa3b5;
+  --color-steel-mid: #aeb6c6;
+  --color-mint-hover: #cbeedd;
 
   /* ---- Legacy aliases → new palette (keep existing utilities on-brand) ---- */
   --color-red: #16233d;        /* → navy */
@@ -63,9 +74,19 @@
   --line-strong: rgba(22, 35, 61, 0.22);
   --line-light: rgba(255, 255, 255, 0.18); /* hairline on dark */
   --shadow-pop: 0 16px 30px -16px rgba(22, 35, 61, 0.30);
+  --shadow-device: 0 34px 90px -50px rgba(16, 35, 61, 0.55);
+  --shadow-form: 0 30px 80px -50px rgba(16, 35, 61, 0.35);
+  --shadow-lift: 0 34px 56px -30px rgba(16, 35, 61, 0.45);
+  --shadow-badge: 0 18px 40px -18px rgba(16, 35, 61, 0.45);
+  --shadow-float: 0 6px 24px rgba(14, 24, 48, 0.28);
+  --shadow-panel: 0 24px 60px -24px rgba(7, 34, 31, 0.55);
+  --shadow-spark: 0 12px 26px -8px rgba(147, 230, 190, 0.6);
+  --line-on-dark-strong: rgba(255, 255, 255, 0.55);
+  --line-navy: rgba(27, 42, 74, 0.45);
 }
 
 @layer base {
+  html, body { overflow-x: clip; }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
@@ -142,7 +163,7 @@
      sections meet at paper (no hard line) regardless of their own colour. Solid
      bg-paper sections are already the seam colour, so they need no class. */
   .flow-soft-white {
-    background: linear-gradient(to bottom, var(--color-paper) 0%, #ffffff 22%, #ffffff 78%, var(--color-paper) 100%);
+    background: linear-gradient(to bottom, var(--color-paper) 0%, var(--color-white) 22%, var(--color-white) 78%, var(--color-paper) 100%);
   }
   .flow-soft-paper2 {
     background: linear-gradient(to bottom, var(--color-paper) 0%, var(--color-paper-2) 22%, var(--color-paper-2) 78%, var(--color-paper) 100%);
@@ -180,30 +201,32 @@
     letter-spacing: -0.01em;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 13px 22px;
+    gap: 8px;
+    padding: 12px 24px;
     border-radius: var(--radius-pill);
     border: 1px solid transparent;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
     background: transparent;
-    transition: background 0.16s, color 0.16s, border-color 0.16s;
+    transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.1s;
   }
   /* Primary CTA ("Jetzt starten"): navy vlak, witte tekst (rebrand). */
-  .btn-primary { background: var(--color-navy); color: #fff; border-color: var(--color-navy); }
+  .btn-primary { background: var(--color-navy); color: var(--color-white); border-color: var(--color-navy); }
   .btn-primary:hover { background: var(--color-navy-deep); border-color: var(--color-navy-deep); }
   /* Solid CTA on light sections (strong navy). */
-  .btn-onink   { background: var(--color-navy); color: #fff; border-color: var(--color-navy); }
+  .btn-onink   { background: var(--color-navy); color: var(--color-white); border-color: var(--color-navy); }
   /* Accent CTA on dark blocks (footer / ink callouts): mint pops on teal-black. */
   .btn-spark   { background: var(--color-mint); color: var(--color-ink); border-color: var(--color-mint); }
-  .btn-spark:hover { box-shadow: 0 12px 26px -8px rgba(147, 230, 190, 0.6); }
+  .btn-spark:hover { box-shadow: var(--shadow-spark); }
   /* Outline CTA on DARK sections (white border). */
-  .btn-ghost   { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.55); }
-  .btn-ghost:hover { background: #fff; color: var(--color-ink); }
+  .btn-ghost   { background: transparent; color: var(--color-white); border-color: var(--line-on-dark-strong); }
+  .btn-ghost:hover { background: var(--color-white); color: var(--color-ink); }
   /* Outline CTA on LIGHT sections (navy border). */
-  .btn-ghost-ink { background: transparent; color: var(--color-navy); border-color: rgba(27, 42, 74, 0.45); }
-  .btn-ghost-ink:hover { background: var(--color-navy); color: #fff; }
+  .btn-ghost-ink { background: transparent; color: var(--color-navy); border-color: var(--line-navy); }
+  .btn-ghost-ink:hover { background: var(--color-navy); color: var(--color-white); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* Native <button> defaults to an arrow cursor; make every enabled button (and
      clickable label) show a pointer across its whole area. */
@@ -221,7 +244,7 @@
   }
   .brand-mark:hover .spark,
   .brand-mark .spark.is-spinning {
-    animation: semanu-spin 0.7s cubic-bezier(0.34, 1.4, 0.5, 1);
+    animation: semanu-spin 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* Paintbrush swipe behind a word (e.g. the price in the hero): an organic
@@ -347,8 +370,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .marquee {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, var(--color-navy) 4%, var(--color-navy) 96%, transparent);
+            mask-image: linear-gradient(90deg, transparent, var(--color-navy) 4%, var(--color-navy) 96%, transparent);
   }
   .marquee-track {
     animation: semanu-marquee var(--marquee-duration, 50s) linear infinite;

@@ -124,11 +124,11 @@ export default async function ReferenzenPage({
                         alt={img.alt}
                         fill
                         sizes="(min-width: 768px) 46vw, 100vw"
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className="object-cover object-top transition-transform duration-500 ease-out"
                       />
                     ) : null}
                   </div>
-                  <span className="mt-6 block font-mono text-xs font-bold uppercase tracking-[0.14em] text-mint-deep">
+                  <span className="mt-6 block text-sm font-bold text-mint-deep">
                     {cs.tag}
                   </span>
                   <h2 className="mt-2.5 font-mono text-[24px] font-extrabold leading-tight tracking-[-0.015em] text-navy sm:text-[28px]">

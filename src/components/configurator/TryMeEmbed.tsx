@@ -13,7 +13,7 @@ export function TryMeEmbed({ src, title, locale }: { src: string; title: string;
   const t = TRY_ME[locale as ConfLocale] ?? TRY_ME.en;
 
   return (
-    <div className="relative w-full overflow-hidden rounded-[28px] border border-[var(--line)] bg-white shadow-[0_34px_90px_-50px_rgba(16,35,61,0.55)]">
+    <div className="relative w-full overflow-hidden rounded-[28px] border border-[var(--line)] bg-white shadow-[var(--shadow-device)]">
       <iframe
         src={src}
         title={title}
@@ -30,7 +30,7 @@ export function TryMeEmbed({ src, title, locale }: { src: string; title: string;
           {/* Animated hint: a slowly turning 3D cube with a pulsing mint ring and a tapping hand. */}
           <span aria-hidden className="relative flex h-24 w-24 items-center justify-center">
             <span className="absolute inset-0 rounded-full bg-mint/50 motion-safe:animate-ping" />
-            <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-[0_18px_40px_-18px_rgba(16,35,61,0.45)]">
+            <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-[var(--shadow-badge)]">
               <svg viewBox="0 0 48 48" className="h-11 w-11 text-navy motion-safe:animate-[tryme-turn_4s_ease-in-out_infinite]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
                 <path d="M24 6 40 15v18L24 42 8 33V15z" />
                 <path d="M8 15l16 9 16-9M24 24v18" />

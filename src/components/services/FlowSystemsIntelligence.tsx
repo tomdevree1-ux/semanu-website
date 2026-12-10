@@ -34,7 +34,7 @@ export async function FlowSystemsIntelligence({ service, detail, content, navSer
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border-[3px] border-navy/10" />
         <div className="container-site relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="max-w-xl">
-            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-soft">
+            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-ink-soft">
               <Link href="/" className="transition-colors hover:text-navy">
                 <BrandText>{navServicesLabel}</BrandText>
               </Link>
@@ -124,7 +124,7 @@ export async function FlowSystemsIntelligence({ service, detail, content, navSer
               </div>
               {/* Control & safety panel (calm, no hype) */}
               <div className="rounded-2xl bg-navy p-6 text-paper sm:p-8">
-                <span className="font-mono text-xs uppercase tracking-wider text-mint"><BrandText>{detail.outcomesTitle}</BrandText></span>
+                <span className="text-sm text-mint"><BrandText>{detail.outcomesTitle}</BrandText></span>
                 <ul className="mt-4 space-y-2.5">
                   {detail.trust.map((t) => (
                     <li key={t} className="flex items-start gap-2.5 text-sm text-paper">
@@ -158,7 +158,7 @@ export async function FlowSystemsIntelligence({ service, detail, content, navSer
         {detail.example ? (
           <div className="container-site mt-8">
             <div className="semanu-reveal max-w-3xl rounded-2xl border border-[var(--line)] bg-white p-6">
-              <span className="font-mono text-xs uppercase tracking-wider text-navy"><BrandText>{detail.example.label}</BrandText></span>
+              <span className="text-sm text-navy"><BrandText>{detail.example.label}</BrandText></span>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft"><BrandText>{detail.example.text}</BrandText></p>
               <Link
                 href="/references"

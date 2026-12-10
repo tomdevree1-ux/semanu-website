@@ -189,9 +189,9 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${instrument.variable} ${archivo.variable}`}
+      className={`${instrument.variable} ${archivo.variable} overflow-x-clip`}
     >
-      <body>
+      <body className="overflow-x-clip">
         <JsonLd data={[organization, person, website]} />
         <NextIntlClientProvider messages={messages}>
           {children}

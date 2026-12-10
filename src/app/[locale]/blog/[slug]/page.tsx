@@ -111,10 +111,10 @@ export default async function BlogPostPage({
     <SiteShell>
       <JsonLd data={[articleLd, breadcrumbLd]} />
       <article className="bg-paper text-ink">
-        <div className="container-site max-w-4xl pt-14">
+        <div className="container-site pt-14">
           <Link
             href="/blog"
-            className="font-mono text-xs uppercase tracking-wider text-red hover:underline"
+            className="text-sm text-red hover:underline"
           >
             ← {t('back')}
           </Link>
@@ -134,8 +134,8 @@ export default async function BlogPostPage({
           ) : null}
         </div>
 
-        <div className="container-site max-w-4xl pb-20 pt-10">
-          <h1 className="h2">{meta.title}</h1>
+        <div className="container-site pb-20 pt-10">
+          <h1 className="h2 max-w-5xl">{meta.title}</h1>
 
           <div className="mt-6 flex items-center gap-3">
             {meta.authorImage ? (
@@ -154,19 +154,21 @@ export default async function BlogPostPage({
                   {t('by')} {meta.author}
                 </span>
               ) : null}
-              <time className="block font-mono text-xs uppercase tracking-wider text-ink-soft">
+              <time className="block text-sm text-ink-soft">
                 {formatDate(meta.date, locale)}
               </time>
               {meta.updated && meta.updated !== meta.date ? (
-                <time className="mt-0.5 block font-mono text-xs uppercase tracking-wider text-ink-soft">
+                <time className="mt-0.5 block text-sm text-ink-soft">
                   {t('updatedLabel')} {formatDate(meta.updated, locale)}
                 </time>
               ) : null}
             </div>
           </div>
 
+          <div className="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
+          <div className="min-w-0 max-w-[820px]">
           <div
-            className="mt-10 space-y-4 leading-relaxed text-ink-soft [&_a]:text-red [&_a]:underline [&_h2]:mt-9 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1 [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-ink [&_blockquote]:border-l-4 [&_blockquote]:border-[var(--line)] [&_blockquote]:pl-4 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:border-collapse [&_table]:text-sm [&_th]:border [&_th]:border-[var(--line)] [&_th]:bg-white [&_th]:p-2 [&_th]:text-left [&_th]:text-ink [&_td]:border [&_td]:border-[var(--line)] [&_td]:p-2 [&_td]:align-top"
+            className="space-y-4 [&_h2]:scroll-mt-28 leading-relaxed text-ink-soft [&_a]:text-red [&_a]:underline [&_h2]:mt-9 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1 [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-ink [&_blockquote]:border-l-4 [&_blockquote]:border-[var(--line)] [&_blockquote]:pl-4 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:border-collapse [&_table]:text-sm [&_th]:border [&_th]:border-[var(--line)] [&_th]:bg-white [&_th]:p-2 [&_th]:text-left [&_th]:text-ink [&_td]:border [&_td]:border-[var(--line)] [&_td]:p-2 [&_td]:align-top"
             dangerouslySetInnerHTML={{ __html: post.html }}
           />
 
@@ -203,6 +205,24 @@ export default async function BlogPostPage({
                 </Link>
               ))}
             </div>
+          </div>
+          </div>
+          {post.headings.length > 2 ? (
+            <aside className="hidden lg:block">
+              <nav aria-label={t('toc')} className="sticky top-28 rounded-lg border border-[var(--line)] bg-white p-6">
+                <p className="text-sm text-ink-soft">{t('toc')}</p>
+                <ol className="mt-4 space-y-2.5 text-sm leading-snug">
+                  {post.headings.map((h) => (
+                    <li key={h.id}>
+                      <a href={`#${h.id}`} className="text-ink-soft hover:text-ink hover:underline">
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </aside>
+          ) : null}
           </div>
         </div>
       </article>

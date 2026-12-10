@@ -121,22 +121,22 @@ export default async function BlogIndexPage({
                     <img
                       src={featured.cover}
                       alt={featured.title}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500"
                     />
                   ) : null}
                 </div>
                 <div
                   className="flex flex-col justify-end p-[clamp(28px,3vw,48px)] lg:col-span-5"
-                  style={{ backgroundImage: 'linear-gradient(180deg, #E2E8F2 0%, #ffffff 60%)' }}
+                  style={{ backgroundImage: 'linear-gradient(180deg, var(--color-line-blue) 0%, var(--color-white) 60%)' }}
                 >
-                  <time className="font-mono text-xs uppercase tracking-wider text-ink-soft">
+                  <time className="text-sm text-ink-soft">
                     {formatDate(featured.date, locale)}
                   </time>
                   <h2 className="mt-3 font-display font-semibold leading-[1.08] tracking-[-0.025em] text-navy text-[clamp(26px,2.6vw,42px)]">
                     {featured.title}
                   </h2>
                   <p className="mt-4 text-[clamp(15px,1.15vw,17px)] leading-relaxed text-ink-soft">{featured.description}</p>
-                  <span className="mt-6 font-mono text-xs uppercase tracking-wider text-red">
+                  <span className="mt-6 text-sm text-red">
                     {t('readMore')}{' '}
                     <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </span>
@@ -154,11 +154,11 @@ export default async function BlogIndexPage({
                           src={post.cover}
                           alt={post.title}
                           loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500"
                         />
                       ) : null}
                     </div>
-                    <time className="mt-5 font-mono text-xs uppercase tracking-wider text-ink-soft">
+                    <time className="mt-5 text-sm text-ink-soft">
                       {formatDate(post.date, locale)}
                     </time>
                     <h2 className="mt-2 font-display text-[clamp(20px,1.6vw,24px)] font-semibold leading-[1.15] tracking-[-0.02em] text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
@@ -185,11 +185,11 @@ export default async function BlogIndexPage({
                 key={s.id}
                 href={s.href}
                 className="group flex min-h-[260px] flex-col rounded-[28px] border border-[var(--line)] p-[clamp(28px,2.6vw,40px)] transition-shadow hover:shadow-[var(--shadow-pop)]"
-                style={{ backgroundImage: 'linear-gradient(180deg, #E2E8F2 0%, #ffffff 68%)' }}
+                style={{ backgroundImage: 'linear-gradient(180deg, var(--color-line-blue) 0%, var(--color-white) 68%)' }}
               >
                 <span className="mt-auto font-display text-[clamp(22px,2vw,30px)] font-semibold tracking-[-0.02em] text-navy">{s.title}</span>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{s.short}</p>
-                <span className="mt-6 font-mono text-xs uppercase tracking-wider text-red">
+                <span className="mt-6 text-sm text-red">
                   {t('readMore')}{' '}
                   <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>

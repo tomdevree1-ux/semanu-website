@@ -28,7 +28,7 @@ export function LangSwitch({ collapsible = false }: { collapsible?: boolean }) {
         aria-pressed={active}
         onClick={() => router.replace(pathname, { locale: l })}
         className={[
-          'font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1.5 transition-colors',
+          'text-sm font-bold px-2.5 py-1.5 transition-colors',
           active ? 'bg-navy text-white' : 'text-ink hover:bg-navy/5',
         ].join(' ')}
       >
@@ -57,7 +57,7 @@ export function LangSwitch({ collapsible = false }: { collapsible?: boolean }) {
         type="button"
         aria-haspopup="menu"
         aria-label={t('label')}
-        className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-navy transition-colors hover:text-mint-deep"
+        className="inline-flex items-center gap-1 text-sm font-bold text-navy transition-colors hover:text-mint-deep"
       >
         {t(locale)}
         <svg
@@ -83,7 +83,7 @@ export function LangSwitch({ collapsible = false }: { collapsible?: boolean }) {
                   aria-current={active ? 'true' : undefined}
                   onClick={() => router.replace(pathname, { locale: l })}
                   className={[
-                    'block w-full px-4 py-2 text-left font-mono text-xs font-bold uppercase tracking-wider transition-colors',
+                    'block w-full px-4 py-2 text-left text-sm font-bold transition-colors',
                     active ? 'bg-navy text-white' : 'text-ink hover:bg-navy/5',
                   ].join(' ')}
                 >

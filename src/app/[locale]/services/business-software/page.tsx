@@ -95,7 +95,7 @@ export default async function AiNativePage({
       <JsonLd data={[breadcrumbLd, serviceLd, faqLd]} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <section className="relative isolate -mt-[72px] flex min-h-[calc(84vh+72px)] flex-col overflow-hidden bg-paper pb-[clamp(48px,7vw,100px)] pt-[72px] text-ink">
+      <section className="relative isolate -mt-[72px] flex min-h-[calc(84dvh+72px)] flex-col overflow-hidden bg-paper pb-[clamp(48px,7vw,100px)] pt-[72px] text-ink">
         <div aria-hidden className="absolute inset-0 -z-10">
           <Image
             src="/service-heroes/3d-configurators-bg.jpg"
@@ -128,7 +128,7 @@ export default async function AiNativePage({
           {/* Laptop mockup with a business-platform dashboard */}
           <div className="lg:col-span-6">
             <div className="mx-auto w-full max-w-[840px] lg:ml-auto lg:mr-0 lg:max-w-[940px] lg:translate-x-[8%]">
-              <div className="rounded-[14px] bg-navy p-[1.4%] shadow-[0_34px_90px_-50px_rgba(16,35,61,0.55)]">
+              <div className="rounded-[14px] bg-navy p-[1.4%] shadow-[var(--shadow-device)]">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[7px] bg-white">
                   <Image
                     src="/hero-dashboard.jpg"
@@ -140,8 +140,8 @@ export default async function AiNativePage({
                   />
                 </div>
               </div>
-              <div className="relative left-1/2 h-[14px] w-[112%] -translate-x-1/2 rounded-b-[12px] rounded-t-[2px] bg-gradient-to-b from-[#d8dde7] to-[#aeb6c6]">
-                <span aria-hidden className="absolute left-1/2 top-0 h-[4px] w-[13%] -translate-x-1/2 rounded-b-[4px] bg-[#9aa3b5]" />
+              <div className="relative left-1/2 h-[14px] w-[112%] -translate-x-1/2 rounded-b-[12px] rounded-t-[2px] bg-gradient-to-b from-steel-light to-steel-mid">
+                <span aria-hidden className="absolute left-1/2 top-0 h-[4px] w-[13%] -translate-x-1/2 rounded-b-[4px] bg-steel" />
               </div>
             </div>
           </div>
@@ -188,7 +188,7 @@ export default async function AiNativePage({
               <div
                 key={c.n}
                 className="relative flex min-h-[clamp(360px,34vw,460px)] flex-col overflow-hidden rounded-[28px] border border-[var(--line)] p-[clamp(28px,2.6vw,40px)]"
-                style={{ backgroundImage: 'linear-gradient(180deg, #E2E8F2 0%, #ffffff 68%)' }}
+                style={{ backgroundImage: 'linear-gradient(180deg, var(--color-line-blue) 0%, var(--color-white) 68%)' }}
               >
                 {/* Card number shown as that many favicon marks (1, 2, 3). */}
                 <span className="flex gap-1.5" role="img" aria-label={c.n}>
@@ -263,7 +263,7 @@ export default async function AiNativePage({
           <div className="mt-[clamp(40px,5vw,72px)] grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {AI.modSteps.map((s, i) => (
               <div key={s.n} className="relative rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2vw,32px)]">
-                <span className="font-mono text-[13px] tracking-[0.1em] text-mint-deep">{s.n}</span>
+                <span className="text-sm text-mint-deep">{s.n}</span>
                 <h3 className="mt-4 font-display text-[clamp(18px,1.5vw,22px)] font-semibold leading-tight tracking-[-0.02em] text-navy">
                   {s.title}
                 </h3>
@@ -310,7 +310,7 @@ export default async function AiNativePage({
           <div className="mt-[clamp(40px,5vw,72px)] grid gap-6 lg:grid-cols-3">
             {AI.otCards.map((c) => (
               <div key={c.title} className="rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2.4vw,36px)]">
-                <span className="font-mono text-[13px] tracking-[0.1em] text-mint-deep">{c.label}</span>
+                <span className="text-sm text-mint-deep">{c.label}</span>
                 <h3 className="mt-4 font-display text-[clamp(20px,1.7vw,26px)] font-semibold leading-tight tracking-[-0.02em] text-navy">
                   {c.title}
                 </h3>

@@ -97,7 +97,7 @@ export default async function AboutPage({
             <div className="w-full lg:sticky lg:top-28">
               {/* Founder card on navy with the mint accent (Tom, 17 Nov 2026). */}
               <div className="semanu-reveal rounded-2xl bg-navy p-6 text-white sm:p-7">
-                <span className="font-mono text-xs uppercase tracking-wider text-mint"><BrandText>{t('founderTitle')}</BrandText></span>
+                <span className="text-sm text-mint"><BrandText>{t('founderTitle')}</BrandText></span>
                 <div className="mt-4 flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -109,7 +109,7 @@ export default async function AboutPage({
                   />
                   <div>
                     <p className="font-semibold text-white">{t('founderName')}</p>
-                    <p className="font-mono text-xs uppercase tracking-wider text-mint">{t('founderRole')}</p>
+                    <p className="text-sm text-mint">{t('founderRole')}</p>
                   </div>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-white/80"><BrandText>{t('founderText')}</BrandText></p>

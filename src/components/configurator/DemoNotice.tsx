@@ -13,7 +13,7 @@ export function DemoNotice({ locale, className = '' }: { locale: string; classNa
       role="note"
       className={`flex flex-wrap items-start gap-x-3 gap-y-2 rounded-card border border-[var(--line)] bg-white px-4 py-3 text-sm leading-relaxed text-ink sm:items-center ${className}`}
     >
-      <span className="shrink-0 rounded-sm bg-mint px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-navy">
+      <span className="shrink-0 rounded-sm bg-mint px-2 py-0.5 text-xs font-bold text-navy">
         {n.badge}
       </span>
       <span className="min-w-0 flex-1 basis-[16rem] text-ink-soft">

@@ -68,7 +68,7 @@ export async function ProblemCards({
         {cards.map((c) => (
           <div
             key={c.title}
-            className="semanu-reveal rounded-2xl border border-[var(--line)] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-[var(--shadow-pop)]"
+            className="semanu-reveal rounded-2xl border border-[var(--line)] bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-[var(--shadow-pop)]"
           >
             <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-lg bg-danger/10 text-danger">
               <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round"><path d="M5 5l10 10M15 5L5 15" /></svg>
@@ -101,7 +101,7 @@ export function ChipGroup({
   const labelColor = variant === 'onDark' ? 'text-mint' : 'text-navy';
   return (
     <div>
-      <span className={`font-mono text-xs uppercase tracking-wider ${labelColor}`}><BrandText>{label}</BrandText></span>
+      <span className={`text-sm ${labelColor}`}><BrandText>{label}</BrandText></span>
       <ul className="mt-3 flex flex-wrap gap-2">
         {items.map((it) => (
           <li key={it} className={chip}>
@@ -199,12 +199,12 @@ export async function UseCaseCards({
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
         {cards.map((c) => (
-          <div key={c.title} className="semanu-reveal flex flex-col rounded-2xl border border-[var(--line)] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-[var(--shadow-pop)]">
+          <div key={c.title} className="semanu-reveal flex flex-col rounded-2xl border border-[var(--line)] bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-[var(--shadow-pop)]">
             {variant === 'beforeAfter' ? (
               <>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-ink-soft">{t('before')}</span>
+                <span className="text-xs text-ink-soft">{t('before')}</span>
                 <p className="mt-1 font-semibold leading-snug text-ink"><BrandText>{c.title}</BrandText></p>
-                <span className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-navy">
+                <span className="mt-4 inline-flex items-center gap-2 text-xs text-navy">
                   {t('after')} <span aria-hidden className="btn-arrow" />
                 </span>
                 <p className="mt-1 text-sm leading-relaxed text-ink-soft"><BrandText>{c.text}</BrandText></p>
@@ -256,7 +256,7 @@ export async function ScenarioCard({
               i > 0 ? 'border-t border-[var(--line)] sm:border-l sm:border-t-0' : '',
             ].join(' ')}
           >
-            <span className={`font-mono text-[11px] uppercase tracking-[0.14em] ${labelColor[c.tone]}`}>
+            <span className={`text-xs ${labelColor[c.tone]}`}>
               {c.label}
             </span>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-soft"><BrandText>{c.value}</BrandText></p>
