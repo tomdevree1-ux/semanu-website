@@ -7,6 +7,8 @@ import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
 import { ServicesPuzzle } from '@/components/ServicesPuzzle';
 import { HomeFacts } from '@/components/HomeFacts';
+import { TryMeEmbed } from '@/components/configurator/TryMeEmbed';
+import { CONFIGURATOR_URL } from '@/content/demo';
 import { JsonLd } from '@/components/JsonLd';
 import { serviceLinks, type ServicesLocale } from '@/content/services';
 import { env } from '@/lib/env';
@@ -48,6 +50,7 @@ type HomeContent = {
   trio: { title: string; text: string }[];
   factsHead: { title: string; link: string };
   facts: { value: number | null; prefix?: string; label: string; desc: string }[];
+  tryHead: { title: string; text: string };
   aiFirst: { body: string; cta: string };
   refHead: { title: string; link: string };
   refIntro: string;
@@ -79,6 +82,10 @@ const en: HomeContent = {
     { value: 175, label: 'configurators built', desc: 'Prototypes and client versions in 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI as the engine but only where it is demonstrably useful.' },
   ],
+  tryHead: {
+    title: 'A configurator, live in 3D',
+    text: 'Put a product together and turn it around: everything updates as you go.',
+  },
   aiFirst: {
     body: 'AI comes first in every step we take, as an amplifier and not a replacement. Our experts combine AI with human expertise to make software development, business processes and digital workflows faster and smarter. Control stays with our people: through continuous feedback they review and improve what AI produces. The result is better software, more efficient processes and faster digital solutions for your business.',
     cta: 'Start the conversation',
@@ -125,6 +132,10 @@ const de: HomeContent = {
     { value: 175, label: 'Konfiguratoren gebaut', desc: 'Prototypen und Kundenversionen in 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI als Motor aber nur dort, wo es nachweisbar nützlich ist.' },
   ],
+  tryHead: {
+    title: 'Ein Konfigurator, live in 3D',
+    text: 'Stellen Sie ein Produkt zusammen und drehen Sie es: alles passt sich sofort an.',
+  },
   aiFirst: {
     body: 'AI steht bei jedem Schritt an erster Stelle, als Verstärker und nicht als Ersatz. Unsere Experten kombinieren AI mit menschlicher Expertise, um Softwareentwicklung, Geschäftsprozesse und digitale Workflows schneller und intelligenter zu machen. Die Kontrolle bleibt bei unseren Menschen: über kontinuierliches Feedback prüfen und verbessern sie die Ergebnisse der AI. So entstehen bessere Software, effizientere Prozesse und schnellere digitale Lösungen für Ihr Unternehmen.',
     cta: 'Gespräch starten',
@@ -171,6 +182,10 @@ const fr: HomeContent = {
     { value: 175, label: 'configurateurs réalisés', desc: 'Prototypes et versions clients en 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'L’AI comme moteur mais seulement là où elle est réellement utile.' },
   ],
+  tryHead: {
+    title: 'Un configurateur, en direct en 3D',
+    text: 'Composez un produit et faites-le pivoter : tout s’adapte aussitôt.',
+  },
   aiFirst: {
     body: 'L’AI passe en premier à chaque étape, comme amplificateur et non comme remplacement. Nos experts combinent l’AI avec l’expertise humaine pour rendre le développement logiciel, les processus métier et les workflows digitaux plus rapides et plus intelligents. Le contrôle reste chez nos équipes : grâce à un feedback continu, elles évaluent et améliorent les résultats de l’AI. Ainsi nous obtenons de meilleurs logiciels, des processus plus efficaces et des solutions digitales plus rapides pour votre entreprise.',
     cta: 'Démarrer la conversation',
@@ -217,6 +232,10 @@ const es: HomeContent = {
     { value: 175, label: 'configuradores creados', desc: 'Prototipos y versiones para clientes en 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'la AI como motor pero solo donde resulta demostrablemente útil.' },
   ],
+  tryHead: {
+    title: 'Un configurador, en directo en 3D',
+    text: 'Configure un producto y gírelo: todo se adapta al instante.',
+  },
   aiFirst: {
     body: 'La AI va primero en cada paso, como amplificador y no como sustituto. Nuestros expertos combinan la AI con la experiencia humana para hacer el desarrollo de software, los procesos de negocio y los flujos digitales más rápidos e inteligentes. El control sigue en manos de nuestro equipo: mediante feedback continuo revisan y mejoran los resultados de la AI. Así logramos mejor software, procesos más eficientes y soluciones digitales más rápidas para su empresa.',
     cta: 'Iniciar la conversación',
@@ -263,6 +282,10 @@ const nl: HomeContent = {
     { value: 175, label: 'configurators gebouwd', desc: 'Prototypes en klantversies in 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI als motor maar alleen daar waar het aantoonbaar nuttig is.' },
   ],
+  tryHead: {
+    title: 'Een configurator, live in 3D',
+    text: 'Stel een product samen en draai het rond: alles past zich meteen aan.',
+  },
   aiFirst: {
     body: 'AI staat bij elke stap voorop, als versterker en niet als vervanger. Onze experts combineren AI met menselijke expertise om softwareontwikkeling, bedrijfsprocessen en digitale workflows sneller en slimmer te maken. De controle blijft bij onze mensen: via continue feedback beoordelen en verbeteren zij de output van AI. Zo realiseren we betere software, efficiëntere processen en snellere digitale oplossingen voor uw bedrijf.',
     cta: 'Start het gesprek',
@@ -382,32 +405,17 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* ── AANPAK: één plan, één team, één partner ───────────── */}
+      {/* ── LIVE DEMO: show a working configurator instead of describing the approach ── */}
       <section className="bg-band-tint py-[clamp(72px,11vh,140px)] text-ink">
         <div className="container-site">
-          <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[auto_1fr]">
-            {/* The unifying "1": one approach that ties the three together */}
-            <div>
-              <span className="block font-display font-semibold leading-[0.74] tracking-[-0.04em] text-navy text-[clamp(150px,24vw,360px)]">
-                1
-              </span>
-            </div>
-            {/* Three editorial rows */}
-            <div className="border-t border-[var(--line)]">
-              {h.trio.map((t) => (
-                <div
-                  key={t.title}
-                  className="grid gap-2 border-b border-[var(--line)] py-7 sm:grid-cols-[13rem_1fr] sm:gap-10 sm:py-8"
-                >
-                  <h3 className="font-display leading-tight text-navy text-[clamp(22px,2vw,32px)]">
-                    <BrandText>{t.title}</BrandText>
-                  </h3>
-                  <p className="max-w-xl leading-relaxed text-ink-soft text-[clamp(17px,1.6vw,20px)]">
-                    <BrandText>{t.text}</BrandText>
-                  </p>
-                </div>
-              ))}
-            </div>
+          <SectionHead title={h.tryHead.title} />
+          <p className="lead mt-5 text-ink-soft">{h.tryHead.text}</p>
+          <div className="mt-10">
+            <TryMeEmbed
+              src={`${CONFIGURATOR_URL[locale] ?? CONFIGURATOR_URL.nl}/#e30`}
+              title={h.tryHead.title}
+              locale={locale}
+            />
           </div>
         </div>
       </section>

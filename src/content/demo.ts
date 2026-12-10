@@ -38,3 +38,13 @@ export const DEMO_NOTICE: Record<ConfLocale, { badge: string; text: string; cta:
     cta: 'Contáctenos',
   },
 };
+
+// The "#e30" hash is an empty default state that makes the configurator skip its
+// landing page and open straight on the configurator screen.
+export const CONFIGURATOR_URL: Record<string, string> = {
+  nl: 'https://www.semanu.be/kastenconfigurator',
+  fr: 'https://www.semanu.be/configurateurdressing',
+  en: 'https://www.semanu.be/cabinetconfigurator',
+  de: 'https://www.semanu.be/schrankplaner',
+  es: 'https://www.semanu.be/configuradorarmarios',
+};

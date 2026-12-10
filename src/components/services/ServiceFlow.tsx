@@ -12,6 +12,7 @@ import { TrackedLink } from '@/components/TrackedLink';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { DemoNotice } from '@/components/configurator/DemoNotice';
 import { TryMeEmbed } from '@/components/configurator/TryMeEmbed';
+import { CONFIGURATOR_URL } from '@/content/demo';
 import { FinalCTA } from './blocks';
 import type { Service, ServicesContent } from '@/content/services';
 import type { ServiceDetail } from '@/content/serviceDetail';
@@ -27,15 +28,6 @@ type Props = {
 const Arrow = () => <span aria-hidden className="btn-arrow" />;
 
 // Live cabinet configurator per site language (hosted on SEMANU, same look as semanu).
-// The "#e30" hash is an empty default state that makes the configurator skip its
-// landing page and open straight on the configurator screen.
-const CONFIGURATOR_URL: Record<string, string> = {
-  nl: 'https://www.semanu.be/kastenconfigurator',
-  fr: 'https://www.semanu.be/configurateurdressing',
-  en: 'https://www.semanu.be/cabinetconfigurator',
-  de: 'https://www.semanu.be/schrankplaner',
-  es: 'https://www.semanu.be/configuradorarmarios',
-};
 
 export function ServiceFlow({ service, detail, content, navServicesLabel, locale }: Props) {
   const isConfigurator = service.id === '3d-configurators';
