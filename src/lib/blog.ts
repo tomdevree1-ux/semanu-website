@@ -85,15 +85,42 @@ export function getAllPosts(locale: string): PostMeta[] {
 export async function getPost(
   locale: string,
   slug: string,
-): Promise<{ meta: PostMeta; html: string } | null> {
+): Promise<{ meta: PostMeta; html: string; headings: Heading[] } | null> {
   const file = path.join(BLOG_DIR, `${slug}.${locale}.md`);
   if (!fs.existsSync(file)) return null;
   const raw = fs.readFileSync(file, 'utf8');
   const { data, content } = matter(raw);
   const meta = toMeta(slug, locale, data);
   if (!isPublishedDate(meta.date)) return null;
-  const html = unlinkUnpublished(await marked.parse(content), locale);
-  return { meta, html };
+  const { html, headings } = addHeadingIds(unlinkUnpublished(await marked.parse(content), locale));
+  return { meta, html, headings };
+}
+
+export type Heading = { id: string; text: string };
+
+/**
+ * Gives every h2 a stable id (so the table of contents and shared links can jump
+ * to it) and returns the list of h2 headings in reading order.
+ */
+function addHeadingIds(html: string): { html: string; headings: Heading[] } {
+  const headings: Heading[] = [];
+  const used = new Set<string>();
+  const out = html.replace(/<h2(?: id="[^"]*")?>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+    const text = inner.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').trim();
+    const base =
+      text
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'section';
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    headings.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  return { html: out, headings };
 }
 
 /** True when a post exists in this locale and its publication date has passed. */
