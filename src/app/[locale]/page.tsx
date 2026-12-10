@@ -57,8 +57,8 @@ type HomeContent = {
 
 const en: HomeContent = {
   hero: {
-    h1: 'Turning ambition into digital advantage.',
-    sub: 'semanu is the digital partner for SMEs in Europe. We build 3D configurators and custom business software. With AI as the engine you digitalise faster and more affordably than with a traditional approach.',
+    h1: '3D configurators and business software for SMEs',
+    sub: 'Turning ambition into digital advantage: built to measure, with AI as the engine.',
     cta: 'Start the conversation',
   },
   kloof: {
@@ -75,8 +75,8 @@ const en: HomeContent = {
   factsHead: { title: 'Why businesses choose semanu', link: 'About us' },
   facts: [
     { value: 1, label: 'point of contact', desc: 'You always talk to the same person.' },
-    { value: 10, prefix: '+', label: 'years experience', desc: 'More than ten years of digital projects for SMEs.' },
-    { value: 125, prefix: '+', label: 'projects', desc: 'Delivered for SMEs across many sectors.' },
+    { value: 10, prefix: '+', label: 'years experience', desc: 'Digital projects for SMEs.' },
+    { value: 175, label: 'configurators built', desc: 'Prototypes and client versions in 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI as the engine but only where it is demonstrably useful.' },
   ],
   aiFirst: {
@@ -103,8 +103,8 @@ const en: HomeContent = {
 
 const de: HomeContent = {
   hero: {
-    h1: 'Von Ambition zu digitalem Vorsprung.',
-    sub: 'semanu ist der digitale Partner für KMU in Europa. Wir bauen 3D-Konfiguratoren und Unternehmenssoftware nach Maß. Mit AI als Motor digitalisieren Sie schneller und günstiger als mit einem traditionellen Ansatz.',
+    h1: '3D-Konfiguratoren und Unternehmenssoftware für KMU',
+    sub: 'Von Ambition zu digitalem Vorsprung: maßgeschneidert, mit AI als Motor.',
     cta: 'Gespräch starten',
   },
   kloof: {
@@ -121,8 +121,8 @@ const de: HomeContent = {
   factsHead: { title: 'Warum Unternehmen semanu wählen.', link: 'Über uns' },
   facts: [
     { value: 1, label: 'Ansprechpartner', desc: 'Sie sprechen immer mit derselben Person.' },
-    { value: 10, prefix: '+', label: 'Jahre Erfahrung', desc: 'Über zehn Jahre digitale Projekte für KMU.' },
-    { value: 125, prefix: '+', label: 'Projekte', desc: 'Für KMU in unterschiedlichen Branchen umgesetzt.' },
+    { value: 10, prefix: '+', label: 'Jahre Erfahrung', desc: 'Digitale Projekte für KMU.' },
+    { value: 175, label: 'Konfiguratoren gebaut', desc: 'Prototypen und Kundenversionen in 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI als Motor aber nur dort, wo es nachweisbar nützlich ist.' },
   ],
   aiFirst: {
@@ -149,8 +149,8 @@ const de: HomeContent = {
 
 const fr: HomeContent = {
   hero: {
-    h1: 'De l’ambition à l’avance digitale.',
-    sub: 'semanu est le partenaire digital des PME en Europe. Nous construisons des configurateurs 3D et des logiciels d’entreprise sur mesure. Avec l’AI comme moteur vous digitalisez plus vite et à moindre coût qu’avec une approche traditionnelle.',
+    h1: 'Configurateurs 3D et logiciels d’entreprise pour PME',
+    sub: 'De l’ambition à l’avance digitale : sur mesure, avec l’AI comme moteur.',
     cta: 'Démarrer la conversation',
   },
   kloof: {
@@ -167,8 +167,8 @@ const fr: HomeContent = {
   factsHead: { title: 'Pourquoi les entreprises choisissent semanu', link: 'À propos' },
   facts: [
     { value: 1, label: 'interlocuteur', desc: 'Vous parlez toujours à la même personne.' },
-    { value: 10, prefix: '+', label: 'ans d’expérience', desc: 'Plus de dix ans de projets digitaux pour les PME.' },
-    { value: 125, prefix: '+', label: 'projets', desc: 'Livrés pour des PME dans des secteurs variés.' },
+    { value: 10, prefix: '+', label: 'ans d’expérience', desc: 'Projets digitaux pour les PME.' },
+    { value: 175, label: 'configurateurs réalisés', desc: 'Prototypes et versions clients en 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'L’AI comme moteur mais seulement là où elle est réellement utile.' },
   ],
   aiFirst: {
@@ -195,8 +195,8 @@ const fr: HomeContent = {
 
 const es: HomeContent = {
   hero: {
-    h1: 'De la ambición a la ventaja digital.',
-    sub: 'semanu es el socio digital para pymes en Europa. Creamos configuradores 3D y software empresarial a medida. Con la AI como motor digitaliza más rápido y de forma más económica que con un enfoque tradicional.',
+    h1: 'Configuradores 3D y software empresarial para pymes',
+    sub: 'De la ambición a la ventaja digital: a medida, con la AI como motor.',
     cta: 'Iniciar la conversación',
   },
   kloof: {
@@ -213,8 +213,8 @@ const es: HomeContent = {
   factsHead: { title: 'Por qué las empresas eligen semanu', link: 'Sobre nosotros' },
   facts: [
     { value: 1, label: 'interlocutor', desc: 'Siempre habla con la misma persona.' },
-    { value: 10, prefix: '+', label: 'años de experiencia', desc: 'Más de diez años de proyectos digitales para pymes.' },
-    { value: 125, prefix: '+', label: 'proyectos', desc: 'Entregados para pymes de sectores muy diversos.' },
+    { value: 10, prefix: '+', label: 'años de experiencia', desc: 'Proyectos digitales para pymes.' },
+    { value: 175, label: 'configuradores creados', desc: 'Prototipos y versiones para clientes en 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'la AI como motor pero solo donde resulta demostrablemente útil.' },
   ],
   aiFirst: {
@@ -241,8 +241,8 @@ const es: HomeContent = {
 
 const nl: HomeContent = {
   hero: {
-    h1: 'Van ambitie naar digitale voorsprong.',
-    sub: 'semanu is de digitale partner voor kmo’s in Europa. Wij bouwen 3D-configuratoren en bedrijfssoftware op maat. Met AI als motor digitaliseert u sneller en voordeliger dan bij een traditionele aanpak.',
+    h1: '3D-configuratoren en bedrijfssoftware voor kmo’s',
+    sub: 'Van ambitie naar digitale voorsprong: op maat gebouwd, met AI als motor.',
     cta: 'Start het gesprek',
   },
   kloof: {
@@ -259,8 +259,8 @@ const nl: HomeContent = {
   factsHead: { title: 'Waarom bedrijven voor semanu kiezen.', link: 'Over ons' },
   facts: [
     { value: 1, label: 'aanspreekpunt', desc: 'U praat altijd met dezelfde persoon.' },
-    { value: 10, prefix: '+', label: 'jaar ervaring', desc: 'Ruim tien jaar digitale projecten voor kmo’s.' },
-    { value: 125, prefix: '+', label: 'projecten', desc: 'Opgeleverd voor kmo’s in uiteenlopende sectoren.' },
+    { value: 10, prefix: '+', label: 'jaar ervaring', desc: 'Digitale projecten voor kmo’s.' },
+    { value: 175, label: 'configurators gebouwd', desc: 'Prototypes en klantversies in 3D.' },
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI als motor maar alleen daar waar het aantoonbaar nuttig is.' },
   ],
   aiFirst: {
@@ -352,7 +352,7 @@ export default async function HomePage({
               stays proportional instead of looking small in a centred column. */}
           {/* Blended size: small vw factor + fixed base so laptop stays ~78px
               (like the earlier version) while large screens keep scaling to ~120px. */}
-          <h1 className="max-w-[15ch] font-display font-semibold leading-[1.02] tracking-[-0.03em] text-ink text-[clamp(44px,30px_+_4.2vw,152px)]">
+          <h1 className="max-w-[20ch] min-w-0 font-display font-semibold leading-[1.04] tracking-[-0.03em] text-ink text-[clamp(38px,24px_+_3.4vw,112px)] [overflow-wrap:break-word] hyphens-auto">
             {h.hero.h1}
           </h1>
           <p className="hero-inkin mt-[clamp(20px,2vw,34px)] max-w-[48ch] leading-[1.55] text-ink-soft text-[clamp(16px,1.35vw,24px)]">
