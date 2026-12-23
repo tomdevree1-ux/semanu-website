@@ -17,6 +17,14 @@ function readChoice(): string | null {
   return match ? decodeURIComponent(match.split('=')[1]) : null;
 }
 
+function hasBookingConsent(): boolean {
+  try {
+    return localStorage.getItem(BOOKING_CONSENT_KEY) === '1';
+  } catch {
+    return true; // cannot be stored, so asking again would never end
+  }
+}
+
 /**
  * Cookie consent chooser — a prominent centred modal over a dimmed page.
  * Explains the three cookie categories (necessary / analytics / marketing) and
@@ -42,7 +50,9 @@ export function CookieBanner() {
   }, []);
 
   useEffect(() => {
-    if (readChoice()) return;
+    const choice = readChoice();
+    // "Accept all" given before the banner named the calendar is asked once more.
+    if (choice && !(choice === 'all' && !hasBookingConsent())) return;
     setDecided(false);
     const timer = setTimeout(() => setShow(true), 800);
     return () => clearTimeout(timer);
