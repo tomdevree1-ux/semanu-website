@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { BOOKING_CONSENT_KEY } from '@/lib/booking';
 
 const COOKIE_NAME = 'semanu_cc';
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
-// necessary = reject all but essential · analytics = GA only · all = GA + marketing (Ads/LinkedIn)
+// necessary = reject all but essential · analytics = GA only · all = GA + marketing (Ads/LinkedIn) + booking calendar (Calendly)
 type Choice = 'all' | 'analytics' | 'necessary';
 
 function readChoice(): string | null {
@@ -30,6 +31,16 @@ export function CookieBanner() {
   const [decided, setDecided] = useState(true); // assume decided => render nothing (no SSR mismatch)
   const [show, setShow] = useState(false);
 
+  // The footer link reopens the banner to change an earlier choice.
+  useEffect(() => {
+    const open = () => {
+      setDecided(false);
+      setTimeout(() => setShow(true), 20);
+    };
+    window.addEventListener('semanu-cookie-settings', open);
+    return () => window.removeEventListener('semanu-cookie-settings', open);
+  }, []);
+
   useEffect(() => {
     if (readChoice()) return;
     setDecided(false);
@@ -41,6 +52,8 @@ export function CookieBanner() {
     document.cookie = `${COOKIE_NAME}=${choice}; max-age=${ONE_YEAR}; path=/; SameSite=Lax`;
     try {
       localStorage.setItem(COOKIE_NAME, choice);
+      if (choice === 'all') localStorage.setItem(BOOKING_CONSENT_KEY, '1');
+      else localStorage.removeItem(BOOKING_CONSENT_KEY);
     } catch {
       // localStorage unavailable (private mode): the cookie above is enough.
     }

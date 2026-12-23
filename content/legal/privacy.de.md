@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-updated: "2026-11-16"
+updated: "2026-12-23"
 ---
 
 Diese Erklärung beschreibt, wie SEMANU personenbezogene Daten auf semanu.eu, semanu.be, im Kundenportal und in unseren geschäftlichen Kontakten verarbeitet. Sie folgt der Datenschutz-Grundverordnung (DSGVO) und dem belgischen Datenschutzrecht.
@@ -32,7 +32,7 @@ Wir verarbeiten nur die Daten, die wir für die unten genannten Zwecke benötige
 
 **3.5 Website, Sicherheit und Spam.** Unsere Hostinganbieter speichern Server- und Sicherheitsprotokolle (IP-Adresse, Browser, Zeitpunkt, abgerufene Seiten). Ein Honeypot und Cloudflare Turnstile schützen unsere Formulare vor Missbrauch. Grundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f).
 
-**3.6 Cookies und Statistik.** Ein Cookie speichert Ihre Wahl und localStorage merkt sich Ihre Sprache. Dafür ist keine Einwilligung nötig. Nur mit Ihrer Einwilligung setzen wir Cookies für Google Analytics 4 (Statistik), Google Ads (Conversion Messung) und das LinkedIn Insight Tag. Ohne Einwilligung erhält Google nur cookielose, aggregierte Signale (Consent Mode). Sie können Ihre Wahl jederzeit über den Link unten auf der Website ändern. Grundlage: Einwilligung (Art. 6 Abs. 1 lit. a).
+**3.6 Cookies und Statistik.** Ein Cookie speichert Ihre Wahl und localStorage merkt sich Ihre Sprache. Dafür ist keine Einwilligung nötig. Nur mit Ihrer Einwilligung setzen wir Cookies für Google Analytics 4 (Statistik), Google Ads (Conversion Messung), das LinkedIn Insight Tag und den Kalender von Calendly. Öffnen Sie den Kalender selbst, fragt Calendly nach Ihrer Wahl. Ohne Einwilligung erhält Google nur cookielose, aggregierte Signale (Consent Mode). Sie können Ihre Wahl jederzeit über den Link unten auf der Website ändern. Grundlage: Einwilligung (Art. 6 Abs. 1 lit. a).
 
 **3.7 Konfiguratoren auf Websites von Kunden.** Bei Konfiguratoren, die wir für Kunden bauen und hosten, verarbeiten wir Anfragen ihrer Besucher im Auftrag dieses Kunden. Der Kunde ist dann Verantwortlicher und SEMANU Auftragsverarbeiter. Es gilt die Datenschutzerklärung des Kunden.
 

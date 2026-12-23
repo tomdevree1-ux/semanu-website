@@ -1,6 +1,6 @@
 ---
 title: "Privacyverklaring"
-updated: "2026-11-16"
+updated: "2026-12-23"
 ---
 
 Deze verklaring legt uit hoe SEMANU persoonsgegevens verwerkt op semanu.eu, semanu.be, in het klantenportaal en in onze zakelijke contacten. Ze volgt de Algemene Verordening Gegevensbescherming (AVG) en de Belgische privacywetgeving.
@@ -32,7 +32,7 @@ We verwerken enkel de gegevens die we nodig hebben voor het doel hieronder. We v
 
 **3.5 Website, beveiliging en spam.** Onze hostingproviders bewaren server- en beveiligingslogboeken (IP-adres, browser, tijdstip, opgevraagde pagina's). Een honeypot en Cloudflare Turnstile beschermen onze formulieren tegen misbruik. Grond: gerechtvaardigd belang (art. 6.1.f).
 
-**3.6 Cookies en statistiek.** Een cookie bewaart uw keuze en localStorage onthoudt uw taal. Daarvoor is geen toestemming nodig. Enkel met uw toestemming plaatsen we cookies voor Google Analytics 4 (statistiek), Google Ads (conversiemeting) en de LinkedIn Insight Tag. Zonder toestemming ontvangt Google enkel cookieloze, geaggregeerde signalen (Consent Mode). U kunt uw keuze altijd wijzigen via de link onderaan de site. Grond: toestemming (art. 6.1.a).
+**3.6 Cookies en statistiek.** Een cookie bewaart uw keuze en localStorage onthoudt uw taal. Daarvoor is geen toestemming nodig. Enkel met uw toestemming plaatsen we cookies voor Google Analytics 4 (statistiek), Google Ads (conversiemeting), de LinkedIn Insight Tag en de agenda van Calendly. Opent u die agenda zelf, dan vraagt Calendly uw keuze. Zonder toestemming ontvangt Google enkel cookieloze, geaggregeerde signalen (Consent Mode). U kunt uw keuze altijd wijzigen via de link onderaan de site. Grond: toestemming (art. 6.1.a).
 
 **3.7 Configurators op websites van klanten.** Voor configurators die we voor klanten bouwen en hosten, verwerken we aanvragen van hun bezoekers in opdracht van die klant. De klant is dan verantwoordelijke en SEMANU verwerker. Zijn privacyverklaring is van toepassing.
 

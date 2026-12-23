@@ -1,18 +1,20 @@
 /**
- * Online booking page shown on the about page. Works with Calendly and with a Google
- * Calendar appointment schedule: to switch, replace BOOKING_URL with the link Google
- * gives under "Website embed > Inline booking page" (the src of its iframe) and update
- * the provider list in content/legal/privacy.*.md. The CSP already allows both.
+ * Online booking page shown on the about page (Calendly). The calendar sets third-party
+ * cookies, so it loads by itself only for visitors who accepted all cookies in a banner
+ * that names it. Everyone else opens it with a button and then gets Calendly's own
+ * cookie question.
  */
-export const BOOKING_URL = 'https://calendly.com/semanu/30min';
+const BOOKING_URL = 'https://calendly.com/semanu/30min';
 
-const isCalendly = BOOKING_URL.startsWith('https://calendly.com/');
+export const BOOKING_ORIGIN = 'https://calendly.com';
 
-export const BOOKING_PROVIDER = isCalendly ? 'Calendly' : 'Google';
+/**
+ * Set by the cookie banner on "accept all". Separate from the consent cookie because
+ * choices made before 23 December 2026 came from a banner that did not mention the calendar.
+ */
+export const BOOKING_CONSENT_KEY = 'semanu-agenda';
 
-/** URL for the iframe, in the house colours where the provider supports it. */
-export function bookingEmbedUrl(host: string): string {
-  if (!isCalendly) return BOOKING_URL;
+export function bookingEmbedUrl(host: string, consented: boolean): string {
   const q = new URLSearchParams({
     embed_type: 'Inline',
     embed_domain: host,
@@ -20,5 +22,6 @@ export function bookingEmbedUrl(host: string): string {
     primary_color: '0a7359',
     text_color: '16233d',
   });
+  if (consented) q.set('hide_gdpr_banner', '1');
   return `${BOOKING_URL}?${q}`;
 }

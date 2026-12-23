@@ -55,6 +55,7 @@
     "rights": "Todos los derechos reservados.",
     "langLabel": "Idioma",
     "legal": {
+      "cookieSettings": "Configuración de cookies",
       "imprint": "Aviso legal",
       "privacy": "Privacidad",
       "cookies": "Aviso de cookies",
@@ -138,8 +139,8 @@
     "necessaryText": "Recuerda tu idioma y esta elección de cookies. Siempre activas y sin datos personales.",
     "analyticsTitle": "Analíticas (Google Analytics)",
     "analyticsText": "Miden de forma anónima cómo usan la web los visitantes: qué páginas se leen y dónde se marchan.",
-    "marketingTitle": "Marketing (Google Ads)",
-    "marketingText": "Mide qué campañas llevan a una conversación para mejorar nuestros anuncios. Desactivado sin consentimiento.",
+    "marketingTitle": "Marketing y agenda (Google Ads, Calendly)",
+    "marketingText": "Muestra la agenda para reservar una llamada y mide qué campañas llevan a una conversación para mejorar nuestros anuncios. Desactivado sin consentimiento.",
     "analyticsOnly": "Solo analíticas",
     "reject": "Rechazar",
     "privacy": "Privacidad"
@@ -185,13 +186,11 @@
       "title": "¿Hablamos de su idea de software?",
       "text": "Elija un momento en la agenda de Tom. 30 minutos, gratis y sin compromiso.",
       "button": "Ver horas disponibles",
-      "iframeTitle": "Agenda para reservar una llamada",
-      "notice": "La agenda es de {provider}. Solo se carga si hace clic y entonces puede instalar cookies.",
-      "privacy": "Política de privacidad"
+      "iframeTitle": "Agenda para reservar una llamada"
     },
     "founderTitle": "Detrás de semanu",
     "founderName": "Tom de Vree",
-    "founderRole": "Fundador y propietario",
+    "founderRole": "Fundador",
     "founderText": "semanu está dirigida por Tom de Vree y tiene su sede en Amberes, Bélgica. Trabajamos de forma personal con pymes y fabricantes de toda Europa. Habla directamente con la persona que construye su solución.",
     "ctaTitle": "¿Tiene en mente un proyecto de configurador o de software?",
     "ctaButton": "Hable de su proyecto",

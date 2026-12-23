@@ -1,6 +1,6 @@
 ---
 title: "Política de privacidad"
-updated: "2026-11-16"
+updated: "2026-12-23"
 ---
 
 Esta política explica cómo SEMANU trata los datos personales en semanu.eu, semanu.be, en el portal de clientes y en nuestros contactos profesionales. Sigue el Reglamento General de Protección de Datos (RGPD) y la legislación belga de privacidad.
@@ -32,7 +32,7 @@ Solo tratamos los datos que necesitamos para los fines indicados a continuación
 
 **3.5 Sitio web, seguridad y spam.** Nuestros proveedores de alojamiento guardan registros del servidor y de seguridad (dirección IP, navegador, hora, páginas solicitadas). Un honeypot y Cloudflare Turnstile protegen nuestros formularios contra el abuso. Base: interés legítimo (art. 6.1.f).
 
-**3.6 Cookies y estadísticas.** Una cookie guarda su elección y localStorage recuerda su idioma. Para ello no se necesita consentimiento. Solo con su consentimiento instalamos cookies de Google Analytics 4 (estadísticas), Google Ads (medición de conversiones) y la LinkedIn Insight Tag. Sin consentimiento, Google solo recibe señales agregadas sin cookies (Consent Mode). Puede cambiar su elección en cualquier momento mediante el enlace al pie del sitio. Base: consentimiento (art. 6.1.a).
+**3.6 Cookies y estadísticas.** Una cookie guarda su elección y localStorage recuerda su idioma. Para ello no se necesita consentimiento. Solo con su consentimiento instalamos cookies de Google Analytics 4 (estadísticas), Google Ads (medición de conversiones), la LinkedIn Insight Tag y la agenda de Calendly. Si abre usted mismo esa agenda, Calendly le pide su elección. Sin consentimiento, Google solo recibe señales agregadas sin cookies (Consent Mode). Puede cambiar su elección en cualquier momento mediante el enlace al pie del sitio. Base: consentimiento (art. 6.1.a).
 
 **3.7 Configuradores en sitios web de clientes.** En los configuradores que desarrollamos y alojamos para clientes tratamos las solicitudes de sus visitantes por encargo de ese cliente. El cliente es entonces el responsable y SEMANU el encargado del tratamiento. Se aplica la política de privacidad del cliente.
 

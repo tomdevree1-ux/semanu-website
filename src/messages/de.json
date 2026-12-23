@@ -55,6 +55,7 @@
     "rights": "Alle Rechte vorbehalten.",
     "langLabel": "Sprache",
     "legal": {
+      "cookieSettings": "Cookie-Einstellungen",
       "imprint": "Impressum",
       "privacy": "Datenschutz",
       "cookies": "Cookie Hinweis",
@@ -138,8 +139,8 @@
     "necessaryText": "Speichert Ihre Sprachwahl und diese Cookie Auswahl. Immer aktiv und ohne persönliche Daten.",
     "analyticsTitle": "Analytisch (Google Analytics)",
     "analyticsText": "Misst anonym, wie Besucher die Website nutzen: welche Seiten gelesen werden und wo Besucher abspringen.",
-    "marketingTitle": "Marketing (Google Ads)",
-    "marketingText": "Misst, welche Kampagnen zu einem Gespräch führen, damit wir unsere Anzeigen verbessern. Ohne Zustimmung aus.",
+    "marketingTitle": "Marketing und Kalender (Google Ads, Calendly)",
+    "marketingText": "Zeigt den Kalender zur Terminbuchung und misst, welche Kampagnen zu einem Gespräch führen, damit wir unsere Anzeigen verbessern. Ohne Zustimmung aus.",
     "analyticsOnly": "Nur analytisch",
     "reject": "Ablehnen",
     "privacy": "Datenschutz"
@@ -185,13 +186,11 @@
       "title": "Ihre Software-Idee kurz besprechen?",
       "text": "Wählen Sie einen Termin in Toms Kalender. 30 Minuten, kostenlos und unverbindlich.",
       "button": "Freie Termine ansehen",
-      "iframeTitle": "Kalender zur Terminbuchung",
-      "notice": "Der Kalender stammt von {provider}. Er lädt erst nach Ihrem Klick und kann dann Cookies setzen.",
-      "privacy": "Datenschutz"
+      "iframeTitle": "Kalender zur Terminbuchung"
     },
     "founderTitle": "Hinter semanu",
     "founderName": "Tom de Vree",
-    "founderRole": "Gründer & Inhaber",
+    "founderRole": "Gründer",
     "founderText": "semanu wird von Tom de Vree geführt und hat den Sitz in Antwerpen, Belgien. Wir arbeiten persönlich mit KMU und Herstellern in ganz Europa. Sie sprechen direkt mit der Person, die Ihre Lösung baut.",
     "ctaTitle": "Ein Konfigurator- oder Softwareprojekt geplant?",
     "ctaButton": "Projekt besprechen",

@@ -1,6 +1,6 @@
 ---
 title: "Politique de confidentialité"
-updated: "2026-11-16"
+updated: "2026-12-23"
 ---
 
 Cette politique explique comment SEMANU traite les données personnelles sur semanu.eu, semanu.be, dans le portail client et dans nos contacts professionnels. Elle suit le Règlement général sur la protection des données (RGPD) et la législation belge sur la vie privée.
@@ -32,7 +32,7 @@ Nous ne traitons que les données nécessaires aux finalités ci-dessous. Nous n
 
 **3.5 Site web, sécurité et spam.** Nos hébergeurs conservent des journaux serveur et de sécurité (adresse IP, navigateur, heure, pages consultées). Un honeypot et Cloudflare Turnstile protègent nos formulaires contre les abus. Base : intérêt légitime (art. 6.1.f).
 
-**3.6 Cookies et statistiques.** Un cookie enregistre votre choix et le localStorage retient votre langue. Cela ne nécessite pas de consentement. Ce n'est qu'avec votre consentement que nous plaçons des cookies pour Google Analytics 4 (statistiques), Google Ads (mesure des conversions) et le LinkedIn Insight Tag. Sans consentement, Google ne reçoit que des signaux agrégés sans cookies (Consent Mode). Vous pouvez modifier votre choix à tout moment via le lien en bas du site. Base : consentement (art. 6.1.a).
+**3.6 Cookies et statistiques.** Un cookie enregistre votre choix et le localStorage retient votre langue. Cela ne nécessite pas de consentement. Ce n'est qu'avec votre consentement que nous plaçons des cookies pour Google Analytics 4 (statistiques), Google Ads (mesure des conversions), le LinkedIn Insight Tag et l'agenda de Calendly. Si vous ouvrez vous-même cet agenda, Calendly vous demande votre choix. Sans consentement, Google ne reçoit que des signaux agrégés sans cookies (Consent Mode). Vous pouvez modifier votre choix à tout moment via le lien en bas du site. Base : consentement (art. 6.1.a).
 
 **3.7 Configurateurs sur les sites de clients.** Pour les configurateurs que nous développons et hébergeons pour des clients, nous traitons les demandes de leurs visiteurs pour le compte de ce client. Le client est alors responsable du traitement et SEMANU sous-traitant. La politique de confidentialité du client s'applique.
 

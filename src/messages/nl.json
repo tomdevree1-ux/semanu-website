@@ -55,6 +55,7 @@
     "rights": "Alle rechten voorbehouden.",
     "langLabel": "Taal",
     "legal": {
+      "cookieSettings": "Cookie-instellingen",
       "imprint": "Colofon",
       "privacy": "Privacybeleid",
       "cookies": "Cookieverklaring",
@@ -138,8 +139,8 @@
     "necessaryText": "Onthoudt uw taalkeuze en deze cookiekeuze. Staat altijd aan en bevat geen persoonsgegevens.",
     "analyticsTitle": "Analytisch (Google Analytics)",
     "analyticsText": "Meet anoniem hoe bezoekers de site gebruiken: welke pagina's gelezen worden en waar bezoekers afhaken.",
-    "marketingTitle": "Marketing (Google Ads)",
-    "marketingText": "Meet welke campagnes tot een gesprek leiden zodat we onze advertenties kunnen verbeteren. Staat uit zonder toestemming.",
+    "marketingTitle": "Marketing en agenda (Google Ads, Calendly)",
+    "marketingText": "Toont de agenda om een gesprek te boeken en meet welke campagnes tot een gesprek leiden zodat we onze advertenties kunnen verbeteren. Staat uit zonder toestemming.",
     "analyticsOnly": "Alleen analytisch",
     "reject": "Weigeren",
     "privacy": "Privacybeleid"
@@ -185,13 +186,11 @@
       "title": "Even sparren over uw software-idee?",
       "text": "Kies een moment in de agenda van Tom. 30 minuten, gratis en vrijblijvend.",
       "button": "Bekijk vrije momenten",
-      "iframeTitle": "Agenda om een gesprek te boeken",
-      "notice": "De agenda is van {provider}. Die laadt pas als u klikt en kan dan cookies plaatsen.",
-      "privacy": "Privacybeleid"
+      "iframeTitle": "Agenda om een gesprek te boeken"
     },
     "founderTitle": "Achter semanu",
     "founderName": "Tom de Vree",
-    "founderRole": "Oprichter & eigenaar",
+    "founderRole": "Oprichter",
     "founderText": "semanu wordt geleid door Tom de Vree en is gevestigd in Antwerpen, België. Wij werken persoonlijk met kmo’s en fabrikanten in heel Europa. U spreekt rechtstreeks met de persoon die uw oplossing bouwt.",
     "ctaTitle": "Een configurator of softwareproject in gedachten?",
     "ctaButton": "Bespreek uw project",

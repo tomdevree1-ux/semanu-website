@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Brand } from './Brand';
 import { LangSwitch } from './LangSwitch';
+import { CookieSettingsButton } from './CookieSettingsButton';
 import { serviceLinks, type ServicesLocale } from '@/content/services';
 import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contact';
 
@@ -113,8 +114,9 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar: copyright + legal */}
-      <div className="container-site flex flex-col gap-3 border-t border-[var(--line-light)] py-6 sm:flex-row sm:items-center sm:justify-between">
+      {/* Bottom bar: copyright + legal. The extra bottom padding keeps the links clear of
+          the floating WhatsApp button at the end of the page. */}
+      <div className="container-site flex flex-col gap-3 border-t border-[var(--line-light)] pb-20 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-paper/70">
           © {year} <Brand className="text-white" /> - {t('rights')}
         </p>
@@ -126,6 +128,9 @@ export function Footer() {
               </Link>
             </li>
           ))}
+          <li>
+            <CookieSettingsButton>{t('legal.cookieSettings')}</CookieSettingsButton>
+          </li>
         </ul>
       </div>
     </footer>

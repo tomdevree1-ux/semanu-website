@@ -55,6 +55,7 @@
     "rights": "All rights reserved.",
     "langLabel": "Language",
     "legal": {
+      "cookieSettings": "Cookie settings",
       "imprint": "Imprint",
       "privacy": "Privacy policy",
       "cookies": "Cookies",
@@ -138,8 +139,8 @@
     "necessaryText": "Remembers your language and this cookie choice. Always on and holds no personal data.",
     "analyticsTitle": "Analytics (Google Analytics)",
     "analyticsText": "Measures anonymously how visitors use the site: which pages get read and where visitors drop off.",
-    "marketingTitle": "Marketing (Google Ads)",
-    "marketingText": "Measures which campaigns lead to a conversation so we can improve our ads. Off without consent.",
+    "marketingTitle": "Marketing and calendar (Google Ads, Calendly)",
+    "marketingText": "Shows the calendar to book a call and measures which campaigns lead to a conversation so we can improve our ads. Off without consent.",
     "analyticsOnly": "Analytics only",
     "reject": "Reject",
     "privacy": "Privacy"
@@ -185,13 +186,11 @@
       "title": "Want to talk through your software idea?",
       "text": "Pick a time in Tom’s calendar. 30 minutes, free and without obligation.",
       "button": "See available times",
-      "iframeTitle": "Calendar to book a call",
-      "notice": "The calendar is provided by {provider}. It only loads when you click and may then set cookies.",
-      "privacy": "Privacy policy"
+      "iframeTitle": "Calendar to book a call"
     },
     "founderTitle": "Behind semanu",
     "founderName": "Tom de Vree",
-    "founderRole": "Founder & owner",
+    "founderRole": "Founder",
     "founderText": "semanu is led by Tom de Vree and is based in Antwerp, Belgium. We work personally with SMEs and manufacturers across Europe. You talk directly to the person who builds your solution.",
     "ctaTitle": "Have a configurator or software project in mind?",
     "ctaButton": "Discuss your project",

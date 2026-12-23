@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-updated: "2026-11-16"
+updated: "2026-12-23"
 ---
 
 This policy explains how SEMANU processes personal data on semanu.eu, semanu.be, in the client portal and in our business contacts. It follows the General Data Protection Regulation (GDPR) and Belgian privacy law.
@@ -32,7 +32,7 @@ We only process the data we need for the purposes below. We do not sell personal
 
 **3.5 Website, security and spam.** Our hosting providers keep server and security logs (IP address, browser, time, pages requested). A honeypot and Cloudflare Turnstile protect our forms against abuse. Legal basis: legitimate interest (Art. 6.1.f).
 
-**3.6 Cookies and analytics.** A cookie stores your choice and localStorage remembers your language. This requires no consent. Only with your consent do we set cookies for Google Analytics 4 (analytics), Google Ads (conversion measurement) and the LinkedIn Insight Tag. Without consent Google only receives cookieless, aggregated signals (Consent Mode). You can change your choice at any time via the link at the bottom of the site. Legal basis: consent (Art. 6.1.a).
+**3.6 Cookies and analytics.** A cookie stores your choice and localStorage remembers your language. This requires no consent. Only with your consent do we set cookies for Google Analytics 4 (analytics), Google Ads (conversion measurement), the LinkedIn Insight Tag and the Calendly calendar. If you open that calendar yourself, Calendly asks for your choice. Without consent Google only receives cookieless, aggregated signals (Consent Mode). You can change your choice at any time via the link at the bottom of the site. Legal basis: consent (Art. 6.1.a).
 
 **3.7 Configurators on client websites.** For configurators we build and host for clients, we process requests from their visitors on behalf of that client. The client is then the controller and SEMANU the processor. The client's privacy policy applies.
 

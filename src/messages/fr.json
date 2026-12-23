@@ -55,6 +55,7 @@
     "rights": "Tous droits réservés.",
     "langLabel": "Langue",
     "legal": {
+      "cookieSettings": "Paramètres des cookies",
       "imprint": "Mentions légales",
       "privacy": "Protection des données",
       "cookies": "Cookies",
@@ -138,8 +139,8 @@
     "necessaryText": "Retient votre choix de langue et ce choix de cookies. Toujours actif et sans données personnelles.",
     "analyticsTitle": "Analytique (Google Analytics)",
     "analyticsText": "Mesure de façon anonyme comment les visiteurs utilisent le site : quelles pages sont lues et où les visiteurs partent.",
-    "marketingTitle": "Marketing (Google Ads)",
-    "marketingText": "Mesure quelles campagnes mènent à un entretien pour améliorer nos annonces. Désactivé sans consentement.",
+    "marketingTitle": "Marketing et agenda (Google Ads, Calendly)",
+    "marketingText": "Affiche l’agenda pour réserver un entretien et mesure quelles campagnes mènent à un entretien pour améliorer nos annonces. Désactivé sans consentement.",
     "analyticsOnly": "Analytique uniquement",
     "reject": "Refuser",
     "privacy": "Confidentialité"
@@ -185,13 +186,11 @@
       "title": "Envie d’échanger sur votre idée de logiciel ?",
       "text": "Choisissez un moment dans l’agenda de Tom. 30 minutes, gratuit et sans engagement.",
       "button": "Voir les disponibilités",
-      "iframeTitle": "Agenda pour réserver un entretien",
-      "notice": "L’agenda est fourni par {provider}. Il ne se charge que si vous cliquez et peut alors placer des cookies.",
-      "privacy": "Politique de confidentialité"
+      "iframeTitle": "Agenda pour réserver un entretien"
     },
     "founderTitle": "Derrière semanu",
     "founderName": "Tom de Vree",
-    "founderRole": "Fondateur et propriétaire",
+    "founderRole": "Fondateur",
     "founderText": "semanu est dirigé par Tom de Vree et a son siège à Anvers, en Belgique. Nous travaillons personnellement avec des PME et des fabricants dans toute l’Europe. Vous parlez directement à la personne qui construit votre solution.",
     "ctaTitle": "Un projet de configurateur ou de logiciel en tête ?",
     "ctaButton": "Parler de votre projet",
