@@ -112,7 +112,7 @@ const GROUP_NAMES: Record<FaqLocale, { configurators: string; software: string; 
 // elsewhere on the site: reply within one working day and no obligation (contact
 // page), written quote in EUR excl. VAT and prices on request (llms.txt, service
 // FAQs), direct contact with the founder (about page), source code plus usage right
-// with IP staying at semanu (business software FAQ), one-off implementation plus a monthly
+// with only the engine staying at semanu (business software FAQ), one-off implementation, then self-hosting or a monthly
 // fee for SLA, hosting and maintenance (3D configurator and business software FAQ), EU hosting at Hetzner in Germany or Finland,
 // five languages and ongoing support (llms.txt, contact page, service process steps).
 const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
@@ -123,7 +123,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Wat kost een project?',
-      a: 'Prijzen zijn op aanvraag. U betaalt een eenmalige implementatie en daarna een maandbedrag voor SLA, hosting en onderhoud. Elk project krijgt een schriftelijke offerte op basis van de scope die we samen afbakenen. Alle bedragen zijn in euro, exclusief btw.',
+      a: 'Prijzen zijn op aanvraag. U betaalt een eenmalige implementatie. Daarna kiest u: zelf hosten zonder maandbedrag of ons laten zorgen voor hosting, SLA en onderhoud. Elk project krijgt een schriftelijke offerte op basis van de scope die we samen afbakenen. Alle bedragen zijn in euro, exclusief btw.',
     },
     {
       q: 'Met wie werk ik samen?',
@@ -135,11 +135,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Waar worden de oplossingen gehost?',
-      a: 'In de EU, op servers van Hetzner in Duitsland of Finland. Uw gegevens blijven zo binnen Europa.',
+      a: 'Dat kiest u zelf, want u bent eigenaar van de software. Host u bij ons, dan draait alles in de EU, op servers van Hetzner in Duitsland of Finland. Uw gegevens blijven zo binnen Europa.',
     },
     {
       q: 'Zorgen jullie ook voor onderhoud en ondersteuning na de lancering?',
-      a: 'Ja. semanu verzorgt ontwerp, bouw, hosting en de verdere ondersteuning. Software houden we veilig, actueel en aanpasbaar. Bij een 3D-configurator houden we varianten en prijzen actueel wanneer uw aanbod wijzigt.',
+      a: 'Ja, als u dat wilt. semanu verzorgt ontwerp en bouw en blijft daarna uw servicepartner voor hosting, onderhoud en uitbreiding. Software houden we veilig, actueel en aanpasbaar. Bij een 3D-configurator houden we varianten en prijzen actueel wanneer uw aanbod wijzigt.',
     },
     {
       q: 'In welke talen kunnen we samenwerken?',

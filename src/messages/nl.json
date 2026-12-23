@@ -45,7 +45,7 @@
     "pillAi": "Bedrijfssoftware"
   },
   "footer": {
-    "tagline": "De digitale partner voor kmo's in Europa: 3D-configuratoren en bedrijfssoftware op maat, met AI als motor.",
+    "tagline": "Uw software, uw code. semanu is de servicepartner die zowel de maakindustrie als de technologie kent.",
     "servicesTitle": "Diensten",
     "companyTitle": "Bedrijf",
     "navTitle": "Navigatie",
@@ -149,9 +149,9 @@
     "title": "Persoonlijk, niet anoniem.",
     "intro": "semanu is een AI-first digitale partner voor kmo’s in Europa. Wij bouwen geïntegreerde bedrijfssoftware: één toepassing met de functies die u nodig hebt, zoals offertes, orders, planning, productie, facturatie en klantenbeheer. Wat vandaag al goed werkt, zoals uw boekhouding, webshop of mailbox, blijft. Wij koppelen het eraan, zodat uw volledige ecosysteem met elkaar communiceert. Daarnaast maken wij 3D-configuratoren waarmee uw klanten hun product zelf samenstellen.",
     "missionTitle": "Waarom we bestaan",
-    "missionText": "Kmo’s moeten vandaag kiezen tussen standaardsoftware die nooit helemaal past en maatwerk dat te duur en te traag is. Wij vinden dat die keuze niet meer nodig is. Kmo’s verdienen dezelfde digitale slagkracht als grote bedrijven, zonder lange trajecten of grote budgetten.",
-    "saasTitle": "Maatwerk met het gemak van SaaS",
-    "saasText": "U krijgt software die volgt hoe uw bedrijf werkt, niet omgekeerd. Toch voelt het als een abonnement. Wij hosten de software op een eigen Europese server en houden ze veilig en up-to-date. U betaalt een vast bedrag per maand. U start met de module die nu de meeste waarde oplevert. Groeit uw bedrijf, dan groeit de software mee: extra modules, gebruikers of koppelingen zonder opnieuw te beginnen.",
+    "missionText": "Kmo’s moeten vandaag kiezen tussen standaardsoftware die nooit helemaal past en maatwerk dat te duur en te traag is. Wij vinden dat die keuze niet meer nodig is. Kmo’s verdienen dezelfde digitale slagkracht als grote bedrijven, zonder lange trajecten of grote budgetten. En ze horen eigenaar te zijn van hun eigen software.",
+    "saasTitle": "Uw eigen software, zonder zorgen",
+    "saasText": "U krijgt software die volgt hoe uw bedrijf werkt en u wordt er zelf eigenaar van. U kiest waar ze draait: op uw eigen server of bij ons, op een Europese server die wij veilig en up-to-date houden. U start met de module die nu de meeste waarde oplevert. Groeit uw bedrijf, dan groeit de software mee: extra modules, gebruikers of koppelingen zonder opnieuw te beginnen.",
     "visionTitle": "Waar we naartoe gaan",
     "visionText": "Wij willen dat geen enkele kmo in Europa nog achterblijft omdat maatwerk te duur of te traag is. AI verandert hoe software gemaakt wordt. Wat vroeger alleen multinationals konden betalen, komt nu binnen bereik van elk bedrijf. semanu wil de toonaangevende partner in Europa zijn voor kmo’s die AI-first willen werken. AI doet het werk. Mensen houden de controle.",
     "principlesTitle": "Hoe we werken",
@@ -166,7 +166,7 @@
       },
       {
         "title": "Betaalbaar en voorspelbaar",
-        "text": "Een vast maandbedrag in plaats van een groot project vooraf."
+        "text": "U start klein en weet vooraf wat het kost. Uitbreiden kan met vaste uren per maand."
       },
       {
         "title": "Schaalbaar",

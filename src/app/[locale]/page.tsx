@@ -32,7 +32,7 @@ export async function generateMetadata({
     fr: 'semanu est le partenaire digital des PME en Europe : configurateurs 3D et logiciels d’entreprise sur mesure avec l’AI comme moteur. Plus vite, à moindre coût.',
     en: 'semanu is the digital partner for SMEs in Europe: 3D configurators and custom business software with AI as the engine. Digitalise faster and more affordably.',
     es: 'semanu es el socio digital para pymes en Europa: configuradores 3D y software empresarial a medida con la AI como motor. Digitalizar más rápido y más económico.',
-    nl: 'semanu is de digitale partner voor kmo’s in Europa: 3D-configuratoren en bedrijfssoftware op maat met AI als motor. Sneller en voordeliger digitaliseren.',
+    nl: '3D-configuratoren en bedrijfssoftware op maat voor kmo’s, gebouwd met AI als motor. U wordt eigenaar en semanu blijft uw servicepartner als u dat wilt.',
   };
   const title = titles[locale] ?? titles.nl;
   return pageMetadata({ title, description: descriptions[locale] ?? descriptions.nl, path: '', locale });
@@ -262,7 +262,7 @@ const es: HomeContent = {
 const nl: HomeContent = {
   hero: {
     h1: '3D-\u2060configuratoren en bedrijfssoftware voor kmo’s',
-    sub: 'Van ambitie naar digitale voorsprong: op maat gebouwd, met AI als motor.',
+    sub: 'Op maat gebouwd met AI als motor en het mooiste van al: u wordt zelf eigenaar.',
     cta: 'Start het gesprek',
   },
   kloof: {
@@ -274,7 +274,7 @@ const nl: HomeContent = {
   trio: [
     { title: 'Eén plan', text: 'Sterke resultaten beginnen met een helder plan dat uw processen en doelen verbindt.' },
     { title: 'Eén team', text: 'Ontwerp en ontwikkeling in één team met AI als versterker in plaats van silo’s.' },
-    { title: 'Eén partner', text: 'Van de eerste schets tot software die elke dag draait, zonder overdrachten of gaten in de flow. Gericht op lange termijn.' },
+    { title: 'Eén partner', text: 'Van de eerste schets tot software die elke dag draait. De software is van u en wij blijven uw servicepartner zolang u dat wilt.' },
   ],
   factsHead: { title: 'Waarom bedrijven voor semanu kiezen.', link: 'Over ons' },
   facts: [
