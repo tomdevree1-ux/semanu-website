@@ -5,6 +5,8 @@
  * opens a WhatsApp chat (no pre-filled message).
  */
 export const CONTACT_EMAIL = 'hello@semanu.eu';
+/** Personal address, only for the "mail me" button on the founder card (about page). */
+export const FOUNDER_EMAIL = 'tom.devree@semanu.eu';
 export const PHONE_DISPLAY = '+32 496 04 56 06';
 export const PHONE_E164 = '+32496045606';
 export const PHONE_TEL_HREF = `tel:${PHONE_E164}`;

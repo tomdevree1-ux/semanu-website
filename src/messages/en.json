@@ -184,8 +184,11 @@
     ],
     "booking": {
       "title": "Want to talk through your software idea?",
-      "text": "Pick a time in Tom’s calendar. 30 minutes, free and without obligation.",
-      "button": "See available times",
+      "text": "A 30 minute call, free and without obligation.",
+      "button": "Book a meeting",
+      "mail": "Email me",
+      "mailSubject": "Question via semanu.eu",
+      "close": "Close",
       "iframeTitle": "Calendar to book a call"
     },
     "founderTitle": "Behind semanu",

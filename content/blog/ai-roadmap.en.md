@@ -36,6 +36,8 @@ Every AI roadmap starts with the question of what your company concretely wants 
 
 As long as you do not make these goals explicit, AI remains a technology looking for a problem.
 
+Is reaching more customers one of your goals? Then also check whether [AI services such as ChatGPT already recommend your company](/en/blog/getting-found-by-ai).
+
 ## Step 2: find the structural bottlenecks in your processes
 
 Once your goals are on the table, look specifically at the processes that weigh on you the most:
@@ -72,6 +74,8 @@ These seven dimensions help you separate real priorities from interesting ideas.
 For each opportunity, describe what the solution has to do functionally, independent of any model, platform or vendor. For example: extracting information from a specific type of document, formulating a proposal based on similar cases, showing the sources behind that proposal, indicating how confident the model is, leaving the final decision to a staff member, storing the approved result in your ERP and logging every change for audits.
 
 This functional description keeps you vendor neutral later on. You compare candidates on what they actually solve, not on who gives the flashiest demo. It also helps you [plan for what happens if your AI vendor disappears](/en/blog/ai-vendor-exit).
+
+Not sure whether to build that solution yourself or have it built? We compared [21 sources on building with AI or outsourcing](/en/blog/build-or-outsource-software-ai).
 
 ## Step 6: split initiatives across three categories
 

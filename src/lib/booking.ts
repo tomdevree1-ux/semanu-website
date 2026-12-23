@@ -1,8 +1,7 @@
 /**
- * Online booking page shown on the about page (Calendly). The calendar sets third-party
- * cookies, so it loads by itself only for visitors who accepted all cookies in a banner
- * that names it. Everyone else opens it with a button and then gets Calendly's own
- * cookie question.
+ * Online booking calendar on the about page (Calendly). It sets third-party cookies, so it
+ * only loads after a click on the booking button. Visitors who accepted all cookies in a
+ * banner that names it skip Calendly's own cookie question; everyone else gets that question.
  */
 const BOOKING_URL = 'https://calendly.com/semanu/30min';
 

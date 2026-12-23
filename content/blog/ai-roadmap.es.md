@@ -36,6 +36,8 @@ Toda hoja de ruta de IA empieza por una pregunta: ¿qué quiere conseguir concre
 
 Mientras no haga explícitos estos objetivos, la IA seguirá siendo una tecnología en busca de un problema.
 
+¿Quiere sobre todo llegar a más clientes? Compruebe también si [servicios de IA como ChatGPT ya recomiendan su empresa](/es/blog/getting-found-by-ai).
+
 ## Paso 2: localice los cuellos de botella estructurales de sus procesos
 
 Con los objetivos sobre la mesa, fíjese en los procesos que más le pesan hoy:
@@ -72,6 +74,8 @@ Estas siete dimensiones le ayudan a separar las prioridades reales de las ideas 
 Para cada oportunidad, describa qué debe hacer la solución desde el punto de vista funcional, al margen del modelo, la plataforma o el proveedor. Por ejemplo: extraer información de un tipo concreto de documento, formular una propuesta basada en expedientes similares, mostrar las fuentes que la respaldan, indicar el grado de seguridad del modelo, dejar la decisión final a una persona del equipo, guardar el resultado aprobado en su ERP y registrar cada cambio para las auditorías.
 
 Esta descripción funcional le mantiene neutral frente a los proveedores. Compara candidatos por lo que realmente resuelven y no por quién ofrece la demostración más vistosa. También le ayuda a [prever qué pasa si su proveedor de IA desaparece](/es/blog/ai-vendor-exit).
+
+¿Duda entre crear esa solución usted mismo o encargarla? Comparamos [21 fuentes sobre desarrollar con IA o externalizar](/es/blog/build-or-outsource-software-ai).
 
 ## Paso 6: reparta las iniciativas en tres categorías
 

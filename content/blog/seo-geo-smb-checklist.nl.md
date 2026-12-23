@@ -9,9 +9,13 @@ cover: "/blog/seo-geo-smb-checklist-cover.jpg"
 coverAlt: "Getekende appelboom met een lage tak vol appels boven een mand, terwijl er bovenaan bijna niets hangt"
 ---
 
-In december namen we onze eigen website onder handen. Wij bouwen software, dus je zou denken dat alles in orde was. Dat viel tegen. Twaalf Nederlandse pagina's waren vier weken lang geen enkele keer in Google verschenen, enkele titels zaten elkaar in de weg en Google Analytics bleek gewoon niet aan te staan.
+In december namen we onze eigen website onder handen. Wij bouwen software, dus je zou denken dat alles in orde was. Dat viel tegen: 12 Nederlandse pagina's waren 4 weken lang geen enkele keer in Google verschenen, enkele titels zaten elkaar in de weg en sommige pagina's kannibaliseerden elkaar.
 
-Niets daarvan was moeilijk op te lossen. Je moet alleen weten waar je moet kijken. Hieronder staan de negen controles die we deden, met de makkelijkste eerst.
+Niets daarvan was moeilijk op te lossen. Je moet alleen weten waar je moet kijken.
+
+Toch zien we veel bedrijven die klaarstaan om te investeren in (AI-)software, zonder ooit af te wegen [of die haar belofte waarmaakt](/nl/blog/build-or-outsource-software-ai). Het laaghangend fruit op hun eigen website hebben ze dan nog niet bekeken.
+
+Begin dus daar: de meerwaarde zit verstopt in kleine acties. Hieronder staan de negen controles die we deden, met de makkelijkste eerst.
 
 **In het kort:** kijk eerst of Google je pagina's kent, geef elke pagina een eigen titel en zorg dat je bedrijfsgegevens overal hetzelfde zijn. Daarmee ben je al verder dan veel kmo's.
 
@@ -71,4 +75,4 @@ Stel vijf vragen die een klant zou stellen, zonder je bedrijfsnaam. Bijvoorbeeld
 
 Reken daarna op maanden, niet op dagen. Google heeft tijd nodig om je wijzigingen te verwerken.
 
-We doen deze controles nu elke week voor onze eigen site, met een script dat ons de drie beste acties voorstelt. Zulke kleine tools bouwen we ook voor klanten. Benieuwd wat er bij jou te automatiseren valt? [Vertel het ons](/nl/contact).
+We doen deze controles nu elke week voor onze eigen site, met een script dat ons de drie beste acties voorstelt. Zulke kleine tools bouwen we ook voor klanten, naast grotere [bedrijfssoftware op maat](/nl/services/business-software). Benieuwd wat er bij jou te automatiseren valt? [Vertel het ons](/nl/contact).

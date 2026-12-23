@@ -86,6 +86,10 @@ Controle na wijzigingen: `npx tsc --noEmit`, `npm test`, pariteit van de vijf be
   botsing. Rolverdeling: dienstpagina's winnen "X laten bouwen", landingspagina's per product winnen
   "configurator voor (product)", blogs de informatieve vragen ("wat kost", "hoe werkt"). Een product krijgt óf een
   landingspagina óf een blog "Een configurator voor (product)", nooit allebei.
+- **Interne links bij elke blog (Tom, 23 december 2026):** elke nieuwe blog linkt naar minstens één dienstpagina en één
+  verwante blog en krijgt zelf een link vanuit minstens twee oudere blogs, telkens op een plaats waar het de lezer helpt en
+  met een ankertekst die de bestemming beschrijft. Zet een link naar een geplande blog in een eigen alinea: die alinea blijft
+  verborgen tot de publicatiedatum. `src/content/blogLinks.test.ts` bewaakt dit in elke taal.
 - **IndexNow:** de sleutel staat in `public/<sleutel>.txt` (publiek by design). `deploy.sh live` pingt na elke live
   deploy alle URL's uit de sitemap.
 

@@ -6,8 +6,8 @@ date: "2026-11-24"
 updated: "2026-11-24"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover.jpg"
-coverAlt: "Schema van configuratie naar productie: productdata uit de configurator, automatisch een offerte, stuklijst en CAD, en een CNC-machine die produceert"
+cover: "/blog/configurator-to-production-cover-2.jpg"
+coverAlt: "Schema van configuratie naar productie: productdata uit de configurator, een automatische stuklijst en een CNC-machine die het product maakt"
 ---
 
 In de meeste maakbedrijven zien we steeds dat bedrijfsflows gevangen zitten in silo's. Elke fase begint met het werk van de vorige fase opnieuw te doen. De klant tekent en vervolgens begint het eigenlijke werk: iemand neemt de bestelling over in een spreadsheet, rekent de maten uit, maakt een zaaglijst en tekent het product na voor de werkplaats. Dit is niet alleen dubbel werk maar ook zeer foutgevoelig. In dit artikel leggen we uit hoe onze configuratoren die stappen overbodig maken: wat de klant kiest, gaat in één keer foutloos naar productie.

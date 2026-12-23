@@ -184,8 +184,11 @@
     ],
     "booking": {
       "title": "¿Hablamos de su idea de software?",
-      "text": "Elija un momento en la agenda de Tom. 30 minutos, gratis y sin compromiso.",
-      "button": "Ver horas disponibles",
+      "text": "Una conversación de 30 minutos, gratis y sin compromiso.",
+      "button": "Reservar una reunión",
+      "mail": "Escríbame un e-mail",
+      "mailSubject": "Consulta desde semanu.eu",
+      "close": "Cerrar",
       "iframeTitle": "Agenda para reservar una llamada"
     },
     "founderTitle": "Detrás de semanu",

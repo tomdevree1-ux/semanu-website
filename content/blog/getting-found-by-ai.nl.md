@@ -42,9 +42,11 @@ Voor een klein bedrijf is een vermelding daarom waardevoller dan ooit. De AI too
 
 Die lus van meten en bijsturen is de kern. Je kunt het een Feedback Loop noemen: kijk elke maand hoe je opduikt op Google en in AI-antwoorden. Zo stuur je bij voordat een gat je klanten begint te kosten.
 
+Wil je eerst je website zelf nakijken? Loop dan onze [negen SEO- en GEO-controles voor kmo's](/nl/blog/seo-geo-smb-checklist) na.
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">AI aan het werk in je eigen bedrijf?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> bouwt bedrijfssoftware op maat en 3D-configuratoren met AI als motor. Vertel ons wat je wilt bereiken. Samen bepalen we de eerste stap.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> bouwt <a href="/nl/services/business-software">bedrijfssoftware op maat</a> en <a href="/nl/services/3d-configurators">3D-configuratoren</a> met AI als motor. Vertel ons wat je wilt bereiken. Samen bepalen we de eerste stap.</p>
   <a href="/nl/contact"><strong>Neem contact op →</strong></a>
 </div>
 
@@ -53,6 +55,8 @@ Die lus van meten en bijsturen is de kern. Je kunt het een Feedback Loop noemen:
 Allebei, in die volgorde. Een stevige basis, een goede website en schone SEO, maakt je vindbaar voor mensen en voor machines. GEO komt daar bovenop en zorgt dat de AI je ook echt noemt.
 
 Wie vandaag begint, pakt een voorsprong zolang de meeste concurrenten nog alleen aan Google denken. Over een paar jaar is het standaard, nu is het nog een voordeel.
+
+AI verandert ook hoe je zelf werkt. Waar je dan begint, lees je in [Een AI-roadmap start niet met een tool](/nl/blog/ai-roadmap).
 
 ## Veelgestelde vragen
 

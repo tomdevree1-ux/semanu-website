@@ -36,6 +36,8 @@ Toute feuille de route IA commence par une question : que veut concrètement att
 
 Tant que vous ne rendez pas ces objectifs explicites, l'IA reste une technologie à la recherche d'un problème.
 
+Vous voulez surtout toucher plus de clients ? Vérifiez aussi si [des services d'IA comme ChatGPT recommandent déjà votre entreprise](/fr/blog/getting-found-by-ai).
+
 ## Étape 2 : identifiez les points de blocage structurels dans vos processus
 
 Une fois vos objectifs posés, regardez de près les processus qui vous pèsent le plus :
@@ -72,6 +74,8 @@ Ces sept dimensions vous aident à distinguer les vraies priorités des idées i
 Pour chaque opportunité, décrivez ce que la solution doit faire fonctionnellement, indépendamment de tout modèle, plateforme ou fournisseur. Par exemple : extraire l'information d'un certain type de document, formuler une proposition à partir de dossiers comparables, montrer les sources qui appuient cette proposition, indiquer le degré de confiance du modèle, laisser la décision finale à un collaborateur, enregistrer le résultat validé dans votre ERP et journaliser chaque modification pour les audits.
 
 Cette description fonctionnelle vous garde neutre vis-à-vis des fournisseurs. Vous comparez les candidats sur ce qu'ils résolvent réellement, non sur la démo la plus séduisante. Elle aide aussi à [prévoir ce qui se passe si votre fournisseur d'IA disparaît](/fr/blog/ai-vendor-exit).
+
+Vous hésitez entre créer cette solution vous-même et la faire créer ? Nous avons comparé [21 sources sur le développement avec l'IA ou l'externalisation](/fr/blog/build-or-outsource-software-ai).
 
 ## Étape 6 : répartissez les initiatives sur trois catégories
 

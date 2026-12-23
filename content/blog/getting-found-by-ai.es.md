@@ -44,7 +44,7 @@ Ese bucle de comprobar y mejorar es el núcleo del asunto. Se le puede llamar Fe
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">¿Quiere que la IA trabaje también en su empresa?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> desarrolla software empresarial a medida y configuradores 3D impulsados por la IA. Cuéntenos qué quiere conseguir. Juntos definimos el primer paso.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> desarrolla <a href="/es/services/business-software">software empresarial a medida</a> y <a href="/es/services/3d-configurators">configuradores 3D</a> impulsados por la IA. Cuéntenos qué quiere conseguir. Juntos definimos el primer paso.</p>
   <a href="/es/contact"><strong>Póngase en contacto →</strong></a>
 </div>
 
@@ -53,6 +53,8 @@ Ese bucle de comprobar y mejorar es el núcleo del asunto. Se le puede llamar Fe
 Ambos, en ese orden. Una base sólida, una buena web y un SEO limpio, le hace encontrable para las personas y para las máquinas. El GEO va encima y hace que la IA le nombre de verdad.
 
 Quien empieza hoy toma ventaja mientras la mayoría de los competidores todavía piensa solo en Google. Dentro de unos años será lo normal, hoy todavía es una ventaja.
+
+La IA también cambia su forma de trabajar por dentro. Para saber por dónde empezar, lea nuestra [hoja de ruta de IA que parte de sus objetivos](/es/blog/ai-roadmap).
 
 ## Preguntas frecuentes
 

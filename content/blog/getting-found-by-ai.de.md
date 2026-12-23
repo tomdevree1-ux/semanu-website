@@ -44,7 +44,7 @@ Diese Schleife aus Prüfen und Nachbessern ist der Kern. Man kann sie einen Feed
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Soll KI auch in Ihrem Unternehmen mitarbeiten?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> entwickelt maßgeschneiderte Unternehmenssoftware und 3D-Konfiguratoren mit KI als Motor. Erzählen Sie uns, was Sie erreichen möchten. Gemeinsam klären wir den ersten Schritt.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> entwickelt <a href="/de/services/business-software">maßgeschneiderte Unternehmenssoftware</a> und <a href="/de/services/3d-configurators">3D-Konfiguratoren</a> mit KI als Motor. Erzählen Sie uns, was Sie erreichen möchten. Gemeinsam klären wir den ersten Schritt.</p>
   <a href="/de/contact"><strong>Kontakt aufnehmen →</strong></a>
 </div>
 
@@ -53,6 +53,8 @@ Diese Schleife aus Prüfen und Nachbessern ist der Kern. Man kann sie einen Feed
 Beides, in dieser Reihenfolge. Ein solides Fundament aus guter Website und sauberem SEO macht Sie für Menschen und für Maschinen auffindbar. GEO setzt obendrauf und sorgt dafür, dass die KI Sie auch wirklich nennt.
 
 Wer heute damit anfängt, sichert sich einen Vorsprung, solange die meisten Mitbewerber noch ausschließlich an Google denken. In ein paar Jahren ist das Standard, jetzt ist es noch ein Vorteil.
+
+KI verändert auch Ihre interne Arbeit. Wo Sie anfangen, lesen Sie in unserer [KI-Roadmap, die bei Ihren Zielen beginnt](/de/blog/ai-roadmap).
 
 ## Häufige Fragen
 

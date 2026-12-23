@@ -36,6 +36,8 @@ Elke AI-roadmap begint bij de vraag wat je bedrijf de komende twee tot drie jaar
 
 Zolang je dit soort doelen niet expliciet maakt, blijft AI een technologie op zoek naar een probleem.
 
+Wil je vooral meer klanten bereiken? Kijk dan ook of [AI-diensten zoals ChatGPT je bedrijf al aanbevelen](/nl/blog/getting-found-by-ai).
+
 ## Stap 2: zoek de structurele knelpunten in je processen
 
 Zodra je doelen op tafel liggen, kijk je gericht naar de processen die je vandaag het meest belasten:
@@ -73,6 +75,8 @@ Voor elke opportuniteit beschrijf je wat de oplossing functioneel moet doen, los
 
 Deze functionele beschrijving houdt je later leveranciersneutraal. Je vergelijkt kandidaten op wat ze effectief oplossen, niet op wie de mooiste demo geeft. Het helpt ook om [vast te leggen wat er gebeurt als je AI-leverancier wegvalt](/nl/blog/ai-vendor-exit).
 
+Twijfel je of je die oplossing zelf bouwt of laat bouwen? We zetten [21 bronnen over zelf bouwen met AI of uitbesteden](/nl/blog/build-or-outsource-software-ai) naast elkaar.
+
 ## Stap 6: verdeel initiatieven over drie categorieën
 
 Zodra je opportuniteiten gescoord en functioneel beschreven zijn, verdeel je ze over drie categorieën:
@@ -82,6 +86,8 @@ Zodra je opportuniteiten gescoord en functioneel beschreven zijn, verdeel je ze 
 - **Fundamenten** zijn geen AI-toepassingen op zich. Het zijn voorwaarden zonder dewelke de rest niet duurzaam kan draaien: datakwaliteit, masterdata, toegangsbeheer, integratielaag, monitoring en governance.
 
 Zonder die fundamenten blijven ambitieuze projecten op los zand gebouwd.
+
+Een snelle verbetering hoeft trouwens geen AI te zijn. Op je eigen website ligt vaak nog [laaghangend fruit dat je zelf plukt](/nl/blog/seo-geo-smb-checklist).
 
 ## Stap 7: plan experimenten met duidelijke grenzen
 

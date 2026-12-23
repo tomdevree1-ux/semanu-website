@@ -6,8 +6,8 @@ date: "2026-11-24"
 updated: "2026-11-24"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover.jpg"
-coverAlt: "Schema von der Konfiguration zur Produktion: Produktdaten aus dem Konfigurator, automatisch Angebot, Stückliste und CAD, und eine CNC-Maschine in der Fertigung"
+cover: "/blog/configurator-to-production-cover-2.jpg"
+coverAlt: "Schema von der Konfiguration zur Produktion: Produktdaten aus dem Konfigurator, eine automatische Stückliste und eine CNC-Maschine, die das Produkt fertigt"
 ---
 
 In den meisten Fertigungsbetrieben sehen wir immer wieder, dass Unternehmensabläufe in Silos gefangen sind. Jede Phase beginnt damit, die Arbeit der vorherigen Phase noch einmal zu machen. Der Kunde unterschreibt und dann beginnt die eigentliche Arbeit: Jemand überträgt die Bestellung in eine Tabelle, rechnet die Maße aus, erstellt eine Zuschnittliste und zeichnet das Produkt für die Werkstatt nach. Das ist nicht nur doppelte Arbeit, sondern auch sehr fehleranfällig. In diesem Artikel erklären wir, wie unsere Konfiguratoren diese Schritte überflüssig machen: Was der Kunde wählt, geht in einem Schritt fehlerfrei in die Produktion.

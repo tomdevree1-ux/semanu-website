@@ -44,7 +44,7 @@ Cette boucle de vérification et d'amélioration est le cœur du sujet. On peut 
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Et si l'IA travaillait aussi dans votre entreprise ?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> développe des logiciels d'entreprise sur mesure et des configurateurs 3D propulsés par l'IA. Dites-nous ce que vous voulez atteindre. Ensemble, nous définissons la première étape.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> développe des <a href="/fr/services/business-software">logiciels d'entreprise sur mesure</a> et des <a href="/fr/services/3d-configurators">configurateurs 3D</a> propulsés par l'IA. Dites-nous ce que vous voulez atteindre. Ensemble, nous définissons la première étape.</p>
   <a href="/fr/contact"><strong>Prendre contact →</strong></a>
 </div>
 
@@ -53,6 +53,8 @@ Cette boucle de vérification et d'amélioration est le cœur du sujet. On peut 
 Les deux, dans cet ordre. Une base solide, un bon site et un SEO propre, vous rend trouvable pour les personnes et pour les machines. Le GEO vient par-dessus et fait en sorte que l'IA vous cite vraiment.
 
 Celui qui commence aujourd'hui prend de l'avance tant que la plupart des concurrents ne pensent encore qu'à Google. Dans quelques années ce sera la norme, aujourd'hui c'est encore un avantage.
+
+L'IA change aussi votre travail en interne. Pour savoir par où commencer, lisez notre [feuille de route IA qui part de vos objectifs](/fr/blog/ai-roadmap).
 
 ## Questions fréquentes
 

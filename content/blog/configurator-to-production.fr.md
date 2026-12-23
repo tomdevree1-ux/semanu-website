@@ -6,8 +6,8 @@ date: "2026-11-24"
 updated: "2026-11-24"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover.jpg"
-coverAlt: "Schéma de la configuration à la production : données produit du configurateur, devis, nomenclature et CAO automatiques, puis une machine CNC en production"
+cover: "/blog/configurator-to-production-cover-2.jpg"
+coverAlt: "Schéma de la configuration à la production : données produit du configurateur, nomenclature automatique et machine CNC qui fabrique le produit"
 ---
 
 Dans la plupart des entreprises de fabrication, nous constatons que les flux de travail restent enfermés dans des silos. Chaque phase commence par refaire le travail de la précédente. Le client signe et le vrai travail commence : quelqu'un reprend la commande dans un tableur, calcule les dimensions, établit une liste de débit et redessine le produit pour l'atelier. Ce n'est pas seulement du travail en double mais aussi une source d'erreurs. Dans cet article, nous expliquons comment nos configurateurs rendent ces étapes inutiles : ce que le client choisit part en production en une seule fois et sans erreur.

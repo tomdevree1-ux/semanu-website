@@ -6,8 +6,8 @@ date: "2026-11-24"
 updated: "2026-11-24"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover.jpg"
-coverAlt: "Esquema de la configuración a la producción: datos del configurador, presupuesto, lista de materiales y CAD automáticos, y una máquina CNC produciendo"
+cover: "/blog/configurator-to-production-cover-2.jpg"
+coverAlt: "Esquema de la configuración a la producción: datos del configurador, una lista de materiales automática y una máquina CNC que fabrica el producto"
 ---
 
 En la mayoría de las empresas de fabricación vemos una y otra vez que los flujos de trabajo están atrapados en silos. Cada fase empieza rehaciendo el trabajo de la anterior. El cliente firma y entonces empieza el trabajo de verdad: alguien pasa el pedido a una hoja de cálculo, calcula las medidas, prepara una lista de corte y vuelve a dibujar el producto para el taller. No es solo trabajo doble sino también una gran fuente de errores. En este artículo explicamos cómo nuestros configuradores eliminan esos pasos: lo que elige el cliente pasa a producción de una sola vez y sin errores.

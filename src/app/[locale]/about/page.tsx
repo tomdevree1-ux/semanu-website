@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
 import { BookingPanel } from '@/components/BookingPanel';
+import { PrinciplesBento } from '@/components/PrinciplesBento';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { env } from '@/lib/env';
@@ -85,19 +86,10 @@ export default async function AboutPage({
                     <p className="mt-3 leading-relaxed text-ink-soft"><BrandText>{t(`${key}Text`)}</BrandText></p>
                   </div>
                 ))}
-                <h2 className="h3 mt-14">{t('principlesTitle')}</h2>
-                <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {principles.map((item) => (
-                    <li key={item.title} className="rounded-2xl border border-[var(--line)] bg-white p-5">
-                      <p className="font-semibold text-ink">{item.title}</p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft"><BrandText>{item.text}</BrandText></p>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
 
-            <div className="w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-white lg:sticky lg:top-28 lg:has-[iframe]:static">
+            <div className="w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-white lg:sticky lg:top-28">
               {/* Founder card on navy with the mint accent (Tom, 17 Nov 2026). */}
               <div className="bg-navy p-6 text-white sm:p-7">
                 <span className="text-sm text-mint"><BrandText>{t('founderTitle')}</BrandText></span>
@@ -117,9 +109,13 @@ export default async function AboutPage({
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-white/80"><BrandText>{t('founderText')}</BrandText></p>
               </div>
-              {/* Book a call, right below the founder (Tom, 23 Dec 2026). */}
+              {/* Mail or book a call, right below the founder (Tom, 23 Dec 2026). */}
               <BookingPanel />
             </div>
+          </div>
+
+          <div className="mt-20 lg:mt-24">
+            <PrinciplesBento title={t('principlesTitle')} items={principles} />
           </div>
         </div>
       </section>

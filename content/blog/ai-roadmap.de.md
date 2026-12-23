@@ -36,6 +36,8 @@ Jede KI-Roadmap beginnt mit der Frage, was Ihr Unternehmen in den nächsten zwei
 
 Solange Sie solche Ziele nicht explizit machen, bleibt KI eine Technologie auf der Suche nach einem Problem.
 
+Möchten Sie vor allem mehr Kunden erreichen? Prüfen Sie dann auch, ob [KI-Dienste wie ChatGPT Ihr Unternehmen bereits empfehlen](/de/blog/getting-found-by-ai).
+
 ## Schritt 2: Suchen Sie die strukturellen Engpässe in Ihren Prozessen
 
 Sobald Ihre Ziele auf dem Tisch liegen, schauen Sie gezielt auf die Prozesse, die Sie am stärksten belasten:
@@ -72,6 +74,8 @@ Diese sieben Dimensionen helfen Ihnen, echte Prioritäten von interessanten Idee
 Für jede Chance beschreiben Sie, was die Lösung funktional leisten muss, unabhängig von Modell, Plattform oder Anbieter. Zum Beispiel: Informationen aus einer bestimmten Dokumentenart extrahieren, einen Vorschlag auf Basis vergleichbarer Fälle formulieren, die Quellen des Vorschlags anzeigen, angeben, wie sicher das Modell ist, die Endentscheidung einer Mitarbeiterin oder einem Mitarbeiter überlassen, das freigegebene Ergebnis in Ihrem ERP speichern und jede Änderung für Prüfzwecke protokollieren.
 
 Diese funktionale Beschreibung hält Sie später anbieterneutral. Sie vergleichen Kandidaten danach, was sie tatsächlich lösen, nicht danach, wer die schönste Demo zeigt. Sie hilft auch, [vorab zu regeln, was passiert, wenn Ihr KI-Anbieter verschwindet](/de/blog/ai-vendor-exit).
+
+Sind Sie unsicher, ob Sie diese Lösung selbst bauen oder bauen lassen? Wir haben [21 Quellen zum Selberbauen mit KI oder Auslagern](/de/blog/build-or-outsource-software-ai) verglichen.
 
 ## Schritt 6: Verteilen Sie Initiativen auf drei Kategorien
 

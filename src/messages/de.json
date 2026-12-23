@@ -184,8 +184,11 @@
     ],
     "booking": {
       "title": "Ihre Software-Idee kurz besprechen?",
-      "text": "Wählen Sie einen Termin in Toms Kalender. 30 Minuten, kostenlos und unverbindlich.",
-      "button": "Freie Termine ansehen",
+      "text": "Ein Gespräch von 30 Minuten, kostenlos und unverbindlich.",
+      "button": "Termin buchen",
+      "mail": "E-Mail an mich",
+      "mailSubject": "Anfrage über semanu.eu",
+      "close": "Schließen",
       "iframeTitle": "Kalender zur Terminbuchung"
     },
     "founderTitle": "Hinter semanu",

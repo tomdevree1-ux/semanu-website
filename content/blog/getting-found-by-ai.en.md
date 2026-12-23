@@ -44,7 +44,7 @@ That loop of checking and improving is the core of it. You could call it a feedb
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Want AI to do real work in your business?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> builds custom business software and 3D configurators with AI as the engine. Tell us what you want to achieve. Together we work out the first step.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> builds <a href="/en/services/business-software">custom business software</a> and <a href="/en/services/3d-configurators">3D configurators</a> with AI as the engine. Tell us what you want to achieve. Together we work out the first step.</p>
   <a href="/en/contact"><strong>Get in touch →</strong></a>
 </div>
 
@@ -53,6 +53,8 @@ That loop of checking and improving is the core of it. You could call it a feedb
 Both, in that order. A solid foundation of a good website and clean SEO makes you findable for people and for machines. GEO sits on top and makes sure the AI actually names you.
 
 Whoever starts today gains an edge while most competitors still think about Google only. In a few years this will be standard, right now it is still an advantage.
+
+AI also changes how you work internally. Our [AI roadmap that starts with your goals](/en/blog/ai-roadmap) shows where to begin.
 
 ## Frequently asked questions
 

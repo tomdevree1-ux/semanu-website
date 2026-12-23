@@ -184,8 +184,11 @@
     ],
     "booking": {
       "title": "Even sparren over uw software-idee?",
-      "text": "Kies een moment in de agenda van Tom. 30 minuten, gratis en vrijblijvend.",
-      "button": "Bekijk vrije momenten",
+      "text": "Een gesprek van 30 minuten, gratis en vrijblijvend.",
+      "button": "Boek een meeting",
+      "mail": "Mail mij",
+      "mailSubject": "Vraag via semanu.eu",
+      "close": "Sluiten",
       "iframeTitle": "Agenda om een gesprek te boeken"
     },
     "founderTitle": "Achter semanu",
