@@ -181,6 +181,14 @@
         "text": "Usted es propietario de su software y recibe el código fuente completo. Siempre puede continuar sin nosotros."
       }
     ],
+    "booking": {
+      "title": "¿Hablamos de su idea de software?",
+      "text": "Elija un momento en la agenda de Tom. 30 minutos, gratis y sin compromiso.",
+      "button": "Ver horas disponibles",
+      "iframeTitle": "Agenda para reservar una llamada",
+      "notice": "La agenda es de {provider}. Solo se carga si hace clic y entonces puede instalar cookies.",
+      "privacy": "Política de privacidad"
+    },
     "founderTitle": "Detrás de semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Fundador y propietario",

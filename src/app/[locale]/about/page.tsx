@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
+import { BookingPanel } from '@/components/BookingPanel';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { env } from '@/lib/env';
@@ -96,9 +97,9 @@ export default async function AboutPage({
               </div>
             </div>
 
-            <div className="w-full lg:sticky lg:top-28">
+            <div className="w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-white lg:sticky lg:top-28 lg:has-[iframe]:static">
               {/* Founder card on navy with the mint accent (Tom, 17 Nov 2026). */}
-              <div className="semanu-reveal rounded-2xl bg-navy p-6 text-white sm:p-7">
+              <div className="bg-navy p-6 text-white sm:p-7">
                 <span className="text-sm text-mint"><BrandText>{t('founderTitle')}</BrandText></span>
                 <div className="mt-4 flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -107,7 +108,7 @@ export default async function AboutPage({
                     alt={`${t('founderName')}, ${t('founderRole')}`}
                     width={64}
                     height={64}
-                    className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-mint ring-offset-2 ring-offset-navy"
+                    className="h-16 w-16 shrink-0 rounded-full bg-white object-cover"
                   />
                   <div>
                     <p className="font-semibold text-white">{t('founderName')}</p>
@@ -116,6 +117,8 @@ export default async function AboutPage({
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-white/80"><BrandText>{t('founderText')}</BrandText></p>
               </div>
+              {/* Book a call, right below the founder (Tom, 23 Dec 2026). */}
+              <BookingPanel />
             </div>
           </div>
         </div>

@@ -181,6 +181,14 @@
         "text": "You own your software and receive the full source code. You can always continue without us."
       }
     ],
+    "booking": {
+      "title": "Want to talk through your software idea?",
+      "text": "Pick a time in Tom’s calendar. 30 minutes, free and without obligation.",
+      "button": "See available times",
+      "iframeTitle": "Calendar to book a call",
+      "notice": "The calendar is provided by {provider}. It only loads when you click and may then set cookies.",
+      "privacy": "Privacy policy"
+    },
     "founderTitle": "Behind semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Founder & owner",

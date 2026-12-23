@@ -181,6 +181,14 @@
         "text": "Sie werden Eigentümer Ihrer Software und erhalten den vollständigen Quellcode. Sie können jederzeit ohne uns weitermachen."
       }
     ],
+    "booking": {
+      "title": "Ihre Software-Idee kurz besprechen?",
+      "text": "Wählen Sie einen Termin in Toms Kalender. 30 Minuten, kostenlos und unverbindlich.",
+      "button": "Freie Termine ansehen",
+      "iframeTitle": "Kalender zur Terminbuchung",
+      "notice": "Der Kalender stammt von {provider}. Er lädt erst nach Ihrem Klick und kann dann Cookies setzen.",
+      "privacy": "Datenschutz"
+    },
     "founderTitle": "Hinter semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Gründer & Inhaber",

@@ -181,6 +181,14 @@
         "text": "U wordt eigenaar van uw software en krijgt de volledige broncode. U kunt altijd zonder ons verder."
       }
     ],
+    "booking": {
+      "title": "Even sparren over uw software-idee?",
+      "text": "Kies een moment in de agenda van Tom. 30 minuten, gratis en vrijblijvend.",
+      "button": "Bekijk vrije momenten",
+      "iframeTitle": "Agenda om een gesprek te boeken",
+      "notice": "De agenda is van {provider}. Die laadt pas als u klikt en kan dan cookies plaatsen.",
+      "privacy": "Privacybeleid"
+    },
     "founderTitle": "Achter semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Oprichter & eigenaar",
