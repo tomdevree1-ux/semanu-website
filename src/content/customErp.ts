@@ -103,7 +103,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     startTitle: 'Twee manieren om te starten',
     startCards: [
       { title: 'Volledig project', price: 'Vanaf €40.000', text: 'U weet wat u nodig hebt en wilt het in één traject. U krijgt een compleet ERP, module per module opgeleverd.' },
-      { title: 'Vaste uren per maand', price: 'Maandbedrag op maat', text: 'U wilt stap voor stap digitaliseren. Elke maand komen er verbeteringen bij, in de volgorde die u kiest.' },
+      { title: 'Vaste uren per maand', price: 'Vanaf €1.000 per maand', text: 'U wilt stap voor stap digitaliseren. Elke maand komen er verbeteringen bij, in de volgorde die u kiest.' },
     ],
     stepsTitle: 'Zo gaan we te werk',
     steps: [
@@ -119,7 +119,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     caseLink: 'Lees de case',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
-      { q: 'Wat kost een ERP op maat?', a: 'Een volledig ERP op maat begint bij €40.000. Wilt u kleiner starten, dan koopt u een vast aantal uren per maand.' },
+      { q: 'Wat kost een ERP op maat?', a: 'Een volledig ERP op maat begint bij €40.000. Wilt u kleiner starten, dan koopt u een vast aantal uren per maand, vanaf €1.000. Alle bedragen zijn exclusief btw.' },
       { q: 'Kan het samenwerken met mijn boekhoudpakket?', a: 'Ja, als het pakket een koppeling toelaat. Dat gaan we na voor u iets tekent.' },
       { q: 'Wat als we met SEMANU stoppen?', a: 'U bent eigenaar van uw software en hebt de volledige broncode. Een andere ontwikkelaar kan verder waar wij stoppen.' },
       { q: 'Moeten we alles in één keer vervangen?', a: 'Nee. De meeste bedrijven beginnen beter met één onderdeel, zoals de offertes of de planning.' },

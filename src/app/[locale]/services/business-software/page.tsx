@@ -117,7 +117,7 @@ export default async function AiNativePage({
         </div>
         <div className="container-site grid w-full flex-1 items-center gap-x-16 gap-y-[clamp(40px,6vw,64px)] lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h1 className={`max-w-[15ch] font-display font-semibold leading-[1.0] tracking-[-0.035em] text-navy ${H1_SIZE[locale] ?? H1_SIZE.default}`}>
+            <h1 className={`max-w-[15ch] whitespace-pre-line font-display font-semibold leading-[1.0] tracking-[-0.035em] text-navy ${H1_SIZE[locale] ?? H1_SIZE.default}`}>
               <BrandText>{AI.heroHeadline}</BrandText>
             </h1>
             <p className="mt-[clamp(22px,2.2vw,34px)] max-w-[46ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft">
@@ -197,16 +197,10 @@ export default async function AiNativePage({
                 className="relative flex min-h-[clamp(360px,34vw,460px)] flex-col overflow-hidden rounded-[28px] border border-[var(--line)] p-[clamp(28px,2.6vw,40px)]"
                 style={{ backgroundImage: 'linear-gradient(180deg, var(--color-line-blue) 0%, var(--color-white) 68%)' }}
               >
-                {/* Card number shown as that many favicon marks (1, 2, 3). */}
-                <span className="flex gap-1.5" role="img" aria-label={c.n}>
-                  {Array.from({ length: Number(c.n) || 1 }, (_, k) => (
-                    <svg key={k} viewBox="0 0 44 44" aria-hidden className="h-7 w-7 rounded-[6px]">
-                      <rect width="44" height="44" fill="#16233D" />
-                      <path d="M16 12L27 22L16 32" fill="none" stroke="#93E6BE" strokeWidth="6" strokeLinejoin="miter" />
-                    </svg>
-                  ))}
+                <span aria-hidden className="font-display text-[clamp(52px,5vw,84px)] font-semibold leading-none tracking-[-0.04em] text-mint-deep">
+                  {Number(c.n)}
                 </span>
-                <div className="mt-[clamp(120px,15vw,200px)]">
+                <div className="mt-[clamp(56px,9vw,130px)]">
                   <h3 className="font-display font-semibold tracking-[-0.02em] text-navy text-[clamp(22px,2vw,30px)]">
                     {c.title}
                   </h3>
@@ -289,7 +283,7 @@ export default async function AiNativePage({
             style={{ backgroundImage: DARK_GRADIENT }}
           >
             <div className="relative max-w-[70ch]">
-              <h3 className="font-display font-semibold tracking-[-0.03em] text-white text-[clamp(24px,2.8vw,40px)]">
+              <h3 className="font-display font-semibold tracking-[-0.03em] text-white text-[clamp(20px,2.8vw,40px)]">
                 <BrandText>{AI.confTitle}</BrandText>
               </h3>
               <p className="mt-5 text-[clamp(17px,1.3vw,20px)] leading-[1.6] text-paper/85">{AI.confText}</p>

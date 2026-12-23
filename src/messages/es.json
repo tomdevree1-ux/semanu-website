@@ -45,7 +45,7 @@
     "pillAi": "Software empresarial"
   },
   "footer": {
-    "tagline": "El socio digital para pymes en Europa: configuradores 3D y software empresarial a medida, con la AI como motor.",
+    "tagline": "Su software, su código. semanu es el socio de servicio que conoce tanto la industria como la tecnología.",
     "servicesTitle": "Servicios",
     "companyTitle": "Empresa",
     "navTitle": "Navegación",
@@ -150,9 +150,9 @@
     "title": "Personal, no anónimo.",
     "intro": "semanu es un socio digital AI-first para pymes en Europa. Creamos software empresarial integrado: una sola aplicación con las funciones que necesita, como presupuestos, pedidos, planificación, producción, facturación y gestión de clientes. Lo que ya funciona bien se mantiene, como su contabilidad, su tienda online o su correo. Lo conectamos para que todo su ecosistema se comunique. Además creamos configuradores 3D con los que sus clientes configuran ellos mismos su producto.",
     "missionTitle": "Por qué existimos",
-    "missionText": "Hoy las pymes tienen que elegir entre un software estándar que nunca encaja del todo y un desarrollo a medida demasiado caro y lento. Creemos que esa elección ya no es necesaria. Las pymes merecen la misma fuerza digital que las grandes empresas, sin largos proyectos ni grandes presupuestos.",
-    "saasTitle": "A medida con la comodidad del SaaS",
-    "saasText": "Recibe un software que se adapta a cómo funciona su empresa, no al revés. Aun así, funciona como una suscripción. Alojamos el software en un servidor europeo propio y lo mantenemos seguro y actualizado. Paga un importe fijo al mes. Empieza por el módulo que hoy aporta más valor. Si su empresa crece, el software crece con ella: más módulos, usuarios o integraciones sin empezar de cero.",
+    "missionText": "Hoy las pymes tienen que elegir entre un software estándar que nunca encaja del todo y un desarrollo a medida demasiado caro y lento. Creemos que esa elección ya no es necesaria. Las pymes merecen la misma fuerza digital que las grandes empresas, sin largos proyectos ni grandes presupuestos. Y deben ser propietarias de su software.",
+    "saasTitle": "Su propio software, sin preocupaciones",
+    "saasText": "Recibe un software que se adapta a cómo funciona su empresa y usted es el propietario. Usted elige dónde funciona: en su propio servidor o con nosotros, en un servidor europeo que mantenemos seguro y actualizado. Empieza por el módulo que hoy aporta más valor. Si su empresa crece, el software crece con ella: más módulos, usuarios o integraciones sin empezar de cero.",
     "visionTitle": "Hacia dónde vamos",
     "visionText": "Queremos que ninguna pyme en Europa se quede atrás porque el software a medida es demasiado caro o lento. La AI está cambiando cómo se crea el software. Lo que antes solo podían pagar las multinacionales ahora está al alcance de cualquier empresa. semanu quiere ser el socio de referencia en Europa para las pymes que quieren trabajar AI-first. La AI hace el trabajo. Las personas mantienen el control.",
     "principlesTitle": "Cómo trabajamos",
@@ -167,7 +167,7 @@
       },
       {
         "title": "Asequible y previsible",
-        "text": "Un importe mensual fijo en lugar de un gran proyecto por adelantado."
+        "text": "Empieza en pequeño y conoce el coste de antemano. Puede ampliar con horas fijas al mes."
       },
       {
         "title": "Escalable",

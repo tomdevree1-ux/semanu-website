@@ -153,7 +153,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'What does a project cost?',
-      a: 'Prices are on request. You pay a one-off implementation fee and then a monthly fee for SLA, hosting and maintenance. Every project gets a written quote based on the scope we define together. All amounts are in euro, excluding VAT.',
+      a: 'Prices are on request. You pay a one-off implementation fee. Then you choose: host it yourself without a monthly fee or let us take care of hosting, SLA and maintenance. Every project gets a written quote based on the scope we define together. All amounts are in euro, excluding VAT.',
     },
     {
       q: 'Who will I be working with?',
@@ -165,11 +165,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Where are the solutions hosted?',
-      a: 'In the EU, on Hetzner servers in Germany or Finland. That way your data stays within Europe.',
+      a: 'That is your choice, because you own the software. If you host with us, everything runs in the EU, on Hetzner servers in Germany or Finland. That way your data stays within Europe.',
     },
     {
       q: 'Do you also take care of maintenance and support after launch?',
-      a: 'Yes. semanu handles design, build, hosting and ongoing support. We keep software secure, up to date and adaptable. For a 3D configurator we keep variants and prices current when your range changes.',
+      a: 'Yes, if you want us to. semanu handles design and build and then stays on as your service partner for hosting, maintenance and new features. We keep software secure, up to date and adaptable. For a 3D configurator we keep variants and prices current when your range changes.',
     },
     {
       q: 'In which languages can we work together?',
@@ -183,7 +183,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Was kostet ein Projekt?',
-      a: 'Preise auf Anfrage. Sie zahlen eine einmalige Implementierung und danach einen Monatsbetrag für SLA, Hosting und Wartung. Jedes Projekt erhält ein schriftliches Angebot auf Basis des Umfangs, den wir gemeinsam festlegen. Alle Beträge verstehen sich in Euro, zuzüglich MwSt.',
+      a: 'Preise auf Anfrage. Sie zahlen eine einmalige Implementierung. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Jedes Projekt erhält ein schriftliches Angebot auf Basis des Umfangs, den wir gemeinsam festlegen. Alle Beträge verstehen sich in Euro, zuzüglich MwSt.',
     },
     {
       q: 'Mit wem arbeite ich zusammen?',
@@ -195,11 +195,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Wo werden die Lösungen gehostet?',
-      a: 'In der EU, auf Servern von Hetzner in Deutschland oder Finnland. So bleiben Ihre Daten in Europa.',
+      a: 'Das entscheiden Sie selbst, denn die Software gehört Ihnen. Hosten Sie bei uns, läuft alles in der EU, auf Servern von Hetzner in Deutschland oder Finnland. So bleiben Ihre Daten in Europa.',
     },
     {
       q: 'Übernehmen Sie auch Wartung und Support nach dem Start?',
-      a: 'Ja. semanu übernimmt Design, Entwicklung, Hosting und die laufende Betreuung. Software halten wir sicher, aktuell und anpassbar. Bei einem 3D-Konfigurator halten wir Varianten und Preise aktuell, wenn sich Ihr Sortiment ändert.',
+      a: 'Ja, wenn Sie das möchten. semanu übernimmt Design und Entwicklung und bleibt danach Ihr Servicepartner für Hosting, Wartung und Ausbau. Software halten wir sicher, aktuell und anpassbar. Bei einem 3D-Konfigurator halten wir Varianten und Preise aktuell, wenn sich Ihr Sortiment ändert.',
     },
     {
       q: 'In welchen Sprachen können wir zusammenarbeiten?',
@@ -213,7 +213,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Combien coûte un projet ?',
-      a: 'Les prix sont sur demande. Vous payez une implémentation unique puis un montant mensuel pour le SLA, l’hébergement et la maintenance. Chaque projet fait l’objet d’un devis écrit basé sur le périmètre que nous définissons ensemble. Tous les montants sont en euros, hors TVA.',
+      a: 'Les prix sont sur demande. Vous payez une implémentation unique. Ensuite, vous choisissez : héberger vous-même sans montant mensuel ou nous confier l’hébergement, le SLA et la maintenance. Chaque projet fait l’objet d’un devis écrit basé sur le périmètre que nous définissons ensemble. Tous les montants sont en euros, hors TVA.',
     },
     {
       q: 'Avec qui vais-je travailler ?',
@@ -225,11 +225,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Où les solutions sont-elles hébergées ?',
-      a: 'Dans l’UE, sur des serveurs Hetzner en Allemagne ou en Finlande. Vos données restent ainsi en Europe.',
+      a: 'C’est vous qui choisissez, puisque le logiciel vous appartient. Si vous hébergez chez nous, tout tourne dans l’UE, sur des serveurs Hetzner en Allemagne ou en Finlande. Vos données restent ainsi en Europe.',
     },
     {
       q: 'Assurez-vous aussi la maintenance et le support après le lancement ?',
-      a: 'Oui. semanu prend en charge le design, le développement, l’hébergement et le suivi. Nous gardons les logiciels sûrs, à jour et adaptables. Pour un configurateur 3D, nous tenons les variantes et les prix à jour quand votre offre change.',
+      a: 'Oui, si vous le souhaitez. semanu prend en charge le design et le développement puis reste votre partenaire de service pour l’hébergement, la maintenance et les évolutions. Nous gardons les logiciels sûrs, à jour et adaptables. Pour un configurateur 3D, nous tenons les variantes et les prix à jour quand votre offre change.',
     },
     {
       q: 'Dans quelles langues pouvons-nous travailler ensemble ?',
@@ -243,7 +243,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: '¿Cuánto cuesta un proyecto?',
-      a: 'Los precios son bajo petición. Paga una implementación única y después una cuota mensual por el SLA, el alojamiento y el mantenimiento. Cada proyecto recibe un presupuesto por escrito según el alcance que definimos juntos. Todos los importes son en euros, sin IVA.',
+      a: 'Los precios son bajo petición. Paga una implementación única. Después elige: alojarlo usted mismo sin cuota mensual o dejar en nuestras manos el alojamiento, el SLA y el mantenimiento. Cada proyecto recibe un presupuesto por escrito según el alcance que definimos juntos. Todos los importes son en euros, sin IVA.',
     },
     {
       q: '¿Con quién voy a trabajar?',
@@ -255,11 +255,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: '¿Dónde se alojan las soluciones?',
-      a: 'En la UE, en servidores de Hetzner en Alemania o Finlandia. Así sus datos se quedan en Europa.',
+      a: 'Lo decide usted, porque el software es suyo. Si lo aloja con nosotros, todo funciona en la UE, en servidores de Hetzner en Alemania o Finlandia. Así sus datos se quedan en Europa.',
     },
     {
       q: '¿También se encargan del mantenimiento y el soporte tras el lanzamiento?',
-      a: 'Sí. semanu se ocupa del diseño, el desarrollo, el hosting y el soporte continuo. Mantenemos el software seguro, actualizado y adaptable. En un configurador 3D mantenemos al día las variantes y los precios cuando cambia su oferta.',
+      a: 'Sí, si lo desea. semanu se ocupa del diseño y el desarrollo y después sigue siendo su socio de servicio para el alojamiento, el mantenimiento y las ampliaciones. Mantenemos el software seguro, actualizado y adaptable. En un configurador 3D mantenemos al día las variantes y los precios cuando cambia su oferta.',
     },
     {
       q: '¿En qué idiomas podemos trabajar juntos?',

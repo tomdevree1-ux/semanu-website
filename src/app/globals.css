@@ -225,6 +225,8 @@
   /* Outline CTA on LIGHT sections (navy border). */
   .btn-ghost-ink { background: transparent; color: var(--color-navy); border-color: var(--line-navy); }
   .btn-ghost-ink:hover { background: var(--color-navy); color: var(--color-white); }
+  /* Long German labels may wrap on very small phones instead of running off screen. */
+  @media (max-width: 400px) { .btn { white-space: normal; text-align: center; } }
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 

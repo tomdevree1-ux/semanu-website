@@ -33,7 +33,7 @@ SEMANU (legal entity SEMANU BV, Kattendijkdok-Oostkaai 9, 2000 Antwerpen, Belgiu
 ## Services
 - 3D product configurators: customers configure a product themselves, see it live in 3D and get an indicative price; output can feed production or ERP.
 - Custom business software: modular software that connects and automates processes (workflow automation, portals, CRM and dashboards, AI inside processes), scoped individually and agreed transparently up front.
-- Pricing: on request. A one-off implementation fee plus a monthly fee for SLA, hosting and maintenance. Every project gets a written quote; prices are in EUR excluding VAT.
+- Pricing: on request. A one-off implementation fee, then either self-hosting without a monthly fee or hosting, SLA and maintenance by SEMANU. Further development with fixed hours per month starts at EUR 1,000 per month. Clients own the custom software built for them and receive the source code. Every project gets a written quote; prices are in EUR excluding VAT.
 - Ownership and source code: the client becomes the owner of the software built for it and receives the full source code. It may host, maintain and modify the software, also with another developer, so it can always continue without SEMANU. The core engine and the reusable components SEMANU uses across projects stay with SEMANU: the client may use and modify them within its own software without limit but may not sell or distribute them as a separate product. The client owns its data and its own content.
 
 ## Proven work (business cases, see ${base}/en/references)

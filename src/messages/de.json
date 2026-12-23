@@ -45,7 +45,7 @@
     "pillAi": "Unternehmenssoftware"
   },
   "footer": {
-    "tagline": "Der digitale Partner für KMU in Europa: 3D-Konfiguratoren und Unternehmenssoftware nach Maß, mit AI als Motor.",
+    "tagline": "Ihre Software, Ihr Code. semanu ist der Servicepartner, der Fertigung und Technologie kennt.",
     "servicesTitle": "Leistungen",
     "companyTitle": "Unternehmen",
     "navTitle": "Navigation",
@@ -150,9 +150,9 @@
     "title": "Persönlich, nicht anonym.",
     "intro": "semanu ist ein AI-first Digitalpartner für KMU in Europa. Wir entwickeln integrierte Unternehmenssoftware: eine Anwendung mit den Funktionen, die Sie brauchen, etwa Angebote, Aufträge, Planung, Produktion, Rechnungsstellung und Kundenverwaltung. Was heute schon gut funktioniert, bleibt bestehen, etwa Ihre Buchhaltung, Ihr Webshop oder Ihr Postfach. Wir binden es an, damit Ihr gesamtes Ökosystem miteinander kommuniziert. Außerdem entwickeln wir 3D-Konfiguratoren, mit denen Ihre Kunden ihr Produkt selbst zusammenstellen.",
     "missionTitle": "Warum es uns gibt",
-    "missionText": "KMU stehen heute vor einer Wahl. Standardsoftware passt nie ganz. Individualsoftware ist zu teuer und zu langsam. Wir finden, dass diese Wahl nicht mehr nötig ist. KMU verdienen dieselbe digitale Schlagkraft wie große Unternehmen, ohne lange Projekte oder große Budgets.",
-    "saasTitle": "Maßarbeit mit dem Komfort von SaaS",
-    "saasText": "Sie erhalten Software, die sich nach Ihrem Unternehmen richtet, nicht umgekehrt. Trotzdem fühlt sie sich an wie ein Abonnement. Wir hosten die Software auf einem eigenen europäischen Server und halten sie sicher und aktuell. Sie zahlen einen festen Betrag pro Monat. Sie beginnen mit dem Modul, das heute den größten Nutzen bringt. Wächst Ihr Unternehmen, wächst die Software mit: zusätzliche Module, Nutzer oder Anbindungen, ohne neu anzufangen.",
+    "missionText": "KMU stehen heute vor einer Wahl. Standardsoftware passt nie ganz. Individualsoftware ist zu teuer und zu langsam. Wir finden, dass diese Wahl nicht mehr nötig ist. KMU verdienen dieselbe digitale Schlagkraft wie große Unternehmen, ohne lange Projekte oder große Budgets. Und die Software sollte ihnen gehören.",
+    "saasTitle": "Ihre eigene Software, ohne Sorgen",
+    "saasText": "Sie erhalten Software, die sich nach Ihrem Unternehmen richtet und Sie werden selbst Eigentümer. Sie wählen, wo sie läuft: auf Ihrem eigenen Server oder bei uns, auf einem europäischen Server, den wir sicher und aktuell halten. Sie beginnen mit dem Modul, das heute den größten Nutzen bringt. Wächst Ihr Unternehmen, wächst die Software mit: zusätzliche Module, Nutzer oder Anbindungen, ohne neu anzufangen.",
     "visionTitle": "Wohin wir wollen",
     "visionText": "Wir wollen, dass kein KMU in Europa zurückbleibt, weil Individualsoftware zu teuer oder zu langsam ist. AI verändert, wie Software entsteht. Was sich früher nur Konzerne leisten konnten, ist heute für jedes Unternehmen erreichbar. semanu will der führende Partner in Europa für KMU sein, die AI-first arbeiten wollen. AI erledigt die Arbeit. Die Kontrolle bleibt beim Menschen.",
     "principlesTitle": "So arbeiten wir",
@@ -167,7 +167,7 @@
       },
       {
         "title": "Bezahlbar und planbar",
-        "text": "Ein fester Monatsbetrag statt eines großen Projekts im Voraus."
+        "text": "Sie starten klein und kennen die Kosten vorab. Erweitern können Sie mit festen Stunden pro Monat."
       },
       {
         "title": "Skalierbar",

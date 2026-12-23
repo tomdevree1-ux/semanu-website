@@ -45,7 +45,7 @@
     "pillAi": "Business software"
   },
   "footer": {
-    "tagline": "The digital partner for SMEs in Europe: 3D configurators and custom business software, with AI as the engine.",
+    "tagline": "Your software, your code. semanu is the service partner that knows both manufacturing and technology.",
     "servicesTitle": "Services",
     "companyTitle": "Company",
     "navTitle": "Navigation",
@@ -150,9 +150,9 @@
     "title": "Personal, not anonymous.",
     "intro": "semanu is an AI-first digital partner for SMEs in Europe. We build integrated business software: one application with the functions you need, such as quotes, orders, planning, production, invoicing and customer management. What already works well today stays in place, such as your accounting, webshop or mailbox. We connect it so that your entire ecosystem communicates. We also build 3D configurators that let your customers configure their product themselves.",
     "missionTitle": "Why we exist",
-    "missionText": "Today SMEs have to choose between standard software that never quite fits and custom software that is too expensive and too slow. We believe that choice is no longer necessary. SMEs deserve the same digital strength as large companies, without long projects or big budgets.",
-    "saasTitle": "Custom software with the ease of SaaS",
-    "saasText": "You get software that follows how your business works, not the other way round. Yet it feels like a subscription. We host the software on a dedicated European server and keep it secure and up to date. You pay a fixed amount per month. You start with the module that adds the most value today. As your business grows, the software grows along: extra modules, users or integrations without starting over.",
+    "missionText": "Today SMEs have to choose between standard software that never quite fits and custom software that is too expensive and too slow. We believe that choice is no longer necessary. SMEs deserve the same digital strength as large companies, without long projects or big budgets. And they should own their software.",
+    "saasTitle": "Your own software, without the worries",
+    "saasText": "You get software that follows how your business works and you own it. You choose where it runs: on your own server or with us, on a European server that we keep secure and up to date. You start with the module that adds the most value today. As your business grows, the software grows along: extra modules, users or integrations without starting over.",
     "visionTitle": "Where we are heading",
     "visionText": "We want no SME in Europe to fall behind because custom software is too expensive or too slow. AI is changing how software is made. What only multinationals could afford before is now within reach of every company. semanu wants to be the leading partner in Europe for SMEs that want to work AI-first. AI does the work. People stay in control.",
     "principlesTitle": "How we work",
@@ -167,7 +167,7 @@
       },
       {
         "title": "Affordable and predictable",
-        "text": "A fixed monthly amount instead of a large project up front."
+        "text": "You start small and know the cost up front. You can expand with fixed hours per month."
       },
       {
         "title": "Scalable",

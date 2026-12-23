@@ -71,11 +71,36 @@
 	}
 }
 
+# Prospect demos (Tom, 23 December 2026): www.semanu.eu/<brand>-<3 digits>/ is the public
+# address. The files still live in semanu-ops/www and are deployed to semanu.be, so this
+# host fetches them there: the OPS switch, the counts and the interest mails keep working.
+# When semanu.be is retired only this block changes, the links in sent mails stay valid.
+# Only builds locked to semanu.eu open here; older demos keep their semanu.be link.
+# Usage: import demos <this host> <origin host>
+(demos) {
+	@demobare path_regexp ^/[a-z0-9]+(-[a-z0-9]+)*-[0-9]{3}$
+	redir @demobare {path}/ 308
+	@demo {
+		method GET HEAD
+		path_regexp ^/([a-z0-9]+(-[a-z0-9]+)*-[0-9]{3}/.*|[a-z0-9-]+-engine/.*|assets/js/demo-runtime\.js)$
+	}
+	handle @demo {
+		header X-Robots-Tag "noindex, nofollow"
+		reverse_proxy https://{args[1]} {
+			header_up Host {args[1]}
+			header_up -X-Forwarded-For
+			header_down Location "^https://{args[1]}/" "https://{args[0]}/"
+			header_down -Server
+		}
+	}
+}
+
 # Live: canonical host.
 www.semanu.eu {
 	import common semanu-eu-live
 	import metalsheet 3100
 	import preview
+	import demos www.semanu.eu www.semanu.be
 	import node 3000
 }
 
@@ -91,5 +116,6 @@ acc.semanu.eu {
 	# No password on staging (decision Tom, October 2026); noindex stays.
 	import metalsheet 3101
 	import preview
+	import demos acc.semanu.eu acc.semanu.be
 	import node 3001
 }
