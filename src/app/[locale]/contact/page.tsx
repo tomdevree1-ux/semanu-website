@@ -6,6 +6,15 @@ import { env } from '@/lib/env';
 import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/seo/metadata';
 
+// Descriptive page title (Tom, December 2026) instead of the bare nav label.
+const CONTACT_TITLE: Record<string, string> = {
+  nl: 'Contact: plan een vrijblijvend gesprek',
+  en: 'Contact: book a no-obligation call',
+  de: 'Kontakt: unverbindliches Gespräch vereinbaren',
+  fr: 'Contact : planifiez un échange sans engagement',
+  es: 'Contacto: concierte una conversación sin compromiso',
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -17,7 +26,7 @@ export async function generateMetadata({
   // the meta description so the two never drift and stay localized.
   const tc = await getTranslations({ locale, namespace: 'contact' });
   return pageMetadata({
-    title: `${t('contact')} · semanu.eu`,
+    title: CONTACT_TITLE[locale] ?? `${t('contact')}`,
     description: tc('intro'),
     path: '/contact',
     locale,

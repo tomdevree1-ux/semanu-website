@@ -27,7 +27,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const c = REFERENCES[pick(locale)];
   return pageMetadata({
-    title: `${c.title} · semanu.eu`,
+    title: `${c.title}`,
     description: c.description,
     path: '/references',
     locale,
@@ -121,7 +121,7 @@ export default async function ReferenzenPage({
                     {img ? (
                       <Image
                         src={img.src}
-                        alt={img.alt}
+                        alt={typeof img.alt === 'string' ? img.alt : (img.alt[pick(locale)] ?? img.alt.en ?? '')}
                         fill
                         sizes="(min-width: 768px) 46vw, 100vw"
                         className="object-cover object-top transition-transform duration-500 ease-out"

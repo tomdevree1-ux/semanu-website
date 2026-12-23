@@ -24,8 +24,12 @@ export type PostMeta = {
   author: string;
   authorImage: string;
   cover: string;
+  /** Optional description of the cover image (frontmatter `coverAlt`); falls back to the title. */
+  coverAlt: string;
   /** Optional extra schema.org type next to BlogPosting (frontmatter `articleType`). */
   articleType: string;
+  /** Optional shorter title for search results (frontmatter `seoTitle`); the H1 keeps `title`. */
+  seoTitle: string;
   /** Optional list of cited source URLs (frontmatter `citations`), for schema.org `citation`. */
   citations: string[];
 };
@@ -60,7 +64,9 @@ function toMeta(slug: string, locale: string, data: Record<string, unknown>): Po
     author: String(data.author ?? ''),
     authorImage: String(data.authorImage ?? ''),
     cover: String(data.cover ?? ''),
+    coverAlt: String(data.coverAlt ?? ''),
     articleType: String(data.articleType ?? ''),
+    seoTitle: String(data.seoTitle ?? ''),
     citations: Array.isArray(data.citations) ? data.citations.map(String) : [],
   };
 }

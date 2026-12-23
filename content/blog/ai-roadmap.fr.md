@@ -3,9 +3,10 @@ title: "Feuille de route IA : objectifs avant outils"
 description: "Une feuille de route IA ne commence pas par un outil. Fixez objectifs, goulots de processus et fondations avant de choisir un fournisseur."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-roadmap-cover.jpg"
+coverAlt: "Des passants autour d’un jeu d’échecs géant sur une place : anticiper avant de choisir des outils d’IA"
 ---
 
 Beaucoup d'initiatives IA démarrent par une démonstration. Un fournisseur montre une application impressionnante, un collaborateur teste un nouvel outil ou la direction apprend qu'un concurrent travaille déjà avec l'IA. Vient alors la question : comment utiliser cette technologie dans notre entreprise ?

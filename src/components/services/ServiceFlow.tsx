@@ -231,8 +231,8 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
             </p>
             <div className="mt-[clamp(40px,5vw,72px)] grid gap-6 md:grid-cols-3">
               {detail.exports.docs.map((doc) => {
-                // Label is "TYPE · FORMAT": the type goes in the navy header, the format stays below.
-                const [docType, docFormat] = doc.label.split(' · ');
+                // Label is "Type | Format": the type goes in the navy header, the format stays below.
+                const [docType, docFormat] = doc.label.split(' | ');
                 return (
                 <div
                   key={doc.label}

@@ -3,9 +3,10 @@ title: "5 Fehler bei der ERP-Integration vermeiden"
 description: "ERP-Integrationen scheitern an Auswahl ohne Prozessanalyse, unterschätzten Schnittstellen, schmutzigen Daten und zwei weiteren Fallen. So meiden Sie sie."
 date: "2026-06-11"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/erp-integration-mistakes-cover.jpg"
+coverAlt: "Serverschrank voller Kabel und Notizzettel neben einem Laptop: eine chaotische ERP-Integration"
 ---
 
 Eine ERP-Integration ist selten ein rein technisches Projekt. Die Software funktioniert meist. Was schiefläuft, liegt fast immer in der Vorbereitung: Prozesse, die niemand erfasst hat, Schnittstellen, die zu spät auftauchen, Daten, die verschmutzt migriert werden. Die meisten Fehler sind also keine Unfälle. Es sind vorhersehbare Muster. Im Folgenden die fünf, die wir am häufigsten sehen, jeweils mit einem Weg, sie zu vermeiden.

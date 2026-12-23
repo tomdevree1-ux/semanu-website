@@ -31,7 +31,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const doc = await getLegalDoc('privacy', locale);
   return pageMetadata({
-    title: `${doc?.title ?? 'Datenschutz'} · semanu.eu`,
+    title: `${doc?.title ?? 'Datenschutz'}`,
     description: DESC[locale] ?? DESC.de,
     path: '/privacy',
     locale,

@@ -3,9 +3,10 @@ title: "Integración ERP: 5 errores que debe evitar"
 description: "Por qué fracasan las integraciones ERP: elegir sin analizar procesos, subestimar integraciones, migrar datos sucios y dos errores más. Cómo evitarlos."
 date: "2026-06-11"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/erp-integration-mistakes-cover.jpg"
+coverAlt: "Armario de servidores lleno de cables y notas junto a un portátil: una integración ERP desordenada"
 ---
 
 Una integración ERP rara vez es un proyecto puramente técnico. El software suele funcionar. Lo que falla está casi siempre en la preparación: procesos que nadie ha documentado, integraciones que aparecen demasiado tarde, datos que se migran sucios. La mayoría de los errores no son por tanto accidentes. Son patrones previsibles. A continuación, los cinco que vemos con más frecuencia, cada uno con una forma de evitarlo.

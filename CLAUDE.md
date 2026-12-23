@@ -78,7 +78,16 @@ Controle na wijzigingen: `npx tsc --noEmit`, `npm test`, pariteit van de vijf be
 - Duits in standaardspelling (ß), geen Zwitserse varianten (dus "Maß", "groß", "gemäß"; "Angebot", niet "Offerte";
   "MwSt.", niet "MWST").
 - URL-slugs houden hun koppeltekens (SEO).
-- Paginatitels: `Pagina · semanu.eu`.
+- Paginatitels (Tom, december 2026): geen achtervoegsel en nooit een puntje ("·"), ook niet in zichtbare tekst. De homepage
+  begint met "SEMANU:". Blogs mogen een kortere `seoTitle` en een beschrijvende `coverAlt` in de frontmatter hebben.
+- **SEO, geen kannibalisatie (Tom, december 2026):** elke pagina mikt op één eigen zoekvraag. Vóór je een blog of
+  landingspagina toevoegt of een titel wijzigt: bepaal welke zoekvraag hij wint en draai
+  `node scripts/seo-cannibalisation.mjs https://acc.semanu.eu`. `deploy.sh live` doet dat zelf en weigert bij een
+  botsing. Rolverdeling: dienstpagina's winnen "X laten bouwen", landingspagina's per product winnen
+  "configurator voor (product)", blogs de informatieve vragen ("wat kost", "hoe werkt"). Een product krijgt óf een
+  landingspagina óf een blog "Een configurator voor (product)", nooit allebei.
+- **IndexNow:** de sleutel staat in `public/<sleutel>.txt` (publiek by design). `deploy.sh live` pingt na elke live
+  deploy alle URL's uit de sitemap.
 
 ## Contactformulier → SEMANU leadsbord
 

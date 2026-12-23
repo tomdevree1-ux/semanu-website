@@ -3,9 +3,10 @@ title: "Een AI-roadmap maken: eerst doelen, dan tools"
 description: "Een AI-roadmap begint niet met een tool. Zo leg je doelstellingen, procesknelpunten en fundamenten vast voor je een leverancier kiest."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-roadmap-cover.jpg"
+coverAlt: "Mensen rond een groot schaakspel op een plein: vooruitdenken voor je AI-tools kiest"
 ---
 
 Veel AI-initiatieven starten met een demo. Een leverancier toont een indrukwekkende toepassing, iemand op de werkvloer speelt met een nieuwe tool of het management hoort dat een concurrent al met AI aan de slag is. Dan komt de vraag: hoe zetten we die technologie bij ons in?

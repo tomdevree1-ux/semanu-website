@@ -3,9 +3,10 @@ title: "Werden Sie von der KI empfohlen? So geht GEO"
 description: "Immer mehr Menschen fragen ChatGPT statt zu googeln. Nennt die KI Ihr Unternehmen nicht, existieren Sie für diese Kundschaft nicht. So sorgt GEO dafür."
 date: "2026-08-11"
 updated: "2026-10-16"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/getting-found-by-ai-cover.jpg"
+coverAlt: "Belebter Platz voller Leuchtreklamen: auffallen zwischen allen Marken, die KI empfehlen kann"
 ---
 
 Ihre Kundschaft sucht anders als noch vor zwei Jahren. Statt zehn blaue Links zu vergleichen, stellen immer mehr Menschen eine Frage an ChatGPT, an Perplexity oder an die KI-Übersicht von Google. [Gartner prognostiziert](https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents), dass das Suchmaschinen Volumen bis 2026 um ein Viertel sinkt. Zurück kommt keine Liste, sondern eine fertige Antwort. Und in dieser Antwort steht oft nur ein Name.

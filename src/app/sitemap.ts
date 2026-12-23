@@ -4,6 +4,7 @@ import { env } from '@/lib/env';
 import { getAllPosts } from '@/lib/blog';
 import { SERVICE_SLUGS } from '@/content/services';
 import { getLegalDoc } from '@/lib/legal';
+import { CUSTOM_ERP_PATH, customErpLocales } from '@/content/customErp';
 
 // Generate the sitemap once at build time instead of on every request. It reads
 // every blog post in every locale, which made the live route slow to the point
@@ -78,6 +79,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'monthly',
         priority: p === '' ? 1 : 0.7,
         alternates: { languages: languagesFor(p, routing.locales) },
+      });
+    }
+    // Custom ERP page: only the locales whose copy is ready, none on production until approved.
+    const erpLocales = customErpLocales();
+    if (erpLocales.includes(locale)) {
+      entries.push({
+        url: `${base}/${locale}${CUSTOM_ERP_PATH}`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+        alternates: { languages: languagesFor(CUSTOM_ERP_PATH, erpLocales) },
       });
     }
     for (const post of posts) {

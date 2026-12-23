@@ -3,9 +3,10 @@ title: "Wat AI-first betekent voor uw bedrijf"
 description: "Wat AI-first betekent en hoe uw onderneming daarvan profiteert: semanu als partner voor 3D-configuratoren en bedrijfssoftware op maat."
 date: "2026-07-10"
 updated: "2026-10-16"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-first-digital-business-cover.jpg"
+coverAlt: "Pad door de duinen naar zee bij zonsondergang: de weg naar een AI-first bedrijf"
 ---
 
 Digitale technologie moet een onderneming vooruithelpen en niet ingewikkelder maken. Toch werken veel bedrijven vandaag met verschillende aanbieders voor hun website, hun webshop, het Email Marketing, automatiseringen, software en AI. Het resultaat zijn verspreide systemen, trage communicatie en oplossingen die te weinig op elkaar zijn afgestemd.

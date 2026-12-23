@@ -3,9 +3,10 @@ title: "What does a 3D configurator cost? How it works"
 description: "What does a 3D product configurator cost and how does the technology work? The chain (WebGL, CPQ, ERP), SaaS versus custom and when your product is ready."
 date: "2026-07-30"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover.jpg"
+coverAlt: "Construction site with a building going up, overlaid with digital layers for 3D visualisation, BIM and dimensions"
 ---
 
 If you are looking into a 3D configurator, you probably already picture it. Your customer composes their own carport, garden room, sofa or machine on your website. They watch the 3D view and the price update live and order without days of back and forth over quotes. This guide explains how to get there: what a 3D configurator is, whether your product is suited for one, what it costs and whether to buy software or have it built.
@@ -96,7 +97,7 @@ Not the 3D rendering but the quality of your product data and business rules det
 | Speed to market | Fast: weeks | Longer: months |
 | Costs | Monthly recurring licence | One off build plus maintenance |
 | Flexibility | You adapt your process to the software | The software follows your exact workflow |
-| Source code and right of use | No access to the source code | Full source code and a perpetual right of use; your product rules and data stay yours |
+| Ownership and source code | No access to the source code | You become the owner and get the full source code; your product rules and data stay yours |
 
 The rule of thumb: if you sell a catalogue product with options, SaaS takes you a long way. Is your product logic itself your competitive edge? Must the configurator hook deep into your ERP and production? Then custom nearly always wins over time.
 
@@ -150,7 +151,7 @@ WebGL runs on modern smartphones. Heavy models do need optimisation: fewer polyg
 **Can I manage product rules and prices myself after delivery?**
 That is how it should be. Demand an admin environment in which your own team adjusts options, prices and rules without a developer. If every price change requires the builder, you have built a dependency instead of a sales tool.
 
-Further reading: Gartner, Market Guide for CPQ Application Suites · McKinsey & Company, publications on digitisation in manufacturing · technical documentation of [Three.js](https://threejs.org/docs/) and the major CAD platforms (Autodesk, PTC, Siemens).
+Further reading: [From configurator to production: your quote as the basis of your cutting list](/en/blog/configurator-to-production) | Gartner, Market Guide for CPQ Application Suites | McKinsey & Company, publications on digitisation in manufacturing | technical documentation of [Three.js](https://threejs.org/docs/) and the major CAD platforms (Autodesk, PTC, Siemens).
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a 3D configurator the same as a CPQ system?","acceptedAnswer":{"@type":"Answer","text":"No. CPQ (Configure, Price, Quote) is the rule engine that guards which combinations are valid and what they cost. The 3D configurator is the visual layer on top. A good solution combines both. 3D without CPQ is a demo, not a sales tool."}},{"@type":"Question","name":"When do you choose Three.js/WebGL and when server side rendering?","acceptedAnswer":{"@type":"Answer","text":"Three.js/WebGL renders in the browser and is the standard for interactive product configuration: fast, no installation and it works on mobile. Server side rendering makes sense for photorealistic images of extremely heavy models. It does add latency and server costs. For most manufacturers WebGL is the right choice."}},{"@type":"Question","name":"Do I need CAD files to build a 3D configurator?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Existing CAD models speed up the work. They are too heavy for the browser, though. They are always simplified into web models. Without CAD files, a 3D artist builds the models from drawings or photos."}},{"@type":"Question","name":"Can a 3D configurator work without a connected ERP system?","acceptedAnswer":{"@type":"Answer","text":"Yes, certainly in a first phase. The configurator then delivers quotes and orders by email or PDF. The biggest gains do come from the integration, because orders, bills of materials and prices then flow through automatically without retyping."}},{"@type":"Question","name":"How does a 3D configurator perform on mobile?","acceptedAnswer":{"@type":"Answer","text":"WebGL runs on modern smartphones. Heavy models do need optimisation: fewer polygons, compressed textures and an interface that works on a small screen. Make mobile performance a requirement from day one, not an afterthought."}},{"@type":"Question","name":"Can I manage product rules and prices myself after delivery?","acceptedAnswer":{"@type":"Answer","text":"That is how it should be. Demand an admin environment in which your own team adjusts options, prices and rules without a developer. If every price change requires the builder, you have built a dependency instead of a sales tool."}}]}

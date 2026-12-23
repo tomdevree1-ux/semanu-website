@@ -3,9 +3,10 @@ title: "Beveelt de AI jou aan? Zo werkt GEO"
 description: "Steeds meer mensen vragen ChatGPT in plaats van te googelen. Noemt de AI jouw bedrijf niet, dan besta je niet voor die klanten. Zo helpt GEO."
 date: "2026-08-11"
 updated: "2026-10-16"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/getting-found-by-ai-cover.jpg"
+coverAlt: "Druk plein vol lichtreclames: opvallen tussen alle merken die AI kan aanbevelen"
 ---
 
 Je klanten zoeken anders dan twee jaar geleden. In plaats van tien blauwe links te vergelijken, stellen steeds meer mensen een vraag aan ChatGPT, aan Perplexity of aan het AI-overzicht van Google. [Gartner voorspelt](https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents) dat het zoekmachine volume tegen 2026 met een kwart daalt. Wat terugkomt is geen lijst maar een kant en klaar antwoord. En in dat antwoord staat vaak maar één naam.

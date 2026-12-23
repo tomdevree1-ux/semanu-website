@@ -1,11 +1,13 @@
 ---
 title: "Van configurator naar productie: je offerte als basis van je zaaglijst"
+seoTitle: "Van configurator naar productie: offerte wordt zaaglijst"
 description: "Hoe een configurator vanuit de offerte rechtstreeks een zaaglijst, stuklijst en CAD-bestand kan genereren. Gedaan met overtypen van dezelfde data."
 date: "2026-11-24"
 updated: "2026-11-24"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover.svg"
+cover: "/blog/configurator-to-production-cover.jpg"
+coverAlt: "Schema van configuratie naar productie: productdata uit de configurator, automatisch een offerte, stuklijst en CAD, en een CNC-machine die produceert"
 ---
 
 In de meeste maakbedrijven zien we steeds dat bedrijfsflows gevangen zitten in silo's. Elke fase begint met het werk van de vorige fase opnieuw te doen. De klant tekent en vervolgens begint het eigenlijke werk: iemand neemt de bestelling over in een spreadsheet, rekent de maten uit, maakt een zaaglijst en tekent het product na voor de werkplaats. Dit is niet alleen dubbel werk maar ook zeer foutgevoelig. In dit artikel leggen we uit hoe onze configuratoren die stappen overbodig maken: wat de klant kiest, gaat in één keer foutloos naar productie.
@@ -112,7 +114,7 @@ Dan meldt de configurator dat het een speciale aanvraag is en neemt je team het 
 **Is dit hetzelfde als een CPQ-systeem?**
 CPQ berekent configuratie, prijs en offerte. Wat hier beschreven staat, gaat een stap verder: dezelfde regels maken ook de productiedata. Je kunt het zien als CPQ dat doorloopt tot in de werkplaats.
 
-Verder lezen: [Wat kost een 3D-configurator en hoe werkt hij?](/nl/blog/3d-configurator-cost) · [ERP-integratie: 5 fouten en hoe je ze vermijdt](/nl/blog/erp-integration-mistakes) · Constellation Research, [Think Big to Get the Most Out of Configure, Price, Quote Systems](https://www.constellationr.com/research/think-big-get-most-out-configure-price-quote-systems).
+Verder lezen: [Wat kost een 3D-configurator en hoe werkt hij?](/nl/blog/3d-configurator-cost) | [ERP-integratie: 5 fouten en hoe je ze vermijdt](/nl/blog/erp-integration-mistakes) | Constellation Research, [Think Big to Get the Most Out of Configure, Price, Quote Systems](https://www.constellationr.com/research/think-big-get-most-out-configure-price-quote-systems).
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Moet mijn werkvoorbereiding dan nog iets doen?","acceptedAnswer":{"@type":"Answer","text":"Jazeker, alleen vervalt het repetitieve werk en komt er tijd vrij voor innovatie en kwaliteitscontrole. Hun kennis zit dan niet langer enkel in hun hoofden maar ook in de configurator."}},{"@type":"Question","name":"Werkt dit ook met mijn bestaande machines?","acceptedAnswer":{"@type":"Answer","text":"Meestal wel. Een businessanalyse in het voortraject brengt daar duidelijkheid in. Zaaglijsten en stuklijsten kunnen als Excel of CSV worden aangeleverd, snijbestanden als DXF. Welke formaten je machines lezen, bepaalt wat de configurator maakt."}},{"@type":"Question","name":"Heb ik een ERP nodig?","acceptedAnswer":{"@type":"Answer","text":"Nee, onze configuratoren nemen al een deel van het ERP-werk over. Heb je toch een ERP-systeem? Dan koppelen we de configurator graag aan je bestaande platform."}},{"@type":"Question","name":"Wat als een klant iets vraagt wat niet in de regels past?","acceptedAnswer":{"@type":"Answer","text":"Dan meldt de configurator dat het een speciale aanvraag is en neemt je team het over. De standaard loopt automatisch, de uitzondering krijgt aandacht van een mens."}},{"@type":"Question","name":"Is dit hetzelfde als een CPQ-systeem?","acceptedAnswer":{"@type":"Answer","text":"CPQ berekent configuratie, prijs en offerte. Wat hier beschreven staat, gaat een stap verder: dezelfde regels maken ook de productiedata. Je kunt het zien als CPQ dat doorloopt tot in de werkplaats."}}]}

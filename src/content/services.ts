@@ -403,7 +403,7 @@ function build(svc: Service[], f: ContentFields): ServicesContent {
 }
 
 const enFields: ContentFields = {
-  metaTitle: 'Services for SMEs in Europe · semanu.eu',
+  metaTitle: 'Services for SMEs in Europe',
   metaDescription: '3D configurators and custom business software for SMEs in Europe. semanu digitalises your processes with AI as the engine.',
   ogTitle: 'Digital services for SMEs',
   ogDescription: '3D configurators and custom business software with workflow automation. semanu is the digital partner for SMEs in Europe.',
@@ -455,7 +455,7 @@ const enFields: ContentFields = {
 };
 
 const deFields: ContentFields = {
-  metaTitle: 'Dienstleistungen für KMU in Europa · semanu.eu',
+  metaTitle: 'Dienstleistungen für KMU in Europa',
   metaDescription: '3D-Konfiguratoren und Unternehmenssoftware nach Maß für KMU in Europa. semanu digitalisiert Ihre Prozesse mit AI als Motor.',
   ogTitle: 'Digitale Dienstleistungen für KMU',
   ogDescription: '3D-Konfiguratoren und maßgeschneiderte Unternehmenssoftware mit Workflowautomatisierung. semanu ist der digitale Partner für KMU in Europa.',
@@ -507,7 +507,7 @@ const deFields: ContentFields = {
 };
 
 const frFields: ContentFields = {
-  metaTitle: 'Services pour PME en Europe · semanu.eu',
+  metaTitle: 'Services pour PME en Europe',
   metaDescription: 'Configurateurs 3D et logiciels d’entreprise sur mesure pour les PME en Europe. semanu digitalise vos processus avec l’AI comme moteur.',
   ogTitle: 'Services digitaux pour PME',
   ogDescription: 'Configurateurs 3D et logiciels d’entreprise sur mesure avec automatisation des workflows. semanu est le partenaire digital des PME en Europe.',
@@ -559,7 +559,7 @@ const frFields: ContentFields = {
 };
 
 const esFields: ContentFields = {
-  metaTitle: 'Servicios para pymes en Europa · semanu.eu',
+  metaTitle: 'Servicios para pymes en Europa',
   metaDescription: 'Configuradores 3D y software empresarial a medida para pymes en Europa. semanu digitaliza sus procesos con la AI como motor.',
   ogTitle: 'Servicios digitales para pymes',
   ogDescription: 'Configuradores 3D y software empresarial a medida con automatización de flujos. semanu es el socio digital para pymes en Europa.',
@@ -611,7 +611,7 @@ const esFields: ContentFields = {
 };
 
 const nlFields: ContentFields = {
-  metaTitle: 'Diensten voor kmo’s in Europa · semanu.eu',
+  metaTitle: 'Diensten voor kmo’s in Europa',
   metaDescription: '3D-configuratoren en bedrijfssoftware op maat voor kmo’s in Europa. semanu digitaliseert uw processen met AI als motor.',
   ogTitle: 'Digitale diensten voor kmo’s',
   ogDescription: '3D-configuratoren en bedrijfssoftware op maat met workflowautomatisering. semanu is de digitale partner voor kmo’s in Europa.',

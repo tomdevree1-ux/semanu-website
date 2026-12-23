@@ -3,9 +3,10 @@ title: "What it means to be an AI-first digital company"
 description: "semanu is an AI-first digital company and your partner for 3D configurators and custom business software. What AI-first means and how your business benefits."
 date: "2026-07-10"
 updated: "2026-10-16"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-first-digital-business-cover.jpg"
+coverAlt: "Path through the dunes to the sea at sunset: the road to an AI-first business"
 ---
 
 Digital technology should move a business forward and not make it more complex. Yet many businesses today work with different providers for their website, their webshop, email marketing, automations, software and AI. The result is scattered systems, slow communication and solutions that fit together too poorly.

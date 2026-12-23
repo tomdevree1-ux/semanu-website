@@ -3,9 +3,10 @@ title: "5 ERP integration mistakes and how to avoid them"
 description: "Why ERP integrations stall: choosing without process analysis, underestimated integrations, dirty data and two more pitfalls. How to avoid all five."
 date: "2026-06-11"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/erp-integration-mistakes-cover.jpg"
+coverAlt: "Server rack full of cables and sticky notes next to a laptop: a messy ERP integration"
 ---
 
 An ERP integration is rarely a purely technical project. The software usually works. What goes wrong almost always sits in the preparation: processes nobody mapped, integrations that surface too late, data that migrates dirty. Most mistakes are therefore not accidents. They are predictable patterns. Below are the five we see most often, each with a way to prevent it.

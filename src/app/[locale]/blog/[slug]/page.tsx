@@ -36,7 +36,7 @@ export async function generateMetadata({
     getAllPosts(l).some((p) => p.slug === slug),
   );
   return pageMetadata({
-    title: `${post.meta.title} · semanu.eu`,
+    title: post.meta.seoTitle || post.meta.title,
     description: post.meta.description,
     path: `/blog/${slug}`,
     locale,
@@ -126,7 +126,7 @@ export default async function BlogPostPage({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={meta.cover}
-              alt={meta.title}
+              alt={meta.coverAlt || meta.title}
               width={1200}
               height={520}
               className="mt-6 aspect-[1200/520] h-auto w-full rounded-lg object-cover"
@@ -185,7 +185,7 @@ export default async function BlogPostPage({
             ) : null}
             <div>
               <p className="font-semibold text-ink">
-                {t('authorName')} <span className="font-normal text-ink-soft">· <BrandText>{t('authorRole')}</BrandText></span>
+                {t('authorName')} <span className="font-normal text-ink-soft">, <BrandText>{t('authorRole')}</BrandText></span>
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft"><BrandText>{t('authorBio')}</BrandText></p>
             </div>

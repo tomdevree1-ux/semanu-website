@@ -2,8 +2,7 @@
 // ChatGPT search and Microsoft Copilot lean on the Bing index, so a fresh Bing
 // index helps AI visibility too. Google ignores IndexNow (use Search Console).
 //
-// Setup (once): pick a key (32 hex chars), put it in INDEXNOW_KEY and publish
-// the same key as public/<key>.txt (file content = the key).
+// Setup: done (December 2026). The key is public/<key>.txt (file content = the key).
 //
 // Usage:
 //   INDEXNOW_KEY=... node scripts/indexnow-ping.mjs                          # core pages
@@ -11,9 +10,17 @@
 //
 // Run it after a production deploy only (never for acc.semanu.eu).
 
-const KEY = (process.env.INDEXNOW_KEY ?? '').trim();
+import { readdirSync, readFileSync } from 'node:fs';
+
+// The key is public by design (Bing fetches it from /<key>.txt), so it lives in
+// public/ and the script reads it there; INDEXNOW_KEY still overrides it.
+function keyFromPublic() {
+  const file = readdirSync(new URL('../public/', import.meta.url)).find((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+  return file ? readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8').trim() : '';
+}
+const KEY = (process.env.INDEXNOW_KEY ?? '').trim() || keyFromPublic();
 if (!KEY) {
-  console.error('INDEXNOW_KEY is not set; nothing pinged.');
+  console.error('No IndexNow key (public/<key>.txt or INDEXNOW_KEY); nothing pinged.');
   process.exit(1);
 }
 const HOST = 'www.semanu.eu';
@@ -23,7 +30,18 @@ const CORE_PAGES = ['/nl', '/en', '/de', '/fr', '/nl/references', '/nl/blog', '/
   (p) => `${BASE}${p}`,
 );
 
-const urlList = process.argv.slice(2).length > 0 ? process.argv.slice(2) : CORE_PAGES;
+// No arguments: every URL in the live sitemap (all languages), else the core pages.
+async function sitemapUrls() {
+  try {
+    const xml = await (await fetch(`${BASE}/sitemap.xml`)).text();
+    return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).slice(0, 10000);
+  } catch {
+    return [];
+  }
+}
+const args = process.argv.slice(2);
+const fromSitemap = args.length ? [] : await sitemapUrls();
+const urlList = args.length > 0 ? args : fromSitemap.length ? fromSitemap : CORE_PAGES;
 
 const res = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',

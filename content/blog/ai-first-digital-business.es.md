@@ -3,9 +3,10 @@ title: "Qué significa ser una empresa digital AI-first"
 description: "Qué significa ser AI-first y cómo se beneficia su empresa: semanu como socio para configuradores 3D y software empresarial a medida."
 date: "2026-07-10"
 updated: "2026-10-16"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-first-digital-business-cover.jpg"
+coverAlt: "Sendero entre dunas hacia el mar al atardecer: el camino hacia una empresa AI-first"
 ---
 
 La tecnología digital debe hacer avanzar a una empresa y no complicarla. Aun así, muchas empresas trabajan hoy con distintos proveedores para su sitio web, su tienda online, el email marketing, las automatizaciones, el software y la AI. El resultado son sistemas dispersos, comunicación lenta y soluciones que están poco coordinadas entre sí.

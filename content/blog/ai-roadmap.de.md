@@ -3,9 +3,10 @@ title: "KI-Roadmap erstellen: erst Ziele, dann Tools"
 description: "Eine KI-Roadmap beginnt nicht mit einem Tool. So halten Sie Ziele, Prozessengpässe und Fundamente fest, bevor Sie einen Anbieter wählen."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-roadmap-cover.jpg"
+coverAlt: "Menschen um ein großes Schachspiel auf einem Platz: vorausdenken, bevor man KI-Tools wählt"
 ---
 
 Viele KI-Initiativen starten mit einer Demo. Ein Anbieter zeigt eine beeindruckende Anwendung, jemand im Betrieb spielt mit einem neuen Tool oder die Geschäftsleitung hört, dass ein Wettbewerber bereits mit KI arbeitet. Dann kommt die Frage: Wie setzen wir diese Technologie im eigenen Unternehmen ein?

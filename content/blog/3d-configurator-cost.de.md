@@ -3,9 +3,10 @@ title: "Was kostet ein 3D-Konfigurator? Technik erklärt"
 description: "Was kostet ein 3D-Produktkonfigurator und wie funktioniert die Technik? Die Kette (WebGL, CPQ, ERP), SaaS oder Individualbau und die Reife Ihres Produkts."
 date: "2026-07-30"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover.jpg"
+coverAlt: "Baustelle mit Rohbau und digitalen Ebenen für 3D-Visualisierung, BIM und Abmessungen"
 ---
 
 Wer sich mit einem 3D-Konfigurator beschäftigt, hat meist schon ein Bild vor Augen. Der Kunde stellt auf Ihrer Website selbst seine Überdachung, sein Gartenhaus, sein Sofa oder seine Maschine zusammen. Er sieht 3D-Ansicht und Preis live und bestellt ohne tagelanges Hin und Her um Angebote. Dieser Leitfaden erklärt den Weg dorthin: was ein 3D-Konfigurator genau ist, ob Ihr Produkt dafür geeignet ist, was er kostet und ob Sie Software kaufen oder bauen lassen sollten.
@@ -96,7 +97,7 @@ Nicht das 3D-Rendering, sondern die Qualität Ihrer Produktdaten und Geschäftsr
 | Time to Market | Schnell: Wochen | Länger: Monate |
 | Kosten | Monatlich wiederkehrende Lizenz | Einmaliger Bau plus Wartung |
 | Flexibilität | Sie passen Ihren Prozess der Software an | Die Software folgt exakt Ihrem Ablauf |
-| Quellcode und Nutzungsrecht | Kein Zugang zum Quellcode | Vollständiger Quellcode und unbefristetes Nutzungsrecht; Ihre Produktregeln und Daten bleiben Ihr Eigentum |
+| Eigentum und Quellcode | Kein Zugang zum Quellcode | Sie werden Eigentümer und erhalten den vollständigen Quellcode; Ihre Produktregeln und Daten bleiben Ihr Eigentum |
 
 Die Faustregel: Für Katalogprodukte mit Optionen kommen Sie mit SaaS weit. Ist Ihre Produktlogik selbst Ihr Wettbewerbsvorteil? Muss der Konfigurator tief in ERP und Produktion greifen? Dann gewinnt der Individualbau auf Dauer fast immer.
 
@@ -150,7 +151,7 @@ WebGL läuft auf modernen Smartphones. Schwere Modelle brauchen jedoch Optimieru
 **Kann ich Produktregeln und Preise nach der Lieferung selbst pflegen?**
 So gehört es sich. Verlangen Sie eine Verwaltungsumgebung, in der Ihr Team Optionen, Preise und Regeln ohne Entwickler anpasst. Wer für jede Preisänderung zum Umsetzer zurück muss, hat eine Abhängigkeit gebaut statt eines Verkaufswerkzeugs.
 
-Weiterführend: Gartner, Market Guide for CPQ Application Suites · McKinsey & Company, Publikationen zur Digitalisierung der Fertigung · technische Dokumentation von [Three.js](https://threejs.org/docs/) und der großen CAD-Plattformen (Autodesk, PTC, Siemens).
+Weiterführend: [Vom Konfigurator in die Produktion: Ihr Angebot als Basis Ihrer Zuschnittliste](/de/blog/configurator-to-production) | Gartner, Market Guide for CPQ Application Suites | McKinsey & Company, Publikationen zur Digitalisierung der Fertigung | technische Dokumentation von [Three.js](https://threejs.org/docs/) und der großen CAD-Plattformen (Autodesk, PTC, Siemens).
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist ein 3D-Konfigurator dasselbe wie ein CPQ-System?","acceptedAnswer":{"@type":"Answer","text":"Nein. CPQ (Configure, Price, Quote) ist die Regelmaschine, die bewacht, welche Kombinationen gültig sind und was sie kosten. Der 3D-Konfigurator ist die visuelle Ebene darüber. Eine gute Lösung kombiniert beides. 3D ohne CPQ ist eine Demo, kein Verkaufswerkzeug."}},{"@type":"Question","name":"Wann Three.js/WebGL und wann Rendering auf dem Server?","acceptedAnswer":{"@type":"Answer","text":"Three.js/WebGL rendert im Browser und ist der Standard für interaktive Produktkonfiguration: schnell, ohne Installation und mobil nutzbar. Rendering auf dem Server lohnt sich bei fotorealistischen Bildern extrem schwerer Modelle. Es bringt allerdings Latenz und Serverkosten. Für die meisten Hersteller ist WebGL die richtige Wahl."}},{"@type":"Question","name":"Brauche ich CAD-Dateien für einen 3D-Konfigurator?","acceptedAnswer":{"@type":"Answer","text":"Nicht zwingend. Vorhandene CAD-Modelle beschleunigen die Arbeit. Sie sind jedoch zu schwer für den Browser und werden stets zu Webmodellen vereinfacht. Ohne CAD-Dateien baut ein 3D-Artist die Modelle nach Zeichnungen oder Fotos."}},{"@type":"Question","name":"Funktioniert ein 3D-Konfigurator ohne angebundenes ERP?","acceptedAnswer":{"@type":"Answer","text":"Ja, gerade in einer ersten Phase. Der Konfigurator liefert Angebote und Bestellungen dann per E-Mail oder PDF. Der größte Gewinn kommt allerdings aus der Kopplung, weil Aufträge, Stücklisten und Preise dann ohne Abtippen durchfließen."}},{"@type":"Question","name":"Wie schlägt sich ein 3D-Konfigurator auf dem Smartphone?","acceptedAnswer":{"@type":"Answer","text":"WebGL läuft auf modernen Smartphones. Schwere Modelle brauchen jedoch Optimierung: weniger Polygone, komprimierte Texturen und eine Oberfläche für kleine Bildschirme. Machen Sie mobile Performance von Tag eins an zur Anforderung, nicht zur Nachbesserung."}},{"@type":"Question","name":"Kann ich Produktregeln und Preise nach der Lieferung selbst pflegen?","acceptedAnswer":{"@type":"Answer","text":"So gehört es sich. Verlangen Sie eine Verwaltungsumgebung, in der Ihr Team Optionen, Preise und Regeln ohne Entwickler anpasst. Wer für jede Preisänderung zum Umsetzer zurück muss, hat eine Abhängigkeit gebaut statt eines Verkaufswerkzeugs."}}]}

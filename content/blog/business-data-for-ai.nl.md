@@ -3,9 +3,10 @@ title: "Is je bedrijfsdata goed genoeg voor AI?"
 description: "Je data hoeft niet perfect te zijn voor AI, wel geschikt voor de toepassing. Zeven vragen, drie soorten toepassingen en waarom alles opschonen niet hoeft."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/business-data-for-ai-cover.jpg"
+coverAlt: "Autosnelweg richting stad met digitale symbolen voor cloud, beveiliging en data"
 ---
 
 "Onze data is niet perfect. Kunnen we dan wel met AI starten?" Dat is de vraag die we het vaakst horen in een eerste gesprek. Het geruststellende antwoord: je data hoeft niet perfect te zijn. Het minder eenvoudige antwoord: ze moet wel goed genoeg zijn voor de specifieke toepassing. Een interne zoekassistent stelt fundamenteel andere kwaliteitseisen dan een systeem dat financiële transacties beoordeelt.

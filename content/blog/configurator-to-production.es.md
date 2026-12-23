@@ -1,11 +1,13 @@
 ---
 title: "Del configurador a la producción: su presupuesto como base de su lista de corte"
+seoTitle: "Del configurador al taller: presupuesto y lista de corte"
 description: "Cómo un configurador genera desde el presupuesto una lista de corte, una lista de materiales y un archivo CAD. Sin volver a teclear los datos."
 date: "2026-11-24"
 updated: "2026-11-24"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover.svg"
+cover: "/blog/configurator-to-production-cover.jpg"
+coverAlt: "Esquema de la configuración a la producción: datos del configurador, presupuesto, lista de materiales y CAD automáticos, y una máquina CNC produciendo"
 ---
 
 En la mayoría de las empresas de fabricación vemos una y otra vez que los flujos de trabajo están atrapados en silos. Cada fase empieza rehaciendo el trabajo de la anterior. El cliente firma y entonces empieza el trabajo de verdad: alguien pasa el pedido a una hoja de cálculo, calcula las medidas, prepara una lista de corte y vuelve a dibujar el producto para el taller. No es solo trabajo doble sino también una gran fuente de errores. En este artículo explicamos cómo nuestros configuradores eliminan esos pasos: lo que elige el cliente pasa a producción de una sola vez y sin errores.
@@ -112,7 +114,7 @@ Entonces el configurador indica que es una solicitud especial y su equipo se hac
 **¿Es lo mismo que un sistema CPQ?**
 El CPQ calcula la configuración, el precio y el presupuesto. Lo que se describe aquí va un paso más allá: las mismas reglas generan también los datos de producción. Puede verlo como un CPQ que llega hasta el taller.
 
-Lecturas recomendadas: [Configurador 3D: coste, técnica y opciones](/es/blog/3d-configurator-cost) · [Integración ERP: 5 errores que debe evitar](/es/blog/erp-integration-mistakes) · Constellation Research, [Think Big to Get the Most Out of Configure, Price, Quote Systems](https://www.constellationr.com/research/think-big-get-most-out-configure-price-quote-systems).
+Lecturas recomendadas: [Configurador 3D: coste, técnica y opciones](/es/blog/3d-configurator-cost) | [Integración ERP: 5 errores que debe evitar](/es/blog/erp-integration-mistakes) | Constellation Research, [Think Big to Get the Most Out of Configure, Price, Quote Systems](https://www.constellationr.com/research/think-big-get-most-out-configure-price-quote-systems).
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Mi oficina técnica seguirá teniendo trabajo?","acceptedAnswer":{"@type":"Answer","text":"Por supuesto, solo desaparece el trabajo repetitivo y queda tiempo libre para la innovación y el control de calidad. Su conocimiento ya no está solo en sus cabezas sino también en el configurador."}},{"@type":"Question","name":"¿Funciona con mis máquinas actuales?","acceptedAnswer":{"@type":"Answer","text":"Normalmente sí. Un análisis de negocio al inicio lo aclara. Las listas de corte y de materiales pueden entregarse en Excel o CSV, los archivos de corte en DXF. Los formatos que leen sus máquinas determinan lo que genera el configurador."}},{"@type":"Question","name":"¿Necesito un ERP?","acceptedAnswer":{"@type":"Answer","text":"No, nuestros configuradores ya asumen parte del trabajo de un ERP. ¿Tiene de todos modos un ERP? Entonces conectamos con gusto el configurador a su plataforma actual."}},{"@type":"Question","name":"¿Y si un cliente pide algo que no encaja en las reglas?","acceptedAnswer":{"@type":"Answer","text":"Entonces el configurador indica que es una solicitud especial y su equipo se hace cargo. El estándar funciona de forma automática, la excepción recibe la atención de una persona."}},{"@type":"Question","name":"¿Es lo mismo que un sistema CPQ?","acceptedAnswer":{"@type":"Answer","text":"El CPQ calcula la configuración, el precio y el presupuesto. Lo que se describe aquí va un paso más allá: las mismas reglas generan también los datos de producción. Puede verlo como un CPQ que llega hasta el taller."}}]}

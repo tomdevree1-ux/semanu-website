@@ -72,7 +72,7 @@ function originTail(a: Attribution): string {
     a.gclid ? 'gclid: ja' : '',
     a.referrer ? `referrer: ${a.referrer}` : '',
   ].filter(Boolean);
-  return `\n\n[herkomst: ${bits.join(' · ')}]`;
+  return `\n\n[herkomst: ${bits.join(' - ')}]`;
 }
 
 export type SubmitContactPayload = {

@@ -3,9 +3,10 @@ title: "Configurateur 3D : coût, technique et choix"
 description: "Combien coûte un configurateur 3D et comment fonctionne la technique ? La chaîne (WebGL, CPQ, ERP), SaaS ou sur mesure et la maturité du produit."
 date: "2026-07-30"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover.jpg"
+coverAlt: "Chantier avec un bâtiment en construction et des calques numériques pour la visualisation 3D, le BIM et les dimensions"
 ---
 
 Si vous vous intéressez à un configurateur 3D, vous avez sans doute déjà l'image en tête. Votre client compose lui-même sa pergola, son abri de jardin, son canapé ou sa machine sur votre site. Il voit la vue 3D et le prix évoluer en direct puis commande sans des jours d'allers-retours de devis. Ce guide explique comment y arriver : ce qu'est exactement un configurateur 3D, si votre produit s'y prête, ce que cela coûte et s'il vaut mieux acheter un logiciel ou le faire développer.
@@ -96,7 +97,7 @@ Ce n'est pas le rendu 3D mais la qualité de vos données produit et de vos règ
 | Mise sur le marché | Rapide : quelques semaines | Plus long : quelques mois |
 | Coûts | Licence mensuelle récurrente | Développement unique plus maintenance |
 | Flexibilité | Vous adaptez votre processus au logiciel | Le logiciel suit exactement votre façon de travailler |
-| Code source et droit d'utilisation | Aucun accès au code source | Code source complet et droit d'utilisation permanent ; vos règles produit et vos données restent les vôtres |
+| Propriété et code source | Aucun accès au code source | Vous devenez propriétaire et recevez le code source complet ; vos règles produit et vos données restent les vôtres |
 
 La règle simple : pour un produit de catalogue avec options, le SaaS vous mène loin. Votre logique produit est-elle votre avantage concurrentiel ? Le configurateur doit-il s'ancrer profondément dans l'ERP et la production ? Alors le sur mesure gagne presque toujours sur la durée.
 
@@ -150,7 +151,7 @@ WebGL tourne sur les smartphones modernes. Les modèles lourds exigent cependant
 **Puis-je gérer moi-même règles et prix après la livraison ?**
 C'est ainsi que cela doit être. Exigez un environnement d'administration où votre équipe ajuste options, prix et règles sans développeur. Si chaque changement de prix exige le développeur, vous avez construit une dépendance au lieu d'un outil de vente.
 
-Pour aller plus loin : Gartner, Market Guide for CPQ Application Suites · McKinsey & Company, publications sur la numérisation de l'industrie · documentation technique de [Three.js](https://threejs.org/docs/) et des grandes plateformes CAO (Autodesk, PTC, Siemens).
+Pour aller plus loin : [Du configurateur à la production : votre devis comme base de votre liste de débit](/fr/blog/configurator-to-production) | Gartner, Market Guide for CPQ Application Suites | McKinsey & Company, publications sur la numérisation de l'industrie | documentation technique de [Three.js](https://threejs.org/docs/) et des grandes plateformes CAO (Autodesk, PTC, Siemens).
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Un configurateur 3D est-il la même chose qu'un système CPQ ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le CPQ (Configure, Price, Quote) est le moteur de règles qui surveille quelles combinaisons sont valides et ce qu'elles coûtent. Le configurateur 3D est la couche visuelle par-dessus. Une bonne solution combine les deux. La 3D sans CPQ est une démo, pas un outil de vente."}},{"@type":"Question","name":"Quand choisir Three.js/WebGL et quand le rendu côté serveur ?","acceptedAnswer":{"@type":"Answer","text":"Three.js/WebGL effectue le rendu dans le navigateur et constitue le standard de la configuration interactive : rapide, sans installation et compatible mobile. Le rendu côté serveur se justifie pour des images photoréalistes de modèles extrêmement lourds. Il ajoute toutefois de la latence et des coûts serveur. Pour la plupart des fabricants, WebGL est le bon choix."}},{"@type":"Question","name":"Faut-il des fichiers CAO pour construire un configurateur 3D ?","acceptedAnswer":{"@type":"Answer","text":"Pas nécessairement. Des modèles CAO existants accélèrent le travail. Ils sont cependant trop lourds pour le navigateur et sont toujours simplifiés en modèles web. Sans fichiers CAO, un artiste 3D construit les modèles à partir de dessins ou de photos."}},{"@type":"Question","name":"Un configurateur 3D peut-il fonctionner sans ERP connecté ?","acceptedAnswer":{"@type":"Answer","text":"Oui, surtout dans une première phase. Le configurateur livre alors devis et commandes par e-mail ou PDF. Le plus grand gain vient toutefois du couplage, car commandes, nomenclatures et prix circulent alors automatiquement sans ressaisie."}},{"@type":"Question","name":"Comment un configurateur 3D se comporte-t-il sur mobile ?","acceptedAnswer":{"@type":"Answer","text":"WebGL tourne sur les smartphones modernes. Les modèles lourds exigent cependant une optimisation : moins de polygones, des textures compressées et une interface pensée pour un petit écran. Faites de la performance mobile une exigence du premier jour, pas une retouche."}},{"@type":"Question","name":"Puis-je gérer moi-même règles et prix après la livraison ?","acceptedAnswer":{"@type":"Answer","text":"C'est ainsi que cela doit être. Exigez un environnement d'administration où votre équipe ajuste options, prix et règles sans développeur. Si chaque changement de prix exige le développeur, vous avez construit une dépendance au lieu d'un outil de vente."}}]}

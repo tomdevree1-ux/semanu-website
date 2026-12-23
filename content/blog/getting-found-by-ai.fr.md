@@ -3,9 +3,10 @@ title: "L'IA vous recommande-t-elle ? Le GEO expliqué"
 description: "De plus en plus de gens interrogent ChatGPT au lieu de googler. Si l'IA ne cite pas votre entreprise, vous n'existez pas pour ces clients. Voici le GEO."
 date: "2026-08-11"
 updated: "2026-10-16"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/getting-found-by-ai-cover.jpg"
+coverAlt: "Place animée couverte de panneaux lumineux : se démarquer parmi toutes les marques que l’IA peut recommander"
 ---
 
 Vos clients cherchent autrement qu'il y a deux ans. Au lieu de comparer dix liens bleus, de plus en plus de personnes posent une question à ChatGPT, à Perplexity ou à l'aperçu IA de Google. [Gartner prévoit](https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents) que le volume des moteurs de recherche baissera d'un quart d'ici 2026. Ce qui revient n'est pas une liste mais une réponse toute faite. Et cette réponse ne contient souvent qu'un seul nom.

@@ -3,9 +3,10 @@ title: "How to keep AI from becoming a new data silo"
 description: "AI projects that start fast with copies and separate platforms quietly build a new data silo. Here is how to keep AI on your existing data sources."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-data-silos-cover.jpg"
+coverAlt: "A river flowing through a forest: data that should flow freely through the business"
 ---
 
 Many companies kick off their first AI project as a standalone experiment. A team gathers documents, builds its own database and connects it to an AI tool. The early results look promising and there is a real sense that you are on to something. A few months later you notice that the same information also lives in the ERP, in the CRM, in shared folders and in a handful of spreadsheets. Nobody knows anymore which version is right. The AI that was supposed to make information easier to find has quietly built a new data silo.

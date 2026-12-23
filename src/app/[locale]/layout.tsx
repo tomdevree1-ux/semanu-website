@@ -117,6 +117,7 @@ export default async function LocaleLayout({
     '@type': 'Person',
     '@id': personId,
     name: 'Tom de Vree',
+    url: `${siteUrl}/${locale}/about`,
     jobTitle: 'Founder and managing director',
     image: `${siteUrl}/team/tom.png`,
     worksFor: { '@id': orgId },

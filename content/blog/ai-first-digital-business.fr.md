@@ -3,9 +3,10 @@ title: "Être une entreprise digitale AI-first"
 description: "semanu est une entreprise digitale AI-first et votre partenaire pour les configurateurs 3D et les logiciels métier sur mesure. Ce que cela change pour vous."
 date: "2026-07-10"
 updated: "2026-10-17"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-first-digital-business-cover.jpg"
+coverAlt: "Sentier dans les dunes vers la mer au coucher du soleil : le chemin vers une entreprise AI-first"
 ---
 
 La technologie digitale doit faire avancer une entreprise et non la rendre plus complexe. Pourtant, beaucoup d'entreprises travaillent aujourd'hui avec des prestataires différents pour leur site web, leur boutique en ligne, l'e-mail marketing, les automatisations, les logiciels et l'AI. Résultat : des systèmes dispersés, une communication lente et des solutions qui s'accordent mal entre elles.

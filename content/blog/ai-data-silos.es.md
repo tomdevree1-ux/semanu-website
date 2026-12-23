@@ -3,9 +3,10 @@ title: "Cómo evitar que un proyecto de IA cree un silo"
 description: "Los proyectos de IA que arrancan rápido con copias y plataformas aparte crean un nuevo silo de datos. Así mantiene la IA en sus fuentes existentes."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-data-silos-cover.jpg"
+coverAlt: "Un río que atraviesa un bosque: datos que deben fluir libremente por la empresa"
 ---
 
 Muchas empresas lanzan su primer proyecto de IA como un experimento aislado. Un equipo reúne documentos, monta su propia base de datos y la conecta a una herramienta de IA. Los primeros resultados parecen prometedores y crece la sensación de tener algo valioso entre manos. Unos meses después, usted descubre que la misma información también está en el ERP, en el CRM, en carpetas compartidas y en un puñado de hojas de Excel. Nadie sabe ya qué versión es la correcta. La IA que debía hacer la información más accesible ha construido, entretanto, un nuevo silo de datos.

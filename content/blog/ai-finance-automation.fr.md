@@ -3,9 +3,10 @@ title: "Quelles tâches financières confier à l'IA ?"
 description: "Quelles tâches financières l'IA peut-elle reprendre et lesquelles non ? Trois classes de risque, des niveaux de contrôle et une responsabilité humaine."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-finance-automation-cover.svg"
+coverAlt: "Schéma : des documents passent par une étape d’IA et en ressortent en écriture validée et en tableau"
 ---
 
 Le service financier fonctionne grâce à un flux constant d'informations structurées : des factures avec les mêmes champs, des transactions bancaires avec des montants et des communications, des rapports récurrents avec des colonnes fixes. À première vue, c'est un terrain idéal pour l'automatisation. Pourtant, toutes les tâches financières ne se prêtent pas à être confiées sans plus à un système d'IA. Une mauvaise classification ou une imputation sur le mauvais compte général peut fausser douloureusement vos chiffres mensuels. Le véritable défi n'est donc pas « que peut faire la technologie ? » mais « comment répartir correctement le travail entre les systèmes et les personnes ? ».

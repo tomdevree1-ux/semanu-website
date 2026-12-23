@@ -22,11 +22,11 @@ const FAQ_DESC: Record<string, string> = {
 // Query-bearing titles (decoupled from the nav label "FAQ" so the <title> can
 // carry the topics people actually search for).
 const FAQ_TITLE: Record<string, string> = {
-  nl: 'FAQ: 3D-configuratoren, bedrijfssoftware en AI · semanu.eu',
-  de: 'FAQ: 3D-Konfiguratoren, Unternehmenssoftware und AI · semanu.eu',
-  fr: 'FAQ : configurateurs 3D, logiciels d’entreprise et AI · semanu.eu',
-  en: 'FAQ: 3D configurators, business software and AI · semanu.eu',
-  es: 'FAQ: configuradores 3D, software empresarial y AI · semanu.eu',
+  nl: 'FAQ: prijs, doorlooptijd en eigendom van je software',
+  de: 'FAQ: Preis, Lieferzeit und Eigentum Ihrer Software',
+  fr: 'FAQ : prix, délais et propriété de votre logiciel',
+  en: 'FAQ: price, lead time and ownership of your software',
+  es: 'FAQ: precio, plazos y propiedad de su software',
 };
 
 export async function generateMetadata({

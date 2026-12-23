@@ -3,9 +3,10 @@ title: "Hoja de ruta de IA: primero los objetivos"
 description: "Una hoja de ruta de IA no empieza por una herramienta. Así fija objetivos, cuellos de botella y bases antes de elegir un proveedor."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-roadmap-cover.jpg"
+coverAlt: "Personas alrededor de un ajedrez gigante en una plaza: pensar antes de elegir herramientas de IA"
 ---
 
 Muchas iniciativas de IA empiezan con una demostración. Un proveedor enseña una aplicación impresionante, alguien del equipo prueba una herramienta nueva o la dirección se entera de que un competidor ya trabaja con IA. Entonces llega la pregunta: ¿cómo usamos esta tecnología en nuestra empresa?

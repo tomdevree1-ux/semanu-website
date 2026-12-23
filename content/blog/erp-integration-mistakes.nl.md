@@ -3,9 +3,10 @@ title: "ERP-integratie: 5 fouten en hoe je ze vermijdt"
 description: "Waarom ERP-integraties vastlopen: kiezen zonder procesanalyse, koppelingen onderschatten, vervuilde data migreren en nog twee fouten. Zo vermijd je ze."
 date: "2026-06-11"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/erp-integration-mistakes-cover.jpg"
+coverAlt: "Serverkast vol kabels en notities naast een laptop: een rommelige ERP-koppeling"
 ---
 
 Een ERP-integratie is zelden een puur technisch project. De software werkt meestal wel. Wat misloopt, zit bijna altijd in de voorbereiding: processen die niemand in kaart bracht, koppelingen die te laat opduiken, data die vervuild migreert. De meeste fouten zijn dus geen ongelukken. Het zijn voorspelbare patronen. Hieronder de vijf die we het vaakst zien, telkens met de manier om ze te voorkomen.

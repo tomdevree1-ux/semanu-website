@@ -3,9 +3,10 @@ title: "Wat als je AI-leverancier morgen verdwijnt?"
 description: "Wat gebeurt er als je AI-leverancier morgen wegvalt? Eigendom, exportformaten, documentatie en noodprocedures die je vastlegt voor je tekent."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-vendor-exit-cover.jpg"
+coverAlt: "Whiteboard met de vraag ‘AI vendor gone?’ en een plan voor back-ups en exportformaten"
 ---
 
 Een AI-oplossing die vandaag draait, kan morgen onbeschikbaar, onbetaalbaar of niet langer ondersteund zijn. Je leverancier hoeft daarvoor niet failliet te gaan. Een overname, een strategiewijziging, een prijsverhoging, een stopgezet product of een technologie die de leverancier vervangen heeft volstaat.

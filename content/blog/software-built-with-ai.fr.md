@@ -3,9 +3,10 @@ title: "Logiciel construit avec l'IA : les cinq risques"
 description: "Un logiciel construit avec l'IA tourne en démo et échoue sur l'invisible : validation, API ouvertes, fuites de données, RGPD. Les cinq risques expliqués."
 date: "2026-08-24"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/software-built-with-ai-cover.jpg"
+coverAlt: "Bureau avec un portable, du code sur un deuxième écran et des notes sur les sauvegardes, l’hébergement et le conseil juridique"
 ---
 
 Un formulaire de devis, un portail client, un outil de planning : avec les outils de code IA, c'est opérationnel en quelques jours au lieu de plusieurs mois. C'est un vrai progrès. Nous ne conseillons à personne de revenir en arrière. Pourtant, nous regardons sous le capot de ces applications par métier et le même tableau ressort à chaque fois. Le logiciel fait ce que la démo promet. Les problèmes se trouvent dans tout ce que la démo ne montre pas.

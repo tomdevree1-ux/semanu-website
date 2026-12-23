@@ -34,6 +34,13 @@ const STUDY_LINK: Record<string, { lead: string; label: string }> = {
 const DARK_GRADIENT =
   'radial-gradient(120% 140% at 88% 8%, rgba(147,230,190,0.20), rgba(147,230,190,0) 55%), radial-gradient(90% 120% at 0% 100%, rgba(147,230,190,0.10), rgba(147,230,190,0) 50%)';
 
+// "Unternehmenssoftware" is wider than a phone at the default size and words in an
+// h1 are never broken, so German scales down on small screens.
+const H1_SIZE: Record<string, string> = {
+  default: 'text-[clamp(38px,4.2vw,72px)]',
+  de: 'text-[clamp(26px,8.2vw,38px)] lg:text-[clamp(38px,4.2vw,72px)]',
+};
+
 const Arrow = () => <span aria-hidden className="btn-arrow" />;
 
 export async function generateMetadata({
@@ -110,7 +117,7 @@ export default async function AiNativePage({
         </div>
         <div className="container-site grid w-full flex-1 items-center gap-x-16 gap-y-[clamp(40px,6vw,64px)] lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h1 className="max-w-[15ch] font-display font-semibold leading-[1.0] tracking-[-0.035em] text-navy text-[clamp(38px,4.2vw,72px)]">
+            <h1 className={`max-w-[15ch] font-display font-semibold leading-[1.0] tracking-[-0.035em] text-navy ${H1_SIZE[locale] ?? H1_SIZE.default}`}>
               <BrandText>{AI.heroHeadline}</BrandText>
             </h1>
             <p className="mt-[clamp(22px,2.2vw,34px)] max-w-[46ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft">

@@ -20,11 +20,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const titles: Record<string, string> = {
-    de: '3D-Konfiguratoren und Unternehmenssoftware für KMU · semanu.eu',
-    fr: 'Configurateurs 3D et logiciels d’entreprise pour PME · semanu.eu',
-    en: '3D configurators and business software for SMEs · semanu.eu',
-    es: 'Configuradores 3D y software empresarial para pymes · semanu.eu',
-    nl: '3D-configuratoren en bedrijfssoftware voor kmo’s · semanu.eu',
+    // Brand first (Tom, December 2026): titles carry no site suffix anymore.
+    de: 'SEMANU: 3D-Konfiguratoren und Unternehmenssoftware für KMU',
+    fr: 'SEMANU : configurateurs 3D et logiciels d’entreprise pour PME',
+    en: 'SEMANU: 3D configurators and business software for SMEs',
+    es: 'SEMANU: configuradores 3D y software empresarial para pymes',
+    nl: 'SEMANU: 3D-configuratoren en bedrijfssoftware voor kmo’s',
   };
   const descriptions: Record<string, string> = {
     de: 'semanu ist der digitale Partner für KMU in Europa: 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit AI als Motor. Schneller und günstiger digitalisieren.',
@@ -97,12 +98,12 @@ const en: HomeContent = {
     {
       client: 'Poortland ERP',
       text: 'From first customer contact to installation: quoting, production and planning connected in one digital flow.',
-      alt: 'Poortland website on a laptop',
+      alt: 'Poortland on tablet and phone: the website and the lead overview in their custom platform',
     },
     {
       client: 'SEMANU 3D Configurator Kiosk',
       text: 'Customers configure their products themselves on an immersive interactive kiosk, live in 3D and with the right price straight away.',
-      alt: 'semanu interactive kiosk in a showroom',
+      alt: 'Interactive kiosk with a 3D wardrobe configurator in a showroom',
     },
   ],
   final: { title: 'Ready to grow digitally without the technical hassle?', cta: 'Start the conversation' },
@@ -110,7 +111,7 @@ const en: HomeContent = {
 
 const de: HomeContent = {
   hero: {
-    h1: '3D-Konfiguratoren und Unternehmenssoftware für KMU',
+    h1: '3D-\u2060Konfiguratoren und Unternehmenssoftware für KMU',
     sub: 'Von Ambition zu digitalem Vorsprung: maßgeschneidert, mit AI als Motor.',
     cta: 'Gespräch starten',
   },
@@ -147,12 +148,12 @@ const de: HomeContent = {
     {
       client: 'Poortland ERP',
       text: 'Vom ersten Kundenkontakt bis zur Montage: Angebot, Produktion und Planung verbunden in einem digitalen Ablauf.',
-      alt: 'Poortland Website auf einem Laptop',
+      alt: 'Poortland auf Tablet und Smartphone: die Website und die Lead-Übersicht in ihrer maßgeschneiderten Plattform',
     },
     {
       client: 'SEMANU 3D Configurator Kiosk',
       text: 'Kunden stellen ihre Produkte selbst an einem immersiven interaktiven Kiosk zusammen, live in 3D und sofort mit dem richtigen Preis.',
-      alt: 'semanu interaktiver Kiosk in einem Showroom',
+      alt: 'Interaktiver Kiosk mit einem 3D-Schrankkonfigurator in einem Showroom',
     },
   ],
   final: { title: 'Bereit, digital zu wachsen ohne technischen Aufwand?', cta: 'Gespräch starten' },
@@ -197,12 +198,12 @@ const fr: HomeContent = {
     {
       client: 'Poortland ERP',
       text: 'Du premier contact client à la pose : devis, production et planification reliés dans un seul flux digital.',
-      alt: 'Site Poortland sur un ordinateur portable',
+      alt: 'Poortland sur tablette et smartphone : le site web et la vue des leads dans leur plateforme sur mesure',
     },
     {
       client: 'SEMANU 3D Configurator Kiosk',
       text: 'Les clients configurent leurs produits sur un kiosque interactif immersif, en direct en 3D et avec le bon prix tout de suite.',
-      alt: 'Kiosque interactif semanu dans un showroom',
+      alt: 'Borne interactive avec un configurateur 3D d’armoires dans un showroom',
     },
   ],
   final: { title: 'Prêt à grandir digitalement sans tracas technique ?', cta: 'Démarrer la conversation' },
@@ -247,12 +248,12 @@ const es: HomeContent = {
     {
       client: 'Poortland ERP',
       text: 'Del primer contacto con el cliente a la instalación: presupuesto, producción y planificación conectados en un único flujo digital.',
-      alt: 'Web de Poortland en un portátil',
+      alt: 'Poortland en tableta y móvil: la web y el resumen de leads en su plataforma a medida',
     },
     {
       client: 'SEMANU 3D Configurator Kiosk',
       text: 'Los clientes configuran sus productos en un quiosco interactivo inmersivo, en directo en 3D y con el precio correcto al instante.',
-      alt: 'Quiosco interactivo semanu en un showroom',
+      alt: 'Quiosco interactivo con un configurador 3D de armarios en un showroom',
     },
   ],
   final: { title: '¿Listo para crecer digitalmente sin complicaciones técnicas?', cta: 'Iniciar la conversación' },
@@ -260,7 +261,7 @@ const es: HomeContent = {
 
 const nl: HomeContent = {
   hero: {
-    h1: '3D-configuratoren en bedrijfssoftware voor kmo’s',
+    h1: '3D-\u2060configuratoren en bedrijfssoftware voor kmo’s',
     sub: 'Van ambitie naar digitale voorsprong: op maat gebouwd, met AI als motor.',
     cta: 'Start het gesprek',
   },
@@ -297,12 +298,12 @@ const nl: HomeContent = {
     {
       client: 'Poortland ERP',
       text: 'Van eerste klantcontact tot plaatsing: offerte, productie en planning verbonden in één digitale flow.',
-      alt: 'Poortland website op een laptop',
+      alt: 'Poortland op tablet en smartphone: de website en het leadoverzicht in hun platform op maat',
     },
     {
       client: 'SEMANU 3D Configurator Kiosk',
       text: 'Klanten stellen immersief hun producten zelf samen op een interactieve kiosk, live in 3D en met meteen de juiste prijs.',
-      alt: 'semanu interactieve kiosk in een showroom',
+      alt: 'Interactieve kiosk met een 3D-kastenconfigurator in een showroom',
     },
   ],
   final: { title: 'Klaar om digitaal te groeien zonder technische rompslomp?', cta: 'Start het gesprek' },
@@ -347,7 +348,7 @@ export default async function HomePage({
   const webPageLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: h.hero.h1,
+    name: h.hero.h1.replace(/\u2060/g, ''),
     description: h.hero.sub.replace('semanu', 'semanu'),
     url: `${env.siteUrl}/${locale}`,
     inLanguage: locale,
@@ -374,11 +375,14 @@ export default async function HomePage({
           {/* Fluid hero type: keeps scaling up on large screens so the composition
               stays proportional instead of looking small in a centred column. */}
           {/* Blended size: small vw factor + fixed base so laptop stays ~78px
-              (like the earlier version) while large screens keep scaling to ~120px. */}
-          <h1 className="max-w-[20ch] min-w-0 font-display font-semibold leading-[1.04] tracking-[-0.03em] text-ink text-[clamp(38px,24px_+_3.4vw,112px)] [overflow-wrap:break-word] hyphens-auto">
+              (like the earlier version); capped at 96px so the H1 stays on two lines on wide screens. */}
+          {/* Never break words in the H1 (Tom, December 2026): no automatic hyphenation,
+              no break inside a word and a word joiner after "3D-". The 8vw cap keeps the
+              longest word ("Unternehmenssoftware") on one line on a small phone. */}
+          <h1 className="max-w-[20ch] min-w-0 font-display font-semibold leading-[1.04] tracking-[-0.03em] text-ink text-[min(clamp(38px,24px_+_3.4vw,96px),8vw)] hyphens-manual [overflow-wrap:normal] [text-wrap:balance]">
             {h.hero.h1}
           </h1>
-          <p className="hero-inkin mt-[clamp(20px,2vw,34px)] max-w-[48ch] leading-[1.55] text-ink-soft text-[clamp(16px,1.35vw,24px)]">
+          <p className="hero-inkin mt-[clamp(20px,2vw,34px)] max-w-[62ch] [text-wrap:balance] leading-[1.55] text-ink-soft text-[clamp(16px,1.35vw,24px)]">
             <BrandText>{h.hero.sub}</BrandText>
           </p>
           <div className="mt-[clamp(28px,3vw,44px)]">

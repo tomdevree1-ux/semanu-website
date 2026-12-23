@@ -122,7 +122,7 @@ type DetailMap = Record<string, ServiceDetail>;
 // ============================================================
 const nl: DetailMap = {
   'marketing-automation': {
-    metaTitle: 'Workflowautomatisering voor kmo · semanu.eu',
+    metaTitle: 'Workflowautomatisering voor kmo',
     metaDescription:
       'Automatiseer terugkerend werk en verbind uw systemen via integraties en API. semanu vermindert manueel werk en fouten voor kmo’s.',
     ogDescription:
@@ -177,7 +177,7 @@ const nl: DetailMap = {
   },
 
   'business-systems': {
-    metaTitle: 'Maatwerksoftware voor kmo · semanu.eu',
+    metaTitle: 'Maatwerksoftware voor kmo',
     metaDescription:
       'Software op maat wanneer standaardpakketten niet passen: webapplicaties, portalen en interne tools met koppelingen naar uw systemen.',
     ogDescription:
@@ -232,7 +232,7 @@ const nl: DetailMap = {
   },
 
   '3d-configurators': {
-    metaTitle: '3D-productconfigurator laten bouwen · semanu.eu',
+    metaTitle: '3D-productconfigurator laten bouwen',
     metaDescription:
       'Maak configureerbare producten online verkoopbaar: realtime 3D, configuratieregels, prijslogica en koppelingen met uw webshop, CRM of ERP.',
     ogDescription:
@@ -284,9 +284,9 @@ const nl: DetailMap = {
       intro:
         'Geen vrijblijvend speeltje: elke configuratie levert meteen de documenten die uw proces nodig heeft. Een prijsofferte voor de klant, een technische tekening voor de werkvoorbereiding en een stuklijst voor inkoop of ERP. Andere exports zijn ook mogelijk, zoals snijbestanden voor CNC-machines of aansturingsdata voor productieapparatuur. Dit is de brug van verkoop naar productie.',
       docs: [
-        { label: 'PRIJSOFFERTE · PDF', img: '/configurator-exports/offerte.jpg', alt: 'Voorbeeld van een prijsofferte als PDF uit de configurator', caption: 'Een prijsofferte voor de klant, klaar om te versturen.' },
-        { label: 'TECHNISCHE TEKENING · PDF', img: '/configurator-exports/tekening.jpg', alt: 'Voorbeeld van een technische tekening als PDF uit de configurator', caption: 'Voor de werkvoorbereiding, zonder tekenkamer.' },
-        { label: 'STUKLIJST · BOM', img: '/configurator-exports/stuklijst.jpg', alt: 'Voorbeeld van een stuklijst of bill of materials uit de configurator', caption: 'Klaar voor inkoop of ERP.' },
+        { label: 'Prijsofferte | PDF', img: '/configurator-exports/offerte.jpg', alt: 'Voorbeeld van een prijsofferte als PDF uit de configurator', caption: 'Een prijsofferte voor de klant, klaar om te versturen.' },
+        { label: 'Technische tekening | PDF', img: '/configurator-exports/tekening.jpg', alt: 'Voorbeeld van een technische tekening als PDF uit de configurator', caption: 'Voor de werkvoorbereiding, zonder tekenkamer.' },
+        { label: 'Stuklijst | BOM', img: '/configurator-exports/stuklijst.jpg', alt: 'Voorbeeld van een stuklijst of bill of materials uit de configurator', caption: 'Klaar voor inkoop of ERP.' },
       ],
     },
     integrations: {
@@ -357,7 +357,7 @@ const nl: DetailMap = {
 
 const en: DetailMap = {
   'marketing-automation': {
-    metaTitle: 'Workflow automation for SMEs · semanu.eu',
+    metaTitle: 'Workflow automation for SMEs',
     metaDescription:
       'Automate repetitive work and connect your systems through integrations and API. semanu reduces manual work and errors for SMEs.',
     ogDescription:
@@ -412,7 +412,7 @@ const en: DetailMap = {
   },
 
   'business-systems': {
-    metaTitle: 'Custom software for SMEs · semanu.eu',
+    metaTitle: 'Custom software for SMEs',
     metaDescription:
       'Software built to fit when off-the-shelf packages do not: web applications, portals and internal tools with connections to your systems.',
     ogDescription:
@@ -467,7 +467,7 @@ const en: DetailMap = {
   },
 
   '3d-configurators': {
-    metaTitle: 'Have a 3D product configurator built · semanu.eu',
+    metaTitle: 'Have a 3D product configurator built',
     metaDescription:
       'Make configurable products sellable online: real-time 3D, configuration rules, pricing logic and connections to your webshop, CRM or ERP.',
     ogDescription:
@@ -562,7 +562,7 @@ const en: DetailMap = {
 
 const de: DetailMap = {
   'marketing-automation': {
-    metaTitle: 'Workflowautomatisierung für KMU · semanu.eu',
+    metaTitle: 'Workflowautomatisierung für KMU',
     metaDescription:
       'Automatisieren Sie wiederkehrende Arbeit und verbinden Sie Ihre Systeme über Integrationen und API. semanu reduziert manuelle Arbeit und Fehler für KMU.',
     ogDescription:
@@ -617,7 +617,7 @@ const de: DetailMap = {
   },
 
   'business-systems': {
-    metaTitle: 'Maßgeschneiderte Software für KMU · semanu.eu',
+    metaTitle: 'Maßgeschneiderte Software für KMU',
     metaDescription:
       'Software nach Maß, wenn Standardpakete nicht passen: Webanwendungen, Portale und interne Tools mit Verbindungen zu Ihren Systemen.',
     ogDescription:
@@ -672,7 +672,7 @@ const de: DetailMap = {
   },
 
   '3d-configurators': {
-    metaTitle: '3D-Produktkonfigurator bauen lassen · semanu.eu',
+    metaTitle: '3D-Produktkonfigurator bauen lassen',
     metaDescription:
       'Machen Sie konfigurierbare Produkte online verkäuflich: Echtzeit 3D, Konfigurationsregeln, Preislogik und Verbindungen zu Ihrem Webshop, CRM oder ERP.',
     ogDescription:
@@ -767,7 +767,7 @@ const de: DetailMap = {
 
 const fr: DetailMap = {
   'marketing-automation': {
-    metaTitle: 'Automatisation des workflows pour PME · semanu.eu',
+    metaTitle: 'Automatisation des workflows pour PME',
     metaDescription:
       'Automatisez le travail répétitif et reliez vos systèmes via des intégrations et une API. semanu réduit le travail manuel et les erreurs pour les PME.',
     ogDescription:
@@ -822,7 +822,7 @@ const fr: DetailMap = {
   },
 
   'business-systems': {
-    metaTitle: 'Logiciel sur mesure pour PME · semanu.eu',
+    metaTitle: 'Logiciel sur mesure pour PME',
     metaDescription:
       'Un logiciel sur mesure quand les solutions standard ne suffisent pas : applications web, portails et outils internes avec des connexions à vos systèmes.',
     ogDescription:
@@ -877,7 +877,7 @@ const fr: DetailMap = {
   },
 
   '3d-configurators': {
-    metaTitle: 'Faire construire un configurateur de produit 3D · semanu.eu',
+    metaTitle: 'Faire construire un configurateur de produit 3D',
     metaDescription:
       'Rendez vos produits configurables vendables en ligne : 3D en temps réel, règles de configuration, logique de prix et connexions à votre boutique, CRM ou ERP.',
     ogDescription:
@@ -972,7 +972,7 @@ const fr: DetailMap = {
 
 const es: DetailMap = {
   'marketing-automation': {
-    metaTitle: 'Automatización de flujos para pymes · semanu.eu',
+    metaTitle: 'Automatización de flujos para pymes',
     metaDescription:
       'Automatice el trabajo repetitivo y conecte sus sistemas mediante integraciones y API. semanu reduce el trabajo manual y los errores para pymes.',
     ogDescription:
@@ -1027,7 +1027,7 @@ const es: DetailMap = {
   },
 
   'business-systems': {
-    metaTitle: 'Software a medida para pymes · semanu.eu',
+    metaTitle: 'Software a medida para pymes',
     metaDescription:
       'Software a medida cuando los paquetes estándar no encajan: aplicaciones web, portales y herramientas internas con conexiones a sus sistemas.',
     ogDescription:
@@ -1082,7 +1082,7 @@ const es: DetailMap = {
   },
 
   '3d-configurators': {
-    metaTitle: 'Mandar construir un configurador de producto 3D · semanu.eu',
+    metaTitle: 'Mandar construir un configurador de producto 3D',
     metaDescription:
       'Haga vendibles en línea sus productos configurables: 3D en tiempo real, reglas de configuración, lógica de precios y conexiones a su tienda, CRM o ERP.',
     ogDescription:

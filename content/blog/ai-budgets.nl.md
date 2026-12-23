@@ -3,9 +3,10 @@ title: "Waarom AI-budgetten minder voorspelbaar zijn"
 description: "AI-budgetten schuiven omdat gebruikskosten, datavolume, modelkeuze, integraties en controle allemaal meebewegen. Zo bouw je er een dat wel houdbaar blijft."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-budgets-cover.jpg"
+coverAlt: "Bureau met een scherm vol kostengrafieken en spreadsheets: de uitgaven aan AI opvolgen"
 ---
 
 Bij klassieke bedrijfssoftware zit het budget vrij eenvoudig in elkaar. Je betaalt voor licenties, implementatie, opleiding en misschien jaarlijks onderhoud. Zodra alles draait, blijven de kosten binnen een vork die iedereen aan het bestuur kan uitleggen. Bij artificiële intelligentie ligt dat anders. Een AI-project dat als beperkte proef start, kan onverwacht duurder uitvallen wanneer het gebruik toeneemt, wanneer er data blijkt te ontbreken of wanneer medewerkers meer moeten controleren dan vooraf gedacht. Dat maakt AI-budgetten niet onbeheersbaar. Het betekent wel dat je ze anders moet opbouwen en opvolgen dan je gewend bent van je ERP of CRM.

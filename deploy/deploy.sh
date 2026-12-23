@@ -65,6 +65,12 @@ deploy() {
       echo "Warning: acc runs '${accrev:-nothing}', you are deploying $rev to live."
       confirm "Toch $rev live zetten zonder dat het eerst op acc stond?"
     fi
+    # SEO: no two pages may claim the same search query (scripts/seo-cannibalisation.mjs).
+    # Checked on acc, i.e. exactly what is about to go live. Override once with SKIP_SEO_CHECK=1.
+    if [ "${SKIP_SEO_CHECK:-0}" != "1" ]; then
+      node scripts/seo-cannibalisation.mjs https://acc.semanu.eu ||
+        die "SEO check failed: fix the titles above on acc first (or SKIP_SEO_CHECK=1 to override once)"
+    fi
     confirm "Commit $rev live zetten op $URL?"
   fi
 
@@ -133,6 +139,8 @@ deploy() {
     echo \"OK: $rel is active\""
 
   echo "Live on $URL (release $rel)"
+  # Tell Bing and the other IndexNow engines (ChatGPT search leans on Bing) that the site changed.
+  if [ "$t" = "live" ]; then node scripts/indexnow-ping.mjs || echo "IndexNow ping failed (deploy itself is fine)"; fi
   if [ "$t" = "acc" ]; then echo "Check it, then: ./deploy/deploy.sh live"; fi
 }
 

@@ -30,7 +30,7 @@ export async function generateMetadata({
   const found = serviceBySlug(loc, service);
   if (!found) return {};
   const detail = getServiceDetail(loc, found.service.id);
-  const title = detail?.metaTitle ?? `${found.service.title} · semanu.eu`;
+  const title = detail?.metaTitle ?? `${found.service.title}`;
   const description = detail?.metaDescription ?? found.service.description ?? found.service.short;
   const ogDescription = detail?.ogDescription ?? description;
   return pageMetadata({

@@ -29,7 +29,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const doc = await getLegalDoc('legal-notice', locale);
   return pageMetadata({
-    title: `${doc?.title ?? 'Impressum'} · semanu.eu`,
+    title: `${doc?.title ?? 'Impressum'}`,
     description: DESC[locale] ?? DESC.de,
     path: '/legal-notice',
     locale,

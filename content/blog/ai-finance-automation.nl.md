@@ -3,9 +3,10 @@ title: "Welke financiële taken kan AI overnemen?"
 description: "Welke financiële taken kan AI overnemen en welke niet? Drie risicoklassen, controleniveaus en waarom je de eindverantwoordelijkheid nooit delegeert."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-finance-automation-cover.svg"
+coverAlt: "Schema: documenten gaan door een AI-stap en komen eruit als goedgekeurde boeking en tabel"
 ---
 
 De financiële afdeling draait op een stroom van gestructureerde informatie: facturen met dezelfde velden, banktransacties met bedragen en mededelingen, terugkerende rapporten met vaste kolommen. Op het eerste zicht is dat ideaal terrein voor automatisering. Toch is niet elke financiële taak geschikt om zomaar aan een AI-systeem over te laten. Een verkeerde classificatie of een boeking op de verkeerde grootboekrekening kan je maandcijfers pijnlijk vertekenen. De echte uitdaging is dus niet "wat kan de technologie" maar "hoe verdeel je het werk correct tussen systemen en mensen".

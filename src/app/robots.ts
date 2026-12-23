@@ -43,6 +43,8 @@ export default function robots(): MetadataRoute.Robots {
           'YandexBot',
         ],
         allow: '/',
+        // A named group replaces the * group for these bots, so repeat the /api/ rule.
+        disallow: ['/api/'],
       },
     ],
     sitemap: `${env.siteUrl}/sitemap.xml`,

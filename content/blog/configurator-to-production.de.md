@@ -1,11 +1,13 @@
 ---
 title: "Vom Konfigurator in die Produktion: Ihr Angebot als Basis Ihrer Zuschnittliste"
+seoTitle: "Vom Konfigurator zur Produktion: Angebot wird Zuschnittliste"
 description: "Wie ein Konfigurator direkt aus dem Angebot eine Zuschnittliste, Stückliste und CAD-Datei erzeugt. Schluss mit dem Abtippen derselben Daten."
 date: "2026-11-24"
 updated: "2026-11-24"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover.svg"
+cover: "/blog/configurator-to-production-cover.jpg"
+coverAlt: "Schema von der Konfiguration zur Produktion: Produktdaten aus dem Konfigurator, automatisch Angebot, Stückliste und CAD, und eine CNC-Maschine in der Fertigung"
 ---
 
 In den meisten Fertigungsbetrieben sehen wir immer wieder, dass Unternehmensabläufe in Silos gefangen sind. Jede Phase beginnt damit, die Arbeit der vorherigen Phase noch einmal zu machen. Der Kunde unterschreibt und dann beginnt die eigentliche Arbeit: Jemand überträgt die Bestellung in eine Tabelle, rechnet die Maße aus, erstellt eine Zuschnittliste und zeichnet das Produkt für die Werkstatt nach. Das ist nicht nur doppelte Arbeit, sondern auch sehr fehleranfällig. In diesem Artikel erklären wir, wie unsere Konfiguratoren diese Schritte überflüssig machen: Was der Kunde wählt, geht in einem Schritt fehlerfrei in die Produktion.
@@ -112,7 +114,7 @@ Dann meldet der Konfigurator, dass es eine Sonderanfrage ist, und Ihr Team über
 **Ist das dasselbe wie ein CPQ-System?**
 CPQ berechnet Konfiguration, Preis und Angebot. Was hier beschrieben wird, geht einen Schritt weiter: Dieselben Regeln erzeugen auch die Fertigungsdaten. Sie können es als CPQ sehen, das bis in die Werkstatt reicht.
 
-Weiterführend: [Was kostet ein 3D-Konfigurator? Technik erklärt](/de/blog/3d-configurator-cost) · [5 Fehler bei der ERP-Integration vermeiden](/de/blog/erp-integration-mistakes) · Constellation Research, [Think Big to Get the Most Out of Configure, Price, Quote Systems](https://www.constellationr.com/research/think-big-get-most-out-configure-price-quote-systems).
+Weiterführend: [Was kostet ein 3D-Konfigurator? Technik erklärt](/de/blog/3d-configurator-cost) | [5 Fehler bei der ERP-Integration vermeiden](/de/blog/erp-integration-mistakes) | Constellation Research, [Think Big to Get the Most Out of Configure, Price, Quote Systems](https://www.constellationr.com/research/think-big-get-most-out-configure-price-quote-systems).
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hat meine Arbeitsvorbereitung dann noch etwas zu tun?","acceptedAnswer":{"@type":"Answer","text":"Ja, nur fällt die repetitive Arbeit weg und es wird Zeit frei für Innovation und Qualitätskontrolle. Ihr Wissen steckt dann nicht mehr nur in ihren Köpfen, sondern auch im Konfigurator."}},{"@type":"Question","name":"Funktioniert das auch mit meinen bestehenden Maschinen?","acceptedAnswer":{"@type":"Answer","text":"Meistens ja. Eine Business-Analyse zu Beginn schafft hier Klarheit. Zuschnittlisten und Stücklisten lassen sich als Excel oder CSV liefern, Schneiddateien als DXF. Welche Formate Ihre Maschinen lesen, bestimmt, was der Konfigurator erzeugt."}},{"@type":"Question","name":"Brauche ich ein ERP?","acceptedAnswer":{"@type":"Answer","text":"Nein, unsere Konfiguratoren übernehmen bereits einen Teil der ERP-Arbeit. Haben Sie doch ein ERP-System? Dann binden wir den Konfigurator gern an Ihre bestehende Plattform an."}},{"@type":"Question","name":"Was, wenn ein Kunde etwas wünscht, das nicht in die Regeln passt?","acceptedAnswer":{"@type":"Answer","text":"Dann meldet der Konfigurator, dass es eine Sonderanfrage ist, und Ihr Team übernimmt. Der Standard läuft automatisch, die Ausnahme bekommt die Aufmerksamkeit eines Menschen."}},{"@type":"Question","name":"Ist das dasselbe wie ein CPQ-System?","acceptedAnswer":{"@type":"Answer","text":"CPQ berechnet Konfiguration, Preis und Angebot. Was hier beschrieben wird, geht einen Schritt weiter: Dieselben Regeln erzeugen auch die Fertigungsdaten. Sie können es als CPQ sehen, das bis in die Werkstatt reicht."}}]}

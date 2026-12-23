@@ -3,9 +3,10 @@ title: "What does an ERP really cost over five years?"
 description: "An ERP vendor quote covers about one fifth of what the system costs over five years. The eight cost categories, the 2-5x rule and three budget traps."
 date: "2026-05-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/erp-total-cost-of-ownership-cover.jpg"
+coverAlt: "Busy junction with trams, buses and cyclists: all the costs of an ERP coming together"
 ---
 
 Your ERP vendor's quote lists licences or subscriptions and a basic implementation. What it covers is on average **one fifth** of what the project really costs you over five years. The other 80% sits in six to eight further cost lines that rarely appear explicitly in the quote. Not because the vendor wants to mislead you. Without your context they simply cannot estimate them. It is a shared responsibility, so you are better off starting any ERP project well prepared.

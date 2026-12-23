@@ -517,12 +517,12 @@ export const REF_SERVICES: Record<string, string[]> = {
 };
 
 /** A project view in the case grid: image path plus descriptive alt text. */
-export type RefImage = { src: string; alt: string };
+export type RefImage = { src: string; alt: string | Partial<Record<RefLocale, string>> };
 
 /** Live project screenshots per case (served from /public/portfolio), keyed by case name. */
 export const REF_IMAGES: Record<string, RefImage[]> = {
-  Poortland: [{ src: '/portfolio/poortland-mockup.jpg', alt: 'Poortland website on a laptop' }],
-  'semanu interactieve kiosk': [{ src: '/portfolio/kastenconfigurator-kiosk.jpg', alt: 'Kastenconfigurator op een kiosk in een showroom' }],
+  Poortland: [{ src: '/portfolio/poortland-mockup.jpg', alt: { nl: 'Poortland op tablet en smartphone: de website en het leadoverzicht in hun platform op maat', en: 'Poortland on tablet and phone: the website and the lead overview in their custom platform', de: 'Poortland auf Tablet und Smartphone: die Website und die Lead-Übersicht in ihrer maßgeschneiderten Plattform', fr: 'Poortland sur tablette et smartphone : le site web et la vue des leads dans leur plateforme sur mesure', es: 'Poortland en tableta y móvil: la web y el resumen de leads en su plataforma a medida' } }],
+  'semanu interactieve kiosk': [{ src: '/portfolio/kastenconfigurator-kiosk.jpg', alt: { nl: 'Interactieve kiosk met een 3D-kastenconfigurator in een showroom', en: 'Interactive kiosk with a 3D wardrobe configurator in a showroom', de: 'Interaktiver Kiosk mit einem 3D-Schrankkonfigurator in einem Showroom', fr: 'Borne interactive avec un configurateur 3D d’armoires dans un showroom', es: 'Quiosco interactivo con un configurador 3D de armarios en un showroom' } }],
   SEMANU: [{ src: '/portfolio/semanu-website.jpg', alt: 'SEMANU public website, homepage with the business analysis pitch' }],
   '3D Configurator': [{ src: '/portfolio/configurator.jpg', alt: '3D configurator for made-to-measure aluminium plates' }],
 };

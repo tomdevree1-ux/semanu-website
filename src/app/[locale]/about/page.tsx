@@ -15,7 +15,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const tn = await getTranslations({ locale, namespace: 'nav' });
   const ta = await getTranslations({ locale, namespace: 'about' });
-  return pageMetadata({ title: `${tn('about')} · semanu.eu`, description: ta('metaDescription'), path: '/about', locale });
+  // Page title (Tom, December 2026): "About SEMANU" instead of the bare nav label.
+  const ABOUT_TITLE: Record<string, string> = { nl: 'Over SEMANU', en: 'About SEMANU', de: 'Über SEMANU', fr: 'À propos de SEMANU', es: 'Sobre SEMANU' };
+  return pageMetadata({ title: ABOUT_TITLE[locale] ?? tn('about'), description: ta('metaDescription'), path: '/about', locale });
 }
 
 export default async function AboutPage({

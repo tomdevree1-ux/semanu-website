@@ -3,9 +3,10 @@ title: "¿Y si su proveedor de IA desaparece mañana?"
 description: "¿Qué ocurre si su proveedor de IA desaparece mañana? Propiedad, formatos de exportación, documentación y planes de emergencia que asegurar antes de firmar."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-vendor-exit-cover.jpg"
+coverAlt: "Pizarra con la pregunta «AI vendor gone?» y un plan de copias de seguridad y formatos de exportación"
 ---
 
 Una solución de IA que hoy funciona bien puede quedar mañana fuera de servicio, fuera de presupuesto o sin soporte. Su proveedor no tiene que quebrar para que eso ocurra. Basta una adquisición, un cambio de estrategia, una subida de precios, un producto descatalogado o una tecnología que el proveedor ha sustituido.

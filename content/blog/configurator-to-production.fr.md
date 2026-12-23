@@ -1,11 +1,13 @@
 ---
 title: "Du configurateur à la production : votre devis comme base de votre liste de débit"
+seoTitle: "Du configurateur à l’atelier : le devis devient liste de débit"
 description: "Comment un configurateur génère directement à partir du devis une liste de débit, une nomenclature et un fichier CAO. Fini la ressaisie des mêmes données."
 date: "2026-11-24"
 updated: "2026-11-24"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover.svg"
+cover: "/blog/configurator-to-production-cover.jpg"
+coverAlt: "Schéma de la configuration à la production : données produit du configurateur, devis, nomenclature et CAO automatiques, puis une machine CNC en production"
 ---
 
 Dans la plupart des entreprises de fabrication, nous constatons que les flux de travail restent enfermés dans des silos. Chaque phase commence par refaire le travail de la précédente. Le client signe et le vrai travail commence : quelqu'un reprend la commande dans un tableur, calcule les dimensions, établit une liste de débit et redessine le produit pour l'atelier. Ce n'est pas seulement du travail en double mais aussi une source d'erreurs. Dans cet article, nous expliquons comment nos configurateurs rendent ces étapes inutiles : ce que le client choisit part en production en une seule fois et sans erreur.
@@ -112,7 +114,7 @@ Le configurateur signale alors qu'il s'agit d'une demande spéciale et votre éq
 **Est-ce la même chose qu'un système CPQ ?**
 Le CPQ calcule la configuration, le prix et le devis. Ce qui est décrit ici va un pas plus loin : les mêmes règles produisent aussi les données de production. On peut y voir un CPQ qui va jusque dans l'atelier.
 
-Pour aller plus loin : [Configurateur 3D : coût, technique et choix](/fr/blog/3d-configurator-cost) · [Intégration ERP : 5 erreurs à éviter](/fr/blog/erp-integration-mistakes) · Constellation Research, [Think Big to Get the Most Out of Configure, Price, Quote Systems](https://www.constellationr.com/research/think-big-get-most-out-configure-price-quote-systems).
+Pour aller plus loin : [Configurateur 3D : coût, technique et choix](/fr/blog/3d-configurator-cost) | [Intégration ERP : 5 erreurs à éviter](/fr/blog/erp-integration-mistakes) | Constellation Research, [Think Big to Get the Most Out of Configure, Price, Quote Systems](https://www.constellationr.com/research/think-big-get-most-out-configure-price-quote-systems).
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mon bureau des méthodes a-t-il encore du travail ?","acceptedAnswer":{"@type":"Answer","text":"Bien sûr, seul le travail répétitif disparaît et du temps se libère pour l'innovation et le contrôle qualité. Leur savoir ne se trouve alors plus seulement dans leur tête mais aussi dans le configurateur."}},{"@type":"Question","name":"Est-ce que cela fonctionne avec mes machines actuelles ?","acceptedAnswer":{"@type":"Answer","text":"Le plus souvent, oui. Une analyse métier en amont permet de le clarifier. Les listes de débit et les nomenclatures peuvent être livrées en Excel ou CSV, les fichiers de découpe en DXF. Les formats que lisent vos machines déterminent ce que produit le configurateur."}},{"@type":"Question","name":"Ai-je besoin d'un ERP ?","acceptedAnswer":{"@type":"Answer","text":"Non, nos configurateurs prennent déjà en charge une partie du travail d'un ERP. Vous avez malgré tout un ERP ? Nous relions alors volontiers le configurateur à votre plateforme existante."}},{"@type":"Question","name":"Et si un client demande quelque chose qui sort des règles ?","acceptedAnswer":{"@type":"Answer","text":"Le configurateur signale alors qu'il s'agit d'une demande spéciale et votre équipe prend le relais. Le standard tourne automatiquement, l'exception reçoit l'attention d'une personne."}},{"@type":"Question","name":"Est-ce la même chose qu'un système CPQ ?","acceptedAnswer":{"@type":"Answer","text":"Le CPQ calcule la configuration, le prix et le devis. Ce qui est décrit ici va un pas plus loin : les mêmes règles produisent aussi les données de production. On peut y voir un CPQ qui va jusque dans l'atelier."}}]}

@@ -3,9 +3,10 @@ title: "Is your business data good enough for AI?"
 description: "Your data does not need to be perfect for AI, just fit for the use case. Seven questions, three types of application and why not to clean everything first."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/business-data-for-ai-cover.jpg"
+coverAlt: "Motorway towards a city with digital icons for cloud, security and data"
 ---
 
 "Our data isn't perfect. Can we still start with AI?" That is the question we hear most often in a first meeting. The reassuring answer: your data does not have to be perfect. The less simple answer: it does have to be good enough for the specific application. An internal search assistant sets fundamentally different quality requirements than a system that assesses financial transactions.

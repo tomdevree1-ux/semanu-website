@@ -13,7 +13,7 @@ import { OG_LOCALE, routing, type Locale } from '@/i18n/routing';
  * shares of inner pages showed the wrong title. Routing every page through this
  * helper keeps the three titles aligned and can't drift again.
  *
- * @param title  The full page title (already including the "· semanu.eu" suffix).
+ * @param title  The full page title (no site suffix since December 2026: Google shows the site name itself).
  * @param description Optional meta + OG description.
  * @param path   Locale relative path, '' for the home page, '/contact' etc.
  * @param locale Current locale (for canonical + OG url).

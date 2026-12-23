@@ -131,7 +131,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Wat mag ik met de broncode doen?',
-      a: 'U krijgt de volledige broncode en een blijvend gebruiksrecht voor uw eigen bedrijf. U mag de software laten hosten, onderhouden en aanpassen, ook door een andere ontwikkelaar. U kunt dus altijd zonder ons verder. De intellectuele eigendom blijft bij semanu: de software mag niet verkocht, in licentie gegeven of voor andere bedrijven gekopieerd worden.',
+      a: 'U wordt eigenaar van de software die wij op maat voor u bouwen en u krijgt de volledige broncode. U mag ze laten hosten, onderhouden en aanpassen, ook door een andere ontwikkelaar. De algemene bouwstenen die wij in meerdere projecten gebruiken, zoals onze engine, blijven van semanu. U mag ze in uw software onbeperkt blijven gebruiken en aanpassen maar niet als apart product verkopen of verspreiden.',
     },
     {
       q: 'Waar worden de oplossingen gehost?',
@@ -161,7 +161,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'What may I do with the source code?',
-      a: 'You receive the full source code and a perpetual right to use it for your own company. You may have the software hosted, maintained and modified, also by another developer. So you can always continue without us. The intellectual property stays with semanu: the software may not be sold, licensed or copied for other companies.',
+      a: 'You become the owner of the software we build for you and you receive the full source code. You may have it hosted, maintained and modified, also by another developer. The general building blocks we use across projects, such as our engine, stay with semanu. You may keep using and modifying them in your software without limit but not sell or distribute them as a separate product.',
     },
     {
       q: 'Where are the solutions hosted?',
@@ -191,7 +191,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Was darf ich mit dem Quellcode tun?',
-      a: 'Sie erhalten den vollständigen Quellcode und ein unbefristetes Nutzungsrecht für Ihr eigenes Unternehmen. Sie dürfen die Software hosten, warten und anpassen lassen, auch durch einen anderen Entwickler. Sie können also jederzeit ohne uns weitermachen. Das geistige Eigentum bleibt bei semanu: Die Software darf nicht verkauft, lizenziert oder für andere Unternehmen kopiert werden.',
+      a: 'Sie werden Eigentümer der Software, die wir nach Maß für Sie bauen und Sie erhalten den vollständigen Quellcode. Sie dürfen sie hosten, warten und anpassen lassen, auch durch einen anderen Entwickler. Die allgemeinen Bausteine, die wir in mehreren Projekten einsetzen, etwa unsere Engine, bleiben bei semanu. In Ihrer Software dürfen Sie diese unbegrenzt weiter nutzen und anpassen aber nicht als eigenes Produkt verkaufen oder verbreiten.',
     },
     {
       q: 'Wo werden die Lösungen gehostet?',
@@ -221,7 +221,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Que puis-je faire du code source ?',
-      a: 'Vous recevez le code source complet et un droit d’utilisation permanent pour votre propre entreprise. Vous pouvez faire héberger, maintenir et modifier le logiciel, y compris par un autre développeur. Vous pouvez donc toujours continuer sans nous. La propriété intellectuelle reste chez semanu : le logiciel ne peut être ni vendu, ni concédé sous licence, ni copié pour d’autres entreprises.',
+      a: 'Vous devenez propriétaire du logiciel que nous développons sur mesure pour vous et vous recevez le code source complet. Vous pouvez le faire héberger, maintenir et modifier, y compris par un autre développeur. Les composants généraux que nous utilisons dans plusieurs projets, comme notre moteur, restent chez semanu. Vous pouvez continuer à les utiliser et à les modifier sans limite dans votre logiciel mais pas les vendre ni les distribuer comme un produit séparé.',
     },
     {
       q: 'Où les solutions sont-elles hébergées ?',
@@ -251,7 +251,7 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: '¿Qué puedo hacer con el código fuente?',
-      a: 'Recibe el código fuente completo y un derecho de uso permanente para su propia empresa. Puede encargar el alojamiento, el mantenimiento y la adaptación del software, también a otro desarrollador. Así siempre puede continuar sin nosotros. La propiedad intelectual sigue siendo de semanu: el software no puede venderse, licenciarse ni copiarse para otras empresas.',
+      a: 'Usted pasa a ser propietario del software que desarrollamos a medida para usted y recibe el código fuente completo. Puede encargar su alojamiento, mantenimiento y adaptación, también a otro desarrollador. Los componentes generales que usamos en varios proyectos, como nuestro motor, siguen siendo de semanu. Puede seguir usándolos y adaptándolos sin límite en su software pero no venderlos ni distribuirlos como producto aparte.',
     },
     {
       q: '¿Dónde se alojan las soluciones?',

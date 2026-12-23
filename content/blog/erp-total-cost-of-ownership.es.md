@@ -3,9 +3,10 @@ title: "¿Cuánto cuesta de verdad un ERP en cinco años?"
 description: "Un presupuesto de ERP cubre una quinta parte de lo que el sistema cuesta en cinco años. Las ocho partidas de coste, la regla 2-5x y tres trampas comunes."
 date: "2026-05-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/erp-total-cost-of-ownership-cover.jpg"
+coverAlt: "Cruce concurrido con tranvías, autobuses y ciclistas: todos los costes de un ERP que se cruzan"
 ---
 
 El presupuesto de su proveedor de ERP incluye licencias o suscripciones y una implantación básica. Lo que cubre es, de media, **una quinta parte** de lo que el proyecto le costará realmente en cinco años. El 80% restante se reparte entre seis y ocho partidas que rara vez aparecen de forma explícita en el presupuesto. No es que el proveedor quiera engañarle. Sin conocer su contexto, sencillamente no puede estimarlas. Es una responsabilidad compartida. Por eso conviene empezar cualquier proyecto de ERP bien preparado.

@@ -3,9 +3,10 @@ title: "Vos données sont-elles prêtes pour l'IA ?"
 description: "Vos données n'ont pas à être parfaites pour l'IA, juste adaptées à l'usage. Sept questions, trois types d'usages et pourquoi ne pas tout nettoyer d'abord."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/business-data-for-ai-cover.jpg"
+coverAlt: "Autoroute vers une ville avec des icônes numériques pour le cloud, la sécurité et les données"
 ---
 
 « Nos données ne sont pas parfaites. Pouvons-nous quand même démarrer avec l'IA ? » C'est la question que nous entendons le plus souvent lors d'un premier entretien. La réponse rassurante : vos données n'ont pas besoin d'être parfaites. La réponse moins simple : elles doivent être suffisamment bonnes pour l'application visée. Un assistant de recherche interne pose des exigences de qualité très différentes de celles d'un système qui évalue des transactions financières.

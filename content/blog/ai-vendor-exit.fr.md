@@ -3,9 +3,10 @@ title: "Et si votre fournisseur d'IA disparaissait ?"
 description: "Que se passe-t-il si votre fournisseur d'IA disparaît demain ? Propriété, formats d'export, documentation et procédures d'urgence avant de signer."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-vendor-exit-cover.jpg"
+coverAlt: "Tableau blanc avec la question « AI vendor gone? » et un plan de sauvegardes et de formats d’export"
 ---
 
 Une solution d'IA qui tourne aujourd'hui peut être indisponible, hors budget ou sans support demain. Votre fournisseur n'a pas besoin de faire faillite pour cela. Un rachat, un changement de stratégie, une hausse des tarifs, un produit arrêté ou une technologie que le fournisseur a remplacée suffisent.

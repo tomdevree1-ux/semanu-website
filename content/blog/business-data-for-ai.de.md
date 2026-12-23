@@ -3,9 +3,10 @@ title: "Sind Ihre Unternehmensdaten gut genug für KI?"
 description: "Ihre Daten müssen für KI nicht perfekt sein, nur passend für den Einsatz. Sieben Fragen, drei Anwendungsarten und warum Sie nicht erst alles bereinigen."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/business-data-for-ai-cover.jpg"
+coverAlt: "Autobahn Richtung Stadt mit digitalen Symbolen für Cloud, Sicherheit und Daten"
 ---
 
 „Unsere Daten sind nicht perfekt. Können wir trotzdem mit KI starten?“ Das ist die Frage, die wir im ersten Gespräch am häufigsten hören. Die beruhigende Antwort: Ihre Daten müssen nicht perfekt sein. Die weniger einfache Antwort: Sie müssen gut genug für die konkrete Anwendung sein. Ein interner Suchassistent stellt grundlegend andere Qualitätsanforderungen als ein System, das Finanztransaktionen beurteilt.

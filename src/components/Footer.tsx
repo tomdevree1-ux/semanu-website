@@ -116,7 +116,7 @@ export function Footer() {
       {/* Bottom bar: copyright + legal */}
       <div className="container-site flex flex-col gap-3 border-t border-[var(--line-light)] py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-paper/70">
-          © {year} <Brand className="text-white" /> · {t('rights')}
+          © {year} <Brand className="text-white" /> - {t('rights')}
         </p>
         <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-paper/70">
           {LEGAL_LINKS.map((l) => (

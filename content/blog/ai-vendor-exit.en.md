@@ -3,9 +3,10 @@ title: "What if your AI vendor disappears tomorrow?"
 description: "What happens if your AI vendor disappears tomorrow? The ownership, export formats, documentation and fallback procedures to secure before you sign."
 date: "2026-07-17"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-vendor-exit-cover.jpg"
+coverAlt: "Whiteboard asking ‘AI vendor gone?’ with a plan for backups and export formats"
 ---
 
 An AI solution that runs fine today can be unavailable, unaffordable or unsupported tomorrow. Your vendor doesn't have to go bankrupt for that. An acquisition, a strategy shift, a price hike, a discontinued product or a technology the vendor swapped out is enough.

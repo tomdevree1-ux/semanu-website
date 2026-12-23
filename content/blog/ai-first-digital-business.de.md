@@ -3,9 +3,10 @@ title: "Was AI-first für Ihr Unternehmen bedeutet"
 description: "Was AI-first bedeutet und wie Ihr Unternehmen davon profitiert: semanu als Partner für 3D-Konfiguratoren und Unternehmenssoftware nach Maß."
 date: "2026-07-10"
 updated: "2026-10-16"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/ai-first-digital-business-cover.jpg"
+coverAlt: "Weg durch die Dünen zum Meer bei Sonnenuntergang: der Weg zum AI-first Unternehmen"
 ---
 
 Digitale Technologie soll ein Unternehmen voranbringen und nicht komplizierter machen. Trotzdem arbeiten viele Unternehmen heute mit verschiedenen Anbietern für ihre Website, ihren Webshop, das Email Marketing, Automatisierungen, Software und AI. Das Ergebnis sind verstreute Systeme, langsame Kommunikation und Lösungen, die zu wenig aufeinander abgestimmt sind.

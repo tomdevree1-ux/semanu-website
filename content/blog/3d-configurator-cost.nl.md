@@ -3,9 +3,10 @@ title: "Wat kost een 3D-configurator en hoe werkt hij?"
 description: "Wat kost een 3D-productconfigurator en hoe zit de techniek in elkaar? De keten (WebGL, CPQ, ERP), SaaS of maatwerk en wanneer je product er klaar voor is."
 date: "2026-07-30"
 updated: "2026-10-23"
-author: "Tom"
+author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover.jpg"
+coverAlt: "Bouwwerf met een gebouw in aanbouw en digitale lagen voor 3D-visualisatie, BIM en afmetingen"
 ---
 
 Wie zoekt naar een 3D-configurator heeft meestal al een beeld voor ogen. De klant stelt op je website zelf zijn overkapping, tuinhuis, zetel of machine samen. Hij ziet het 3D-beeld en de prijs live veranderen en bestelt zonder dagenlang offerteverkeer. Dit artikel legt uit hoe je daar komt: wat een 3D-configurator precies is, wanneer je product er geschikt voor is, wat het kost en of je beter software koopt of laat bouwen.
@@ -96,7 +97,7 @@ Niet de 3D-rendering maar de kwaliteit van je productdata en bedrijfsregels bepa
 | Snelheid naar de markt | Snel: weken | Langer: maanden |
 | Kosten | Maandelijks terugkerende licentie | Eenmalige bouw plus onderhoud |
 | Flexibiliteit | Jij past je proces aan de software aan | De software volgt exact jouw werkwijze |
-| Broncode en gebruiksrecht | Geen toegang tot de broncode | Volledige broncode en blijvend gebruiksrecht; je productregels en data blijven van jou |
+| Eigendom en broncode | Geen toegang tot de broncode | Je wordt eigenaar en krijgt de volledige broncode; je productregels en data blijven van jou |
 
 De vuistregel: verkoop je een catalogusproduct met opties, dan kom je met SaaS ver. Is je productlogica zelf je concurrentievoordeel of moet de configurator diep in je ERP en je productie haken? Dan wint maatwerk op termijn vrijwel altijd.
 
@@ -150,7 +151,7 @@ WebGL draait op moderne smartphones. Zware modellen vragen wel optimalisatie: mi
 **Kan ik na oplevering zelf productregels en prijzen beheren?**
 Dat hoort zo. Eis een beheeromgeving waarin je eigen team opties, prijzen en regels aanpast zonder ontwikkelaar. Wie voor elke prijswijziging terug naar de bouwer moet, heeft een afhankelijkheid gebouwd in plaats van een verkooptool.
 
-Verder lezen: Gartner, Market Guide for CPQ Application Suites · McKinsey & Company, publicaties over digitalisering in de maakindustrie · technische documentatie van [Three.js](https://threejs.org/docs/) en de grote CAD-platformen (Autodesk, PTC, Siemens).
+Verder lezen: [Van configurator naar productie: je offerte als basis van je zaaglijst](/nl/blog/configurator-to-production) | Gartner, Market Guide for CPQ Application Suites | McKinsey & Company, publicaties over digitalisering in de maakindustrie | technische documentatie van [Three.js](https://threejs.org/docs/) en de grote CAD-platformen (Autodesk, PTC, Siemens).
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is een 3D-configurator hetzelfde als een CPQ-systeem?","acceptedAnswer":{"@type":"Answer","text":"Nee. CPQ (Configure, Price, Quote) is de regelmotor die bewaakt welke combinaties geldig zijn en wat ze kosten. De 3D-configurator is de visuele laag daarbovenop. Een goede oplossing combineert beide. Alleen 3D zonder CPQ is een demo, geen verkooptool."}},{"@type":"Question","name":"Wanneer kies je voor Three.js/WebGL en wanneer voor rendering op de server?","acceptedAnswer":{"@type":"Answer","text":"Three.js/WebGL rendert in de browser en is de standaard voor interactieve productconfiguratie: snel, zonder installatie en het werkt op mobiel. Rendering op de server is zinvol bij fotorealistische beelden van extreem zware modellen. Het voegt wel vertraging en serverkosten toe. Voor de meeste fabrikanten is WebGL de juiste keuze."}},{"@type":"Question","name":"Heb ik CAD-bestanden nodig om een 3D-configurator te bouwen?","acceptedAnswer":{"@type":"Answer","text":"Niet per se. Bestaande CAD-modellen versnellen het werk. Ze zijn wel te zwaar voor de browser en worden altijd vereenvoudigd tot webmodellen. Zijn er geen CAD-bestanden, dan bouwt een 3D-artist de modellen op basis van tekeningen of foto's."}},{"@type":"Question","name":"Kan een 3D-configurator werken zonder gekoppeld ERP-systeem?","acceptedAnswer":{"@type":"Answer","text":"Ja, zeker in een eerste fase. De configurator levert dan offertes en orders per e-mail of PDF. De grootste winst komt wel uit de koppeling, want dan stromen orders, stuklijsten en prijzen automatisch door zonder overtypen."}},{"@type":"Question","name":"Hoe werkt een 3D-configurator op mobiel?","acceptedAnswer":{"@type":"Answer","text":"WebGL draait op moderne smartphones. Zware modellen vragen wel optimalisatie: minder polygonen, gecomprimeerde texturen en een interface die op een klein scherm werkt. Stel mobiele prestaties vanaf dag één als eis, niet als nagedachte."}},{"@type":"Question","name":"Kan ik na oplevering zelf productregels en prijzen beheren?","acceptedAnswer":{"@type":"Answer","text":"Dat hoort zo. Eis een beheeromgeving waarin je eigen team opties, prijzen en regels aanpast zonder ontwikkelaar. Wie voor elke prijswijziging terug naar de bouwer moet, heeft een afhankelijkheid gebouwd in plaats van een verkooptool."}}]}

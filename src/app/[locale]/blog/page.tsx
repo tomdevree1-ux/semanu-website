@@ -9,6 +9,15 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import { env } from '@/lib/env';
 import { serviceLinks, type ServicesLocale } from '@/content/services';
 
+// Descriptive page title (Tom, December 2026) instead of the bare nav label.
+const BLOG_TITLE: Record<string, string> = {
+  nl: 'Blog over configuratoren, bedrijfssoftware en AI',
+  en: 'Blog on configurators, business software and AI',
+  de: 'Blog über Konfiguratoren, Unternehmenssoftware und AI',
+  fr: 'Blog sur les configurateurs, les logiciels d’entreprise et l’AI',
+  es: 'Blog sobre configuradores, software empresarial y AI',
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -18,7 +27,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'nav' });
   const tb = await getTranslations({ locale, namespace: 'blog' });
   return pageMetadata({
-    title: `${t('blog')} · semanu.eu`,
+    title: BLOG_TITLE[locale] ?? `${t('blog')}`,
     description: tb('metaDescription'),
     path: '/blog',
     locale,
@@ -56,7 +65,7 @@ export default async function BlogIndexPage({
     '@context': 'https://schema.org',
     '@type': 'Blog',
     '@id': `${blogUrl}#blog`,
-    name: `${t('title')} · semanu.eu`,
+    name: `${t('title')}`,
     description: t('intro'),
     url: blogUrl,
     inLanguage: locale,
@@ -152,7 +161,7 @@ export default async function BlogIndexPage({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={post.cover}
-                          alt={post.title}
+                          alt={post.coverAlt || post.title}
                           loading="lazy"
                           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500"
                         />
