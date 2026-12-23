@@ -1,12 +1,12 @@
 ---
 title: "SEO en GEO voor kmo's: het laaghangend fruit"
 description: "Negen controles die je als kmo zelf doet, zonder bureau. Zo vinden Google en ChatGPT je website en zie je meteen wat je eerst moet aanpakken."
-date: "2027-01-12"
-updated: "2027-01-12"
+date: "2027-01-07"
+updated: "2027-01-07"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/seo-geo-smb-checklist-cover.svg"
-coverAlt: "Checklist met negen controles naast een zoekbalk en een antwoord van een AI-assistent"
+cover: "/blog/seo-geo-smb-checklist-cover.jpg"
+coverAlt: "Getekende appelboom met een lage tak vol appels boven een mand, terwijl er bovenaan bijna niets hangt"
 ---
 
 In december namen we onze eigen website onder handen. Wij bouwen software, dus je zou denken dat alles in orde was. Dat viel tegen. Twaalf Nederlandse pagina's waren vier weken lang geen enkele keer in Google verschenen, enkele titels zaten elkaar in de weg en Google Analytics bleek gewoon niet aan te staan.

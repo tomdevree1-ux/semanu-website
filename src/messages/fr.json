@@ -141,7 +141,7 @@
     "analyticsText": "Mesure de façon anonyme comment les visiteurs utilisent le site : quelles pages sont lues et où les visiteurs partent.",
     "marketingTitle": "Marketing et agenda (Google Ads, Calendly)",
     "marketingText": "Affiche l’agenda pour réserver un entretien et mesure quelles campagnes mènent à un entretien pour améliorer nos annonces. Désactivé sans consentement.",
-    "analyticsOnly": "Analytique uniquement",
+    "analyticsOnly": "Analytiques seuls",
     "reject": "Refuser",
     "privacy": "Confidentialité"
   },

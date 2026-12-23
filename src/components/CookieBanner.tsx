@@ -93,7 +93,7 @@ export function CookieBanner() {
       <div aria-hidden className="absolute inset-0 bg-navy/40 backdrop-blur-[2px]" />
       <div
         className={[
-          'relative w-full max-w-lg rounded-2xl border border-[var(--line)] bg-white p-6 shadow-2xl transition-transform duration-300 sm:p-8',
+          'relative w-full max-w-xl rounded-2xl border border-[var(--line)] bg-white p-6 shadow-2xl transition-transform duration-300 sm:p-8',
           show ? 'translate-y-0' : 'translate-y-4',
         ].join(' ')}
       >
@@ -111,23 +111,24 @@ export function CookieBanner() {
           ))}
         </ul>
 
-        <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-          <button type="button" onClick={() => store('all')} className="btn btn-primary !py-2.5 !text-sm">
+        {/* Three equal buttons on one row; the privacy link sits below them. */}
+        <div className="mt-7 grid gap-2.5 sm:grid-cols-3">
+          <button type="button" onClick={() => store('all')} className="btn btn-primary justify-center whitespace-nowrap !px-3 !py-2.5 !text-sm">
             {t('acceptAll')}
           </button>
-          <button type="button" onClick={() => store('analytics')} className="btn btn-ghost-ink !py-2.5 !text-sm">
+          <button type="button" onClick={() => store('analytics')} className="btn btn-ghost-ink justify-center whitespace-nowrap !px-3 !py-2.5 !text-sm">
             {t('analyticsOnly')}
           </button>
-          <button type="button" onClick={() => store('necessary')} className="btn btn-ghost-ink !py-2.5 !text-sm">
+          <button type="button" onClick={() => store('necessary')} className="btn btn-ghost-ink justify-center whitespace-nowrap !px-3 !py-2.5 !text-sm">
             {t('reject')}
           </button>
-          <Link
-            href="/privacy"
-            className="text-sm text-ink-soft underline decoration-[var(--line)] underline-offset-2 transition-colors hover:text-navy sm:ml-auto"
-          >
-            {t('privacy')}
-          </Link>
         </div>
+        <Link
+          href="/privacy"
+          className="mt-5 inline-block text-sm text-ink-soft underline decoration-[var(--line)] underline-offset-2 transition-colors hover:text-navy"
+        >
+          {t('privacy')}
+        </Link>
       </div>
     </div>
   );
