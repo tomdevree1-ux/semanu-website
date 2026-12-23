@@ -10,7 +10,7 @@ import type { ContactLeadInput, ContactInterest } from '@/lib/validation';
  * so the submission lands as company + person + card on the SEMANU leads board,
  * plus a notification mail to the SEMANU inbox.
  *
- * Payload contract (submit-contact/index.ts): name, email, company, topic,
+ * Payload contract (submit-contact/index.ts): name, first_name, last_name, phone, email, company, topic,
  * topic_label, message (max 5000), lang (nl|en|de|fr), utm_source, utm_medium,
  * utm_campaign, _company_url (honeypot), _ts (render time, 2 s .. 1 h).
  */
@@ -77,6 +77,9 @@ function originTail(a: Attribution): string {
 
 export type SubmitContactPayload = {
   name: string;
+  first_name: string;
+  last_name: string;
+  phone: string;
   email: string;
   company: string;
   topic: string;
@@ -100,6 +103,9 @@ export function contactPayload(d: ContactLeadInput, now = Date.now()): SubmitCon
   const body = `${d.message}\n\nTelefoon: ${d.phone}`;
   return {
     name: `${d.firstname} ${d.lastname}`.trim(),
+    first_name: d.firstname,
+    last_name: d.lastname,
+    phone: d.phone,
     email: d.email,
     company: d.company,
     topic,

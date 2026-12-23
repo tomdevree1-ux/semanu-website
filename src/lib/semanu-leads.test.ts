@@ -43,6 +43,11 @@ describe('contact form → submit-contact payload', () => {
     expect(p.message.length).toBeLessThanOrEqual(5000);
   });
 
+  it('sends first name, last name and phone as separate fields', () => {
+    const p = contactPayload(contactLeadSchema.parse({ ...base, firstname: 'Tom', lastname: 'de Vree' }));
+    expect(p).toMatchObject({ name: 'Tom de Vree', first_name: 'Tom', last_name: 'de Vree', phone: '+32 3 123 45 67' });
+  });
+
   it('business software maps to custom, nothing ticked to the consultancy default', () => {
     expect(contactPayload(contactLeadSchema.parse({ ...base, interests: ['ai-native'] })).topic).toBe('custom');
     expect(contactPayload(contactLeadSchema.parse({ ...base, interests: [] })).topic).toBe('');
