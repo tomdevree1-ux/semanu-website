@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import { ErpQuoteForm } from '@/components/ErpQuoteForm';
@@ -330,11 +330,15 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
 
       {/* What every module can have */}
       <div className="mt-8">
-        <ul aria-label={copy.baseTitle} className="flex flex-wrap gap-x-8 gap-y-3 text-[17px] text-ink-soft">
-          {copy.base.map((b) => (
-            <li key={b} className="flex items-center gap-2.5">
-              <Check on /> {b}
-            </li>
+        <ul aria-label={copy.baseTitle} className="flex flex-wrap justify-start gap-x-8 gap-y-3 text-[17px] text-ink-soft lg:justify-center lg:gap-y-2">
+          {copy.base.map((b, i) => (
+            <Fragment key={b}>
+              {/* Two centred rows of three on a wide screen.  */}
+              {i === 3 && <li aria-hidden className="hidden h-0 basis-full lg:block" />}
+              <li className="flex items-center gap-2.5">
+                <Check on /> {b}
+              </li>
+            </Fragment>
           ))}
         </ul>
       </div>

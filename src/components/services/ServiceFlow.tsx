@@ -11,7 +11,6 @@ import { BrandText } from '@/components/BrandText';
 import { TrackedLink } from '@/components/TrackedLink';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { TryMeEmbed } from '@/components/configurator/TryMeEmbed';
-import { CONFIGURATOR_URL } from '@/content/demo';
 import { FinalCTA } from './blocks';
 import type { Service, ServicesContent } from '@/content/services';
 import type { ServiceDetail } from '@/content/serviceDetail';
@@ -207,11 +206,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       {isConfigurator && (
         <section id="live-demo" className="scroll-mt-24 bg-paper py-[clamp(72px,11vw,150px)] text-ink">
           <div className="container-site">
-            <TryMeEmbed
-              src={`${CONFIGURATOR_URL[locale] ?? CONFIGURATOR_URL.nl}/#e30`}
-              title="3D configurator"
-              locale={locale}
-            />
+            <TryMeEmbed locale={locale} />
           </div>
         </section>
       )}

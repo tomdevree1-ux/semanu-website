@@ -51,6 +51,8 @@ export type CustomErpCopy = {
   teaserTitle: string;
   teaserText: string;
   teaserCta: string;
+  /** Second button in the hero of the business software page. */
+  calculatorCta: string;
   faqTitle: string;
   faq: { q: string; a: string }[];
   finalTitle: string;
@@ -117,6 +119,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     teaserTitle: 'Hebt u een volledig systeem nodig?',
     teaserText: 'Van offerte tot factuur in één ERP op maat. Kies uw modules en zie meteen een richtprijs.',
     teaserCta: 'Stel uw ERP samen',
+    calculatorCta: 'Bereken uw prijs',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
       { q: 'Wat kost een ERP op maat?', a: 'Een eerste module kan vanaf €2.500 eenmalig, exclusief btw. Stel uw ERP samen op deze pagina en u ziet meteen een richtprijs. Daarna krijgt u een offerte op maat, zodat u de prijs kent voor we beginnen.' },

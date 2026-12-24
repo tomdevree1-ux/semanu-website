@@ -8,7 +8,6 @@ import { BrandText } from '@/components/BrandText';
 import { ServicesPuzzle } from '@/components/ServicesPuzzle';
 import { HomeFacts } from '@/components/HomeFacts';
 import { TryMeEmbed } from '@/components/configurator/TryMeEmbed';
-import { CONFIGURATOR_URL } from '@/content/demo';
 import { JsonLd } from '@/components/JsonLd';
 import { serviceLinks, type ServicesLocale } from '@/content/services';
 import { env } from '@/lib/env';
@@ -409,11 +408,7 @@ export default async function HomePage({
           <SectionHead title={h.tryHead.title} />
           <p className="lead mt-5 text-ink-soft">{h.tryHead.text}</p>
           <div className="mt-10">
-            <TryMeEmbed
-              src={`${CONFIGURATOR_URL[locale] ?? CONFIGURATOR_URL.nl}/#e30`}
-              title={h.tryHead.title}
-              locale={locale}
-            />
+            <TryMeEmbed locale={locale} />
           </div>
         </div>
       </section>

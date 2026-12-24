@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { CabinetConfigurator } from './CabinetConfigurator';
 import { TRY_ME, type ConfLocale } from '@/content/demo';
 
 /**
@@ -8,23 +9,18 @@ import { TRY_ME, type ConfLocale } from '@/content/demo';
  * clicks the button, the layer blocks interaction so scrolling the page never
  * gets captured by the 3D canvas. The layer also carries the demo notice.
  */
-export function TryMeEmbed({ src, title, locale }: { src: string; title: string; locale: string }) {
+export function TryMeEmbed({ locale }: { locale: string }) {
   const [active, setActive] = useState(false);
   const t = TRY_ME[locale as ConfLocale] ?? TRY_ME.en;
 
   return (
     <div className="relative w-full overflow-hidden rounded-[28px] border border-[var(--line)] bg-white shadow-[var(--shadow-device)]">
-      <iframe
-        src={src}
-        title={title}
-        loading="lazy"
-        allow="fullscreen"
-        tabIndex={active ? 0 : -1}
-        className="block h-[clamp(560px,80vh,880px)] w-full"
-      />
+      <div inert={!active} className="h-[clamp(600px,82vh,900px)] w-full">
+        <CabinetConfigurator locale={locale} />
+      </div>
       {!active && (
         <div
-          className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-5 bg-paper/55 px-6 text-center backdrop-blur-[3px]"
+          className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-5 bg-paper/45 px-6 text-center"
           onClick={() => setActive(true)}
         >
           {/* Animated hint: a slowly turning 3D cube with a pulsing mint ring and a tapping hand. */}

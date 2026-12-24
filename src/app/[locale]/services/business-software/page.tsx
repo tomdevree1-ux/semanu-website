@@ -125,14 +125,26 @@ export default async function AiNativePage({
             <p className="mt-[clamp(22px,2.2vw,34px)] max-w-[46ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft">
               <BrandText>{AI.heroSub}</BrandText>
             </p>
-            <TrackedLink
-              href={CTA_HREF}
-              className="btn btn-primary mt-[clamp(32px,3.4vw,48px)]"
-              event="service_cta_clicked"
-              eventParams={{ service: 'ai-native', from: 'service_hero' }}
-            >
-              {AI.heroCta} <Arrow />
-            </TrackedLink>
+            <div className="mt-[clamp(32px,3.4vw,48px)] flex flex-wrap gap-3">
+              <TrackedLink
+                href={CTA_HREF}
+                className="btn btn-primary"
+                event="service_cta_clicked"
+                eventParams={{ service: 'ai-native', from: 'service_hero' }}
+              >
+                {AI.heroCta} <Arrow />
+              </TrackedLink>
+              {erp && (
+                <TrackedLink
+                  href="/services/custom-erp#builder"
+                  className="btn btn-ghost-ink"
+                  event="service_cta_clicked"
+                  eventParams={{ service: 'custom-erp', from: 'service_hero' }}
+                >
+                  {erp.calculatorCta}
+                </TrackedLink>
+              )}
+            </div>
           </div>
           {/* Laptop mockup with a business-platform dashboard */}
           <div className="lg:col-span-6">
@@ -196,13 +208,13 @@ export default async function AiNativePage({
             {AI.diffCards.map((c) => (
               <div
                 key={c.n}
-                className="relative flex min-h-[clamp(360px,34vw,460px)] flex-col overflow-hidden rounded-[28px] border border-[var(--line)] p-[clamp(28px,2.6vw,40px)]"
+                className="relative flex flex-col overflow-hidden rounded-[28px] border border-[var(--line)] p-[clamp(28px,2.6vw,40px)]"
                 style={{ backgroundImage: 'linear-gradient(180deg, var(--color-line-blue) 0%, var(--color-white) 68%)' }}
               >
                 <span aria-hidden className="font-display text-[clamp(52px,5vw,84px)] font-semibold leading-none tracking-[-0.04em] text-mint-deep">
                   {Number(c.n)}
                 </span>
-                <div className="mt-[clamp(56px,9vw,130px)]">
+                <div className="mt-[clamp(24px,2.6vw,40px)]">
                   <h3 className="font-display font-semibold tracking-[-0.02em] text-navy text-[clamp(22px,2vw,30px)]">
                     {c.title}
                   </h3>
