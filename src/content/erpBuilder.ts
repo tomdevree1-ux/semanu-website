@@ -17,6 +17,8 @@ export type ErpBuilderCopy = {
   panelHint: string;
   addModule: string;
   removeModule: string;
+  /** Accessible name of the bin on a card or slot, with {module}. */
+  removeLabel: string;
   /** Shown on the card for a moment right after adding it. */
   added: string;
   customPart: string;
@@ -232,6 +234,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   panelHint: 'Duid aan wat voor u telt.',
   addModule: 'Module toevoegen',
   removeModule: 'Module weglaten',
+  removeLabel: '{module} weglaten',
   added: 'Toegevoegd',
   customPart: 'Plus wat uw bedrijf nog nodig heeft',
   summaryTitle: 'Uw systeem',

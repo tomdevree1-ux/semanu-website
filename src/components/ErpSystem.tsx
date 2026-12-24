@@ -27,23 +27,54 @@ function Chevron({ on }: { on: boolean }) {
   );
 }
 
+export function TrashIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 10.8v5.2M13.8 10.8v5.2" />
+    </svg>
+  );
+}
+
 type SlotsProps = { phases: ErpPhase[]; filled: (id: string) => boolean };
 
-/** Large grid in the summary card. */
-export function ErpSlots({ phases, filled }: SlotsProps) {
+type LargeSlotsProps = SlotsProps & {
+  /** Module that is about to be removed: shows a bin on red. */
+  doomed: string | null;
+  /** Label for the remove button, with {module}. */
+  label: string;
+  onAim: (id: string | null) => void;
+  onRemove: (id: string) => void;
+};
+
+/** Large grid in the summary card; a filled slot can be removed here too. */
+export function ErpSlots({ phases, filled, doomed, label, onAim, onRemove }: LargeSlotsProps) {
   return (
-    <div aria-hidden className="space-y-2">
+    <div className="space-y-2">
       {phases.map((phase) => (
         <div key={phase.title} data-erp-row className="grid grid-cols-[repeat(4,minmax(0,1fr))_20px] items-center gap-2">
-          {phase.modules.map((m) => (
-            <span
-              key={m.id}
-              data-erp-slot={m.id}
-              className={`flex h-12 items-center justify-center rounded-[10px] border ${filled(m.id) ? 'border-mint bg-mint text-navy' : 'border-dashed border-white/30 text-transparent'}`}
-            >
-              <ErpIcon id={m.id} className="h-7 w-7" />
-            </span>
-          ))}
+          {phase.modules.map((m) => {
+            const on = filled(m.id);
+            const red = on && doomed === m.id;
+            const text = label.replace('{module}', m.name);
+            return (
+              <button
+                key={m.id}
+                type="button"
+                disabled={!on}
+                data-erp-slot={m.id}
+                aria-label={text}
+                title={on ? text : undefined}
+                onClick={() => onRemove(m.id)}
+                onPointerEnter={(e) => on && e.pointerType === 'mouse' && onAim(m.id)}
+                onPointerLeave={(e) => e.pointerType === 'mouse' && onAim(null)}
+                onFocus={(e) => e.currentTarget.matches(':focus-visible') && onAim(m.id)}
+                onBlur={() => onAim(null)}
+                className={`flex h-12 items-center justify-center rounded-[10px] border transition-colors duration-150 ${red ? 'border-danger bg-danger text-white' : on ? 'border-mint bg-mint text-navy' : 'border-dashed border-white/30 text-transparent'}`}
+              >
+                {red ? <TrashIcon className="h-6 w-6" /> : <ErpIcon id={m.id} className="h-7 w-7" />}
+              </button>
+            );
+          })}
           <Chevron on={phase.modules.every((m) => filled(m.id))} />
         </div>
       ))}
@@ -80,7 +111,7 @@ const inView = (el: Element) => {
  * with no slot in view, it lands at once.
  */
 export function flyToSlot(root: HTMLElement, id: string, onLand: () => void) {
-  const icon = root.querySelector(`button [data-erp-icon="${id}"]`);
+  const icon = root.querySelector(`[data-erp-list] button [data-erp-icon="${id}"]`);
   const slot = [...root.querySelectorAll<HTMLElement>(`[data-erp-slot="${id}"]`)].find(inView);
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !icon || !slot || typeof slot.animate !== 'function') {

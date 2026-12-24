@@ -7,7 +7,7 @@ import { readAttribution } from '@/lib/attribution';
 import { track } from '@/lib/analytics';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { Turnstile } from '@/components/Turnstile';
-import { ErpIcon, ErpMiniSlots, ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
+import { ErpIcon, ErpMiniSlots, ErpSlots, TrashIcon, flyToSlot, hopRow } from '@/components/ErpSystem';
 import { ConsentField, Field, fieldClass } from '@/components/formFields';
 import { erpNote, erpSuggestion, type ErpBuilderCopy, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
@@ -41,15 +41,15 @@ function Check({ on }: { on: boolean }) {
   );
 }
 
-/** Right side of a module card: a plus to add it, a check once it is in. */
-function AddMark({ on, hidden }: { on: boolean; hidden: boolean }) {
+/** Right side of a card that is not in the system yet. */
+function AddMark() {
   return (
     <span
       aria-hidden
-      className={`relative inline-flex h-7 w-7 lg:h-6 lg:w-6 shrink-0 items-center justify-center rounded-full border transition-[opacity,background-color,border-color,color] duration-200 ${hidden ? 'opacity-0' : ''} ${on ? 'border-mint-deep bg-mint-deep text-white' : 'border-mint-deep bg-white text-mint-deep group-hover:bg-mint-deep group-hover:text-white'}`}
+      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-mint-deep bg-white text-mint-deep transition-colors duration-200 group-hover:bg-mint-deep group-hover:text-white lg:h-6 lg:w-6"
     >
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-        <path d={on ? 'M3 8.5l3.5 3.5L13 4.5' : 'M8 3v10M3 8h10'} />
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" className="h-4 w-4">
+        <path d="M8 3v10M3 8h10" />
       </svg>
     </span>
   );
@@ -141,8 +141,17 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const addedTimers = useRef(new Map<string, number>());
   useEffect(() => {
     const timers = addedTimers.current;
-    return () => timers.forEach((t) => window.clearTimeout(t));
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      window.clearTimeout(aimTimer.current);
+    };
   }, []);
+  const [doomed, setDoomed] = useState<string | null>(null);
+  const aimTimer = useRef(0);
+  const armed = useRef('');
+  // Just added and the pointer has not left the card: no bin yet, so a double
+  // click does not undo the choice.
+  const [fresh, setFresh] = useState('');
   const [reached, setReached] = useState(false);
   const [formInView, setFormInView] = useState(false);
   // Position of the tapped card: on a phone the previous panel closes above it,
@@ -161,23 +170,50 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
   const nameOf = (id: string) => modules.find((m) => m.id === id)?.name ?? '';
 
-  // A click on a chosen module that is not open yet only opens it, so nobody
-  // switches a module off by accident while looking at its parts.
+  // The card itself adds a module and later opens its parts; only the bin
+  // takes it out again, so nobody loses a choice by looking at it.
   function pickModule(id: string) {
-    if (selection[id] && active !== id) setActive(id);
-    else toggleModule(id);
+    if (!selection[id]) addModule(id);
+    else setActive(id);
   }
 
-  function toggleModule(id: string) {
+  function addModule(id: string) {
     setActive(id);
-    if (selection[id]) hideAdded(id);
-    else reward(id);
+    reward(id);
+    setSelection((cur) => ({ ...cur, [id]: cur[id] ?? [] }));
+  }
+
+  function removeModule(id: string) {
+    hideAdded(id);
+    aim(null);
+    if (active === id) setActive('');
     setSelection((cur) => {
       const next = { ...cur };
-      if (next[id]) delete next[id];
-      else next[id] = [];
+      delete next[id];
       return next;
     });
+  }
+
+  // The module the bin points at: its card and its slot both turn red.
+  function aim(id: string | null) {
+    window.clearTimeout(aimTimer.current);
+    setDoomed(id);
+  }
+
+  // A slot has no room for a bin of its own. A mouse shows it on hover; on a
+  // touch screen the first tap shows it and the second one removes.
+  function tapSlot(id: string) {
+    if (window.matchMedia('(hover: none)').matches && armed.current !== id) {
+      armed.current = id;
+      aim(id);
+      aimTimer.current = window.setTimeout(() => {
+        armed.current = '';
+        setDoomed(null);
+      }, 2500);
+      return;
+    }
+    armed.current = '';
+    removeModule(id);
   }
 
   function hideAdded(id: string) {
@@ -348,7 +384,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
       <p className="mt-4 text-[16px] font-semibold text-mint-deep">{copy.customPart}</p>
       <button
         type="button"
-        onClick={() => toggleModule(m.id)}
+        onClick={() => (selection[m.id] ? removeModule(m.id) : addModule(m.id))}
         className="mt-3 min-h-[44px] text-[16px] font-semibold text-navy underline underline-offset-4"
       >
         {selection[m.id] ? copy.removeModule : copy.addModule}
@@ -368,8 +404,10 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
             <div className="mt-4 space-y-3">
               {phase.modules.map((m) => {
                 const on = !!selection[m.id];
+                const red = doomed === m.id;
                 return (
                   <div key={m.id}>
+                    <div className="group relative" onPointerLeave={() => setFresh((cur) => (cur === m.id ? '' : cur))}>
                     <button
                       type="button"
                       aria-pressed={on}
@@ -380,19 +418,37 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
                         e.currentTarget.style.setProperty('--x', `${pointer ? e.clientX - r.left : 28}px`);
                         e.currentTarget.style.setProperty('--y', `${pointer ? e.clientY - r.top : r.height / 2}px`);
                         tapped.current = { el: e.currentTarget, top: r.top };
+                        if (!on && pointer && window.matchMedia('(hover: hover)').matches) setFresh(m.id);
                         pickModule(m.id);
                       }}
-                      className={`group relative isolate flex min-h-[60px] w-full items-center gap-3 overflow-hidden rounded-[16px] border px-4 py-3 text-left text-[17px] lg:min-h-[66px] lg:gap-2 lg:px-2.5 lg:text-[16px] lg:leading-tight min-[85rem]:max-[90rem]:text-[15px] font-semibold text-navy transition-[scale,border-color,background-color] duration-150 active:scale-[0.97] ${added.includes(m.id) ? 'bg-mint-deep' : 'bg-white'} ${on ? 'border-mint-deep' : 'border-[var(--line)] hover:border-mint-deep'} ${active === m.id ? 'ring-2 ring-mint-deep' : ''}`}
+                      className={`relative isolate flex min-h-[60px] w-full items-center gap-3 overflow-hidden rounded-[16px] border px-4 py-3 text-left text-[17px] font-semibold text-navy transition-[scale,border-color,background-color] duration-150 active:scale-[0.97] lg:min-h-[66px] lg:gap-2 lg:px-2.5 lg:text-[16px] lg:leading-tight min-[85rem]:max-[90rem]:text-[15px] ${added.includes(m.id) ? 'bg-mint-deep' : on ? 'bg-white' : 'bg-[#ebeef4] hover:bg-white'} ${red ? 'border-danger' : on ? 'border-mint-deep' : 'border-dashed border-[#aeb8ca] hover:border-mint-deep'} ${active === m.id ? `ring-2 ${red ? 'ring-danger' : 'ring-mint-deep'}` : ''}`}
                     >
                       <span
                         aria-hidden
-                        className={`absolute left-[var(--x,28px)] top-[var(--y,50%)] -z-10 -ml-5 -mt-5 h-10 w-10 rounded-full bg-hero-wash transition-[scale] ease-out ${on ? 'scale-[36] duration-500' : 'scale-0 duration-200'}`}
+                        className={`absolute left-[var(--x,28px)] top-[var(--y,50%)] -z-10 -ml-5 -mt-5 h-10 w-10 rounded-full transition-[scale,background-color] ease-out ${red ? 'bg-[#fbe6e4]' : 'bg-hero-wash'} ${on ? 'scale-[36] duration-500' : 'scale-0 duration-200'}`}
                       />
-                      <ErpIcon id={m.id} className={`h-7 w-7 shrink-0 transition-colors lg:h-6 lg:w-6 ${on ? 'text-mint-deep' : 'text-navy'}`} />
+                      <ErpIcon id={m.id} className={`h-7 w-7 shrink-0 transition-colors lg:h-6 lg:w-6 ${red ? 'text-danger' : on ? 'text-mint-deep' : 'text-navy'}`} />
                       <span className="min-w-0 flex-1">{m.name}</span>
-                      <AddMark on={on} hidden={added.includes(m.id)} />
+                      {on ? <span aria-hidden className="h-7 w-7 shrink-0 lg:h-6 lg:w-6" /> : <AddMark />}
                       <AddedFlash id={m.id} show={added.includes(m.id)} text={copy.added} />
                     </button>
+                    {on && fresh !== m.id && !added.includes(m.id) && (
+                      <button
+                        type="button"
+                        data-erp-bin
+                        aria-label={copy.removeLabel.replace('{module}', m.name)}
+                        title={copy.removeLabel.replace('{module}', m.name)}
+                        onClick={() => removeModule(m.id)}
+                        onPointerEnter={(e) => e.pointerType === 'mouse' && aim(m.id)}
+                        onPointerLeave={() => aim(null)}
+                        onFocus={(e) => e.currentTarget.matches(':focus-visible') && aim(m.id)}
+                        onBlur={() => aim(null)}
+                        className={`absolute inset-y-0 right-0 flex w-14 items-center justify-center rounded-r-[16px] transition-[opacity,color] duration-150 focus-visible:opacity-100 lg:w-11 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 ${red ? 'text-danger !opacity-100' : 'text-ink-soft'}`}
+                      >
+                        <TrashIcon className="h-5 w-5" />
+                      </button>
+                    )}
+                    </div>
                     {/* Below lg the parts open right under the module */}
                     {active === m.id && (
                       <div className="mt-3 rounded-[16px] border border-[var(--line)] bg-white p-5 lg:hidden">{panel(m)}</div>
@@ -423,12 +479,12 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
             <p className="text-[17px] text-mint" aria-live="polite" aria-atomic="true">{countText}</p>
           </div>
           <div className="mt-5">
-            <ErpSlots phases={copy.phases} filled={filled} />
+            <ErpSlots phases={copy.phases} filled={filled} doomed={doomed} label={copy.removeLabel} onAim={aim} onRemove={tapSlot} />
           </div>
           {suggestion && (
             <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-paper/85">
               {copy.suggest.replace('{module}', nameOf(suggestion.from))}
-              <button type="button" onClick={() => toggleModule(suggestion.to)} className={`${CHIP} ${CHIP_OFF} font-semibold text-navy`}>
+              <button type="button" onClick={() => addModule(suggestion.to)} className={`${CHIP} ${CHIP_OFF} font-semibold text-navy`}>
                 <span aria-hidden>+</span> {nameOf(suggestion.to)}
               </button>
             </p>
