@@ -422,9 +422,9 @@ export default async function HomePage({
               <p className="lead mt-6 text-ink-soft">{h.kloof.intro}</p>
               <ul className="mt-7 space-y-3">
                 {h.kloof.points.map((p) => (
-                  <li key={p.title} className="rounded-[16px] border border-[var(--line)] bg-paper px-5 py-4">
-                    <strong className="block font-display text-[clamp(19px,1.4vw,22px)] font-semibold tracking-[-0.02em] text-navy">{p.title}</strong>
-                    <span className="mt-1 block text-ink-soft">{p.text}</span>
+                  <li key={p.title} className="rounded-[16px] bg-navy px-5 py-4">
+                    <strong className="block font-display text-[clamp(19px,1.4vw,22px)] font-semibold tracking-[-0.02em] text-white">{p.title}</strong>
+                    <span className="mt-1 block text-paper/85">{p.text}</span>
                   </li>
                 ))}
               </ul>
