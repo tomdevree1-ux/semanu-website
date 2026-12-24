@@ -61,9 +61,9 @@ export type CustomErpCopy = {
 
 export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
   nl: {
-    metaTitle: 'ERP op maat laten bouwen met AI',
+    metaTitle: 'ERP op maat laten maken - bereken uw richtprijs',
     metaDescription:
-      'Een ERP op maat voor kmo’s die maatwerk verkopen: offerte, stuklijst, planning en factuur in één systeem. U wordt eigenaar. Starten kan vanaf €2.500.',
+      'Kies uw modules en zie meteen wat uw ERP op maat kost. Vanaf €2.500 eenmalig en u wordt eigenaar. Voor maakbedrijven die maatwerk verkopen.',
     serviceName: 'ERP op maat',
     h1: 'ERP op maat laten bouwen met AI',
     heroSub:
@@ -115,11 +115,11 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     caseLink: 'Lees de case',
     caseImageAlt: 'Poortland op tablet en smartphone: het leadoverzicht in hun platform op maat en de website',
     teaserTitle: 'Hebt u een volledig systeem nodig?',
-    teaserText: 'Van offerte tot factuur in één ERP op maat. Kies uw modules en vraag meteen een offerte aan.',
+    teaserText: 'Van offerte tot factuur in één ERP op maat. Kies uw modules en zie meteen een richtprijs.',
     teaserCta: 'Stel uw ERP samen',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
-      { q: 'Wat kost een ERP op maat?', a: 'Een eerste module kan vanaf €2.500 eenmalig, exclusief btw. Een volledig ERP krijgt een offerte op maat, volgens de modules die u kiest. U kent de prijs voor we beginnen.' },
+      { q: 'Wat kost een ERP op maat?', a: 'Een eerste module kan vanaf €2.500 eenmalig, exclusief btw. Stel uw ERP samen op deze pagina en u ziet meteen een richtprijs. Daarna krijgt u een offerte op maat, zodat u de prijs kent voor we beginnen.' },
       { q: 'Kan het samenwerken met mijn boekhoudpakket?', a: 'Ja, als het pakket een koppeling toelaat. Dat gaan we na voor u iets tekent.' },
       { q: 'Wat als we met SEMANU stoppen?', a: 'U bent eigenaar van uw software en hebt de volledige broncode. Een andere ontwikkelaar kan verder waar wij stoppen.' },
       { q: 'Moeten we alles in één keer vervangen?', a: 'Nee. De meeste bedrijven beginnen beter met één onderdeel, zoals de offertes of de planning.' },
