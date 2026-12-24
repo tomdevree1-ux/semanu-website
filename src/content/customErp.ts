@@ -46,6 +46,11 @@ export type CustomErpCopy = {
   caseTitle: string;
   caseText: string;
   caseLink: string;
+  caseImageAlt: string;
+  /** Link block on the business software page. */
+  teaserTitle: string;
+  teaserText: string;
+  teaserCta: string;
   faqTitle: string;
   faq: { q: string; a: string }[];
   finalTitle: string;
@@ -108,6 +113,10 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     caseText:
       'Voor Poortland, bouwer van poorten en overkappingen in Mechelen, brengen we offerte, productie en planning samen in één digitale flow.',
     caseLink: 'Lees de case',
+    caseImageAlt: 'Poortland op tablet en smartphone: het leadoverzicht in hun platform op maat en de website',
+    teaserTitle: 'Hebt u een volledig systeem nodig?',
+    teaserText: 'Van offerte tot factuur in één ERP op maat. Kies uw modules en vraag meteen een offerte aan.',
+    teaserCta: 'Stel uw ERP samen',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
       { q: 'Wat kost een ERP op maat?', a: 'Een eerste module kan vanaf €2.500 eenmalig, exclusief btw. Een volledig ERP krijgt een offerte op maat, volgens de modules die u kiest. U kent de prijs voor we beginnen.' },

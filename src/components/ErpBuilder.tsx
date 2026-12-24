@@ -53,7 +53,7 @@ function ChipChoice({ id, label, options, value, onChange }: {
 }
 
 /**
- * ERP builder: pick modules, see a sample dashboard grow and ask for a quote.
+ * ERP builder: pick modules and ask for a quote.
  * The request goes through /api/leads like the contact form, with interest
  * 'custom-erp', so it lands on the OPS leads board as an ERP lead with the
  * chosen modules in the note. Every module panel is in the server HTML (hidden
@@ -63,10 +63,8 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const t = useTranslations('form');
   const locale = useLocale();
   const modules = copy.phases.flatMap((p) => p.modules);
-  const [selection, setSelection] = useState<ErpSelection>(() =>
-    Object.fromEntries(copy.presets[0].modules.map((id) => [id, []])),
-  );
-  const [active, setActive] = useState('quotes');
+  const [selection, setSelection] = useState<ErpSelection>({ [copy.initial]: [] });
+  const [active, setActive] = useState(copy.initial);
   const [formOpen, setFormOpen] = useState(false);
   const [users, setUsers] = useState('');
   const [make, setMake] = useState('');
@@ -79,14 +77,6 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const chosen = modules.filter((m) => selection[m.id]);
   const suggestion = erpSuggestion(selection, active);
   const nameOf = (id: string) => modules.find((m) => m.id === id)?.name ?? '';
-  const stepsOn = copy.orderSteps.filter((o) => selection[o.module]).length;
-
-  // A starting point replaces the modules; parts already ticked are kept.
-  function applyPreset(ids: string[]) {
-    setSelection((cur) => Object.fromEntries(ids.map((id) => [id, cur[id] ?? []])));
-    if (!ids.includes(active)) setActive(ids[0]);
-    track('erp_builder_preset', { modules: ids.length });
-  }
 
   // A click on a chosen module that is not open yet only opens it, so nobody
   // switches a module off by accident while looking at its parts.
@@ -220,28 +210,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   );
 
   return (
-    <div className="mt-[clamp(32px,4vw,56px)]">
-      {/* 0. Starting points, so nobody has to begin with 16 choices */}
-      <div role="group" aria-labelledby="erp-presets" className="mb-10">
-        <p id="erp-presets" className="text-[17px] font-semibold text-navy">{copy.presetsTitle}</p>
-        <div className="mt-3 flex flex-wrap gap-2.5">
-          {copy.presets.map((p) => {
-            const on = p.modules.length === chosen.length && p.modules.every((id) => selection[id]);
-            return (
-              <button
-                key={p.name}
-                type="button"
-                aria-pressed={on}
-                onClick={() => applyPreset(p.modules)}
-                className={`inline-flex min-h-[44px] items-center rounded-full border px-5 py-2 text-[16px] font-semibold transition-colors ${on ? 'border-navy bg-navy text-white' : 'border-[var(--line)] bg-white text-navy hover:border-navy'}`}
-              >
-                {p.name}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
+    <div className="mt-[clamp(24px,2.6vw,40px)]">
       {/* 1. Modules, in the order an order runs through the company */}
       <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {copy.phases.map((phase) => (
@@ -273,9 +242,9 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
         ))}
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+      <div className="mt-8 grid gap-6 lg:grid-cols-12">
         {/* 2. Parts of the module last clicked */}
-        <div className="rounded-[24px] border border-[var(--line)] bg-white p-[clamp(20px,2.2vw,32px)] max-lg:hidden lg:col-span-5">
+        <div className="rounded-[24px] border border-[var(--line)] bg-white p-[clamp(20px,2.2vw,32px)] max-lg:hidden lg:col-span-7">
           {modules.map((m) => (
             <div key={m.id} hidden={m.id !== active}>
               {panel(m)}
@@ -283,87 +252,32 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
           ))}
         </div>
 
-        {/* 3. Sample dashboard that follows the selection */}
-        <div className="flex flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-white sm:flex-row lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-          <div className="hidden w-[190px] shrink-0 bg-navy p-5 text-white sm:block" aria-hidden>
-            <p className="text-[16px] font-semibold text-mint">{copy.previewCompany}</p>
-            <ul className="mt-4 space-y-2 text-[15px] text-paper/85">
-              <li className="font-semibold text-white">{copy.previewHome}</li>
-              {chosen.map((m) => (
-                <li key={m.id}>{m.name}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col p-[clamp(20px,2.2vw,28px)]">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-navy">{copy.previewTitle}</h3>
-              <p className="text-[15px] text-ink-soft" aria-live="polite" aria-atomic="true">
-                {`${chosen.length} ${copy.count}`}
-              </p>
-            </div>
-            {/* One order through the company: missing modules show as gaps */}
-            <div className="mt-5 rounded-[16px] border border-[var(--line)] p-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <p className="text-[16px] font-semibold text-navy">{copy.orderTitle}</p>
-                <p className="text-[15px] font-semibold text-mint-deep">{`${stepsOn}/${copy.orderSteps.length} ${copy.orderCount}`}</p>
-              </div>
-              <div aria-hidden className="mt-3 h-2 overflow-hidden rounded-full bg-paper">
-                <div
-                  className="h-full origin-left rounded-full bg-mint-deep transition-transform duration-500 motion-reduce:transition-none"
-                  style={{ transform: `scaleX(${stepsOn / copy.orderSteps.length})` }}
-                />
-              </div>
-              <ol className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 xl:grid-cols-4">
-                {copy.orderSteps.map((o) => {
-                  const on = !!selection[o.module];
-                  return (
-                    <li key={o.module} className="flex items-start gap-2 text-[15px] leading-snug">
-                      <Check on={on} />
-                      <span className={on ? 'text-navy' : 'text-ink-soft'}>
-                        {o.label}
-                        {!on && <span className="block text-[14px]">{copy.orderMissing}</span>}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-            {chosen.length ? (
-              <ul className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-3">
-                {chosen.map((m) => (
-                  <li key={m.id} className="rounded-[14px] bg-paper p-4">
-                    <span className="block font-display text-[22px] font-semibold tracking-[-0.02em] text-navy">{m.sample.value}</span>
-                    <span className="mt-1 block text-[15px] leading-snug text-ink-soft">{m.sample.label}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-5 text-[17px] text-ink-soft">{copy.previewEmpty}</p>
-            )}
-            {suggestion && (
-              <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-ink-soft">
-                {copy.suggest.replace('{module}', nameOf(suggestion.from))}
-                <button type="button" onClick={() => toggleModule(suggestion.to)} className={`${CHIP} ${CHIP_OFF} font-semibold text-navy`}>
-                  <span aria-hidden>+</span> {nameOf(suggestion.to)}
-                </button>
-              </p>
-            )}
-            <div className="mt-auto pt-6">
-              <p className="text-[15px] text-ink-soft">{copy.previewNote}</p>
-              {status !== 'success' && (
-                <button type="button" onClick={openForm} aria-expanded={formOpen} className="btn btn-primary mt-4">
-                  {copy.openForm} <span aria-hidden className="btn-arrow" />
-                </button>
-              )}
-              <p className="mt-3 text-[15px] text-ink-soft">{copy.priceNote}</p>
-            </div>
-          </div>
+        {/* 3. Summary with the quote button */}
+        <div className="rounded-[24px] border border-mint-deep bg-hero-wash p-[clamp(20px,2.2vw,32px)] lg:col-span-5 lg:self-start">
+          <h3 className="font-display text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-navy">{copy.summaryTitle}</h3>
+          <p className="mt-2 text-[17px] text-ink-soft" aria-live="polite" aria-atomic="true">
+            {`${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`}
+          </p>
+          {suggestion && (
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-ink-soft">
+              {copy.suggest.replace('{module}', nameOf(suggestion.from))}
+              <button type="button" onClick={() => toggleModule(suggestion.to)} className={`${CHIP} ${CHIP_OFF} font-semibold text-navy`}>
+                <span aria-hidden>+</span> {nameOf(suggestion.to)}
+              </button>
+            </p>
+          )}
+          {status !== 'success' && (
+            <button type="button" onClick={openForm} aria-expanded={formOpen} className="btn btn-primary mt-6">
+              {copy.openForm} <span aria-hidden className="btn-arrow" />
+            </button>
+          )}
+          <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">{copy.priceNote}</p>
         </div>
 
         {/* 4. What every module can have */}
-        <div className="px-1 pt-2 lg:col-span-5 lg:col-start-1 lg:row-start-2">
+        <div className="pt-2 lg:col-span-12">
           <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-navy">{copy.baseTitle}</h3>
-          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 lg:flex-col text-[17px] text-ink-soft">
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-[17px] text-ink-soft">
             {copy.base.map((b) => (
               <li key={b} className="flex items-center gap-2.5">
                 <Check on /> {b}

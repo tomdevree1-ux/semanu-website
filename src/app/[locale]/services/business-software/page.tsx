@@ -12,6 +12,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import { env } from '@/lib/env';
 import { getAiNativeFaq } from '@/content/aiNativeFaq';
 import { getBusinessSoftware } from '@/content/businessSoftware';
+import { CUSTOM_ERP_PATH, getCustomErp } from '@/content/customErp';
 import { AREA_SERVED } from '@/lib/seo/area-served';
 import { isPostPublished } from '@/lib/blog';
 
@@ -66,6 +67,7 @@ export default async function AiNativePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const AI = getBusinessSoftware(locale);
+  const erp = getCustomErp(locale);
   const faq = getAiNativeFaq(locale);
 
   const url = `${env.siteUrl}/${locale}/services/business-software`;
@@ -292,6 +294,19 @@ export default async function AiNativePage({
               </Link>
             </div>
           </div>
+
+          {/* ERP landing page: only where that page exists (locale, approval) */}
+          {erp ? (
+            <div className="mt-6 flex flex-col gap-6 rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,3vw,44px)] lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-[60ch]">
+                <h3 className="font-display text-[clamp(22px,2vw,32px)] font-semibold leading-tight tracking-[-0.02em] text-navy">{erp.teaserTitle}</h3>
+                <p className="mt-3 text-[clamp(17px,1.2vw,19px)] leading-relaxed text-ink-soft">{erp.teaserText}</p>
+              </div>
+              <Link href={CUSTOM_ERP_PATH} className="btn btn-primary shrink-0 self-start lg:self-auto">
+                {erp.teaserCta} <Arrow />
+              </Link>
+            </div>
+          ) : null}
         </div>
       </section>
 

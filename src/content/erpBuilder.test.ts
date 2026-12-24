@@ -5,12 +5,11 @@ import { ERP_BUILDER_NL as copy, erpNote, erpSuggestion } from './erpBuilder';
 const modules = copy.phases.flatMap((p) => p.modules);
 
 describe('ERP builder', () => {
-  it('has 16 modules with unique ids; presets, steps and suggestions use existing ones', () => {
+  it('has 16 modules with unique ids; start and suggestions use existing ones', () => {
     const ids = modules.map((m) => m.id);
     expect(ids).toHaveLength(16);
     expect(new Set(ids).size).toBe(16);
-    for (const id of [...copy.presets.flatMap((p) => p.modules), ...copy.orderSteps.map((o) => o.module)]) expect(ids).toContain(id);
-    expect(copy.presets.at(-1)!.modules).toHaveLength(16);
+    expect(ids).toContain(copy.initial);
     for (const id of ids) expect(ids).toContain(erpSuggestion({ [id]: [] }, id)!.to);
     expect(erpSuggestion(Object.fromEntries(ids.map((id) => [id, []])), 'crm')).toBeNull();
   });

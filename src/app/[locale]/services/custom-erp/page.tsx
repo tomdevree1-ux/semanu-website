@@ -20,7 +20,7 @@ import { CUSTOM_ERP_PATH, customErpLocales, getCustomErp } from '@/content/custo
 const CTA_HREF = '/contact?interest=business-software';
 const H2 = 'font-display font-semibold leading-[1.1] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]';
 const LEAD = 'mt-6 max-w-[60ch] text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft';
-const SECTION = 'bg-paper py-[clamp(56px,8vw,112px)] text-ink';
+const SECTION = 'bg-paper py-[clamp(36px,4.6vw,68px)] text-ink';
 const CARD = 'rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2.4vw,36px)]';
 const CARD_TITLE = 'font-display text-[clamp(20px,1.7vw,26px)] font-semibold leading-tight tracking-[-0.02em] text-navy';
 const CARD_TEXT = 'mt-3 text-[clamp(16px,1.15vw,17px)] leading-relaxed text-ink-soft';
@@ -86,7 +86,7 @@ export default async function CustomErpPage({ params }: Props) {
       <JsonLd data={structuredData} />
 
       {/* Hero */}
-      <section className="bg-paper pb-[clamp(48px,7vw,96px)] pt-[clamp(40px,6vw,88px)] text-ink">
+      <section className="bg-paper pb-[clamp(36px,4.6vw,68px)] pt-[clamp(32px,4.6vw,72px)] text-ink">
         <div className="container-site grid items-center gap-x-16 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h1 className="max-w-[16ch] font-display font-semibold leading-[1.02] tracking-[-0.035em] text-navy text-[clamp(38px,4.2vw,72px)]">
@@ -125,7 +125,7 @@ export default async function CustomErpPage({ params }: Props) {
       <section className={SECTION}>
         <div className="container-site">
           <h2 className={H2}>{c.painTitle}</h2>
-          <ul className="mt-[clamp(32px,4vw,56px)] grid gap-6 sm:grid-cols-2">
+          <ul className="mt-[clamp(24px,2.6vw,40px)] grid gap-6 sm:grid-cols-2">
             {c.pains.map((p) => (
               <li key={p} className={`${CARD} text-[clamp(18px,1.5vw,22px)] leading-snug text-navy`}>
                 {p}
@@ -144,12 +144,30 @@ export default async function CustomErpPage({ params }: Props) {
         </div>
       </section>
 
+      {/* Case, right after the builder: proof next to the offer */}
+      <section className={SECTION}>
+        <div className="container-site">
+          <div className="grid overflow-hidden rounded-[24px] border border-[var(--line)] bg-white lg:grid-cols-12">
+            <div className="relative aspect-[3/2] lg:col-span-7">
+              <Image src="/portfolio/poortland-mockup.jpg" alt={c.caseImageAlt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+            </div>
+            <div className="flex flex-col justify-center p-[clamp(24px,3.4vw,56px)] lg:col-span-5">
+              <h2 className="font-display font-semibold leading-[1.1] tracking-[-0.03em] text-navy text-[clamp(26px,2.6vw,40px)]">{c.caseTitle}</h2>
+              <p className={LEAD}>{c.caseText}</p>
+              <Link href="/references" className="mt-6 inline-block font-semibold text-mint-deep underline underline-offset-4">
+                {c.caseLink}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Existing package or custom: stacked cards on a phone, a table from md up */}
       <section className={SECTION}>
         <div className="container-site">
           <h2 className={H2}>{c.compareTitle}</h2>
           <p className={LEAD}>{c.compareText}</p>
-          <div className="mt-[clamp(32px,4vw,56px)] space-y-4 md:hidden">
+          <div className="mt-[clamp(24px,2.6vw,40px)] space-y-4 md:hidden">
             {c.compareRows.map((r) => (
               <div key={r.topic} className={CARD}>
                 <h3 className={CARD_TITLE}>{r.topic}</h3>
@@ -166,7 +184,7 @@ export default async function CustomErpPage({ params }: Props) {
               </div>
             ))}
           </div>
-          <div className="mt-[clamp(32px,4vw,56px)] hidden overflow-hidden rounded-[24px] border border-[var(--line)] bg-white md:block">
+          <div className="mt-[clamp(24px,2.6vw,40px)] hidden overflow-hidden rounded-[24px] border border-[var(--line)] bg-white md:block">
             <table className="w-full border-collapse text-left text-[17px] leading-relaxed">
               <thead>
                 <tr className="border-b border-[var(--line)] text-navy">
@@ -210,7 +228,7 @@ export default async function CustomErpPage({ params }: Props) {
       <section className={SECTION}>
         <div className="container-site">
           <h2 className={H2}>{c.startTitle}</h2>
-          <div className="mt-[clamp(32px,4vw,56px)] grid gap-6 lg:grid-cols-2">
+          <div className="mt-[clamp(24px,2.6vw,40px)] grid gap-6 lg:grid-cols-2">
             {c.startCards.map((s) => (
               <div key={s.title} className={CARD}>
                 <h3 className={CARD_TITLE}>{s.title}</h3>
@@ -226,7 +244,7 @@ export default async function CustomErpPage({ params }: Props) {
       <section className={SECTION}>
         <div className="container-site">
           <h2 className={H2}>{c.stepsTitle}</h2>
-          <ol className="mt-[clamp(32px,4vw,56px)] grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="mt-[clamp(24px,2.6vw,40px)] grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {c.steps.map((s, i) => (
               <li key={s.title} className="border-t-2 border-mint-deep pt-5">
                 <h3 className={CARD_TITLE}>{`${i + 1}. ${s.title}`}</h3>
@@ -234,19 +252,6 @@ export default async function CustomErpPage({ params }: Props) {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Case */}
-      <section className={SECTION}>
-        <div className="container-site">
-          <div className={CARD}>
-            <h2 className="font-display font-semibold leading-[1.1] tracking-[-0.03em] text-navy text-[clamp(26px,2.6vw,40px)]">{c.caseTitle}</h2>
-            <p className={LEAD}>{c.caseText}</p>
-            <Link href="/references" className="mt-6 inline-block font-semibold text-mint-deep underline underline-offset-4">
-              {c.caseLink}
-            </Link>
-          </div>
         </div>
       </section>
 
