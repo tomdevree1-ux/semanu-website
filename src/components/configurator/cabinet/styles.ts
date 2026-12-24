@@ -343,5 +343,7 @@ textarea.line{resize:vertical;min-height:72px;line-height:1.5}
 .root .viewer{border-radius:0}
 .root .ok .btn{align-self:flex-start;margin-top:14px;text-decoration:none;border-radius:16px;height:auto;min-height:52px;padding-block:12px}
 .root .pop .spl{--row:142px}
+.root .viewer.dark .addbtn{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(147,230,190,.45),0 14px 30px -8px rgba(0,0,0,.6)}
+.root .viewer.dark .addbtn::before{border-color:var(--mint)}
 @container cabinet (min-width:900.1px){.root .roombtn{width:128px}}
-@container cabinet (max-width:340px){.root .sw span:last-child{font-size:10px}}`;
+@container cabinet (max-width:400px){.root .sw span:last-child{font-size:10px;letter-spacing:-.02em}}`;

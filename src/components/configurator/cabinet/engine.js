@@ -462,10 +462,26 @@ function lacquerMaps(){
   return MAPCACHE._lak={rough:c, bump:c, albedo:ca};
 }
 
+/* A wood photo is fetched once. The cabinet only takes a colour whose photo has
+   arrived: a texture without its image would show white. */
+const PHOTOS={};
+function photo(url){
+  if(PHOTOS[url]) return PHOTOS[url];
+  const p=PHOTOS[url]={img:new Image(),ok:false};
+  p.done=new Promise(res=>{ p.img.onload=()=>{ p.ok=true; res(); }; p.img.onerror=()=>{ delete PHOTOS[url]; res(); }; });
+  p.img.src=url; return p;
+}
+const woodPhoto=id=>photo(COL[id].maps.albedo);
+let wanted=null;
+function pickColor(id){
+  wanted=id; renderSwatches();
+  const apply=()=>{ if(wanted!==id||gone.signal.aborted) return; S.out=S.inn=id; refresh(); };
+  const p=woodPhoto(id); if(p.ok) apply(); else p.done.then(apply);
+}
 function loadedMaps(f){
-  const L=new THREE.TextureLoader(), out={};
-  Object.entries(f.maps).forEach(([k,url])=>{ if(!url) return; const t=L.load(url); t.wrapS=t.wrapT=THREE.RepeatWrapping; if(k==='albedo') t.encoding=THREE.sRGBEncoding;
-    t.repeat.set(TILE.u/(f.tile?f.tile.u:TILE.u), TILE.v/(f.tile?f.tile.v:TILE.v)); t.anisotropy=renderer.capabilities.getMaxAnisotropy(); out[k]=t; });
+  const out={};
+  Object.entries(f.maps).forEach(([k,url])=>{ if(!url) return; const p=photo(url), t=new THREE.Texture(p.img); if(p.ok) t.needsUpdate=true; else p.done.then(()=>{ if(p.ok) t.needsUpdate=true; }); t.wrapS=t.wrapT=THREE.RepeatWrapping; if(k==='albedo') t.encoding=THREE.sRGBEncoding;
+    t.repeat.set(TILE.u/(f.tile?f.tile.u:TILE.u), TILE.v/(f.tile?f.tile.v:TILE.v)); t.anisotropy=renderer.capabilities.getMaxAnisotropy(); t.format=THREE.RGBFormat; out[k]=t; });
   return out;
 }
 function canvasTex(c,srgb){ const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; if(srgb) t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return t; }
@@ -665,7 +681,7 @@ function init3D(){
   controls.enableRotate=false; controls.enableDamping=false; bindOrbit();
   const sizes=new ResizeObserver(resize); sizes.observe(el); gone.signal.addEventListener('abort',()=>sizes.disconnect()); resize();
   bindPick(); initBackdrop(); has3D=true; loop();
-  requestAnimationFrame(()=>el.classList.add('ready'));
+  woodPhoto(S.out).done.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ready'))));
 }
 function resize(){
   const el=$('#viewer'), w=el.clientWidth, h=el.clientHeight; if(!w||!h) return;
@@ -931,8 +947,8 @@ function buildCabinet(){
   if(S.sel<0 && ui.pop==='add' && ui.size){ S.addSize=ui.size; const list=ensureAdd(), gw=addPreviewW(S.addSize); if(list.length && gw<=free()+.5) buildGhost(slotSpan(gw),Dc); }
 
   if(S.step===1){ const u=unitFor(), n0=Math.round(free()/u), ar=anchorRight(), start=ar?0:used(), skip=ui.pop==='add'&&ui.size&&ensureAdd().length?Math.round(addPreviewW(S.addSize)/u):0;
-    const m=n0-skip; if(m>0){ const x0=start+(ar?0:skip)*u, cuts=[]; for(let k=1;k<m;k++) cuts.push(x0+k*u); dashFrame(cabG,{x0,x1:x0+m*u},S.D+.8,.42,skip?(ar?'R':'L'):'',cuts); } }
-  if(S.step===1 && S.sel>=0 && sp[S.sel]) frame(cabG,sp[S.sel],BRAND.scene.select,1,true);
+    const m=n0-skip; if(m>0){ const x0=start+(ar?0:skip)*u, cuts=[]; for(let k=1;k<m;k++) cuts.push(x0+k*u); dashFrame(cabG,{x0,x1:x0+m*u},S.D+.8,darkWood()?.9:.7,skip?(ar?'R':'L'):'',cuts); } }
+  if(S.step===1 && S.sel>=0 && sp[S.sel]) frame(cabG,sp[S.sel],lineCol(),1,true);
   const em=new THREE.LineBasicMaterial({color:edgeCol(S.out).multiplyScalar(.35),transparent:true,opacity:.6}), cm=new Set([inMat(S.inn),outMat(S.out)]), el=[];
   cabG.traverse(o=>{ if(!o.isMesh||o.userData.noEdge) return; const mm=Array.isArray(o.material)?o.material:[o.material]; if(mm.some(m=>cm.has(m))) el.push(o); });
   cm.forEach(m=>{ m.polygonOffset=true; m.polygonOffsetFactor=1; m.polygonOffsetUnits=1; });
@@ -1108,6 +1124,9 @@ function buildProps(g,c,s,pl,Dc,i){
       [0,11].forEach(o=>{ const m=new THREE.Mesh(bevelBox(9*U,7*U,24*U,null,q,.03),col); m.position.set(wx(a+4+q*24+o+4.5),(y+5.5)*U,(Dc*.3+12)*U); m.rotation.x=.26; m.castShadow=true; g.add(m); }); }
   });
 }
+/* Lines on the wood: deep green on light wood, mint on dark wood. */
+const darkWood=()=>{ const c=new THREE.Color(COL[S.out].wood.base); return c.r*.3+c.g*.59+c.b*.11<.45; };
+const lineCol=()=>darkWood()?BRAND.scene.ghost:BRAND.scene.select;
 function frame(parent,s,hex,op,fillFloor){
   const mat=new THREE.MeshBasicMaterial({color:new THREE.Color(hex),transparent:op<1,opacity:op,depthTest:true});
   const pts=[[s.x0+.6,.6],[s.x1-.6,.6],...profile(s.x0+.6,s.x1-.6,x=>topAt(x)-.6).reverse()];
@@ -1122,7 +1141,7 @@ function glow(parent,s,op){
 }
 
 function dashFrame(parent,s,z,op=.95,open='',cuts=[]){
-  const mat=new THREE.MeshBasicMaterial({color:new THREE.Color('#0A7359').convertSRGBToLinear(),depthTest:false,transparent:true,opacity:op});
+  const mat=new THREE.MeshBasicMaterial({color:new THREE.Color(lineCol()).convertSRGBToLinear(),depthTest:false,transparent:true,opacity:op});
   const line=([x0,y0],[x1,y1])=>{ const L=Math.hypot(x1-x0,y1-y0); if(L<1) return;
     const n=Math.max(1,Math.round((L+3)/7)), step=L/n, dash=step*4/7;
     for(let k=0;k<n;k++){ const t0=(k*step+(step-dash)/2)/L, t1=t0+dash/L;
@@ -1463,7 +1482,7 @@ function nextSlot(sz){ const list=addSizes(); if(!list.length) return null; if(!
 function renderSwatches(){
   const d=$('#dock');
   if(!d.children.length) d.innerHTML=CONFIG.palette.map(id=>`<button class="sw" type="button" role="radio" data-act="color" data-v="${id}"><i style="background-image:url(${swatchURL(COL[id])})">${TICK}</i><span>${COL[id].name}</span></button>`).join('');
-  d.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-checked',S.out===b.dataset.v)); d.hidden=ui.sheet;
+  d.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-checked',(wanted||S.out)===b.dataset.v)); d.hidden=ui.sheet;
 }
 
 const seg=(act,opts,val,label)=>`<div class="seg" role="radiogroup" aria-label="${label}">${opts.map(([v,t,dis])=>`<button role="radio" data-act="${act}" data-v="${v}" aria-checked="${String(v)===String(val)}" ${dis?'disabled':''}>${t}</button>`).join('')}</div>`;
@@ -1544,7 +1563,7 @@ function renderPanel(){
   const qf=$('#qform'); if(qf) qf.addEventListener('submit',onQuote);
   const nt=$('#f-note'); if(nt) nt.addEventListener('input',e=>{S.note=e.target.value;});
 }
-function syncTools(){ const BD=BRAND.scene.backdrop; $('#viewer').style.backgroundColor=BD&&S.env==='foto'?BD.fill:BRAND.scene.studioBg; }
+function syncTools(){ $('#viewer').classList.toggle('dark',darkWood()); const BD=BRAND.scene.backdrop; $('#viewer').style.backgroundColor=BD&&S.env==='foto'?BD.fill:BRAND.scene.studioBg; }
 let toastTimer;
 function toast(msg){ const t=$('#toast'); t.innerHTML=`<i aria-hidden="true"></i><span>${msg}</span>`; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),4800); }
 function refresh(){
@@ -1621,7 +1640,7 @@ root.addEventListener('click',e=>{
     case 'closepop': closePop(); break;
     case 'room': ui.room=!ui.room; ui.pop=null; refresh(); break;
     case 'sheet': ui.sheet=!ui.sheet; ui.pop=null; ui.room=false; refresh(); break;
-    case 'color': S.out=S.inn=v; refresh(); break;
+    case 'color': pickColor(v); break;
     case 'flip': { const c=S.cols[S.sel], s2=colSpans()[S.sel]; c.hinge=doorSide(c,s2)==='L'?'R':'L'; custom(); refresh(); break; }
     case 'kind': if(CONFIG.kinds.find(k=>k.id===v&&!k.soon)){ S.kind=v; S.cols=[]; S.sel=-1; S.addLow=false; if(v==='toestel'&&S.D<60) S.D=60; refresh(); } break;
     case 'tvar': if(CONFIG.toestelTypes.find(k=>k.id===v&&!k.soon)){ S.tvar=v; S.cols.forEach(c=>c.low=false); S.addLow=false; refresh(); } break;
@@ -1672,13 +1691,16 @@ $('#addBtn').innerHTML=PLUS+`<span>${TX.addFirst}</span>`;
 refresh();
 if(has3D){ fitCamera(true); try{ renderer.compile(scene,camera); }catch(e){} }
 
-const warm=FINISHES.filter(f=>f.kind==='wood'&&!f.maps); let wi=0;
+/* Fetch the other wood photos right after the first and hand them to the graphics
+   card while the browser is idle, so a change of colour is instant. */
 const idle=window.requestIdleCallback||(cb=>setTimeout(cb,60));
-
-const next=dl=>{ if(wi>=warm.length||gone.signal.aborted) return; const busy=orb.drag||orb.active||fitting;
-  if(!busy){ const end=performance.now()+Math.min(8,dl&&dl.timeRemaining?dl.timeRemaining():6); while(performance.now()<end){ if(!woodStep(warm[wi])){ wi++; if(wi>=warm.length) return; } } }
-  idle(next,{timeout:600}); };
-setTimeout(()=>idle(next),2500);
+if(has3D) (async()=>{
+  await woodPhoto(S.out).done;
+  for(const id of CONFIG.palette){
+    const p=woodPhoto(id); await p.done; if(gone.signal.aborted) return;
+    if(p.ok) await new Promise(res=>idle(()=>{ if(!gone.signal.aborted) renderer.initTexture(outMat(id).map); res(); },{timeout:800}));
+  }
+})();
 
 return {
   run(on){ if(on===running) return; running=on; if(on&&has3D){ lastT=performance.now(); loop(); } },
