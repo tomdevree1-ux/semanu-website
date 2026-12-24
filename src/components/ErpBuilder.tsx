@@ -14,7 +14,7 @@ import { erpNote, erpSuggestion, type ErpBuilderCopy, type ErpModule, type ErpSe
 type Status = 'idle' | 'submitting' | 'success' | 'error' | 'rateLimited';
 
 /** How long a card says "Added" before the module name is back. */
-const ADDED_MS = 1300;
+const ADDED_MS = 1000;
 
 const CHIP =
   'inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-left text-[16px] leading-snug transition-colors';
@@ -74,9 +74,9 @@ function AddedFlash({ id, show, text }: { id: string; show: boolean; text: strin
       }}
     >
       <ErpIcon id={id} className="h-7 w-7 shrink-0 lg:h-6 lg:w-6" />
-      <span className={`flex items-center gap-2 transition-[translate] duration-300 ease-out motion-reduce:transition-none ${show ? 'translate-y-0 delay-75' : 'translate-y-2'}`}>
+      <span className={`flex items-center gap-1.5 text-[14px] font-normal tracking-[0.01em] transition-[translate] duration-300 ease-out motion-reduce:transition-none ${show ? 'translate-y-0 delay-75' : 'translate-y-2'}`}>
         {text}
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
           <path
             d="M3 8.5l3.5 3.5L13 4.5"
             strokeDasharray="15 30"
