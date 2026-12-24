@@ -420,9 +420,9 @@ export default async function HomePage({
             <div className="order-2 p-[clamp(28px,4vw,56px)] lg:order-1">
               <h2 className="h2 text-ink">{h.kloof.title}</h2>
               <p className="lead mt-6 text-ink-soft">{h.kloof.intro}</p>
-              <ul className="mt-8">
+              <ul className="mt-7 space-y-3">
                 {h.kloof.points.map((p) => (
-                  <li key={p.title} className="border-t border-[var(--line)] py-4 last:pb-0">
+                  <li key={p.title} className="rounded-[16px] border border-[var(--line)] bg-paper px-5 py-4">
                     <strong className="block font-display text-[clamp(19px,1.4vw,22px)] font-semibold tracking-[-0.02em] text-navy">{p.title}</strong>
                     <span className="mt-1 block text-ink-soft">{p.text}</span>
                   </li>

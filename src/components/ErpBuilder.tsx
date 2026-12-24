@@ -63,7 +63,6 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const step = chosen.length ? wanted : 1;
   const filled = (id: string) => !!selection[id] && !flying.includes(id);
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
-  const nameOf = (id: string) => modules.find((m) => m.id === id)?.name ?? '';
   const amount = (n: number) => euro(n, locale);
   const price = erpPrice(copy.phases, selection);
   const priceText = price ? copy.priceRange.replace('{low}', amount(price.low)).replace('{high}', amount(price.high)) : '';
