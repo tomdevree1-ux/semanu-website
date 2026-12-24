@@ -46,7 +46,7 @@ const CASE_MEDIA = [
 
 type HomeContent = {
   hero: { h1: string; sub: string; cta: string };
-  kloof: { title: string; p1: string; p2: string };
+  kloof: { title: string; intro: string; points: { title: string; text: string }[] };
   servicesHead: { title: string };
   trio: { title: string; text: string }[];
   factsHead: { title: string; link: string };
@@ -67,8 +67,12 @@ const en: HomeContent = {
   },
   kloof: {
     title: 'Falling behind digitally',
-    p1: 'Your team copies data between systems, quotes take manual work and customer information is scattered across CRM, ERP and spreadsheets. Existing software no longer fits your processes or systems work together poorly. That costs time, causes errors and makes further growth harder.',
-    p2: 'At the same time the digital standard in the market keeps rising. Customers expect speed, simplicity and a seamless experience across every touchpoint. When your organisation cannot keep up with that evolution, friction grows with direct consequences for efficiency, conversion, customer retention and your position in the market.',
+    intro: 'Disconnected systems slow your growth and waste time every single day.',
+    points: [
+      { title: 'Double work', text: 'Copying data by hand between CRM, ERP and spreadsheets.' },
+      { title: 'Slow quotes', text: 'Error-prone manual work because software does not work together.' },
+      { title: 'Poor fit', text: 'Standard packages that do not move along with your process.' },
+    ],
   },
   servicesHead: { title: 'From idea to working software.' },
   trio: [
@@ -117,8 +121,12 @@ const de: HomeContent = {
   },
   kloof: {
     title: 'Digital im Rückstand',
-    p1: 'Ihr Team kopiert Daten zwischen Systemen, Angebote erfordern manuelle Arbeit und Kundendaten sind über CRM, ERP und Tabellen verteilt. Bestehende Software passt nicht mehr zu Ihren Prozessen oder Systeme arbeiten zu wenig zusammen. Das kostet Zeit, verursacht Fehler und erschwert weiteres Wachstum.',
-    p2: 'Gleichzeitig steigt der digitale Standard im Markt. Kunden erwarten Tempo, Einfachheit und ein nahtloses Erlebnis über jeden Kontaktpunkt. Wenn Ihre Organisation dieser Entwicklung nicht folgen kann, wächst die Reibung mit direkten Folgen für Effizienz, Conversion, Kundenbindung und Ihre Position im Markt.',
+    intro: 'Getrennte Systeme bremsen Ihr Wachstum und kosten jeden Tag unnötig viel Zeit.',
+    points: [
+      { title: 'Doppelte Arbeit', text: 'Daten von Hand zwischen CRM, ERP und Tabellen kopieren.' },
+      { title: 'Langsame Angebote', text: 'Fehleranfällige Handarbeit, weil Software nicht zusammenarbeitet.' },
+      { title: 'Keine Passung', text: 'Standardpakete, die sich Ihrem Prozess nicht anpassen.' },
+    ],
   },
   servicesHead: { title: 'Von der Idee zur funktionierenden Software.' },
   trio: [
@@ -167,8 +175,12 @@ const fr: HomeContent = {
   },
   kloof: {
     title: 'En retard sur le digital',
-    p1: 'Votre équipe copie des données entre les systèmes, les devis demandent un travail manuel et les informations clients sont dispersées entre CRM, ERP et tableurs. Les logiciels existants ne correspondent plus à vos processus ou les systèmes collaborent mal. Cela coûte du temps, génère des erreurs et complique la croissance.',
-    p2: 'En même temps, le standard digital du marché ne cesse de monter. Les clients attendent de la rapidité, de la simplicité et une expérience fluide à chaque point de contact. Quand votre organisation ne suit pas cette évolution, la friction augmente avec des conséquences directes sur l’efficacité, la conversion, la fidélisation et votre position sur le marché.',
+    intro: 'Des systèmes isolés freinent votre croissance et vous font perdre du temps chaque jour.',
+    points: [
+      { title: 'Double travail', text: 'Copier des données à la main entre CRM, ERP et tableurs.' },
+      { title: 'Devis lents', text: 'Un travail manuel source d’erreurs, car les logiciels ne communiquent pas.' },
+      { title: 'Pas adapté', text: 'Des logiciels standard qui n’évoluent pas avec votre processus.' },
+    ],
   },
   servicesHead: { title: 'De l’idée au logiciel opérationnel.' },
   trio: [
@@ -217,8 +229,12 @@ const es: HomeContent = {
   },
   kloof: {
     title: 'Rezago digital',
-    p1: 'Su equipo copia datos entre sistemas, los presupuestos exigen trabajo manual y la información de clientes está dispersa entre CRM, ERP y hojas de cálculo. El software existente ya no encaja con sus procesos o los sistemas colaboran poco. Eso cuesta tiempo, provoca errores y dificulta seguir creciendo.',
-    p2: 'Al mismo tiempo, el estándar digital del mercado no deja de subir. Los clientes esperan rapidez, sencillez y una experiencia fluida en cada punto de contacto. Cuando su organización no puede seguir esa evolución, la fricción crece con consecuencias directas en la eficiencia, la conversión, la retención de clientes y su posición en el mercado.',
+    intro: 'Los sistemas aislados frenan su crecimiento y le hacen perder tiempo cada día.',
+    points: [
+      { title: 'Trabajo doble', text: 'Copiar datos a mano entre CRM, ERP y hojas de cálculo.' },
+      { title: 'Presupuestos lentos', text: 'Trabajo manual propenso a errores porque el software no se comunica.' },
+      { title: 'Sin encaje', text: 'Paquetes estándar que no se adaptan a su proceso.' },
+    ],
   },
   servicesHead: { title: 'De la idea al software en funcionamiento.' },
   trio: [
@@ -267,8 +283,12 @@ const nl: HomeContent = {
   },
   kloof: {
     title: 'Digitaal achterop',
-    p1: 'Uw team kopieert gegevens tussen systemen, offertes vragen manueel werk en klantinformatie zit verspreid over CRM, ERP en spreadsheets. Bestaande software sluit niet meer aan op uw processen of systemen werken onvoldoende samen. Dat kost tijd, veroorzaakt fouten en maakt verdere groei moeilijker.',
-    p2: 'Tegelijkertijd stijgt de digitale standaard in de markt. Klanten verwachten snelheid, eenvoud en een naadloze ervaring over elk contactmoment. Wanneer uw organisatie die evolutie niet kan volgen, ontstaat er steeds meer frictie met directe gevolgen voor efficiëntie, conversie, klantretentie en uw positie in de markt.',
+    intro: 'Losse systemen remmen uw groei en kosten elke dag onnodig veel tijd.',
+    points: [
+      { title: 'Dubbel werk', text: 'Gegevens handmatig kopiëren tussen CRM, ERP en spreadsheets.' },
+      { title: 'Trage offertes', text: 'Foutgevoelig handwerk doordat software niet samenwerkt.' },
+      { title: 'Geen aansluiting', text: 'Standaardpakketten die niet meebewegen met uw proces.' },
+    ],
   },
   servicesHead: { title: 'Van idee tot werkende software.' },
   trio: [
@@ -399,8 +419,15 @@ export default async function HomePage({
           <div className="grid overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-white lg:grid-cols-2">
             <div className="order-2 p-[clamp(28px,4vw,56px)] lg:order-1">
               <h2 className="h2 text-ink">{h.kloof.title}</h2>
-              <p className="lead mt-6 text-ink-soft"><BrandText>{h.kloof.p1}</BrandText></p>
-              <p className="mt-5 text-ink-soft"><BrandText>{h.kloof.p2}</BrandText></p>
+              <p className="lead mt-6 text-ink-soft">{h.kloof.intro}</p>
+              <ul className="mt-8">
+                {h.kloof.points.map((p) => (
+                  <li key={p.title} className="border-t border-[var(--line)] py-4 last:pb-0">
+                    <strong className="block font-display text-[clamp(19px,1.4vw,22px)] font-semibold tracking-[-0.02em] text-navy">{p.title}</strong>
+                    <span className="mt-1 block text-ink-soft">{p.text}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="relative order-1 min-h-[280px] lg:order-2 lg:min-h-[480px]">
               <Image src="/kloof.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
