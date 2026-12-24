@@ -14,11 +14,11 @@ export type ErpBuilderCopy = {
   title: string;
   text: string;
   phases: ErpPhase[];
-  /** Module that is on and open when the page loads. */
-  initial: string;
   panelHint: string;
   addModule: string;
   removeModule: string;
+  /** Shown on the card for a moment right after adding it. */
+  added: string;
   customPart: string;
   summaryTitle: string;
   /** "{module}" is replaced by the module the suggestion fits with. */
@@ -229,10 +229,10 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
       ],
     },
   ],
-  initial: 'quotes',
   panelHint: 'Duid aan wat voor u telt.',
   addModule: 'Module toevoegen',
   removeModule: 'Module weglaten',
+  added: 'Toegevoegd',
   customPart: 'Plus wat uw bedrijf nog nodig heeft',
   summaryTitle: 'Uw systeem',
   suggest: 'Sluit aan bij {module}:',
@@ -240,7 +240,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   countOne: 'module gekozen',
   count: 'modules gekozen',
   baseTitle: 'Dit kan in elke module',
-  base: ['Een eigen scherm per functie', 'AI die aanvragen leest en werk klaarzet', 'Automatische meldingen', 'Rechten per gebruiker', 'Koppelingen met uw bestaande software'],
+  base: ['Op maat van uw processen', 'AI die aanvragen analyseert', 'Automatische meldingen', 'Rechten per gebruiker', 'Koppeling met uw bestaande software'],
   openForm: 'Vraag een offerte aan',
   openFormShort: 'Offerte aanvragen',
   formTitle: 'Offerte aanvragen',

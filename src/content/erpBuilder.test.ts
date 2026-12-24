@@ -10,7 +10,6 @@ describe('ERP builder', () => {
     const ids = modules.map((m) => m.id);
     expect(ids).toHaveLength(16);
     expect(new Set(ids).size).toBe(16);
-    expect(ids).toContain(copy.initial);
     expect(Object.keys(ERP_ICONS).sort()).toEqual([...ids].sort());
     for (const id of ids) expect(ids).toContain(erpSuggestion({ [id]: [] }, id)!.to);
     expect(erpSuggestion(Object.fromEntries(ids.map((id) => [id, []])), 'crm')).toBeNull();

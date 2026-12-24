@@ -13,6 +13,9 @@ import { erpNote, erpSuggestion, type ErpBuilderCopy, type ErpModule, type ErpSe
 
 type Status = 'idle' | 'submitting' | 'success' | 'error' | 'rateLimited';
 
+/** How long a card says "Added" before the module name is back. */
+const ADDED_MS = 1300;
+
 const CHIP =
   'inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-left text-[16px] leading-snug transition-colors';
 const CHIP_ON = 'border-mint-deep bg-hero-wash text-navy';
@@ -34,6 +37,54 @@ function Check({ on }: { on: boolean }) {
           className="transition-[stroke-dashoffset] delay-100 duration-300"
         />
       </svg>
+    </span>
+  );
+}
+
+/** Right side of a module card: a plus to add it, a check once it is in. */
+function AddMark({ on, hidden }: { on: boolean; hidden: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`relative inline-flex h-7 w-7 lg:h-6 lg:w-6 shrink-0 items-center justify-center rounded-full border transition-[opacity,background-color,border-color,color] duration-200 ${hidden ? 'opacity-0' : ''} ${on ? 'border-mint-deep bg-mint-deep text-white' : 'border-mint-deep bg-white text-mint-deep group-hover:bg-mint-deep group-hover:text-white'}`}
+    >
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <path d={on ? 'M3 8.5l3.5 3.5L13 4.5' : 'M8 3v10M3 8h10'} />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * Short confirmation over a module card: green opens from the finger, "Added"
+ * with a check that draws itself, then it fades and the name is back.
+ * Screen readers get the change from aria-pressed and the live count.
+ */
+function AddedFlash({ id, show, text }: { id: string; show: boolean; text: string }) {
+  return (
+    <span
+      aria-hidden
+      data-erp-added={show ? '' : undefined}
+      className="pointer-events-none absolute -inset-px flex items-center gap-3 bg-mint-deep px-[17px] lg:gap-2 lg:px-[11px] text-white motion-reduce:!transition-none"
+      style={{
+        clipPath: `circle(${show ? '150%' : '0%'} at var(--x, 28px) var(--y, 50%))`,
+        opacity: show ? 1 : 0,
+        // In: the circle grows. Out: fade first, then the circle resets unseen.
+        transition: show ? 'clip-path 420ms cubic-bezier(.2,.7,.2,1)' : 'opacity 280ms ease-out, clip-path 0s linear 280ms',
+      }}
+    >
+      <ErpIcon id={id} className="h-7 w-7 shrink-0 lg:h-6 lg:w-6" />
+      <span className={`flex items-center gap-2 transition-[translate] duration-300 ease-out motion-reduce:transition-none ${show ? 'translate-y-0 delay-75' : 'translate-y-2'}`}>
+        {text}
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+          <path
+            d="M3 8.5l3.5 3.5L13 4.5"
+            strokeDasharray="15 30"
+            strokeDashoffset={show ? 0 : 18}
+            className={`motion-reduce:transition-none ${show ? 'transition-[stroke-dashoffset] delay-200 duration-300' : ''}`}
+          />
+        </svg>
+      </span>
     </span>
   );
 }
@@ -71,8 +122,8 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const t = useTranslations('form');
   const locale = useLocale();
   const modules = copy.phases.flatMap((p) => p.modules);
-  const [selection, setSelection] = useState<ErpSelection>({ [copy.initial]: [] });
-  const [active, setActive] = useState(copy.initial);
+  const [selection, setSelection] = useState<ErpSelection>({});
+  const [active, setActive] = useState('');
   const [formOpen, setFormOpen] = useState(false);
   const [users, setUsers] = useState('');
   const [make, setMake] = useState('');
@@ -83,10 +134,17 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const openedAt = useRef(0);
   const formRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const summaryRef = useRef<HTMLDivElement>(null);
   // Modules on their way to their slot: chosen, but the slot fills on arrival.
   const [flying, setFlying] = useState<string[]>([]);
-  const [barOn, setBarOn] = useState(false);
+  // Modules that show "Added" for a moment in place of their name.
+  const [added, setAdded] = useState<string[]>([]);
+  const addedTimers = useRef(new Map<string, number>());
+  useEffect(() => {
+    const timers = addedTimers.current;
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, []);
+  const [reached, setReached] = useState(false);
+  const [formInView, setFormInView] = useState(false);
   // Position of the tapped card: on a phone the previous panel closes above it,
   // so the page scrolls along and the card stays under the finger.
   const tapped = useRef<{ el: HTMLElement; top: number } | null>(null);
@@ -112,7 +170,8 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
 
   function toggleModule(id: string) {
     setActive(id);
-    if (!selection[id]) reward(id);
+    if (selection[id]) hideAdded(id);
+    else reward(id);
     setSelection((cur) => {
       const next = { ...cur };
       if (next[id]) delete next[id];
@@ -121,47 +180,64 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
     });
   }
 
-  // Adding a module pays off visibly: its block flies to the slot and a
+  function hideAdded(id: string) {
+    window.clearTimeout(addedTimers.current.get(id));
+    addedTimers.current.delete(id);
+    setAdded((cur) => cur.filter((x) => x !== id));
+  }
+
+  function showAdded(id: string) {
+    hideAdded(id);
+    setAdded((cur) => [...cur, id]);
+    addedTimers.current.set(id, window.setTimeout(() => hideAdded(id), ADDED_MS));
+  }
+
+  // Adding a module pays off visibly: the card says so, its block flies to the slot and a
   // finished phase hops. Removing one stays quiet.
   function reward(id: string) {
+    showAdded(id);
     const root = rootRef.current;
     if (!root) return;
     setFlying((cur) => [...cur, id]);
     const phase = copy.phases.find((p) => p.modules.some((m) => m.id === id));
     const completes = !!phase?.modules.every((m) => m.id === id || selection[m.id]);
-    flyToSlot(root, id, () => {
-      setFlying((cur) => cur.filter((x) => x !== id));
-      if (completes) hopRow(root, id);
-    });
+    const fly = () =>
+      flyToSlot(root, id, () => {
+        setFlying((cur) => cur.filter((x) => x !== id));
+        if (completes) hopRow(root, id);
+      });
+    // On a phone the first block waits for the bar it lands in to slide up.
+    const barFirst = !chosen.length && !window.matchMedia('(min-width: 64rem)').matches;
+    if (barFirst) window.setTimeout(fly, 460);
+    else fly();
   }
 
-  // The bar shows while the module list is on screen and the summary card is
-  // not; the WhatsApp button moves up by the same height (--bottom-bar).
+  // The bar slides up with the first module and stays until the visitor scrolls
+  // back above the builder title. Only the open form hides it, so it never
+  // covers the send button. The WhatsApp button moves up along (--bottom-bar).
   useEffect(() => {
-    const list = rootRef.current?.querySelector('[data-erp-list]');
-    const summary = summaryRef.current;
-    if (!list || !summary) return;
-    let listIn = false;
-    let summaryIn = false;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.target === list) listIn = e.isIntersecting;
-          else summaryIn = e.intersectionRatio >= 0.55;
-        }
-        setBarOn(listIn && !summaryIn);
-      },
-      { threshold: [0, 0.55], rootMargin: '-80px 0px 0px 0px' },
-    );
-    io.observe(list);
-    io.observe(summary);
-    return () => io.disconnect();
+    const root = rootRef.current;
+    const form = formRef.current;
+    if (!root || !form) return;
+    const title = root.closest('section')?.querySelector('h2') ?? root;
+    // The huge top margin counts everything above the screen as "in view".
+    const passed = new IntersectionObserver(([e]) => setReached(e.isIntersecting), { rootMargin: '100000px 0px 0px 0px' });
+    const atForm = new IntersectionObserver(([e]) => setFormInView(e.isIntersecting), { rootMargin: '0px 0px -25% 0px' });
+    passed.observe(title);
+    atForm.observe(form);
+    return () => {
+      passed.disconnect();
+      atForm.disconnect();
+    };
   }, []);
-  const showBar = barOn && status !== 'success';
+  const showBar = reached && chosen.length > 0 && !(formOpen && formInView) && status !== 'success';
   useEffect(() => {
     document.documentElement.style.setProperty('--bottom-bar', showBar ? '76px' : '0px');
+    // Room under the footer, so the bar does not cover its last line.
+    document.body.style.paddingBottom = showBar ? '76px' : '';
     return () => {
       document.documentElement.style.removeProperty('--bottom-bar');
+      document.body.style.paddingBottom = '';
     };
   }, [showBar]);
 
@@ -282,8 +358,10 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
 
   return (
     <div ref={rootRef} className="mt-[clamp(24px,2.6vw,40px)]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="min-w-0">
       {/* 1. Modules, in the order an order runs through the company */}
-      <div data-erp-list className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-erp-list className="grid gap-x-3 gap-y-8 max-lg:gap-x-6 sm:grid-cols-2 min-[85rem]:grid-cols-4">
         {copy.phases.map((phase) => (
           <div key={phase.title} role="group" aria-label={phase.title}>
             <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-navy">{phase.title}</h3>
@@ -304,15 +382,16 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
                         tapped.current = { el: e.currentTarget, top: r.top };
                         pickModule(m.id);
                       }}
-                      className={`relative isolate flex min-h-[60px] w-full items-center gap-3 overflow-hidden rounded-[16px] border bg-white px-4 py-3 text-left text-[17px] font-semibold text-navy transition-[scale,border-color] duration-150 active:scale-[0.97] ${on ? 'border-mint-deep' : 'border-[var(--line)] hover:border-mint-deep'} ${active === m.id ? 'ring-2 ring-mint-deep' : ''}`}
+                      className={`group relative isolate flex min-h-[60px] w-full items-center gap-3 overflow-hidden rounded-[16px] border px-4 py-3 text-left text-[17px] lg:min-h-[66px] lg:gap-2 lg:px-2.5 lg:text-[16px] lg:leading-tight min-[85rem]:max-[90rem]:text-[15px] font-semibold text-navy transition-[scale,border-color,background-color] duration-150 active:scale-[0.97] ${added.includes(m.id) ? 'bg-mint-deep' : 'bg-white'} ${on ? 'border-mint-deep' : 'border-[var(--line)] hover:border-mint-deep'} ${active === m.id ? 'ring-2 ring-mint-deep' : ''}`}
                     >
                       <span
                         aria-hidden
                         className={`absolute left-[var(--x,28px)] top-[var(--y,50%)] -z-10 -ml-5 -mt-5 h-10 w-10 rounded-full bg-hero-wash transition-[scale] ease-out ${on ? 'scale-[36] duration-500' : 'scale-0 duration-200'}`}
                       />
-                      <ErpIcon id={m.id} className={`h-7 w-7 shrink-0 transition-colors ${on ? 'text-mint-deep' : 'text-navy'}`} />
+                      <ErpIcon id={m.id} className={`h-7 w-7 shrink-0 transition-colors lg:h-6 lg:w-6 ${on ? 'text-mint-deep' : 'text-navy'}`} />
                       <span className="min-w-0 flex-1">{m.name}</span>
-                      <Check on={on} />
+                      <AddMark on={on} hidden={added.includes(m.id)} />
+                      <AddedFlash id={m.id} show={added.includes(m.id)} text={copy.added} />
                     </button>
                     {/* Below lg the parts open right under the module */}
                     {active === m.id && (
@@ -326,9 +405,8 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
         ))}
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-12">
         {/* 2. Parts of the module last clicked */}
-        <div className="rounded-[24px] border border-[var(--line)] bg-white p-[clamp(20px,2.2vw,32px)] max-lg:hidden lg:col-span-7">
+        <div hidden={!active} className="rounded-[24px] border border-[var(--line)] bg-white mt-6 p-[clamp(20px,2.2vw,32px)] max-lg:hidden">
           {modules.map((m) => (
             <div key={m.id} hidden={m.id !== active}>
               {panel(m)}
@@ -336,8 +414,10 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
           ))}
         </div>
 
-        {/* 3. Summary with the quote button */}
-        <div ref={summaryRef} className="rounded-[24px] bg-navy p-[clamp(20px,2.2vw,32px)] text-white lg:col-span-5 lg:self-start">
+      </div>
+
+        {/* 3. Summary with the quote button; beside the modules it stays in view */}
+        <div className="rounded-[24px] bg-navy p-[clamp(20px,1.8vw,26px)] text-white lg:sticky lg:top-24 lg:self-start">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="font-display text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
             <p className="text-[17px] text-mint" aria-live="polite" aria-atomic="true">{countText}</p>
@@ -361,6 +441,9 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
           <p className="mt-4 text-[16px] leading-relaxed text-paper/85">{copy.priceNote}</p>
         </div>
 
+      </div>
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-12">
         {/* 4. What every module can have */}
         <div className="pt-2 lg:col-span-12">
           <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-navy">{copy.baseTitle}</h3>
@@ -428,7 +511,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
       {/* 6. Bar that keeps the slots and the quote button in view */}
       <div
         inert={!showBar}
-        className={`fixed inset-x-0 bottom-0 z-[45] bg-navy pb-[env(safe-area-inset-bottom)] text-white transition-[translate,visibility] duration-300 ease-out print:hidden ${showBar ? 'visible translate-y-0' : 'invisible translate-y-full'}`}
+        className={`fixed inset-x-0 bottom-0 z-[45] bg-navy pb-[env(safe-area-inset-bottom)] text-white transition-[translate,visibility] duration-[450ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none print:hidden ${showBar ? 'visible translate-y-0' : 'invisible translate-y-full'}`}
       >
         <div className="container-site flex h-[76px] items-center justify-between gap-4">
           <div className="flex items-center gap-4">
