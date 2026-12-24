@@ -84,19 +84,25 @@ export type ErpAnswers = { users: string; make: string; software: string; extra:
  */
 const MODULE_MEDIUM = 2500;
 const MODULE_HEAVY = 4000;
-const HEAVY_MODULES = ['quotes', 'dealers', 'drawings', 'production', 'planning', 'installation'];
+const HEAVY_MODULES = ['quotes', 'webshop', 'dealers', 'drawings', 'production', 'planning', 'installation'];
+/** Modules with a base price of their own. */
+const OWN_MODULE: Record<string, number> = { configurator: 6800 };
 const PART = 380; // about 4 hours
 const PART_HEAVY = 1140; // about 12 hours: integrations, scanning, generated drawings
 const HEAVY_PARTS: Record<string, number[]> = {
   crm: [1],
-  quotes: [1, 4],
-  dealers: [0, 2, 3],
+  configurator: [1],
+  quotes: [0, 3],
+  webshop: [0, 1],
+  dealers: [1, 2],
+  articles: [1],
   documents: [1, 5],
   drawings: [0, 1, 2, 3, 4, 5, 7],
   purchasing: [1, 4],
   stock: [3],
   production: [1, 2],
-  planning: [2, 3],
+  planning: [2],
+  delivery: [0, 1, 4],
   installation: [0, 5],
   service: [4],
   quality: [2, 3],
@@ -104,8 +110,6 @@ const HEAVY_PARTS: Record<string, number[]> = {
   invoicing: [1, 2, 4, 5],
   reporting: [2, 4],
 };
-/** Parts that are a project of their own: the product configurator. */
-const OWN_PRICE: Record<string, Record<number, number>> = { quotes: { 0: 6800 } };
 const SPREAD_OPEN = 1.5;
 const SPREAD_DETAILED = 1.2;
 
@@ -115,7 +119,7 @@ export const ERP_HOSTING_MONTHLY = 195;
 /** Parts the visitor typed: limited, so the note of a lead always stays under 4000 characters. */
 export const ERP_OWN_MAX = 12;
 export const ERP_OWN_LENGTH = 50;
-export const ERP_EXTRA_LENGTH = 1000;
+export const ERP_EXTRA_LENGTH = 800;
 
 /** What the visitor typed for a module, i.e. everything that is not one of its own parts. */
 export const ownParts = (m: ErpModule, selection: ErpSelection) => (selection[m.id] ?? []).filter((p) => !m.parts.includes(p));
@@ -127,10 +131,10 @@ export function erpPrice(phases: ErpPhase[], selection: ErpSelection): { low: nu
   for (const m of phases.flatMap((p) => p.modules)) {
     const picked = selection[m.id];
     if (!picked) continue;
-    let amount = HEAVY_MODULES.includes(m.id) ? MODULE_HEAVY : MODULE_MEDIUM;
+    let amount = OWN_MODULE[m.id] ?? (HEAVY_MODULES.includes(m.id) ? MODULE_HEAVY : MODULE_MEDIUM);
     m.parts.forEach((part, i) => {
       if (!picked.includes(part)) return;
-      amount += OWN_PRICE[m.id]?.[i] ?? (HEAVY_PARTS[m.id]?.includes(i) ? PART_HEAVY : PART);
+      amount += HEAVY_PARTS[m.id]?.includes(i) ? PART_HEAVY : PART;
     });
     amount += ownParts(m, selection).length * PART;
     low += amount;
@@ -191,31 +195,45 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           parts: ['Leads en opvolging', 'Mails in het dossier', 'Aanvragen van uw website', 'Agenda en bezoekverslagen', 'Historiek per klant'],
         },
         {
-          id: 'quotes',
-          name: 'Offerte',
-          text: 'Uw klant of verkoper stelt het product samen en de prijs klopt meteen (CPQ).',
-          included: ['Voorcalculatie', 'Versies en historiek'],
-          parts: ['Productconfigurator', 'Prijslogica en marges', 'Kortingen en goedkeuring', 'Varianten', 'Online ondertekenen', 'Automatische opvolging', 'Orderbevestiging', 'Meerdere talen'],
+          id: 'configurator',
+          name: 'Configurator',
+          text: 'Uw klant of verkoper stelt het product zelf samen (CPQ).',
+          included: ['3D-weergave', 'Prijs tijdens het samenstellen'],
+          parts: ['Regels voor wat wel en niet kan', 'Tekening en stuklijst na de keuze', 'Op uw website', 'Voor verkopers en dealers', 'Offerte als pdf', 'Meerdere talen'],
         },
         {
-          id: 'portal',
-          name: 'Klantenportaal',
-          text: 'Uw klant volgt zelf zijn bestelling.',
-          included: ['Status van de bestelling', 'Documenten'],
-          parts: ['Goedkeuringen', 'Meldingen', 'Facturen en betalingen', 'Nabestellen', 'Service aanvragen', 'Berichten'],
+          id: 'quotes',
+          name: 'Offerte',
+          text: 'Uw verkoper maakt een offerte en de prijs klopt meteen.',
+          included: ['Voorcalculatie', 'Versies en historiek'],
+          parts: ['Prijslogica en marges', 'Kortingen en goedkeuring', 'Varianten', 'Online ondertekenen', 'Automatische opvolging', 'Orderbevestiging', 'Meerdere talen'],
+        },
+        {
+          id: 'webshop',
+          name: 'Webshop',
+          text: 'Uw klanten bestellen online en de order staat meteen in uw systeem.',
+          included: ['Artikelen en prijzen online', 'Orders in uw systeem'],
+          parts: ['Koppeling met uw bestaande webshop', 'Online betalen', 'Voorraad en levertijd tonen', 'Prijzen per klant', 'Kortingscodes', 'Verzending volgen'],
         },
         {
           id: 'dealers',
-          name: 'Dealers en webshop',
-          text: 'Uw dealers en webshop bestellen rechtstreeks in uw systeem.',
+          name: 'Dealers',
+          text: 'Uw dealers bestellen rechtstreeks in uw systeem.',
           included: ['Prijzen per dealer', 'Zelf bestellen'],
-          parts: ['Koppeling met uw webshop', 'Commissies', 'Bestellingen via EDI', 'Dealers maken zelf offertes', 'Huisstijl per dealer', 'Voorraad en levertijd tonen'],
+          parts: ['Commissies', 'Bestellingen via EDI', 'Dealers maken zelf offertes', 'Huisstijl per dealer', 'Voorraad en levertijd tonen'],
         },
       ],
     },
     {
       title: 'Voorbereiden',
       modules: [
+        {
+          id: 'articles',
+          name: 'Artikelen',
+          text: 'Al uw producten, materialen en prijzen op één plaats.',
+          included: ['Artikelen en varianten', 'Prijslijsten'],
+          parts: ['Vaste samenstellingen', 'Prijslijsten van leveranciers inlezen', 'Prijzen in bulk aanpassen', "Technische fiches en foto's", 'Eigen artikelcodes', 'Vertalingen'],
+        },
         {
           id: 'documents',
           name: 'Documenten',
@@ -261,7 +279,14 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           name: 'Planning',
           text: 'Productie, levering en ploegen in één kalender.',
           included: ['Productieplanning', 'Leverdatum voor de klant'],
-          parts: ['Plaatsingsplanning', 'Ploegen en voertuigen', 'Transport en ritten', 'Capaciteit', 'Afwezigheden', 'Mijlpalen per project', 'Waarschuwing bij vertraging'],
+          parts: ['Plaatsingsplanning', 'Ploegen en voertuigen', 'Capaciteit', 'Afwezigheden', 'Mijlpalen per project', 'Waarschuwing bij vertraging'],
+        },
+        {
+          id: 'delivery',
+          name: 'Levering',
+          text: 'De juiste stukken op de juiste vrachtwagen.',
+          included: ['Leveringen per dag', 'Bewijs van levering'],
+          parts: ['Transport en ritten', 'Scannen bij het laden', 'Colli en verpakking', 'Leverafspraak met de klant', 'Koppeling met uw vervoerder', 'Deelleveringen', 'Retouren'],
         },
         {
           id: 'installation',
@@ -282,6 +307,13 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
     {
       title: 'Opvolgen',
       modules: [
+        {
+          id: 'portal',
+          name: 'Klantenportaal',
+          text: 'Uw klant volgt zelf zijn bestelling.',
+          included: ['Status van de bestelling', 'Documenten'],
+          parts: ['Goedkeuringen', 'Meldingen', 'Facturen en betalingen', 'Nabestellen', 'Service aanvragen', 'Berichten'],
+        },
         {
           id: 'quality',
           name: 'Kwaliteit',

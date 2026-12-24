@@ -97,7 +97,7 @@ export function ErpSlots({ modules, total, filled, doomed, label, onAim, onRemov
 /** Small version for the bar that stays in view. */
 export function ErpMiniSlots({ modules, total, filled }: SlotsProps) {
   return (
-    <div aria-hidden className="grid grid-cols-8 gap-1 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
+    <div aria-hidden className="grid grid-cols-10 gap-1 sm:grid-cols-[repeat(20,minmax(0,1fr))]">
       {Array.from({ length: total }, (_, i) => {
         const m: ErpModule | undefined = modules[i];
         return (
