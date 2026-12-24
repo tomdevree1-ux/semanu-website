@@ -46,7 +46,7 @@ const CASE_MEDIA = [
 
 type HomeContent = {
   hero: { h1: string; sub: string; cta: string };
-  kloof: { title: string; intro: string; points: { title: string; text: string }[] };
+  kloof: { title: string; text: string };
   servicesHead: { title: string };
   trio: { title: string; text: string }[];
   factsHead: { title: string; link: string };
@@ -67,12 +67,7 @@ const en: HomeContent = {
   },
   kloof: {
     title: 'Falling behind digitally',
-    intro: 'Disconnected systems slow your growth and waste time every single day.',
-    points: [
-      { title: 'Double work', text: 'Copying data by hand between CRM, ERP and spreadsheets.' },
-      { title: 'Slow quotes', text: 'Error-prone manual work because software does not work together.' },
-      { title: 'Poor fit', text: 'Standard packages that do not move along with your process.' },
-    ],
+    text: 'Many manufacturers work with separate systems. Data is copied by hand between CRM, ERP and spreadsheets, quotes take too long and mistakes slip in. Standard software rarely solves this, because it does not adapt to your process. That way your software slows down your growth.',
   },
   servicesHead: { title: 'From idea to working software.' },
   trio: [
@@ -121,12 +116,7 @@ const de: HomeContent = {
   },
   kloof: {
     title: 'Digital im Rückstand',
-    intro: 'Getrennte Systeme bremsen Ihr Wachstum und kosten jeden Tag unnötig viel Zeit.',
-    points: [
-      { title: 'Doppelte Arbeit', text: 'Daten von Hand zwischen CRM, ERP und Tabellen kopieren.' },
-      { title: 'Langsame Angebote', text: 'Fehleranfällige Handarbeit, weil Software nicht zusammenarbeitet.' },
-      { title: 'Keine Passung', text: 'Standardpakete, die sich Ihrem Prozess nicht anpassen.' },
-    ],
+    text: 'Viele Fertigungsbetriebe arbeiten mit getrennten Systemen. Daten werden von Hand zwischen CRM, ERP und Tabellen kopiert, Angebote dauern zu lange und es schleichen sich Fehler ein. Standardsoftware löst das selten, denn sie passt sich Ihrem Prozess nicht an. So bremst Ihre Software das Wachstum Ihres Unternehmens.',
   },
   servicesHead: { title: 'Von der Idee zur funktionierenden Software.' },
   trio: [
@@ -175,12 +165,7 @@ const fr: HomeContent = {
   },
   kloof: {
     title: 'En retard sur le digital',
-    intro: 'Des systèmes isolés freinent votre croissance et vous font perdre du temps chaque jour.',
-    points: [
-      { title: 'Double travail', text: 'Copier des données à la main entre CRM, ERP et tableurs.' },
-      { title: 'Devis lents', text: 'Un travail manuel source d’erreurs, car les logiciels ne communiquent pas.' },
-      { title: 'Pas adapté', text: 'Des logiciels standard qui n’évoluent pas avec votre processus.' },
-    ],
+    text: "Beaucoup d'entreprises de fabrication travaillent avec des systèmes séparés. Les données sont copiées à la main entre le CRM, l'ERP et les tableurs, les devis prennent trop de temps et des erreurs s'y glissent. Un logiciel standard règle rarement le problème, car il ne s'adapte pas à votre processus. Votre logiciel freine ainsi la croissance de votre entreprise.",
   },
   servicesHead: { title: 'De l’idée au logiciel opérationnel.' },
   trio: [
@@ -229,12 +214,7 @@ const es: HomeContent = {
   },
   kloof: {
     title: 'Rezago digital',
-    intro: 'Los sistemas aislados frenan su crecimiento y le hacen perder tiempo cada día.',
-    points: [
-      { title: 'Trabajo doble', text: 'Copiar datos a mano entre CRM, ERP y hojas de cálculo.' },
-      { title: 'Presupuestos lentos', text: 'Trabajo manual propenso a errores porque el software no se comunica.' },
-      { title: 'Sin encaje', text: 'Paquetes estándar que no se adaptan a su proceso.' },
-    ],
+    text: 'Muchas empresas de fabricación trabajan con sistemas separados. Los datos se copian a mano entre el CRM, el ERP y las hojas de cálculo, los presupuestos tardan demasiado y se cuelan errores. Un paquete estándar rara vez lo resuelve, porque no se adapta a su proceso. Así, su software frena el crecimiento de su empresa.',
   },
   servicesHead: { title: 'De la idea al software en funcionamiento.' },
   trio: [
@@ -283,12 +263,7 @@ const nl: HomeContent = {
   },
   kloof: {
     title: 'Digitaal achterop',
-    intro: 'Losse systemen remmen uw groei en kosten elke dag onnodig veel tijd.',
-    points: [
-      { title: 'Dubbel werk', text: 'Gegevens handmatig kopiëren tussen CRM, ERP en spreadsheets.' },
-      { title: 'Trage offertes', text: 'Foutgevoelig handwerk doordat software niet samenwerkt.' },
-      { title: 'Geen aansluiting', text: 'Standaardpakketten die niet meebewegen met uw proces.' },
-    ],
+    text: 'Veel maakbedrijven werken met losse systemen. Gegevens worden handmatig gekopieerd tussen CRM, ERP en spreadsheets, offertes maken duurt te lang en er sluipen fouten in. Een standaardpakket lost dat zelden op, want het beweegt niet mee met uw proces. Zo remt uw software de groei van uw bedrijf.',
   },
   servicesHead: { title: 'Van idee tot werkende software.' },
   trio: [
@@ -417,17 +392,9 @@ export default async function HomePage({
       <section className="bg-paper pb-[clamp(64px,10vh,120px)] pt-[clamp(64px,10vh,120px)] text-ink">
         <div className="container-site">
           <div className="grid overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-white lg:grid-cols-2">
-            <div className="order-2 p-[clamp(28px,4vw,56px)] lg:order-1">
+            <div className="order-2 flex flex-col justify-center p-[clamp(28px,4vw,56px)] lg:order-1">
               <h2 className="h2 text-ink">{h.kloof.title}</h2>
-              <p className="lead mt-6 text-ink-soft">{h.kloof.intro}</p>
-              <ul className="mt-7 space-y-3">
-                {h.kloof.points.map((p) => (
-                  <li key={p.title} className="rounded-[16px] bg-navy px-5 py-4">
-                    <strong className="block font-display text-[clamp(19px,1.4vw,22px)] font-semibold tracking-[-0.02em] text-white">{p.title}</strong>
-                    <span className="mt-1 block text-paper/85">{p.text}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="lead mt-6 text-ink-soft">{h.kloof.text}</p>
             </div>
             <div className="relative order-1 min-h-[280px] lg:order-2 lg:min-h-[480px]">
               <Image src="/kloof.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
