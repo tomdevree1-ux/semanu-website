@@ -73,7 +73,7 @@ export const BUSINESS_SOFTWARE: Record<ServicesLocale, BusinessSoftwareCopy> = {
     aiOldLabel: 'Een softwarepakket huren',
     aiOld: ['U betaalt per gebruiker en bouwt niets op', 'U past zich aan het pakket aan', 'Stopt u, dan bent u het systeem kwijt'],
     aiNewLabel: 'Uw eigen software met semanu',
-    aiNew: ['U bent eigenaar, met de broncode', 'Vaste uren per maand om verder te bouwen', 'Eén aanspreekpunt dat uw werkvloer kent'],
+    aiNew: ['U bent eigenaar, met de broncode', 'Eenmalige kost per module, geen licentie per gebruiker', 'Eén aanspreekpunt dat uw werkvloer kent'],
     modTitle: 'Start klein.',
     modText:
       'U hoeft niet meteen uw volledige organisatie te digitaliseren. We starten waar de grootste meerwaarde ligt en bouwen verder wanneer uw onderneming daar klaar voor is.',
@@ -126,7 +126,7 @@ export const BUSINESS_SOFTWARE: Record<ServicesLocale, BusinessSoftwareCopy> = {
     aiOldLabel: 'Renting a software package',
     aiOld: ['You pay per user and build up nothing', 'You adapt to the package', 'If you stop, you lose the system'],
     aiNewLabel: 'Your own software with semanu',
-    aiNew: ['You own it, including the source code', 'Fixed hours per month to keep building', 'One contact who knows your shop floor'],
+    aiNew: ['You own it, including the source code', 'One-off cost per module, no licence per user', 'One contact who knows your shop floor'],
     modTitle: 'Start small.',
     modText:
       'You do not have to digitalise your entire organisation at once. We start where the value is greatest and keep building when your business is ready.',
@@ -179,7 +179,7 @@ export const BUSINESS_SOFTWARE: Record<ServicesLocale, BusinessSoftwareCopy> = {
     aiOldLabel: 'Ein Softwarepaket mieten',
     aiOld: ['Sie zahlen pro Nutzer und bauen nichts auf', 'Sie passen sich dem Paket an', 'Hören Sie auf, ist das System weg'],
     aiNewLabel: 'Ihre eigene Software mit semanu',
-    aiNew: ['Sie sind Eigentümer, samt Quellcode', 'Feste Stunden pro Monat für den Ausbau', 'Ein Ansprechpartner, der Ihre Werkstatt kennt'],
+    aiNew: ['Sie sind Eigentümer, samt Quellcode', 'Einmalige Kosten pro Modul, keine Lizenz pro Nutzer', 'Ein Ansprechpartner, der Ihre Werkstatt kennt'],
     modTitle: 'Klein starten.',
     modText:
       'Sie müssen nicht sofort Ihr ganzes Unternehmen digitalisieren. Wir starten dort, wo der größte Mehrwert liegt. Weitere Module folgen, sobald Ihr Unternehmen bereit ist.',
@@ -232,7 +232,7 @@ export const BUSINESS_SOFTWARE: Record<ServicesLocale, BusinessSoftwareCopy> = {
     aiOldLabel: 'Louer un progiciel',
     aiOld: ['Vous payez par utilisateur sans rien construire', 'Vous vous adaptez au progiciel', 'Si vous arrêtez, vous perdez le système'],
     aiNewLabel: 'Votre propre logiciel avec semanu',
-    aiNew: ['Vous êtes propriétaire, code source compris', 'Des heures fixes par mois pour aller plus loin', 'Un seul contact qui connaît votre atelier'],
+    aiNew: ['Vous êtes propriétaire, code source compris', 'Un coût unique par module, pas de licence par utilisateur', 'Un seul contact qui connaît votre atelier'],
     modTitle: 'Commencez petit.',
     modText:
       'Inutile de digitaliser toute votre organisation d’un coup. Nous commençons là où la valeur ajoutée est la plus forte et poursuivons quand votre entreprise est prête.',
@@ -285,7 +285,7 @@ export const BUSINESS_SOFTWARE: Record<ServicesLocale, BusinessSoftwareCopy> = {
     aiOldLabel: 'Alquilar un paquete de software',
     aiOld: ['Paga por usuario y no construye nada propio', 'Usted se adapta al paquete', 'Si lo deja, pierde el sistema'],
     aiNewLabel: 'Su propio software con semanu',
-    aiNew: ['Usted es el propietario, con el código fuente', 'Horas fijas al mes para seguir ampliando', 'Un solo contacto que conoce su taller'],
+    aiNew: ['Usted es el propietario, con el código fuente', 'Un coste único por módulo, sin licencia por usuario', 'Un solo contacto que conoce su taller'],
     modTitle: 'Empiece en pequeño.',
     modText:
       'No hace falta digitalizar toda su organización de golpe. Empezamos donde está el mayor valor añadido y seguimos construyendo cuando su empresa esté preparada.',

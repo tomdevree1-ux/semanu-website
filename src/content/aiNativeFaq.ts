@@ -20,7 +20,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       },
       {
         q: 'Wat kost de ontwikkeling van bedrijfssoftware op maat?',
-        a: 'De kosten hangen af van de functionaliteit, de complexiteit en de nodige integraties. Dankzij onze AI-first ontwikkelmethode kunnen we software op maat efficiënter ontwikkelen. U hoeft niet meteen te investeren in een volledig platform: u kunt starten met één functie en die stap voor stap uitbreiden. U betaalt een eenmalige implementatie. Daarna kiest u: zelf hosten zonder maandbedrag of ons laten zorgen voor hosting, SLA en onderhoud. Verder uitbreiden kan met vaste uren per maand, vanaf €1.000 per maand (exclusief btw). In een eerste gesprek brengen we uw noden in kaart en maken we een passende offerte.',
+        a: 'De kosten hangen af van de functionaliteit, de complexiteit en de nodige integraties. Dankzij onze AI-first ontwikkelmethode kunnen we software op maat efficiënter ontwikkelen. U hoeft niet meteen te investeren in een volledig platform: u kunt starten met één functie en die stap voor stap uitbreiden. U betaalt een eenmalige implementatie. Daarna kiest u: zelf hosten zonder maandbedrag of ons laten zorgen voor hosting, SLA en onderhoud. Een eerste module kan vanaf €2.500 eenmalig (exclusief btw). In een eerste gesprek brengen we uw noden in kaart en maken we een passende offerte.',
       },
       {
         q: 'Hoe lang duurt de ontwikkeling van software op maat?',
@@ -57,7 +57,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       },
       {
         q: 'How much does custom business software cost to develop?',
-        a: 'The cost depends on the scope of features, the complexity and the integrations required. Thanks to our AI-first development method we can build custom software more efficiently. You do not have to invest in a complete platform straight away: you can start with a single feature and expand it step by step. You pay a one-off implementation fee. Then you choose: host it yourself without a monthly fee or let us take care of hosting, SLA and maintenance. Further expansion is possible with fixed hours per month, from €1,000 per month (excluding VAT). In a first conversation we clarify your requirements and prepare a suitable quote.',
+        a: 'The cost depends on the scope of features, the complexity and the integrations required. Thanks to our AI-first development method we can build custom software more efficiently. You do not have to invest in a complete platform straight away: you can start with a single feature and expand it step by step. You pay a one-off implementation fee. Then you choose: host it yourself without a monthly fee or let us take care of hosting, SLA and maintenance. A first module starts at €2,500 as a one-off cost (excluding VAT). In a first conversation we clarify your requirements and prepare a suitable quote.',
       },
       {
         q: 'How long does it take to develop custom software?',
@@ -94,7 +94,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       },
       {
         q: 'Was kostet die Entwicklung einer individuellen Unternehmenssoftware?',
-        a: 'Die Kosten hängen vom Funktionsumfang, der Komplexität und den benötigten Integrationen ab. Dank unserer AI-first Entwicklungsmethode können wir maßgeschneiderte Software effizienter entwickeln. Sie müssen nicht direkt in eine komplette Plattform investieren, sondern können mit einer einzelnen Funktion starten und diese schrittweise erweitern. Sie zahlen eine einmalige Implementierung. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Der weitere Ausbau ist mit festen Stunden pro Monat möglich, ab 1.000 € pro Monat (zuzüglich MwSt.). In einem ersten Gespräch klären wir Ihre Anforderungen und erstellen ein passendes Angebot.',
+        a: 'Die Kosten hängen vom Funktionsumfang, der Komplexität und den benötigten Integrationen ab. Dank unserer AI-first Entwicklungsmethode können wir maßgeschneiderte Software effizienter entwickeln. Sie müssen nicht direkt in eine komplette Plattform investieren, sondern können mit einer einzelnen Funktion starten und diese schrittweise erweitern. Sie zahlen eine einmalige Implementierung. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Ein erstes Modul gibt es ab 2.500 € einmalig (zuzüglich MwSt.). In einem ersten Gespräch klären wir Ihre Anforderungen und erstellen ein passendes Angebot.',
       },
       {
         q: 'Wie lange dauert die Entwicklung einer individuellen Software?',
@@ -131,7 +131,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       },
       {
         q: 'Combien coûte le développement d’un logiciel d’entreprise sur mesure ?',
-        a: 'Le coût dépend des fonctionnalités, de la complexité et des intégrations nécessaires. Grâce à notre méthode de développement AI-first, nous développons des logiciels sur mesure plus efficacement. Vous n’êtes pas obligé d’investir d’emblée dans une plateforme complète. Vous pouvez commencer par une seule fonction et l’étendre progressivement. Vous payez une implémentation unique. Ensuite, vous choisissez : héberger vous-même sans montant mensuel ou nous confier l’hébergement, le SLA et la maintenance. Vous pouvez poursuivre avec des heures fixes par mois, à partir de 1 000 € par mois (hors TVA). Lors d’un premier entretien, nous clarifions vos besoins et établissons un devis adapté.',
+        a: 'Le coût dépend des fonctionnalités, de la complexité et des intégrations nécessaires. Grâce à notre méthode de développement AI-first, nous développons des logiciels sur mesure plus efficacement. Vous n’êtes pas obligé d’investir d’emblée dans une plateforme complète. Vous pouvez commencer par une seule fonction et l’étendre progressivement. Vous payez une implémentation unique. Ensuite, vous choisissez : héberger vous-même sans montant mensuel ou nous confier l’hébergement, le SLA et la maintenance. Un premier module est possible à partir de 2 500 €, en une fois (hors TVA). Lors d’un premier entretien, nous clarifions vos besoins et établissons un devis adapté.',
       },
       {
         q: 'Quelle est la durée de développement d’un logiciel sur mesure ?',
@@ -168,7 +168,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       },
       {
         q: '¿Cuánto cuesta desarrollar software empresarial a medida?',
-        a: 'El coste depende de las funcionalidades, la complejidad y las integraciones necesarias. Gracias a nuestro método de desarrollo AI-first podemos desarrollar software a medida de forma más eficiente. No tiene que invertir de entrada en una plataforma completa: puede empezar con una sola función y ampliarla paso a paso. Paga una implementación única. Después elige: alojarlo usted mismo sin cuota mensual o dejar en nuestras manos el alojamiento, el SLA y el mantenimiento. Puede seguir ampliando con horas fijas al mes, desde 1.000 € al mes (sin IVA). En una primera conversación aclaramos sus necesidades y preparamos un presupuesto adecuado.',
+        a: 'El coste depende de las funcionalidades, la complejidad y las integraciones necesarias. Gracias a nuestro método de desarrollo AI-first podemos desarrollar software a medida de forma más eficiente. No tiene que invertir de entrada en una plataforma completa: puede empezar con una sola función y ampliarla paso a paso. Paga una implementación única. Después elige: alojarlo usted mismo sin cuota mensual o dejar en nuestras manos el alojamiento, el SLA y el mantenimiento. Un primer módulo es posible desde 2.500 €, en un pago único (sin IVA). En una primera conversación aclaramos sus necesidades y preparamos un presupuesto adecuado.',
       },
       {
         q: '¿Cuánto tiempo lleva desarrollar software a medida?',

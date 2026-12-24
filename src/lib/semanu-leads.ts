@@ -17,7 +17,7 @@ import type { ContactLeadInput, ContactInterest } from '@/lib/validation';
 
 /** Our service ids → submit-contact topics. submit-contact maps the topic to a
  *  board service: configurator → 3d_configurator, custom → custom_software,
- *  ai → workflow_automation, anything else (no topic, e.g. only "not sure")
+ *  ai → workflow_automation, erp → erp, anything else (no topic, e.g. only "not sure")
  *  → consultancy. That fallback is a backend board value only: consultancy is
  *  no longer offered as a service on the site (2026-10). */
 const TOPIC_BY_INTEREST: Partial<Record<ContactInterest, string>> = {
@@ -25,6 +25,7 @@ const TOPIC_BY_INTEREST: Partial<Record<ContactInterest, string>> = {
   'ai-native': 'custom',
   'business-systems': 'custom',
   'marketing-automation': 'ai',
+  'custom-erp': 'erp',
 };
 
 const INTEREST_LABEL: Record<ContactInterest, string> = {
@@ -32,6 +33,7 @@ const INTEREST_LABEL: Record<ContactInterest, string> = {
   'ai-native': 'Bedrijfssoftware',
   'business-systems': 'Maatwerksoftware',
   'marketing-automation': 'Workflowautomatisering',
+  'custom-erp': 'ERP op maat',
   'not-sure': 'Nog niet zeker',
 };
 

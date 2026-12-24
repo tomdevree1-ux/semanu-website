@@ -8,6 +8,7 @@ import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { FinalCTA } from '@/components/services/blocks';
+import { ErpBuilder } from '@/components/ErpBuilder';
 import { TrackedLink } from '@/components/TrackedLink';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { env } from '@/lib/env';
@@ -95,7 +96,7 @@ export default async function CustomErpPage({ params }: Props) {
               {c.heroSub}
             </p>
             <TrackedLink
-              href={CTA_HREF}
+              href="#builder"
               className="btn btn-primary mt-[clamp(32px,3.4vw,48px)]"
               event="service_cta_clicked"
               eventParams={{ service: 'custom-erp', from: 'service_hero' }}
@@ -134,19 +135,12 @@ export default async function CustomErpPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Modules */}
-      <section className={SECTION}>
+      {/* Interactive module builder with quote request */}
+      <section id="builder" className={`${SECTION} scroll-mt-24`}>
         <div className="container-site">
-          <h2 className={H2}>{c.modulesTitle}</h2>
-          <p className={LEAD}>{c.modulesText}</p>
-          <div className="mt-[clamp(32px,4vw,56px)] grid gap-6 lg:grid-cols-6">
-            {c.modules.map((m, i) => (
-              <div key={m.title} className={`${CARD} ${i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
-                <h3 className={CARD_TITLE}>{m.title}</h3>
-                <p className={CARD_TEXT}>{m.text}</p>
-              </div>
-            ))}
-          </div>
+          <h2 className={H2}>{c.builder.title}</h2>
+          <p className={LEAD}>{c.builder.text}</p>
+          <ErpBuilder copy={c.builder} />
         </div>
       </section>
 

@@ -81,8 +81,8 @@ describe('FAQ content is localized', () => {
         for (const { q, a } of g.faqs) {
           // The 3D configurator FAQ may say a configurator connects to a webshop.
           const text = g.id === '3d-configurators' ? `${q} ${a}`.replace(/webshops?/gi, '') : `${q} ${a}`;
-          // The only approved price: the monthly retainer (Tom, 23 December 2026).
-          const priced = text.replace(/€1[.,]000|1[. ]000 €/g, '');
+          // The only approved price: a first module, one-off (Tom, 24 December 2026).
+          const priced = text.replace(/€2[.,]500|2[.\s]500 €/g, '');
           expect(banned.test(priced), `${l}/${g.id}: "${q}"`).toBe(false);
           if (l !== 'de') expect(germanWords(`${q} ${a}`), `${l}/${g.id}: "${q}"`).toEqual([]);
         }

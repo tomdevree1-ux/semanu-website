@@ -53,6 +53,10 @@ describe('contact form → submit-contact payload', () => {
     expect(contactPayload(contactLeadSchema.parse({ ...base, interests: [] })).topic).toBe('');
   });
 
+  it('the ERP builder maps to erp', () => {
+    expect(contactPayload(contactLeadSchema.parse({ ...base, interests: ['custom-erp'] }))).toMatchObject({ topic: 'erp', topic_label: 'ERP op maat' });
+  });
+
   it('no longer accepts consultancy as an interest (retired service)', () => {
     expect(contactLeadSchema.safeParse({ ...base, interests: ['consultancy'] }).success).toBe(false);
   });

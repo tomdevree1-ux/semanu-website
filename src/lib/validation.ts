@@ -15,6 +15,7 @@ export const CONTACT_INTERESTS = [
   'business-systems',
   '3d-configurators',
   'ai-native',
+  'custom-erp',
   'not-sure',
 ] as const;
 export type ContactInterest = (typeof CONTACT_INTERESTS)[number];
