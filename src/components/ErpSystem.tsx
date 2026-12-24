@@ -1,6 +1,6 @@
 'use client';
 
-import type { ErpPhase } from '@/content/erpBuilder';
+import type { ErpModule } from '@/content/erpBuilder';
 import { ERP_ICONS } from '@/content/erpIcons';
 
 // "Your system" of the ERP builder: one slot per module, one row per phase, plus
@@ -35,7 +35,15 @@ export function TrashIcon({ className = '' }: { className?: string }) {
   );
 }
 
-type SlotsProps = { phases: ErpPhase[]; filled: (id: string) => boolean };
+type SlotsProps = {
+  /** Chosen modules in the order they were added: the slots fill from left to right. */
+  modules: ErpModule[];
+  /** Number of slots, one per available module. */
+  total: number;
+  filled: (id: string) => boolean;
+};
+
+const PER_ROW = 4;
 
 type LargeSlotsProps = SlotsProps & {
   /** Module that is about to be removed: shows a bin on red. */
@@ -47,12 +55,16 @@ type LargeSlotsProps = SlotsProps & {
 };
 
 /** Large grid in the summary card; a filled slot can be removed here too. */
-export function ErpSlots({ phases, filled, doomed, label, onAim, onRemove }: LargeSlotsProps) {
+export function ErpSlots({ modules, total, filled, doomed, label, onAim, onRemove }: LargeSlotsProps) {
+  const rows = Array.from({ length: Math.ceil(total / PER_ROW) }, (_, row) =>
+    Array.from({ length: PER_ROW }, (_, col): ErpModule | undefined => modules[row * PER_ROW + col]),
+  );
   return (
     <div className="space-y-2">
-      {phases.map((phase) => (
-        <div key={phase.title} data-erp-row className="grid grid-cols-[repeat(4,minmax(0,1fr))_20px] items-center gap-2">
-          {phase.modules.map((m) => {
+      {rows.map((slots, row) => (
+        <div key={row} data-erp-row className="grid grid-cols-[repeat(4,minmax(0,1fr))_20px] items-center gap-2">
+          {slots.map((m, col) => {
+            if (!m) return <span key={`empty-${col}`} aria-hidden className="h-12 rounded-[10px] border border-dashed border-white/30" />;
             const on = filled(m.id);
             const red = on && doomed === m.id;
             const text = label.replace('{module}', m.name);
@@ -75,7 +87,7 @@ export function ErpSlots({ phases, filled, doomed, label, onAim, onRemove }: Lar
               </button>
             );
           })}
-          <Chevron on={phase.modules.every((m) => filled(m.id))} />
+          <Chevron on={slots.every((m) => m && filled(m.id))} />
         </div>
       ))}
     </div>
@@ -83,16 +95,19 @@ export function ErpSlots({ phases, filled, doomed, label, onAim, onRemove }: Lar
 }
 
 /** Small version for the bar that stays in view. */
-export function ErpMiniSlots({ phases, filled }: SlotsProps) {
+export function ErpMiniSlots({ modules, total, filled }: SlotsProps) {
   return (
     <div aria-hidden className="grid grid-cols-8 gap-1 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
-      {phases.flatMap((p) => p.modules).map((m) => (
-        <span
-          key={m.id}
-          data-erp-slot={m.id}
-          className={`h-3.5 w-3.5 rounded-[4px] border sm:h-4 sm:w-4 ${filled(m.id) ? 'border-mint bg-mint' : 'border-white/30'}`}
-        />
-      ))}
+      {Array.from({ length: total }, (_, i) => {
+        const m: ErpModule | undefined = modules[i];
+        return (
+          <span
+            key={m?.id ?? `empty-${i}`}
+            data-erp-slot={m?.id}
+            className={`h-3.5 w-3.5 rounded-[4px] border sm:h-4 sm:w-4 ${m && filled(m.id) ? 'border-mint bg-mint' : 'border-white/30'}`}
+          />
+        );
+      })}
     </div>
   );
 }

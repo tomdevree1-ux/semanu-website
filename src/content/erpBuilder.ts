@@ -17,8 +17,6 @@ export type ErpBuilderCopy = {
   title: string;
   text: string;
   phases: ErpPhase[];
-  /** Step names, short enough for a phone. */
-  steps: [string, string, string];
   partsTitle: string;
   included: string;
   partsText: string;
@@ -30,21 +28,17 @@ export type ErpBuilderCopy = {
   noMonthly: string;
   next: string;
   back: string;
-  skipToForm: string;
   priceLabel: string;
   /** "{low}" and "{high}" are amounts. */
   priceRange: string;
   priceOnce: string;
   priceHosting: string;
-  priceDisclaimer: string;
   /** Accessible name of the bin on a card or slot, with {module}. */
   removeLabel: string;
   /** Shown on the card for a moment right after adding it. */
   added: string;
   customPart: string;
   summaryTitle: string;
-  /** "{module}" is replaced by the module the suggestion fits with. */
-  suggest: string;
   priceNote: string;
   countOne: string;
   count: string;
@@ -138,36 +132,6 @@ export function erpPrice(phases: ErpPhase[], selection: ErpSelection): { low: nu
 /** €9.000, with the thousands separator of the page language. */
 export const euro = (n: number, locale: string) => `€${n.toLocaleString(locale === 'nl' ? 'nl-BE' : locale)}`;
 
-
-/** Modules that lean on each other, in order of preference (any language). */
-const ERP_PAIRS: Record<string, string[]> = {
-  crm: ['quotes'],
-  quotes: ['documents', 'crm'],
-  dealers: ['quotes', 'portal'],
-  portal: ['service'],
-  documents: ['drawings', 'purchasing'],
-  drawings: ['documents'],
-  purchasing: ['stock'],
-  stock: ['purchasing'],
-  production: ['planning', 'quality', 'stock'],
-  planning: ['production', 'installation'],
-  installation: ['service', 'planning'],
-  service: ['portal'],
-  quality: ['production'],
-  time: ['reporting'],
-  invoicing: ['reporting'],
-  reporting: ['time'],
-};
-
-/** One module that fits the selection, looking at the last opened module first. */
-export function erpSuggestion(selection: ErpSelection, active: string): { from: string; to: string } | null {
-  for (const from of [active, ...Object.keys(selection)]) {
-    if (!selection[from]) continue;
-    const to = ERP_PAIRS[from]?.find((id) => !selection[id]);
-    if (to) return { from, to };
-  }
-  return null;
-}
 
 /** The selection as readable text for the lead card in OPS. */
 export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: ErpAnswers): string {
@@ -334,7 +298,6 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
       ],
     },
   ],
-  steps: ['Modules', 'Onderdelen', 'Hosting en SLA'],
   partsTitle: 'Wat moet elke module kunnen?',
   included: 'Inbegrepen',
   partsText: 'De basis is inbegrepen. Duid aan wat u extra nodig hebt. Hoe meer u aanduidt, hoe preciezer uw richtprijs wordt.',
@@ -348,18 +311,15 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   noMonthly: 'Geen maandbedrag',
   next: 'Volgende',
   back: 'Vorige stap',
-  skipToForm: 'Meteen een offerte aanvragen',
   priceLabel: 'Richtprijs',
-  priceRange: '{low} tot {high}',
+  priceRange: '{low} - {high}',
   priceOnce: 'eenmalig, exclusief btw',
   priceHosting: 'plus {price} per maand voor hosting en SLA',
-  priceDisclaimer: 'Dit is een raming. U krijgt altijd een offerte op maat.',
   removeLabel: '{module} weglaten',
   added: 'Toegevoegd',
   customPart: 'Plus wat uw bedrijf nog nodig heeft',
   summaryTitle: 'Uw systeem',
-  suggest: 'Sluit aan bij {module}:',
-  priceNote: 'Starten kan vanaf €2.500 eenmalig, exclusief btw. Kies een module en u ziet meteen uw richtprijs.',
+  priceNote: 'Starten kan vanaf €2.500 eenmalig, exclusief btw. In de volgende stap ziet u uw richtprijs.',
   countOne: 'module gekozen',
   count: 'modules gekozen',
   baseTitle: 'Dit kan in elke module',

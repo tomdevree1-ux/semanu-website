@@ -79,37 +79,6 @@ function AddedFlash({ id, show, text }: { id: string; show: boolean; text: strin
   );
 }
 
-/** Step names with the current one marked; earlier steps stay clickable. */
-export function Stepper({ labels, step, reachable, onGo }: { labels: string[]; step: number; reachable: boolean; onGo: (n: number) => void }) {
-  return (
-    <ol className="grid grid-cols-3 gap-2 sm:gap-4">
-      {labels.map((label, i) => {
-        const n = i + 1;
-        const current = n === step;
-        const done = n < step;
-        return (
-          <li key={label}>
-            <button
-              type="button"
-              disabled={!current && n > 1 && !reachable}
-              aria-current={current ? 'step' : undefined}
-              onClick={() => onGo(n)}
-              className={`flex min-h-[48px] w-full flex-col items-start gap-2 border-t-[3px] pt-3 text-left text-[15px] font-semibold leading-tight transition-colors sm:flex-row sm:items-center sm:text-[17px] ${current ? 'border-navy text-navy' : done ? 'border-mint-deep text-navy' : 'border-[#ccd3e0] text-ink-soft'} enabled:hover:text-mint-deep`}
-            >
-              <span
-                className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[14px] ${current ? 'bg-navy text-white' : done ? 'bg-mint-deep text-white' : 'bg-[#dde2ec] text-navy'}`}
-              >
-                {n}
-              </span>
-              {label}
-            </button>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 /** Step 1: a card adds its module; pointing at a chosen one offers to remove it. */
 export function ModuleCard({ copy, module: m, on, red, added, bin, onPick, onAim, onLeave }: {
   copy: ErpBuilderCopy;

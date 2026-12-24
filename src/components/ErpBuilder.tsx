@@ -4,13 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import { ErpQuoteForm } from '@/components/ErpQuoteForm';
-import { CHIP, CHIP_OFF, Check, HostingStep, ModuleCard, PartsStep, Stepper } from '@/components/ErpSteps';
+import { Check, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
 import { ErpMiniSlots, ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
   ERP_HOSTING_MONTHLY,
   erpNote,
   erpPrice,
-  erpSuggestion,
   euro,
   type ErpBuilderCopy,
   type ErpHosting,
@@ -32,7 +31,6 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const [selection, setSelection] = useState<ErpSelection>({});
   const [hosting, setHosting] = useState<ErpHosting | ''>('');
   const [wanted, setWanted] = useState(1);
-  const [last, setLast] = useState('');
   const [formOpen, setFormOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
@@ -45,6 +43,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const [doomed, setDoomed] = useState<string | null>(null);
   const aimTimer = useRef(0);
   const armed = useRef('');
+  const justRemoved = useRef(false);
   // Just added and the pointer has not left the card: no bin yet.
   const [fresh, setFresh] = useState('');
   const [reached, setReached] = useState(false);
@@ -58,9 +57,10 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   }, []);
 
   const chosen = modules.filter((m) => selection[m.id]);
+  // Same modules in the order they were added, which is how the slots fill.
+  const order = Object.keys(selection).flatMap((id) => modules.find((m) => m.id === id) ?? []);
   // Without modules there is nothing to detail: back to the first step.
   const step = chosen.length ? wanted : 1;
-  const suggestion = erpSuggestion(selection, last);
   const filled = (id: string) => !!selection[id] && !flying.includes(id);
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
   const nameOf = (id: string) => modules.find((m) => m.id === id)?.name ?? '';
@@ -82,7 +82,6 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   }
 
   function addModule(id: string) {
-    setLast(id);
     reward(id);
     setSelection((cur) => ({ ...cur, [id]: cur[id] ?? [] }));
   }
@@ -106,6 +105,8 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   // A slot has no room for a bin of its own. A mouse shows it on hover; on a
   // touch screen the first tap shows it and the second one removes.
   function tapSlot(id: string) {
+    // The blocks after a removed one move up: a double click must not take the next one too.
+    if (justRemoved.current) return;
     if (window.matchMedia('(hover: none)').matches && armed.current !== id) {
       armed.current = id;
       aim(id);
@@ -116,6 +117,10 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
       return;
     }
     armed.current = '';
+    justRemoved.current = true;
+    window.setTimeout(() => {
+      justRemoved.current = false;
+    }, 400);
     removeModule(id);
   }
 
@@ -138,8 +143,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
     const root = rootRef.current;
     if (!root) return;
     setFlying((cur) => [...cur, id]);
-    const phase = copy.phases.find((p) => p.modules.some((m) => m.id === id));
-    const completes = !!phase?.modules.every((m) => m.id === id || selection[m.id]);
+    const completes = (chosen.length + 1) % 4 === 0; // fourth, eighth, ... block: a full row
     const fly = () =>
       flyToSlot(root, id, () => {
         setFlying((cur) => cur.filter((x) => x !== id));
@@ -148,7 +152,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
     // On a phone the first block waits for the bar it lands in to slide up.
     const barFirst = !chosen.length && !window.matchMedia('(min-width: 64rem)').matches;
     if (barFirst) window.setTimeout(fly, 460);
-    else fly();
+    else requestAnimationFrame(fly); // the slot exists once the choice is drawn
   }
 
   // The bar slides up with the first module and stays until the visitor scrolls
@@ -216,16 +220,17 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   const forwardLabel = step < 3 ? copy.next : copy.openForm;
   const title = 'font-display text-[clamp(22px,1.9vw,30px)] font-semibold tracking-[-0.02em] text-navy outline-none';
   const back = (
-    <button type="button" onClick={() => goTo(step - 1)} className="mt-6 min-h-[44px] text-[17px] font-semibold text-navy underline underline-offset-4">
+    <button type="button" onClick={() => goTo(step - 1)} className="mb-3 inline-flex min-h-[44px] items-center gap-2 text-[17px] font-semibold text-mint-deep hover:underline">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4">
+        <path d="M10 3L5 8l5 5" />
+      </svg>
       {copy.back}
     </button>
   );
 
   return (
     <div ref={rootRef} className="mt-[clamp(24px,2.6vw,40px)] scroll-mt-28">
-      <Stepper labels={copy.steps} step={step} reachable={chosen.length > 0} onGo={goTo} />
-
-      <div className="mt-[clamp(24px,2.2vw,36px)] grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="min-w-0">
           {/* Step 1. Modules, in the order an order runs through the company */}
           <div data-erp-step={1} hidden={step !== 1}>
@@ -256,18 +261,18 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
 
           {/* Step 2. Parts per chosen module */}
           <div data-erp-step={2} hidden={step !== 2}>
+            {back}
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.partsText}</p>
             <PartsStep copy={copy} modules={modules} selection={selection} onToggle={togglePart} />
-            {back}
           </div>
 
           {/* Step 3. Hosting and SLA */}
           <div data-erp-step={3} hidden={step !== 3}>
+            {back}
             <h3 tabIndex={-1} className={title}>{copy.hostingTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.hostingText}</p>
             <HostingStep copy={copy} value={hosting} amount={amount} onChange={setHosting} />
-            {back}
           </div>
         </div>
 
@@ -278,17 +283,10 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
             <p className="text-[17px] text-mint" aria-live="polite" aria-atomic="true">{countText}</p>
           </div>
           <div className="mt-4">
-            <ErpSlots phases={copy.phases} filled={filled} doomed={doomed} label={copy.removeLabel} onAim={aim} onRemove={tapSlot} />
+            <ErpSlots modules={order} total={modules.length} filled={filled} doomed={doomed} label={copy.removeLabel} onAim={aim} onRemove={tapSlot} />
           </div>
-          {step === 1 && suggestion && (
-            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-paper/85">
-              {copy.suggest.replace('{module}', nameOf(suggestion.from))}
-              <button type="button" onClick={() => addModule(suggestion.to)} className={`${CHIP} ${CHIP_OFF} font-semibold text-navy`}>
-                <span aria-hidden>+</span> {nameOf(suggestion.to)}
-              </button>
-            </p>
-          )}
-          {price ? (
+          {/* The price follows once the modules are settled */}
+          {price && step > 1 ? (
             <div className="mt-4 border-t border-white/15 pt-4" data-erp-price>
               <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
               <p className="font-display text-[clamp(24px,1.9vw,29px)] font-semibold leading-tight tracking-[-0.02em] text-white">{priceText}</p>
@@ -303,14 +301,8 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
               <button type="button" onClick={forward} className="btn btn-spark">
                 {forwardLabel} <span aria-hidden className="btn-arrow" />
               </button>
-              {step < 3 && (
-                <button type="button" onClick={openForm} className="min-h-[44px] text-left text-[16px] text-paper/85 underline underline-offset-4 hover:text-white">
-                  {copy.skipToForm}
-                </button>
-              )}
             </div>
           )}
-          {price && <p className="mt-3 text-[15px] leading-relaxed text-paper/75">{copy.priceDisclaimer}</p>}
         </div>
       </div>
 
@@ -350,9 +342,9 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
       >
         <div className="container-site flex h-[76px] items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1.5 md:flex-row md:items-center md:gap-5">
-            <ErpMiniSlots phases={copy.phases} filled={filled} />
-            <span className="whitespace-nowrap text-[14px] font-semibold leading-none text-mint md:text-[18px]">{priceText}</span>
-            <span className="hidden whitespace-nowrap text-[16px] text-paper/85 lg:inline">{copy.priceOnce}</span>
+            <ErpMiniSlots modules={order} total={modules.length} filled={filled} />
+            <span className="whitespace-nowrap text-[14px] font-semibold leading-none text-mint md:text-[18px]">{step > 1 ? priceText : countText}</span>
+            {step > 1 && <span className="hidden whitespace-nowrap text-[16px] text-paper/85 lg:inline">{copy.priceOnce}</span>}
           </div>
           <button type="button" onClick={forward} className="btn btn-spark shrink-0">
             {forwardLabel}
