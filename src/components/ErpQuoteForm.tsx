@@ -9,7 +9,7 @@ import { CONTACT_EMAIL } from '@/lib/contact';
 import { Turnstile } from '@/components/Turnstile';
 import { CHIP, CHIP_OFF, CHIP_ON } from '@/components/ErpSteps';
 import { ConsentField, Field, fieldClass } from '@/components/formFields';
-import type { ErpAnswers, ErpBuilderCopy } from '@/content/erpBuilder';
+import { ERP_EXTRA_LENGTH, type ErpAnswers, type ErpBuilderCopy } from '@/content/erpBuilder';
 
 type Status = 'idle' | 'submitting' | 'error' | 'rateLimited';
 
@@ -139,7 +139,7 @@ export function ErpQuoteForm({ copy, count, note, onSent }: {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="extra" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.extra}</label>
-          <textarea id="extra" name="extra" rows={3} maxLength={1500} placeholder={copy.extraPlaceholder} className={fieldClass(false)} />
+          <textarea id="extra" name="extra" rows={3} maxLength={ERP_EXTRA_LENGTH} placeholder={copy.extraPlaceholder} className={fieldClass(false)} />
         </div>
       </div>
       {/* Honeypot: hidden from users, catches bots. */}

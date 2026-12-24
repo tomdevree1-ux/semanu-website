@@ -15,11 +15,9 @@ export type ErpPhase = { title: string; modules: ErpModule[] };
 
 export type ErpBuilderCopy = {
   title: string;
-  text: string;
   phases: ErpPhase[];
   partsTitle: string;
   included: string;
-  partsText: string;
   hostingTitle: string;
   hostingText: string;
   hostingOptions: { id: ErpHosting; name: string; text: string }[];
@@ -37,7 +35,10 @@ export type ErpBuilderCopy = {
   removeLabel: string;
   /** Shown on the card for a moment right after adding it. */
   added: string;
-  customPart: string;
+  /** Chip per module to type a part of your own. */
+  ownPart: string;
+  ownPlaceholder: string;
+  ownConfirm: string;
   summaryTitle: string;
   priceNote: string;
   countOne: string;
@@ -68,6 +69,7 @@ export type ErpBuilderCopy = {
   notePrice: string;
   noteAll: string;
   noteAllBut: string;
+  noteOwn: string;
 };
 
 export type ErpSelection = Record<string, string[]>;
@@ -110,6 +112,14 @@ const SPREAD_DETAILED = 1.2;
 /** Hosting, maintenance and SLA by SEMANU, per month. */
 export const ERP_HOSTING_MONTHLY = 195;
 
+/** Parts the visitor typed: limited, so the note of a lead always stays under 4000 characters. */
+export const ERP_OWN_MAX = 12;
+export const ERP_OWN_LENGTH = 50;
+export const ERP_EXTRA_LENGTH = 1000;
+
+/** What the visitor typed for a module, i.e. everything that is not one of its own parts. */
+export const ownParts = (m: ErpModule, selection: ErpSelection) => (selection[m.id] ?? []).filter((p) => !m.parts.includes(p));
+
 /** Low and high end for the selection, rounded to 100; null with nothing chosen. */
 export function erpPrice(phases: ErpPhase[], selection: ErpSelection): { low: number; high: number } | null {
   let low = 0;
@@ -122,6 +132,7 @@ export function erpPrice(phases: ErpPhase[], selection: ErpSelection): { low: nu
       if (!picked.includes(part)) return;
       amount += OWN_PRICE[m.id]?.[i] ?? (HEAVY_PARTS[m.id]?.includes(i) ? PART_HEAVY : PART);
     });
+    amount += ownParts(m, selection).length * PART;
     low += amount;
     high += amount * (picked.length ? SPREAD_DETAILED : SPREAD_OPEN);
   }
@@ -145,6 +156,10 @@ export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: 
   ]
     .filter(([, v]) => v)
     .map(([k, v]) => `${k}: ${v}`);
+  const own = modules.flatMap((m) => {
+    const typed = ownParts(m, selection);
+    return typed.length ? [`- ${m.name}: ${typed.join(', ')}`] : [];
+  });
   return [
     `${copy.noteTitle} (${modules.length})`,
     ...modules.map((m) => {
@@ -154,6 +169,7 @@ export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: 
       const list = !rest.length ? copy.noteAll : rest.length < parts.length ? `${copy.noteAllBut} ${rest.join(', ')}` : parts.join(', ');
       return `- ${m.name}${parts.length ? `: ${list}` : ''}`;
     }),
+    own.length ? `\n${copy.noteOwn}:\n${own.join('\n')}` : '',
     facts.length ? `\n${facts.join('\n')}` : '',
     answers.extra.trim() ? `\n${copy.noteExtra}:\n${answers.extra.trim()}` : '',
   ]
@@ -163,7 +179,6 @@ export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: 
 
 export const ERP_BUILDER_NL: ErpBuilderCopy = {
   title: 'Stel uw ERP samen',
-  text: 'Kies wat uw bedrijf nodig heeft. Alles komt samen in één dashboard en elke module bouwen we rond uw manier van werken.',
   phases: [
     {
       title: 'Verkopen',
@@ -300,7 +315,6 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   ],
   partsTitle: 'Wat moet elke module kunnen?',
   included: 'Inbegrepen',
-  partsText: 'De basis is inbegrepen. Duid aan wat u extra nodig hebt. Hoe meer u aanduidt, hoe preciezer uw richtprijs wordt.',
   hostingTitle: 'Wie zorgt voor hosting en onderhoud?',
   hostingText: 'U wordt in beide gevallen eigenaar van uw software. Later wisselen kan ook.',
   hostingOptions: [
@@ -317,7 +331,9 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   priceHosting: 'plus {price} per maand voor hosting en SLA',
   removeLabel: '{module} weglaten',
   added: 'Toegevoegd',
-  customPart: 'Plus wat uw bedrijf nog nodig heeft',
+  ownPart: 'Zelf iets toevoegen',
+  ownPlaceholder: 'Typ wat u nodig hebt',
+  ownConfirm: 'Toevoegen',
   summaryTitle: 'Uw systeem',
   priceNote: 'Starten kan vanaf €2.500 eenmalig, exclusief btw. In de volgende stap ziet u uw richtprijs.',
   countOne: 'module gekozen',
@@ -348,4 +364,5 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   notePrice: 'Getoonde richtprijs',
   noteAll: 'alle onderdelen',
   noteAllBut: 'alles behalve',
+  noteOwn: 'Zelf toegevoegd',
 };

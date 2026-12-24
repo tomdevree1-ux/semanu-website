@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { contactLeadSchema } from '@/lib/validation';
 import { ERP_ICONS } from './erpIcons';
-import { ERP_BUILDER_NL as copy, erpNote, erpPrice } from './erpBuilder';
+import { ERP_BUILDER_NL as copy, ERP_EXTRA_LENGTH, ERP_OWN_LENGTH, ERP_OWN_MAX, erpNote, erpPrice } from './erpBuilder';
 
 const modules = copy.phases.flatMap((p) => p.modules);
 
@@ -52,12 +52,22 @@ describe('ERP builder', () => {
 
   it('fits in the form limit at its longest: half of the parts ticked everywhere', () => {
     const all = Object.fromEntries(modules.map((m) => [m.id, [...m.parts].sort((a, b) => b.length - a.length).slice(0, Math.floor(m.parts.length / 2))]));
-    const message = erpNote(copy, all, { users: 'Meer dan 50', make: 'Allebei', software: 'x'.repeat(200), hosting: 'SEMANU regelt het (€195 per maand)', price: '€100.000 - €150.000 eenmalig, exclusief btw', extra: 'x'.repeat(1500) });
+    // Plus the most a visitor can type himself, spread over the modules.
+    for (const m of modules.slice(0, ERP_OWN_MAX)) all[m.id].push(m.id.padEnd(ERP_OWN_LENGTH, 'y'));
+    const message = erpNote(copy, all, { users: 'Meer dan 50', make: 'Allebei', software: 'x'.repeat(200), hosting: 'SEMANU regelt het (€195 per maand)', price: '€100.000 - €150.000 eenmalig, exclusief btw', extra: 'x'.repeat(ERP_EXTRA_LENGTH) });
     const r = contactLeadSchema.safeParse({
       formType: 'contact', firstname: 'A', lastname: 'B', company: 'C', phone: '+32 3 000 00 00', email: 'a@example.com',
       message, interests: ['custom-erp'], consent: true, website: '',
     });
     expect(r.success).toBe(true);
+  });
+
+  it('counts and lists parts the visitor typed', () => {
+    const own = { crm: ['Leads en opvolging', 'Beurscontacten'] };
+    expect(erpPrice(copy.phases, own)!.low).toBe(3300); // 2500 + 2 x 380
+    expect(erpNote(copy, own, { users: '', make: '', software: '', extra: '' })).toBe(
+      'Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM: Leads en opvolging\n\nZelf toegevoegd:\n- CRM: Beurscontacten',
+    );
   });
 
   it('shortens the note when most parts are ticked', () => {

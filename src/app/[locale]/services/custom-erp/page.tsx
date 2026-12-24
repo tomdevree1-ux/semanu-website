@@ -140,7 +140,6 @@ export default async function CustomErpPage({ params }: Props) {
         <div className="container-site">
           <ErpBuilder copy={c.builder}>
             <h2 className={H2}>{c.builder.title}</h2>
-            <p className={LEAD}>{c.builder.text}</p>
           </ErpBuilder>
         </div>
       </section>

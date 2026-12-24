@@ -20,7 +20,7 @@ import {
 const ADDED_MS = 1000;
 
 /**
- * `children` is the title and intro, shown on the same card.
+ * `children` is the title, shown on the same card.
  *
  * ERP builder in three steps: modules, their parts, hosting. The summary shows
  * the system and an indicative price that sharpens along the way; the quote
@@ -263,7 +263,6 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           {/* Step 2. Parts per chosen module */}
           <div data-erp-step={2} className="scroll-mt-28" hidden={step !== 2}>
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
-            <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.partsText}</p>
             <PartsStep copy={copy} modules={modules} selection={selection} onToggle={togglePart} />
           </div>
 

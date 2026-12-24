@@ -1,7 +1,8 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import { ErpIcon, TrashIcon } from '@/components/ErpSystem';
-import { ERP_HOSTING_MONTHLY, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
+import { ERP_HOSTING_MONTHLY, ERP_OWN_LENGTH, ERP_OWN_MAX, ownParts, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
 // The three steps of the ERP builder: modules, their parts, hosting.
 
@@ -135,6 +136,64 @@ export function ModuleCard({ copy, module: m, on, red, added, bin, onPick, onAim
   );
 }
 
+/** Chip that turns into a small text field, for a part that is not in the list. */
+function OwnPart({ copy, module, onAdd }: { copy: ErpBuilderCopy; module: string; onAdd: (text: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const plus = (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" aria-hidden className="h-3.5 w-3.5 shrink-0">
+      <path d="M8 3v10M3 8h10" />
+    </svg>
+  );
+  // Leaving the field keeps what was typed, so nothing gets lost on a phone.
+  function commit(stay: boolean) {
+    const text = input.current?.value.trim().replace(/\s+/g, ' ') ?? '';
+    if (text) onAdd(text);
+    if (input.current) input.current.value = '';
+    if (!stay || !text) setOpen(false);
+  }
+  if (!open) {
+    return (
+      <button type="button" aria-label={`${copy.ownPart}: ${module}`} onClick={() => setOpen(true)} className={`${CHIP} border-mint-deep bg-white font-semibold text-mint-deep hover:bg-hero-wash`}>
+        {copy.ownPart} {plus}
+      </button>
+    );
+  }
+  return (
+    <span className="inline-flex min-h-[44px] w-full max-w-[340px] items-center rounded-full border-2 border-mint-deep bg-white pl-4 pr-1">
+      <input
+        ref={input}
+        autoFocus
+        type="text"
+        maxLength={ERP_OWN_LENGTH}
+        enterKeyHint="done"
+        aria-label={`${copy.ownPart}: ${module}`}
+        placeholder={copy.ownPlaceholder}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commit(true);
+          } else if (e.key === 'Escape') {
+            setOpen(false);
+          }
+        }}
+        onBlur={() => commit(false)}
+        className="min-w-0 flex-1 bg-transparent text-[16px] text-navy outline-none placeholder:text-ink-soft"
+      />
+      <button
+        type="button"
+        aria-label={copy.ownConfirm}
+        onPointerDown={(e) => e.preventDefault()}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => commit(true)}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint-deep text-white"
+      >
+        {plus}
+      </button>
+    </span>
+  );
+}
+
 /** Step 2: the parts per chosen module. The others stay in the HTML, hidden, for search engines. */
 export function PartsStep({ copy, modules, selection, onToggle }: {
   copy: ErpBuilderCopy;
@@ -142,6 +201,13 @@ export function PartsStep({ copy, modules, selection, onToggle }: {
   selection: ErpSelection;
   onToggle: (id: string, part: string) => void;
 }) {
+  const room = modules.reduce((n, m) => n + ownParts(m, selection).length, 0) < ERP_OWN_MAX;
+  // Typing the name of an existing part picks that part; what is on already stays on.
+  function addOwn(m: ErpModule, text: string) {
+    const same = (p: string) => p.toLowerCase() === text.toLowerCase();
+    if (selection[m.id]?.some(same) || m.included.some(same)) return;
+    onToggle(m.id, m.parts.find(same) ?? text);
+  }
   return (
     <>
       <div className="mt-6 space-y-4">
@@ -161,7 +227,7 @@ export function PartsStep({ copy, modules, selection, onToggle }: {
               ))}
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
-              {m.parts.map((part) => {
+              {[...m.parts, ...ownParts(m, selection)].map((part) => {
                 const on = !!selection[m.id]?.includes(part);
                 return (
                   <button key={part} type="button" aria-pressed={on} onClick={() => onToggle(m.id, part)} className={`${CHIP} ${on ? CHIP_ON : 'border-dashed border-[#aeb8ca] bg-[#f4f6fa] text-ink-soft hover:border-mint-deep hover:bg-white'}`}>
@@ -172,11 +238,11 @@ export function PartsStep({ copy, modules, selection, onToggle }: {
                   </button>
                 );
               })}
+              {room && <OwnPart copy={copy} module={m.name} onAdd={(text) => addOwn(m, text)} />}
             </div>
           </div>
         ))}
       </div>
-      <p className="mt-5 text-[17px] font-semibold text-mint-deep">{copy.customPart}</p>
     </>
   );
 }
