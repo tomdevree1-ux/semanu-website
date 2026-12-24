@@ -29,13 +29,15 @@ describe('ERP builder', () => {
     expect(erpPrice(copy.phases, {})).toBeNull();
     expect(erpPrice(copy.phases, { crm: [] })).toEqual({ low: 2500, high: 3800 });
     expect(erpPrice(copy.phases, { crm: [], quotes: [], invoicing: [] })).toEqual({ low: 9000, high: 13500 });
-    // 2500 + 285 + 760, spread 1.25
-    expect(erpPrice(copy.phases, { crm: ['Leads en opvolging', 'Mails in het dossier'] })).toEqual({ low: 3500, high: 4400 });
-    expect(erpPrice(copy.phases, { quotes: ['Productconfigurator'] })!.low).toBe(6500);
+    // 2500 + 380 + 1140, spread 1.2
+    expect(erpPrice(copy.phases, { crm: ['Leads en opvolging', 'Mails in het dossier'] })).toEqual({ low: 4000, high: 4800 });
+    expect(erpPrice(copy.phases, { quotes: ['Productconfigurator'] })!.low).toBe(10800);
     // Heavy parts are listed by position: Peppol and the CNC link are heavy, credit notes are not.
-    expect(erpPrice(copy.phases, { invoicing: ['Peppol'] })!.low).toBe(3300);
-    expect(erpPrice(copy.phases, { invoicing: ["Creditnota's"] })!.low).toBe(2800);
-    expect(erpPrice(copy.phases, { production: ['Koppeling met CNC-machines'] })!.low).toBe(4800);
+    expect(erpPrice(copy.phases, { invoicing: ['Peppol'] })!.low).toBe(3600);
+    expect(erpPrice(copy.phases, { invoicing: ["Creditnota's"] })!.low).toBe(2900);
+    expect(erpPrice(copy.phases, { production: ['Koppeling met CNC-machines'] })!.low).toBe(5100);
+    // Agreed with Tom: everything together is 125,000 to 150,000 euro.
+    expect(erpPrice(copy.phases, Object.fromEntries(modules.map((m) => [m.id, m.parts])))).toEqual({ low: 125000, high: 150000 });
     for (const m of modules) expect(erpPrice(copy.phases, { [m.id]: [] })!.low).toBeGreaterThanOrEqual(2500);
   });
 

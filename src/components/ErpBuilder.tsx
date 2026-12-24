@@ -20,12 +20,14 @@ import {
 const ADDED_MS = 1000;
 
 /**
+ * `children` is the title and intro, shown on the same card.
+ *
  * ERP builder in three steps: modules, their parts, hosting. The summary shows
  * the system and an indicative price that sharpens along the way; the quote
  * form can be opened from any step. All steps are in the server HTML (hidden
  * ones too), so search engines read the full list.
  */
-export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
+export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children: React.ReactNode }) {
   const locale = useLocale();
   const modules = copy.phases.flatMap((p) => p.modules);
   const [selection, setSelection] = useState<ErpSelection>({});
@@ -199,7 +201,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
     setWanted(n);
     if (n !== step) track('erp_builder_step', { step: n, modules: chosen.length });
     requestAnimationFrame(() => {
-      rootRef.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+      rootRef.current?.querySelector(`[data-erp-step="${n}"]`)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
       rootRef.current?.querySelector<HTMLElement>(`[data-erp-step="${n}"] [tabindex="-1"]`)?.focus({ preventScroll: true });
     });
   }
@@ -228,12 +230,14 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   );
 
   return (
-    <div ref={rootRef} className="mt-[clamp(24px,2.6vw,40px)] scroll-mt-28">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+    <div ref={rootRef}>
+      <div className="rounded-[24px] border border-[var(--line)] bg-white p-[clamp(16px,2.4vw,36px)]">
+      {children}
+      <div className="mt-[clamp(24px,2.4vw,36px)] grid gap-6 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
         <div className="min-w-0">
           {/* Step 1. Modules, in the order an order runs through the company */}
-          <div data-erp-step={1} hidden={step !== 1}>
-            <div data-erp-list tabIndex={-1} className="grid gap-x-3 gap-y-8 outline-none max-lg:gap-x-6 sm:grid-cols-2 min-[85rem]:grid-cols-4">
+          <div data-erp-step={1} className="scroll-mt-28" hidden={step !== 1}>
+            <div data-erp-list tabIndex={-1} className="grid gap-x-3 gap-y-8 outline-none max-lg:gap-x-6 sm:grid-cols-2 min-[85rem]:grid-cols-4 min-[85rem]:gap-x-2">
               {copy.phases.map((phase) => (
                 <div key={phase.title} role="group" aria-label={phase.title}>
                   <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-navy">{phase.title}</h3>
@@ -259,7 +263,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
           </div>
 
           {/* Step 2. Parts per chosen module */}
-          <div data-erp-step={2} hidden={step !== 2}>
+          <div data-erp-step={2} className="scroll-mt-28" hidden={step !== 2}>
             {back}
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.partsText}</p>
@@ -267,7 +271,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
           </div>
 
           {/* Step 3. Hosting and SLA */}
-          <div data-erp-step={3} hidden={step !== 3}>
+          <div data-erp-step={3} className="scroll-mt-28" hidden={step !== 3}>
             {back}
             <h3 tabIndex={-1} className={title}>{copy.hostingTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.hostingText}</p>
@@ -305,6 +309,8 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
         </div>
       </div>
 
+      </div>
+
       {/* Quote request */}
       <div ref={formRef} className="scroll-mt-24">
         {sent ? (
@@ -323,9 +329,8 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
       </div>
 
       {/* What every module can have */}
-      <div className="mt-10">
-        <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-navy">{copy.baseTitle}</h3>
-        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-[17px] text-ink-soft">
+      <div className="mt-8">
+        <ul aria-label={copy.baseTitle} className="flex flex-wrap gap-x-8 gap-y-3 text-[17px] text-ink-soft">
           {copy.base.map((b) => (
             <li key={b} className="flex items-center gap-2.5">
               <Check on /> {b}

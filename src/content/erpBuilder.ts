@@ -83,8 +83,8 @@ export type ErpAnswers = { users: string; make: string; software: string; extra:
 const MODULE_MEDIUM = 2500;
 const MODULE_HEAVY = 4000;
 const HEAVY_MODULES = ['quotes', 'dealers', 'drawings', 'production', 'planning', 'installation'];
-const PART = 285; // about 3 hours
-const PART_HEAVY = 760; // about 8 hours: integrations, scanning, generated drawings
+const PART = 380; // about 4 hours
+const PART_HEAVY = 1140; // about 12 hours: integrations, scanning, generated drawings
 const HEAVY_PARTS: Record<string, number[]> = {
   crm: [1],
   quotes: [1, 4],
@@ -103,9 +103,9 @@ const HEAVY_PARTS: Record<string, number[]> = {
   reporting: [2, 4],
 };
 /** Parts that are a project of their own: the product configurator. */
-const OWN_PRICE: Record<string, Record<number, number>> = { quotes: { 0: 2500 } };
+const OWN_PRICE: Record<string, Record<number, number>> = { quotes: { 0: 6800 } };
 const SPREAD_OPEN = 1.5;
-const SPREAD_DETAILED = 1.25;
+const SPREAD_DETAILED = 1.2;
 
 /** Hosting, maintenance and SLA by SEMANU, per month. */
 export const ERP_HOSTING_MONTHLY = 195;

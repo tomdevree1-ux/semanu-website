@@ -138,9 +138,10 @@ export default async function CustomErpPage({ params }: Props) {
       {/* Interactive module builder with quote request */}
       <section id="builder" className={`${SECTION} scroll-mt-24`}>
         <div className="container-site">
-          <h2 className={H2}>{c.builder.title}</h2>
-          <p className={LEAD}>{c.builder.text}</p>
-          <ErpBuilder copy={c.builder} />
+          <ErpBuilder copy={c.builder}>
+            <h2 className={H2}>{c.builder.title}</h2>
+            <p className={LEAD}>{c.builder.text}</p>
+          </ErpBuilder>
         </div>
       </section>
 
