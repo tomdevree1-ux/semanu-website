@@ -217,7 +217,7 @@ export const BUSINESS_SOFTWARE: Record<ServicesLocale, BusinessSoftwareCopy> = {
     heroSub: 'Nous construisons votre logiciel avec l’AI comme moteur et le plus beau : vous en devenez propriétaire. Si vous le souhaitez, nous restons votre partenaire de service pour la maintenance et les évolutions. Nos experts connaissent à la fois l’industrie et la technologie.',
     heroCta: 'Parler de votre projet logiciel',
     heroImageAlt: 'Exemple de logiciel d’entreprise sur mesure : tableau de bord de suivi du temps',
-    introTitle: 'Qu’est-ce qu’un logiciel d’entreprise modulaire ?',
+    introTitle: 'Qu’est-ce qu’un logiciel d’entreprise modulaire\u00a0?',
     introImageAlt: 'Des modules logiciels reliés entre eux par une couche d’AI',
     introText:
       'Un logiciel d’entreprise modulaire est construit autour de vos processus. Nous développons des modules intelligents sur mesure pour tous vos processus métier.\n\nVous pouvez démarrer avec 1 module puis étendre quand votre entreprise est prête. Une couche d’AI intelligente relie les modules, coordonne les processus et automatise le travail répétitif.',
