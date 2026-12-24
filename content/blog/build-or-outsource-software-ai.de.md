@@ -31,17 +31,17 @@ citations:
   - "https://doi.org/10.4018/joeuc.1998040102"
 ---
 
-Wir haben untersucht, ob es sich 2027 lohnt, Unternehmenssoftware selbst mit KI zu bauen oder bauen zu lassen. Dafür haben wir 21 Quellen ausgewertet: randomisierte Experimente, systematische Reviews und zwanzig Jahre Forschung zum IT Outsourcing. Das sind unsere ehrlichen Ergebnisse.
+Wir haben untersucht, ob es sich 2027 lohnt, Unternehmenssoftware selbst mit KI zu bauen oder bauen zu lassen. Dabei haben wir uns auf 21 verschiedene Quellen gestützt: randomisierte Experimente, systematische Reviews und zwanzig Jahre Forschung zum IT Outsourcing. Das sind unsere ehrlichen Ergebnisse.
 
 <p class="blog-tldr"><strong>Kurz gesagt:</strong> KI Tools machen das Schreiben von Code günstiger, nicht aber das Spezifizieren, Prüfen, Absichern und Warten. Genau diese Aufgaben entscheiden, ob sich der Eigenbau lohnt. Für einfache Lösungen ist der Eigenbau mit KI vertretbar. Für geschäftskritische Software mit Kundendaten, Schnittstellen und langer Lebensdauer spricht die Evidenz für einen Partner oder für ein hybrides Modell, in dem Sie Eigentümer des Codes bleiben und ein Partner Qualität, Sicherheit und Wartung übernimmt.</p>
 
 ## Der Kern in fünf Punkten
 
-1. **Der Zeitgewinn ist real, hängt aber stark vom Kontext ab.** Randomisierte Feldexperimente mit 4.867 Softwareentwicklern fanden mit KI 26% mehr erledigte Aufgaben. Eine randomisierte Studie mit erfahrenen Entwicklern in bestehenden Anwendungen fand dagegen 19% Verlangsamung.
-2. **Mehr Code bedeutet nicht mehr funktionierende Software.** Bei mehr als 500.000 Entwicklern stieg die Codemenge um bis zu 240%, die Zahl echter Releases nur um 30%. Review, Tests und Freigabe bleiben der Engpass.
-3. **Sicherheit erfordert Expertise.** Rund 40% des von KI vorgeschlagenen Codes enthielt Schwachstellen. Wer mit KI arbeitet, schreibt häufiger unsicheren Code und hält ihn zugleich häufiger für sicher.
-4. **Das Verständnis sinkt, wenn die KI das Denken übernimmt.** Wer Code generieren lässt, ohne ihn zu verstehen, schneidet bei Verständnis und Debugging deutlich schlechter ab.
-5. **Outsourcing steht und fällt mit den Fähigkeiten des Kunden.** Zwanzig Jahre Forschung zum IT Outsourcing zeigen, dass gute Ergebnisse von Lieferantenmanagement, Vertragsmanagement, Kommunikation und Vertrauen abhängen. Kritische und stark verflochtene Systeme werden häufiger intern gehalten.
+1. **Der Zeitgewinn ist real, hängt aber stark vom Kontext ab.**<br>Randomisierte Feldexperimente mit 4.867 Softwareentwicklern fanden mit KI 26% mehr erledigte Aufgaben. Eine randomisierte Studie mit erfahrenen Entwicklern in bestehenden Anwendungen fand dagegen 19% Verlangsamung.
+2. **Mehr Code bedeutet nicht mehr funktionierende Software.**<br>Bei mehr als 500.000 Entwicklern stieg die Codemenge um bis zu 240%, die Zahl echter Releases nur um 30%. Review, Tests und Freigabe bleiben der Engpass.
+3. **Sicherheit erfordert Expertise.**<br>Rund 40% des von KI vorgeschlagenen Codes enthielt Schwachstellen. Wer mit KI arbeitet, schreibt häufiger unsicheren Code und hält ihn zugleich häufiger für sicher.
+4. **Das Verständnis sinkt, wenn die KI das Denken übernimmt.**<br>Wer Code generieren lässt, ohne ihn zu verstehen, schneidet bei Verständnis und Debugging deutlich schlechter ab.
+5. **Outsourcing steht und fällt mit den Fähigkeiten des Kunden.**<br>Zwanzig Jahre Forschung zum IT Outsourcing zeigen, dass gute Ergebnisse von Lieferantenmanagement, Vertragsmanagement, Kommunikation und Vertrauen abhängen. Kritische und stark verflochtene Systeme werden häufiger intern gehalten.
 
 Eine Studie, die diese Entscheidung direkt bei KMU misst, gibt es allerdings noch nicht. Unser Fazit ist daher eine Synthese angrenzender Forschung.
 
@@ -57,7 +57,7 @@ Die Frage zerfällt in fünf Teilfragen mit jeweils eigenem Forschungsstrang:
 - Was sagt die Forschung zu Make or Buy und IT Outsourcing darüber, wann Auslagern funktioniert?
 - Was wissen wir über Software, die von Nichtentwicklern gebaut wird?
 
-**Abgrenzung:** Die Studie betrifft maßgeschneiderte Unternehmenssoftware (Portale, Konfiguratoren, interne Tools, Schnittstellen), keine Standardpakete. KI Tools sind Coding Assistenten (wie GitHub Copilot), KI Code Editoren (wie Cursor) und Agenten, die selbstständig Code schreiben. Ausgangspunkt ist ein KMU ohne eigenes Entwicklerteam.
+**Abgrenzung:** Die Studie betrifft maßgeschneiderte Unternehmenssoftware (Portale, Konfiguratoren, interne Tools, Schnittstellen), keine Standardpakete. KI Tools sind Coding Assistenten, KI Code Editoren und Agenten, die selbstständig Code schreiben. Ausgangspunkt ist ein KMU ohne eigenes Entwicklerteam.
 
 ## Methode und Qualitätskriterien
 

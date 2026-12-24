@@ -31,17 +31,17 @@ citations:
   - "https://doi.org/10.4018/joeuc.1998040102"
 ---
 
-Nous avons examiné s'il est rentable en 2027 de développer son logiciel d'entreprise soi-même avec l'IA ou de le faire développer. Pour cela, nous avons passé en revue 21 sources : expériences randomisées, revues systématiques et vingt ans de recherche sur l'externalisation informatique. Voici nos conclusions, en toute honnêteté.
+Nous avons examiné s'il est rentable en 2027 de développer son logiciel d'entreprise soi-même avec l'IA ou de le faire développer. Nous nous sommes appuyés pour cela sur 21 sources différentes : expériences randomisées, revues systématiques et vingt ans de recherche sur l'externalisation informatique. Voici nos conclusions, en toute honnêteté.
 
 <p class="blog-tldr"><strong>En bref :</strong> les outils d'IA rendent l'écriture du code moins chère, mais pas sa spécification, sa vérification, sa sécurisation ni sa maintenance. Ce sont précisément ces tâches qui déterminent si le développement en interne est rentable. Pour des solutions simples, développer soi-même avec l'IA se défend. Pour un logiciel critique avec des données clients, des intégrations et une longue durée de vie, les preuves plaident pour un partenaire ou pour un modèle hybride dans lequel vous restez propriétaire du code et un partenaire assure la qualité, la sécurité et la maintenance.</p>
 
 ## L'essentiel en cinq points
 
-1. **Le gain de vitesse est réel mais dépend fortement du contexte.** Des expériences de terrain randomisées auprès de 4 867 développeurs constatent 26 % de tâches achevées en plus avec l'IA. Une étude randomisée avec des développeurs expérimentés dans des applications existantes constate au contraire un ralentissement de 19 %.
-2. **Plus de code ne signifie pas plus de logiciels qui fonctionnent.** Chez plus de 500 000 développeurs, le volume de code a augmenté jusqu'à 240 % mais le nombre de vraies mises en production de 30 % seulement. La revue, les tests et la mise en production restent le goulot d'étranglement.
-3. **La sécurité exige de l'expertise.** Environ 40 % du code proposé par l'IA contenait des vulnérabilités. Ceux qui travaillent avec l'IA écrivent plus souvent du code non sécurisé et pensent en même temps plus souvent que leur code est sûr.
-4. **La compréhension baisse quand l'IA réfléchit à votre place.** Ceux qui font générer du code sans le comprendre obtiennent des résultats nettement plus faibles en compréhension et en débogage.
-5. **L'externalisation réussit ou échoue selon les capacités du client lui-même.** Vingt ans de recherche sur l'externalisation informatique montrent que les bons résultats dépendent de la gestion des fournisseurs, de la gestion des contrats, de la communication et de la confiance. Les systèmes critiques et fortement imbriqués restent plus souvent en interne.
+1. **Le gain de vitesse est réel mais dépend fortement du contexte.**<br>Des expériences de terrain randomisées auprès de 4 867 développeurs constatent 26 % de tâches achevées en plus avec l'IA. Une étude randomisée avec des développeurs expérimentés dans des applications existantes constate au contraire un ralentissement de 19 %.
+2. **Plus de code ne signifie pas plus de logiciels qui fonctionnent.**<br>Chez plus de 500 000 développeurs, le volume de code a augmenté jusqu'à 240 % mais le nombre de vraies mises en production de 30 % seulement. La revue, les tests et la mise en production restent le goulot d'étranglement.
+3. **La sécurité exige de l'expertise.**<br>Environ 40 % du code proposé par l'IA contenait des vulnérabilités. Ceux qui travaillent avec l'IA écrivent plus souvent du code non sécurisé et pensent en même temps plus souvent que leur code est sûr.
+4. **La compréhension baisse quand l'IA réfléchit à votre place.**<br>Ceux qui font générer du code sans le comprendre obtiennent des résultats nettement plus faibles en compréhension et en débogage.
+5. **L'externalisation réussit ou échoue selon les capacités du client lui-même.**<br>Vingt ans de recherche sur l'externalisation informatique montrent que les bons résultats dépendent de la gestion des fournisseurs, de la gestion des contrats, de la communication et de la confiance. Les systèmes critiques et fortement imbriqués restent plus souvent en interne.
 
 Il n'existe toutefois encore aucune étude qui mesure ce choix directement dans les PME. Notre conclusion est donc une synthèse de recherches voisines.
 
@@ -57,7 +57,7 @@ La question se décompose en cinq sous-questions, chacune avec son propre couran
 - Que dit la recherche sur le make or buy et l'externalisation informatique sur les conditions de réussite de l'externalisation ?
 - Que savons-nous des logiciels construits par des personnes qui ne sont pas développeurs ?
 
-**Périmètre :** l'étude porte sur les logiciels d'entreprise sur mesure (portails, configurateurs, outils internes, intégrations), pas sur les progiciels standard. Les outils d'IA sont des assistants de codage (comme GitHub Copilot), des éditeurs de code IA (comme Cursor) et des agents qui écrivent du code de façon autonome. Le point de départ est une PME sans équipe de développement interne.
+**Périmètre :** l'étude porte sur les logiciels d'entreprise sur mesure (portails, configurateurs, outils internes, intégrations), pas sur les progiciels standard. Les outils d'IA sont des assistants de codage, des éditeurs de code IA et des agents qui écrivent du code de façon autonome. Le point de départ est une PME sans équipe de développement interne.
 
 ## Méthode et critères de qualité
 

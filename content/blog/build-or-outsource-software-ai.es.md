@@ -31,17 +31,17 @@ citations:
   - "https://doi.org/10.4018/joeuc.1998040102"
 ---
 
-Analizamos si en 2027 compensa desarrollar el software de tu empresa por tu cuenta con IA o encargarlo. Para ello revisamos 21 fuentes: experimentos aleatorizados, revisiones sistemáticas y veinte años de investigación sobre la externalización de TI. Estas son nuestras conclusiones honestas.
+Analizamos si en 2027 compensa desarrollar el software de tu empresa por tu cuenta con IA o encargarlo. Para ello nos basamos en 21 fuentes distintas: experimentos aleatorizados, revisiones sistemáticas y veinte años de investigación sobre la externalización de TI. Estas son nuestras conclusiones honestas.
 
 <p class="blog-tldr"><strong>En resumen:</strong> las herramientas de IA abaratan escribir código pero no especificarlo, revisarlo, protegerlo ni mantenerlo. Precisamente esas tareas deciden si desarrollar por tu cuenta compensa. Para soluciones sencillas, desarrollar por tu cuenta con IA es defendible. Para software crítico con datos de clientes, integraciones y una larga vida útil, la evidencia apunta a un socio o a un modelo híbrido en el que tú sigues siendo propietario del código y un socio se encarga de la calidad, la seguridad y el mantenimiento.</p>
 
 ## Lo esencial en cinco puntos
 
-1. **La ganancia de velocidad es real pero depende mucho del contexto.** Experimentos de campo aleatorizados con 4.867 desarrolladores encontraron un 26% más de tareas completadas con IA. Un estudio aleatorizado con desarrolladores experimentados en aplicaciones existentes encontró en cambio un 19% de ralentización.
-2. **Más código no significa más software que funcione.** En más de 500.000 desarrolladores, la cantidad de código aumentó hasta un 240% pero el número de lanzamientos reales solo un 30%. La revisión, las pruebas y la puesta en producción siguen siendo el cuello de botella.
-3. **La seguridad exige experiencia.** Alrededor del 40% del código propuesto por la IA contenía vulnerabilidades. Quien trabaja con IA escribe más a menudo código inseguro y, a la vez, cree más a menudo que su código es seguro.
-4. **La comprensión baja cuando la IA piensa por ti.** Quien genera código sin entenderlo obtiene resultados claramente peores en comprensión y depuración.
-5. **La externalización funciona o fracasa según las capacidades del propio cliente.** Veinte años de investigación sobre externalización de TI muestran que los buenos resultados dependen de la gestión de proveedores, la gestión de contratos, la comunicación y la confianza. Los sistemas críticos y muy entrelazados se mantienen más a menudo dentro de la empresa.
+1. **La ganancia de velocidad es real pero depende mucho del contexto.**<br>Experimentos de campo aleatorizados con 4.867 desarrolladores encontraron un 26% más de tareas completadas con IA. Un estudio aleatorizado con desarrolladores experimentados en aplicaciones existentes encontró en cambio un 19% de ralentización.
+2. **Más código no significa más software que funcione.**<br>En más de 500.000 desarrolladores, la cantidad de código aumentó hasta un 240% pero el número de lanzamientos reales solo un 30%. La revisión, las pruebas y la puesta en producción siguen siendo el cuello de botella.
+3. **La seguridad exige experiencia.**<br>Alrededor del 40% del código propuesto por la IA contenía vulnerabilidades. Quien trabaja con IA escribe más a menudo código inseguro y, a la vez, cree más a menudo que su código es seguro.
+4. **La comprensión baja cuando la IA piensa por ti.**<br>Quien genera código sin entenderlo obtiene resultados claramente peores en comprensión y depuración.
+5. **La externalización funciona o fracasa según las capacidades del propio cliente.**<br>Veinte años de investigación sobre externalización de TI muestran que los buenos resultados dependen de la gestión de proveedores, la gestión de contratos, la comunicación y la confianza. Los sistemas críticos y muy entrelazados se mantienen más a menudo dentro de la empresa.
 
 Sin embargo, todavía no existe ningún estudio que mida esta elección directamente en pymes. Nuestra conclusión es, por tanto, una síntesis de investigaciones afines.
 
@@ -57,7 +57,7 @@ La pregunta se divide en cinco subpreguntas, cada una con su propia línea de in
 - ¿Qué dice la investigación sobre make or buy y externalización de TI sobre cuándo funciona externalizar?
 - ¿Qué sabemos del software creado por personas que no son desarrolladores?
 
-**Alcance:** el estudio trata del software empresarial a medida (portales, configuradores, herramientas internas, integraciones), no de paquetes estándar. Las herramientas de IA son asistentes de programación (como GitHub Copilot), editores de código con IA (como Cursor) y agentes que escriben código por sí solos. El punto de partida es una pyme sin equipo de desarrollo propio.
+**Alcance:** el estudio trata del software empresarial a medida (portales, configuradores, herramientas internas, integraciones), no de paquetes estándar. Las herramientas de IA son asistentes de programación, editores de código con IA y agentes que escriben código por sí solos. El punto de partida es una pyme sin equipo de desarrollo propio.
 
 ## Método y criterios de calidad
 

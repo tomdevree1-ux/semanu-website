@@ -31,17 +31,17 @@ citations:
   - "https://doi.org/10.4018/joeuc.1998040102"
 ---
 
-Wij bekeken of het loont om anno 2027 je bedrijfssoftware zelf te bouwen met AI of te laten bouwen. Daarvoor zetten we 21 bronnen op een rij: gerandomiseerde experimenten, systematische reviews en twintig jaar onderzoek naar IT uitbesteding. Dit zijn onze eerlijke bevindingen.
+Wij bekeken of het loont om anno 2027 je bedrijfssoftware zelf te bouwen met AI of te laten bouwen. We baseerden ons hiervoor op 21 verschillende bronnen: gerandomiseerde experimenten, systematische reviews en twintig jaar onderzoek naar IT uitbesteding. Dit zijn onze eerlijke bevindingen.
 
 <p class="blog-tldr"><strong>Kort gezegd:</strong> AI tools maken het schrijven van code goedkoper maar niet het specificeren, controleren, beveiligen en onderhouden ervan. Juist die taken bepalen of zelf bouwen loont. Voor eenvoudige oplossingen is zelf bouwen met AI verdedigbaar. Voor bedrijfskritieke software met klantdata, koppelingen en een lange levensduur wijst het bewijs naar een partner of naar een hybride model waarin jij eigenaar blijft van de code en een partner de kwaliteit, beveiliging en het onderhoud verzorgt.</p>
 
 ## De kern in vijf punten
 
-1. **Snelheidswinst is echt maar sterk afhankelijk van de context.** Gerandomiseerde veldexperimenten bij 4.867 softwareontwikkelaars vinden 26% meer afgewerkte taken met AI. Een gerandomiseerde studie met ervaren ontwikkelaars in bestaande applicaties vindt daarentegen 19% vertraging.
-2. **Meer code betekent niet meer werkende software.** Bij meer dan 500.000 ontwikkelaars steeg de hoeveelheid code met tot 240% maar het aantal echte releases slechts met 30%. Review, testen en vrijgeven blijven het knelpunt.
-3. **Veiligheid vraagt expertise.** Ongeveer 40% van de door AI voorgestelde code bevatte kwetsbaarheden. Wie met AI werkt, schrijft vaker onveilige code en denkt tegelijk vaker dat de code veilig is.
-4. **Begrip daalt wanneer AI het denkwerk overneemt.** Wie code laat genereren zonder ze te begrijpen, scoort duidelijk lager op begrip en debuggen.
-5. **Uitbesteden slaagt of faalt op de capaciteiten van de klant zelf.** Twintig jaar onderzoek naar IT uitbesteding toont dat goede uitkomsten afhangen van leveranciersbeheer, contractbeheer, communicatie en vertrouwen. Kritieke en sterk verweven systemen worden vaker intern gehouden.
+1. **Snelheidswinst is echt maar sterk afhankelijk van de context.**<br>Gerandomiseerde veldexperimenten bij 4.867 softwareontwikkelaars vinden 26% meer afgewerkte taken met AI. Een gerandomiseerde studie met ervaren ontwikkelaars in bestaande applicaties vindt daarentegen 19% vertraging.
+2. **Meer code betekent niet meer werkende software.**<br>Bij meer dan 500.000 ontwikkelaars steeg de hoeveelheid code met tot 240% maar het aantal echte releases slechts met 30%. Review, testen en vrijgeven blijven het knelpunt.
+3. **Veiligheid vraagt expertise.**<br>Ongeveer 40% van de door AI voorgestelde code bevatte kwetsbaarheden. Wie met AI werkt, schrijft vaker onveilige code en denkt tegelijk vaker dat de code veilig is.
+4. **Begrip daalt wanneer AI het denkwerk overneemt.**<br>Wie code laat genereren zonder ze te begrijpen, scoort duidelijk lager op begrip en debuggen.
+5. **Uitbesteden slaagt of faalt op de capaciteiten van de klant zelf.**<br>Twintig jaar onderzoek naar IT uitbesteding toont dat goede uitkomsten afhangen van leveranciersbeheer, contractbeheer, communicatie en vertrouwen. Kritieke en sterk verweven systemen worden vaker intern gehouden.
 
 Er bestaat echter nog geen studie die deze keuze rechtstreeks bij kmo's meet. Onze conclusie is dus een synthese van aangrenzend onderzoek.
 
@@ -57,7 +57,7 @@ De vraag valt uiteen in vijf deelvragen, die elk een eigen stroom onderzoek hebb
 - Wat zegt het onderzoek naar make or buy en IT uitbesteding over wanneer uitbesteden werkt?
 - Wat weten we over software die gebouwd wordt door mensen die geen ontwikkelaar zijn?
 
-**Afbakening:** de studie gaat over bedrijfssoftware op maat (portalen, configuratoren, interne tools, koppelingen), niet over standaardpakketten. AI tools zijn codeerassistenten (zoals GitHub Copilot), AI code editors (zoals Cursor) en agenten die zelfstandig code schrijven. Het vertrekpunt is een kmo zonder eigen ontwikkelteam.
+**Afbakening:** de studie gaat over bedrijfssoftware op maat (portalen, configuratoren, interne tools, koppelingen), niet over standaardpakketten. AI tools zijn codeerassistenten, AI code editors en agenten die zelfstandig code schrijven. Het vertrekpunt is een kmo zonder eigen ontwikkelteam.
 
 ## Methode en kwaliteitscriteria
 

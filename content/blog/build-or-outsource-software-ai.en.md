@@ -31,17 +31,17 @@ citations:
   - "https://doi.org/10.4018/joeuc.1998040102"
 ---
 
-We looked at whether it pays off in 2027 to build your business software yourself with AI or to have it built. To answer that, we reviewed 21 sources: randomised experiments, systematic reviews and twenty years of research on IT outsourcing. These are our honest findings.
+We looked at whether it pays off in 2027 to build your business software yourself with AI or to have it built. We based this on 21 different sources: randomised experiments, systematic reviews and twenty years of research on IT outsourcing. These are our honest findings.
 
 <p class="blog-tldr"><strong>In short:</strong> AI tools make writing code cheaper but not specifying, reviewing, securing and maintaining it. Those are exactly the tasks that decide whether building it yourself pays off. For simple solutions, building it yourself with AI is defensible. For business critical software with customer data, integrations and a long lifespan, the evidence points to a partner or to a hybrid model in which you keep ownership of the code and a partner takes care of quality, security and maintenance.</p>
 
 ## The core in five points
 
-1. **The speed gain is real but depends heavily on context.** Randomised field experiments with 4,867 software developers found 26% more completed tasks with AI. A randomised study with experienced developers in existing applications found a 19% slowdown instead.
-2. **More code does not mean more working software.** Across more than 500,000 developers, the amount of code rose by up to 240% but the number of actual releases by only 30%. Review, testing and release remain the bottleneck.
-3. **Security requires expertise.** About 40% of the code suggested by AI contained vulnerabilities. People who work with AI write insecure code more often and at the same time more often believe their code is secure.
-4. **Understanding drops when AI does the thinking.** People who generate code without understanding it score clearly lower on comprehension and debugging.
-5. **Outsourcing succeeds or fails on the client's own capabilities.** Twenty years of research on IT outsourcing show that good outcomes depend on supplier management, contract management, communication and trust. Critical and tightly interwoven systems are more often kept in house.
+1. **The speed gain is real but depends heavily on context.**<br>Randomised field experiments with 4,867 software developers found 26% more completed tasks with AI. A randomised study with experienced developers in existing applications found a 19% slowdown instead.
+2. **More code does not mean more working software.**<br>Across more than 500,000 developers, the amount of code rose by up to 240% but the number of actual releases by only 30%. Review, testing and release remain the bottleneck.
+3. **Security requires expertise.**<br>About 40% of the code suggested by AI contained vulnerabilities. People who work with AI write insecure code more often and at the same time more often believe their code is secure.
+4. **Understanding drops when AI does the thinking.**<br>People who generate code without understanding it score clearly lower on comprehension and debugging.
+5. **Outsourcing succeeds or fails on the client's own capabilities.**<br>Twenty years of research on IT outsourcing show that good outcomes depend on supplier management, contract management, communication and trust. Critical and tightly interwoven systems are more often kept in house.
 
 There is, however, no study yet that measures this choice directly in small and medium businesses. Our conclusion is therefore a synthesis of adjacent research.
 
@@ -57,7 +57,7 @@ The question breaks down into five sub questions, each with its own stream of re
 - What does research on make or buy and IT outsourcing say about when outsourcing works?
 - What do we know about software built by people who are not developers?
 
-**Scope:** the study is about custom business software (portals, configurators, internal tools, integrations), not off the shelf packages. AI tools are coding assistants (such as GitHub Copilot), AI code editors (such as Cursor) and agents that write code on their own. The starting point is a small or medium business without its own development team.
+**Scope:** the study is about custom business software (portals, configurators, internal tools, integrations), not off the shelf packages. AI tools are coding assistants, AI code editors and agents that write code on their own. The starting point is a small or medium business without its own development team.
 
 ## Method and quality criteria
 
