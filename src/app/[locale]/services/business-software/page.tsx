@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { ModulesFigure } from '@/components/services/ModulesFigure';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SiteShell } from '@/components/SiteShell';
@@ -174,7 +175,7 @@ export default async function AiNativePage({
         <div className="container-site">
           <div className="grid overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-white lg:grid-cols-2">
             <div className="order-2 flex flex-col justify-center p-[clamp(28px,4vw,56px)] lg:order-1">
-              <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(28px,3.2vw,46px)]">
+              <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(28px,3.2vw,46px)]">
                 {AI.introTitle}
               </h2>
               <div className="mt-6 max-w-[52ch] space-y-4 text-[clamp(17px,1.4vw,21px)] leading-[1.6] text-ink-soft">
@@ -185,14 +186,8 @@ export default async function AiNativePage({
                 ))}
               </div>
             </div>
-            <div className="relative order-1 min-h-[260px] lg:order-2 lg:min-h-[460px]">
-              <Image
-                src="/ai-native-intro.jpg"
-                alt={AI.introImageAlt}
-                fill
-                sizes="(min-width:1024px) 50vw, 100vw"
-                className="object-cover"
-              />
+            <div className="order-1 flex items-center justify-center bg-navy p-[clamp(16px,2.6vw,40px)] lg:order-2">
+              <ModulesFigure locale={locale} label={AI.introImageAlt} />
             </div>
           </div>
         </div>
