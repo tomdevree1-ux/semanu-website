@@ -1,0 +1,129 @@
+'use client';
+
+import type { ErpPhase } from '@/content/erpBuilder';
+import { ERP_ICONS } from '@/content/erpIcons';
+
+// "Your system" of the ERP builder: one slot per module, one row per phase, plus
+// the animation that carries a chosen module from its card to its slot.
+
+export function ErpIcon({ id, className = '' }: { id: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 1024 1024" fill="currentColor" aria-hidden data-erp-icon={id} className={className}>
+      <path fillRule="evenodd" d={ERP_ICONS[id]} />
+    </svg>
+  );
+}
+
+/** The semanu chevron: shows once every module of a phase is chosen. */
+function Chevron({ on }: { on: boolean }) {
+  return (
+    <svg
+      viewBox="314 208 463 608"
+      fill="currentColor"
+      className={`h-5 w-4 justify-self-end text-mint transition-[scale,opacity] duration-300 ease-out ${on ? 'scale-100 opacity-100 delay-300' : 'scale-0 opacity-0'}`}
+    >
+      <path d="M403 208L777 512L403 816L314 707L554 512L314 317Z" />
+    </svg>
+  );
+}
+
+type SlotsProps = { phases: ErpPhase[]; filled: (id: string) => boolean };
+
+/** Large grid in the summary card. */
+export function ErpSlots({ phases, filled }: SlotsProps) {
+  return (
+    <div aria-hidden className="space-y-2">
+      {phases.map((phase) => (
+        <div key={phase.title} data-erp-row className="grid grid-cols-[repeat(4,minmax(0,1fr))_20px] items-center gap-2">
+          {phase.modules.map((m) => (
+            <span
+              key={m.id}
+              data-erp-slot={m.id}
+              className={`flex h-12 items-center justify-center rounded-[10px] border ${filled(m.id) ? 'border-mint bg-mint text-navy' : 'border-dashed border-white/30 text-transparent'}`}
+            >
+              <ErpIcon id={m.id} className="h-7 w-7" />
+            </span>
+          ))}
+          <Chevron on={phase.modules.every((m) => filled(m.id))} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Small version for the bar that stays in view. */
+export function ErpMiniSlots({ phases, filled }: SlotsProps) {
+  return (
+    <div aria-hidden className="grid grid-cols-8 gap-1 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
+      {phases.flatMap((p) => p.modules).map((m) => (
+        <span
+          key={m.id}
+          data-erp-slot={m.id}
+          className={`h-3.5 w-3.5 rounded-[4px] border sm:h-4 sm:w-4 ${filled(m.id) ? 'border-mint bg-mint' : 'border-white/30'}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Really visible: on screen and not underneath the bar. */
+const inView = (el: Element) => {
+  const r = el.getBoundingClientRect();
+  if (!r.width || r.top < 0 || r.bottom > window.innerHeight) return false;
+  const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return !!top && el.contains(top);
+};
+
+/**
+ * Carries the icon of a module from its card to the slot that is in view
+ * (summary card or bar) and calls `onLand` when it arrives. Without motion, or
+ * with no slot in view, it lands at once.
+ */
+export function flyToSlot(root: HTMLElement, id: string, onLand: () => void) {
+  const icon = root.querySelector(`button [data-erp-icon="${id}"]`);
+  const slot = [...root.querySelectorAll<HTMLElement>(`[data-erp-slot="${id}"]`)].find(inView);
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !icon || !slot || typeof slot.animate !== 'function') {
+    onLand();
+    return;
+  }
+  const size = 44;
+  const from = icon.getBoundingClientRect();
+  const to = slot.getBoundingClientRect();
+  const tile = document.createElement('div');
+  tile.setAttribute('aria-hidden', 'true');
+  tile.className = 'pointer-events-none fixed left-0 top-0 z-[48] flex h-11 w-11 items-center justify-center rounded-[10px] bg-mint text-navy';
+  const copy = icon.cloneNode(true) as SVGElement;
+  copy.setAttribute('class', 'h-7 w-7');
+  tile.append(copy);
+  document.body.append(tile);
+
+  const at = (r: DOMRect) => ({ x: r.left + r.width / 2 - size / 2, y: r.top + r.height / 2 - size / 2 });
+  const a = at(from);
+  const b = at(to);
+  const move = (x: number, y: number, s: number) => `translate(${x}px, ${y}px) scale(${s})`;
+  const flight = tile.animate(
+    [
+      { transform: move(a.x, a.y, 0.6), opacity: 0.5 },
+      { transform: move((a.x + b.x) / 2, Math.min(a.y, b.y) - 24 + Math.abs(a.y - b.y) * 0.35, 1.1), opacity: 1, offset: 0.45 },
+      { transform: move(b.x, b.y, Math.min(1, to.height / size)), opacity: 1 },
+    ],
+    { duration: 480, easing: 'cubic-bezier(.45,.05,.35,1)' },
+  );
+  const land = () => {
+    tile.remove();
+    onLand();
+    slot.animate([{ transform: 'scale(1.22)' }, { transform: 'scale(.95)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+  };
+  flight.onfinish = land;
+  flight.oncancel = land;
+}
+
+/** A finished phase: its blocks hop one after the other. */
+export function hopRow(root: HTMLElement, id: string) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const row = root.querySelector(`[data-erp-row] [data-erp-slot="${id}"]`)?.closest('[data-erp-row]');
+  row?.querySelectorAll<HTMLElement>('[data-erp-slot]').forEach((s, i) => {
+    s.animate?.([{ transform: 'translateY(0)' }, { transform: 'translateY(-7px)' }, { transform: 'translateY(0)' }], { duration: 320, delay: 200 + i * 70, easing: 'ease-out' });
+  });
+}

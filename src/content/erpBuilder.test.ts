@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { contactLeadSchema } from '@/lib/validation';
+import { ERP_ICONS } from './erpIcons';
 import { ERP_BUILDER_NL as copy, erpNote, erpSuggestion } from './erpBuilder';
 
 const modules = copy.phases.flatMap((p) => p.modules);
@@ -10,6 +11,7 @@ describe('ERP builder', () => {
     expect(ids).toHaveLength(16);
     expect(new Set(ids).size).toBe(16);
     expect(ids).toContain(copy.initial);
+    expect(Object.keys(ERP_ICONS).sort()).toEqual([...ids].sort());
     for (const id of ids) expect(ids).toContain(erpSuggestion({ [id]: [] }, id)!.to);
     expect(erpSuggestion(Object.fromEntries(ids.map((id) => [id, []])), 'crm')).toBeNull();
   });

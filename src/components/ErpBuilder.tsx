@@ -1,12 +1,13 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CONTACT_LANGS, contactLeadSchema } from '@/lib/validation';
 import { readAttribution } from '@/lib/attribution';
 import { track } from '@/lib/analytics';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { Turnstile } from '@/components/Turnstile';
+import { ErpIcon, ErpMiniSlots, ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import { ConsentField, Field, fieldClass } from '@/components/formFields';
 import { erpNote, erpSuggestion, type ErpBuilderCopy, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
@@ -21,10 +22,17 @@ function Check({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
-      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${on ? 'border-mint-deep bg-mint-deep text-white' : 'border-[var(--line-strong)] bg-white text-transparent'}`}
+      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${on ? 'border-mint-deep bg-mint-deep text-white' : 'border-[var(--line-strong)] bg-white text-transparent'}`}
     >
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.5} className="h-3 w-3">
-        <path d="M3 8.5l3.5 3.5L13 4.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M3 8.5l3.5 3.5L13 4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray={15}
+          strokeDashoffset={on ? 0 : 15}
+          className="transition-[stroke-dashoffset] delay-100 duration-300"
+        />
       </svg>
     </span>
   );
@@ -74,8 +82,25 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   // Set when the form opens: the time trap in submit-contact drops anything older than an hour.
   const openedAt = useRef(0);
   const formRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  // Modules on their way to their slot: chosen, but the slot fills on arrival.
+  const [flying, setFlying] = useState<string[]>([]);
+  const [barOn, setBarOn] = useState(false);
+  // Position of the tapped card: on a phone the previous panel closes above it,
+  // so the page scrolls along and the card stays under the finger.
+  const tapped = useRef<{ el: HTMLElement; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const t = tapped.current;
+    tapped.current = null;
+    if (!t) return;
+    const shift = t.el.getBoundingClientRect().top - t.top;
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
+  }, [active]);
   const chosen = modules.filter((m) => selection[m.id]);
   const suggestion = erpSuggestion(selection, active);
+  const filled = (id: string) => !!selection[id] && !flying.includes(id);
+  const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
   const nameOf = (id: string) => modules.find((m) => m.id === id)?.name ?? '';
 
   // A click on a chosen module that is not open yet only opens it, so nobody
@@ -87,6 +112,7 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
 
   function toggleModule(id: string) {
     setActive(id);
+    if (!selection[id]) reward(id);
     setSelection((cur) => {
       const next = { ...cur };
       if (next[id]) delete next[id];
@@ -95,8 +121,53 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
     });
   }
 
+  // Adding a module pays off visibly: its block flies to the slot and a
+  // finished phase hops. Removing one stays quiet.
+  function reward(id: string) {
+    const root = rootRef.current;
+    if (!root) return;
+    setFlying((cur) => [...cur, id]);
+    const phase = copy.phases.find((p) => p.modules.some((m) => m.id === id));
+    const completes = !!phase?.modules.every((m) => m.id === id || selection[m.id]);
+    flyToSlot(root, id, () => {
+      setFlying((cur) => cur.filter((x) => x !== id));
+      if (completes) hopRow(root, id);
+    });
+  }
+
+  // The bar shows while the module list is on screen and the summary card is
+  // not; the WhatsApp button moves up by the same height (--bottom-bar).
+  useEffect(() => {
+    const list = rootRef.current?.querySelector('[data-erp-list]');
+    const summary = summaryRef.current;
+    if (!list || !summary) return;
+    let listIn = false;
+    let summaryIn = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.target === list) listIn = e.isIntersecting;
+          else summaryIn = e.intersectionRatio >= 0.55;
+        }
+        setBarOn(listIn && !summaryIn);
+      },
+      { threshold: [0, 0.55], rootMargin: '-80px 0px 0px 0px' },
+    );
+    io.observe(list);
+    io.observe(summary);
+    return () => io.disconnect();
+  }, []);
+  const showBar = barOn && status !== 'success';
+  useEffect(() => {
+    document.documentElement.style.setProperty('--bottom-bar', showBar ? '76px' : '0px');
+    return () => {
+      document.documentElement.style.removeProperty('--bottom-bar');
+    };
+  }, [showBar]);
+
   // Picking a part of a module that is off switches the module on.
   function togglePart(id: string, part: string) {
+    if (!selection[id]) reward(id);
     setSelection((cur) => {
       const parts = cur[id] ?? [];
       return { ...cur, [id]: parts.includes(part) ? parts.filter((p) => p !== part) : [...parts, part] };
@@ -210,9 +281,9 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
   );
 
   return (
-    <div className="mt-[clamp(24px,2.6vw,40px)]">
+    <div ref={rootRef} className="mt-[clamp(24px,2.6vw,40px)]">
       {/* 1. Modules, in the order an order runs through the company */}
-      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-erp-list className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {copy.phases.map((phase) => (
           <div key={phase.title} role="group" aria-label={phase.title}>
             <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-navy">{phase.title}</h3>
@@ -224,11 +295,24 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
                     <button
                       type="button"
                       aria-pressed={on}
-                      onClick={() => pickModule(m.id)}
-                      className={`flex min-h-[56px] w-full items-center gap-3 rounded-[16px] border px-4 py-3 text-left text-[17px] font-semibold text-navy transition-colors ${on ? 'border-mint-deep bg-hero-wash' : 'border-[var(--line)] bg-white hover:border-mint-deep'} ${active === m.id ? 'ring-2 ring-mint-deep' : ''}`}
+                      onClick={(e) => {
+                        // The green spreads from the finger or pointer (centre left for the keyboard).
+                        const r = e.currentTarget.getBoundingClientRect();
+                        const pointer = e.detail > 0;
+                        e.currentTarget.style.setProperty('--x', `${pointer ? e.clientX - r.left : 28}px`);
+                        e.currentTarget.style.setProperty('--y', `${pointer ? e.clientY - r.top : r.height / 2}px`);
+                        tapped.current = { el: e.currentTarget, top: r.top };
+                        pickModule(m.id);
+                      }}
+                      className={`relative isolate flex min-h-[60px] w-full items-center gap-3 overflow-hidden rounded-[16px] border bg-white px-4 py-3 text-left text-[17px] font-semibold text-navy transition-[scale,border-color] duration-150 active:scale-[0.97] ${on ? 'border-mint-deep' : 'border-[var(--line)] hover:border-mint-deep'} ${active === m.id ? 'ring-2 ring-mint-deep' : ''}`}
                     >
+                      <span
+                        aria-hidden
+                        className={`absolute left-[var(--x,28px)] top-[var(--y,50%)] -z-10 -ml-5 -mt-5 h-10 w-10 rounded-full bg-hero-wash transition-[scale] ease-out ${on ? 'scale-[36] duration-500' : 'scale-0 duration-200'}`}
+                      />
+                      <ErpIcon id={m.id} className={`h-7 w-7 shrink-0 transition-colors ${on ? 'text-mint-deep' : 'text-navy'}`} />
+                      <span className="min-w-0 flex-1">{m.name}</span>
                       <Check on={on} />
-                      {m.name}
                     </button>
                     {/* Below lg the parts open right under the module */}
                     {active === m.id && (
@@ -253,13 +337,16 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
         </div>
 
         {/* 3. Summary with the quote button */}
-        <div className="rounded-[24px] border border-mint-deep bg-hero-wash p-[clamp(20px,2.2vw,32px)] lg:col-span-5 lg:self-start">
-          <h3 className="font-display text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-navy">{copy.summaryTitle}</h3>
-          <p className="mt-2 text-[17px] text-ink-soft" aria-live="polite" aria-atomic="true">
-            {`${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`}
-          </p>
+        <div ref={summaryRef} className="rounded-[24px] bg-navy p-[clamp(20px,2.2vw,32px)] text-white lg:col-span-5 lg:self-start">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="font-display text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
+            <p className="text-[17px] text-mint" aria-live="polite" aria-atomic="true">{countText}</p>
+          </div>
+          <div className="mt-5">
+            <ErpSlots phases={copy.phases} filled={filled} />
+          </div>
           {suggestion && (
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-ink-soft">
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[16px] text-paper/85">
               {copy.suggest.replace('{module}', nameOf(suggestion.from))}
               <button type="button" onClick={() => toggleModule(suggestion.to)} className={`${CHIP} ${CHIP_OFF} font-semibold text-navy`}>
                 <span aria-hidden>+</span> {nameOf(suggestion.to)}
@@ -267,11 +354,11 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
             </p>
           )}
           {status !== 'success' && (
-            <button type="button" onClick={openForm} aria-expanded={formOpen} className="btn btn-primary mt-6">
+            <button type="button" onClick={openForm} aria-expanded={formOpen} className="btn btn-spark mt-6">
               {copy.openForm} <span aria-hidden className="btn-arrow" />
             </button>
           )}
-          <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">{copy.priceNote}</p>
+          <p className="mt-4 text-[16px] leading-relaxed text-paper/85">{copy.priceNote}</p>
         </div>
 
         {/* 4. What every module can have */}
@@ -336,6 +423,22 @@ export function ErpBuilder({ copy }: { copy: ErpBuilderCopy }) {
             <Turnstile onToken={setCaptchaToken} />
           </form>
         ) : null}
+      </div>
+
+      {/* 6. Bar that keeps the slots and the quote button in view */}
+      <div
+        inert={!showBar}
+        className={`fixed inset-x-0 bottom-0 z-[45] bg-navy pb-[env(safe-area-inset-bottom)] text-white transition-[translate,visibility] duration-300 ease-out print:hidden ${showBar ? 'visible translate-y-0' : 'invisible translate-y-full'}`}
+      >
+        <div className="container-site flex h-[76px] items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <ErpMiniSlots phases={copy.phases} filled={filled} />
+            <span className="hidden text-[16px] text-mint md:inline">{countText}</span>
+          </div>
+          <button type="button" onClick={openForm} className="btn btn-spark shrink-0">
+            {copy.openFormShort}
+          </button>
+        </div>
       </div>
     </div>
   );

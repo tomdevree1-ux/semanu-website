@@ -29,6 +29,8 @@ export type ErpBuilderCopy = {
   baseTitle: string;
   base: string[];
   openForm: string;
+  /** Same action, short enough for the bar on a phone. */
+  openFormShort: string;
   formTitle: string;
   formText: string;
   users: string;
@@ -240,6 +242,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   baseTitle: 'Dit kan in elke module',
   base: ['Een eigen scherm per functie', 'AI die aanvragen leest en werk klaarzet', 'Automatische meldingen', 'Rechten per gebruiker', 'Koppelingen met uw bestaande software'],
   openForm: 'Vraag een offerte aan',
+  openFormShort: 'Offerte aanvragen',
   formTitle: 'Offerte aanvragen',
   formText: 'Uw keuze gaat automatisch mee. Wij bellen u om uw manier van werken te begrijpen en maken daarna een offerte op maat.',
   users: 'Met hoeveel mensen zult u ermee werken?',
