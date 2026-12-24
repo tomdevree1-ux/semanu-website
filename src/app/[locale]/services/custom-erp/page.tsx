@@ -139,7 +139,7 @@ export default async function CustomErpPage({ params }: Props) {
       <section id="builder" className={`${SECTION} scroll-mt-24`}>
         <div className="container-site">
           <ErpBuilder copy={c.builder}>
-            <h2 className={H2}>{c.builder.title}</h2>
+            <h2 className={`${H2} !text-white`}>{c.builder.title}</h2>
           </ErpBuilder>
         </div>
       </section>

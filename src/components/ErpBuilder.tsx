@@ -229,10 +229,10 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
 
   return (
     <div ref={rootRef}>
-      <div className="rounded-[24px] border border-[var(--line)] bg-white p-[clamp(16px,2.4vw,36px)]">
-      {children}
-      <div className="mt-[clamp(24px,2.4vw,36px)] grid gap-6 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
-        <div className="min-w-0">
+      <div className="rounded-[24px] bg-navy p-[clamp(12px,1.75vw,28px)] pt-[clamp(20px,2.2vw,34px)]">
+      <div className="px-2">{children}</div>
+      <div className="mt-[clamp(18px,2vw,30px)] grid gap-5 lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]">
+        <div className="min-w-0 rounded-[20px] bg-paper p-[clamp(14px,1.3vw,18px)]">
           {/* Step 1. Modules, in the order an order runs through the company */}
           <div data-erp-step={1} className="scroll-mt-28" hidden={step !== 1}>
             <div data-erp-list tabIndex={-1} className="grid gap-x-3 gap-y-8 outline-none max-lg:gap-x-6 sm:grid-cols-2 min-[85rem]:grid-cols-4 min-[85rem]:gap-x-2">
@@ -275,7 +275,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
         </div>
 
         {/* Summary: the system, the indicative price and the way forward */}
-        <div className="rounded-[24px] bg-navy p-[clamp(20px,1.8vw,26px)] text-white lg:sticky lg:top-24 lg:self-start">
+        <div className="rounded-[20px] bg-[#22314f] p-[clamp(18px,1.7vw,24px)] text-white lg:sticky lg:top-24 lg:self-start">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="font-display text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
             <p className="text-[17px] text-mint" aria-live="polite" aria-atomic="true">{countText}</p>
@@ -295,14 +295,14 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             <p className="mt-4 text-[16px] leading-relaxed text-paper/85">{copy.priceNote}</p>
           )}
           {price && !sent && (
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               {step > 1 && (
-                <button type="button" onClick={goBack} className="btn btn-ghost !px-4">
+                <button type="button" onClick={goBack} className="btn btn-ghost !px-3 whitespace-nowrap">
                   {backArrow} {copy.back}
                 </button>
               )}
-              <button type="button" onClick={forward} className="btn btn-spark">
-                {forwardLabel} <span aria-hidden className="btn-arrow" />
+              <button type="button" onClick={forward} className="btn btn-spark !px-4 whitespace-nowrap">
+                {forwardLabel} <span aria-hidden className="btn-arrow max-xl:hidden" />
               </button>
             </div>
           )}

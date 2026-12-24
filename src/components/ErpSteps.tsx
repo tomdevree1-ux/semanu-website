@@ -112,7 +112,7 @@ export function ModuleCard({ copy, module: m, on, red, added, bin, onPick, onAim
         if (e.pointerType === 'mouse') onAim(null);
         onLeave();
       }}
-      className={`group relative isolate flex min-h-[60px] w-full items-center gap-3 overflow-hidden rounded-[16px] border px-4 py-3 text-left text-[17px] font-semibold text-navy transition-[scale,border-color,background-color] duration-150 active:scale-[0.97] lg:min-h-[66px] lg:gap-2 lg:px-2.5 lg:text-[16px] lg:leading-tight min-[85rem]:max-[90rem]:text-[15px] ${added ? 'bg-mint-deep' : on ? 'bg-white' : 'bg-[#ebeef4] hover:bg-white'} ${red ? 'border-danger' : on ? 'border-mint-deep' : 'border-dashed border-[#aeb8ca] hover:border-mint-deep'}`}
+      className={`group relative isolate flex min-h-[60px] w-full items-center gap-3 overflow-hidden rounded-[16px] border px-4 py-3 text-left text-[17px] font-semibold text-navy transition-[scale,border-color,background-color] duration-150 active:scale-[0.97] lg:min-h-[66px] lg:gap-2 lg:px-2.5 lg:text-[16px] lg:leading-tight min-[85rem]:max-[90rem]:text-[15px] ${added ? 'bg-mint-deep' : 'bg-white'} ${red ? 'border-danger' : on ? 'border-mint-deep' : 'border-dashed border-[#aeb8ca] hover:border-mint-deep'}`}
     >
       <span
         aria-hidden
@@ -264,7 +264,7 @@ export function HostingStep({ copy, value, amount, onChange }: {
             type="button"
             aria-pressed={on}
             onClick={() => onChange(o.id)}
-            className={`flex flex-col rounded-[20px] border p-[clamp(20px,2vw,30px)] text-left transition-[scale,border-color,background-color] duration-150 active:scale-[0.98] ${on ? 'border-mint-deep bg-hero-wash' : 'border-dashed border-[#aeb8ca] bg-[#ebeef4] hover:border-mint-deep hover:bg-white'}`}
+            className={`flex flex-col rounded-[20px] border p-[clamp(20px,2vw,30px)] text-left transition-[scale,border-color,background-color] duration-150 active:scale-[0.98] ${on ? 'border-mint-deep bg-hero-wash' : 'border-dashed border-[#aeb8ca] bg-white hover:border-mint-deep'}`}
           >
             <span className="flex items-start justify-between gap-3">
               <span className="font-display text-[clamp(20px,1.6vw,25px)] font-semibold leading-tight tracking-[-0.02em] text-navy">{o.name}</span>
