@@ -310,7 +310,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   perMonth: '{price} per maand',
   noMonthly: 'Geen maandbedrag',
   next: 'Volgende',
-  back: 'Vorige stap',
+  back: 'Vorige',
   priceLabel: 'Richtprijs',
   priceRange: '{low} - {high}',
   priceOnce: 'eenmalig, exclusief btw',

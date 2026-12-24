@@ -220,13 +220,11 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const forward = step < 3 ? () => goTo(step + 1) : openForm;
   const forwardLabel = step < 3 ? copy.next : copy.openForm;
   const title = 'font-display text-[clamp(22px,1.9vw,30px)] font-semibold tracking-[-0.02em] text-navy outline-none';
-  const back = (
-    <button type="button" onClick={() => goTo(step - 1)} className="mb-3 inline-flex min-h-[44px] items-center gap-2 text-[17px] font-semibold text-mint-deep hover:underline">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4">
-        <path d="M10 3L5 8l5 5" />
-      </svg>
-      {copy.back}
-    </button>
+  const goBack = () => goTo(step - 1);
+  const backArrow = (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4">
+      <path d="M10 3L5 8l5 5" />
+    </svg>
   );
 
   return (
@@ -264,7 +262,6 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
 
           {/* Step 2. Parts per chosen module */}
           <div data-erp-step={2} className="scroll-mt-28" hidden={step !== 2}>
-            {back}
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.partsText}</p>
             <PartsStep copy={copy} modules={modules} selection={selection} onToggle={togglePart} />
@@ -272,7 +269,6 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
 
           {/* Step 3. Hosting and SLA */}
           <div data-erp-step={3} className="scroll-mt-28" hidden={step !== 3}>
-            {back}
             <h3 tabIndex={-1} className={title}>{copy.hostingTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.hostingText}</p>
             <HostingStep copy={copy} value={hosting} amount={amount} onChange={setHosting} />
@@ -300,7 +296,12 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             <p className="mt-4 text-[16px] leading-relaxed text-paper/85">{copy.priceNote}</p>
           )}
           {price && !sent && (
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              {step > 1 && (
+                <button type="button" onClick={goBack} className="btn btn-ghost !px-4">
+                  {backArrow} {copy.back}
+                </button>
+              )}
               <button type="button" onClick={forward} className="btn btn-spark">
                 {forwardLabel} <span aria-hidden className="btn-arrow" />
               </button>
@@ -350,9 +351,16 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             <span className="whitespace-nowrap text-[14px] font-semibold leading-none text-mint md:text-[18px]">{step > 1 ? priceText : countText}</span>
             {step > 1 && <span className="hidden whitespace-nowrap text-[16px] text-paper/85 lg:inline">{copy.priceOnce}</span>}
           </div>
-          <button type="button" onClick={forward} className="btn btn-spark shrink-0">
-            {forwardLabel}
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            {step > 1 && (
+              <button type="button" onClick={goBack} aria-label={copy.back} className={`btn btn-ghost !px-3 sm:!px-4 ${step === 3 ? 'max-sm:hidden' : ''}`}>
+                {backArrow} <span className="max-sm:hidden">{copy.back}</span>
+              </button>
+            )}
+            <button type="button" onClick={forward} className="btn btn-spark">
+              {forwardLabel}
+            </button>
+          </div>
         </div>
       </div>
     </div>
