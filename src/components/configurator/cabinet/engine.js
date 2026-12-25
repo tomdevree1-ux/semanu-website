@@ -662,7 +662,7 @@ function init3D(){
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap;
   el.prepend(renderer.domElement);
   scene=new THREE.Scene();
-  camera=new THREE.PerspectiveCamera(24,1,.05,80);
+  camera=new THREE.PerspectiveCamera(24,1,.3,80);
   const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(makeEnv(),.04).texture;
   scene.add(new THREE.HemisphereLight(lightTint(),new THREE.Color(0xe0e0e2).multiply(lightTint()),.44));
   const key=new THREE.DirectionalLight(lightTint(1.3),.48); key.position.set(-1.1,5.2,4.4); key.castShadow=false;
@@ -712,6 +712,8 @@ function roomPhoto(){
 
   return {key:'vrij',P:P.vrij,back:[.004,.996]};
 }
+// Wall height in cm. Without a sloped roof there is no ceiling: the wall simply runs on.
+const WALL_TOP=1400, noCeiling=()=>S.type==='vrij'||S.slope==='geen';
 function buildRoom(){
   const zR=Math.max(6,(camGoal.pos?camGoal.pos.z:5)+1.4);
   const BD=S.env==='foto'?BRAND.scene.backdrop:null, rp=BD?roomPhoto():null, tex=rp?photoTex(rp.key):null;
@@ -720,12 +722,13 @@ function buildRoom(){
   clearGroup(roomG);
   const Z=zR, rx0=hasWallL()?0:-360, rx1=hasWallR()?S.W:S.W+360;
   const roomH=S.type==='vrij'?Math.max(S.R,S.H):null;
-  const ceil=x=>roomH||ceilAt(clamp(x,0,S.W));
+  const openTop=noCeiling();
+  const ceil=x=>openTop?WALL_TOP:ceilAt(clamp(x,0,S.W));
   const pts=[[rx0,ceil(rx0)]]; breaks().forEach(b=>pts.push([b,ceil(b)])); pts.push([rx1,ceil(rx1)]);
 
   spots.forEach(sp=>sp.visible=false);
   { const n=spots.length, cw=S.type==='vrij'?S.W+160:S.W;
-    spots.forEach((sp,k)=>{ const x=wx(S.W/2+(k-(n-1)/2)*cw/n), hc=(S.type==='vrij'?Math.max(S.R,S.H):ceilAt(clamp(x/U+S.W/2,0,S.W)))*U-.02, z=S.type==='vrij'?.4:S.D*U+.35;
+    spots.forEach((sp,k)=>{ const x=wx(S.W/2+(k-(n-1)/2)*cw/n), hc=(openTop?(roomH||S.H)+250:ceilAt(clamp(x/U+S.W/2,0,S.W)))*U-.02, z=S.type==='vrij'?.4:S.D*U+.35;
       sp.position.set(x,hc,z); sp.target.position.set(x,hc-1.6,S.type==='vrij'?0:S.D*U*.4); sp.target.updateMatrixWorld(); spotU.value[k].set(k===0?wx(S.W/2):x,hc,.3); }); }
   let backM, sideL, sideR, floorM, ceilM, slopeM;
   const photo=BD&&tex&&tex.image;
@@ -753,8 +756,7 @@ function buildRoom(){
     const fz=zR+7, pf=new THREE.Mesh(new THREE.PlaneGeometry(80,fz),floorM); pf.rotation.x=-Math.PI/2; pf.position.set(0,0,fz/2); roomG.add(pf);
     if(vr){
 
-      const pw=new THREE.Mesh(new THREE.PlaneGeometry(80,roomH*U),backM); pw.position.set(0,roomH*U/2,0); roomG.add(pw);
-      const pc=new THREE.Mesh(new THREE.PlaneGeometry(80,zR+7),ceilM); pc.rotation.x=Math.PI/2; pc.position.set(0,roomH*U,(zR+7)/2); roomG.add(pc);
+      const pw=new THREE.Mesh(new THREE.PlaneGeometry(80,WALL_TOP*U),backM); pw.position.set(0,WALL_TOP*U/2,0); roomG.add(pw);
     }
   } else {
     const lm=lacquerMaps(), rt=canvasTex(lm.rough); rt.repeat.set(8,8);
@@ -770,8 +772,10 @@ function buildRoom(){
   }
   for(let i=0;i<pts.length-1;i++){ const [x0,y0]=pts[i], [x1,y1]=pts[i+1];
     if(!photo||S.type!=='vrij') quad(roomG,[wx(x0),0,0],[wx(x1),0,0],[wx(x1),y1*U,0],[wx(x0),y0*U,0],backM);
-    if(S.type!=='vrij') quad(roomG,[wx(x0),y0*U,0],[wx(x1),y1*U,0],[wx(x1),y1*U,Z],[wx(x0),y0*U,Z],Math.abs(y1-y0)>.5?slopeM:ceilM,false);
+    if(!openTop) quad(roomG,[wx(x0),y0*U,0],[wx(x1),y1*U,0],[wx(x1),y1*U,Z],[wx(x0),y0*U,Z],Math.abs(y1-y0)>.5?slopeM:ceilM,false);
   }
+  // Push the wall back in depth: seen from far it would shine through the back panel of the cabinet.
+  backM.polygonOffset=true; backM.polygonOffsetFactor=1; backM.polygonOffsetUnits=4;
   const edge=softEdge(), W=(rx1-rx0)*U, cxr=wx((rx0+rx1)/2);
   if(!photo){
     const fl=new THREE.Mesh(new THREE.PlaneGeometry(W,.5),shade(edge,.2)); fl.rotation.x=-Math.PI/2; fl.rotation.z=Math.PI; fl.position.set(cxr,.0012,.25); roomG.add(fl);
@@ -786,11 +790,11 @@ function buildRoom(){
   const rl=new THREE.LineBasicMaterial({color:photo?0x8a8078:0x5a6273,transparent:true,opacity:photo?.22:.3});
   const line=pts2=>{ const g=new THREE.BufferGeometry().setFromPoints(pts2.map(q=>new THREE.Vector3(...q))); roomG.add(new THREE.Line(g,rl)); };
   if(!photo) line([[wx(rx0),.001,.001],[wx(rx1),.001,.001]]);
-  if(S.type!=='vrij') line(pts.map(([x,y])=>[wx(x),y*U-.001,.001]));
-  pts.slice(1,-1).forEach(([x,y])=>line([[wx(x),y*U,.001],[wx(x),y*U,Z]]));
+  if(!openTop) line(pts.map(([x,y])=>[wx(x),y*U-.001,.001]));
+  if(!openTop) pts.slice(1,-1).forEach(([x,y])=>line([[wx(x),y*U,.001],[wx(x),y*U,Z]]));
   [[0,hasWallL()],[S.W,hasWallR()]].forEach(([x,has])=>{ if(!has) return; const h=ceil(x)*U;
     if(!photo){ line([[wx(x),0,.001],[wx(x),h,.001]]); line([[wx(x),.001,0],[wx(x),.001,Z]]); }
-    if(S.type!=='vrij') line([[wx(x),h,0],[wx(x),h,Z]]); });
+    if(!openTop) line([[wx(x),h,0],[wx(x),h,Z]]); });
   if(hasWallL()) side(0,1);
   if(hasWallR()) side(S.W,-1);
 }
@@ -1331,10 +1335,10 @@ function photoMat(tex,pVP,ur,vr,mode,kind=0,side=null){
       'vec3 blur(vec2 uv,float r){ vec3 a=vec3(0.0); for(int i=0;i<12;i++){ float an=float(i)*2.39996; float rr=r*sqrt((float(i)+0.5)/12.0); a+=texture2D(map,clamp(uv+vec2(cos(an),sin(an))*rr,0.001,0.999)).rgb; } return a/12.0; }'+
       'void main(){ vec2 uv=(vP.xy/max(vP.w,1e-4))*0.5+0.5;'+
       ' if(mode>1.5){ uv.x=mir(uv.x,ur); if(uv.y<vr.x){ float t=(vr.x-uv.y)/0.14; t=1.0-abs(mod(t,2.0)-1.0); uv.y=vr.x+t*0.14; } else uv.y=min(uv.y,vr.y); }'+
-      ' else if(mode<0.5){ uv.x=mir(uv.x,ur); uv.y=mir(uv.y,vr); } else { uv.x=clamp(uv.x,ur.x,ur.y); uv.y=clamp(uv.y,vr.x,vr.y); }'+
+      ' else if(mode<0.5){ uv.x=mir(uv.x,ur); vec2 mb=vec2(mix(vr.x,vr.y,0.42),mix(vr.x,vr.y,0.8)); uv.y=uv.y>mb.y?mir(uv.y,mb):max(uv.y,vr.x); } else { uv.x=clamp(uv.x,ur.x,ur.y); uv.y=clamp(uv.y,vr.x,vr.y); }'+
       ' vec3 c=useFlat>0.5?flatC:blur(uv,0.004); c=mix(c,vec3(1.0,0.99,0.965)*dot(c,vec3(0.3,0.59,0.11)),grey); c=mix(c,vec3(1.0,0.99,0.97),0.22); if(kind>0.5&&kind<1.5) c=mix(c,vec3(1.0,0.99,0.97),0.38); if(kind>1.5&&kind<2.5) c*=0.95; if(kind>3.5) c*=0.975; if(kind>2.5&&kind<3.5) c=mix(c,vec3(1.0,0.99,0.97),0.18); float add=0.0;'+
       ' for(int k=0;k<1;k++){ vec3 L=spots[k];'+
-      '  if(kind<0.5){ float dy=L.y-wP.y; float w=dy*0.9+1.6; float pool=smoothstep(w,0.0,abs(wP.x-L.x))*smoothstep(0.0,0.6,dy)*exp(-dy*0.3); add+=pool*0.26; float vx=abs(wP.x-L.x); c*=1.0-0.13*smoothstep(1.6,5.0,vx)-0.10*exp(-max(wP.y,0.0)*5.0); }'+
+      '  if(kind<0.5){ float dy=L.y-wP.y; float w=dy*0.9+1.6; float pool=smoothstep(w,0.0,abs(wP.x-L.x))*smoothstep(0.0,1.5,dy)*exp(-dy*0.3); add+=pool*0.26; float vx=abs(wP.x-L.x); c*=1.0-0.13*smoothstep(1.6,5.0,vx)-0.10*exp(-max(wP.y,0.0)*5.0); }'+
       '  else if(kind<1.5){ vec3 v=normalize(cameraPosition-wP); vec3 l=normalize(L-wP); vec3 h=normalize(v+l); add+=pow(max(h.y,0.0),60.0)*0.10; float d=length(wP.xz-L.xz); add+=exp(-d*d*0.5)*0.05; } }'+
       ' gl_FragColor=vec4((c*(1.0+add*0.6)+vec3(1.0,0.97,0.92)*add*0.35)*lightC,1.0); }',
     side:THREE.DoubleSide

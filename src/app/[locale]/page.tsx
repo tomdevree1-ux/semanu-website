@@ -82,7 +82,7 @@ const en: HomeContent = {
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI as the engine but only where it is demonstrably useful.' },
   ],
   tryHead: {
-    title: 'A configurator, live in 3D',
+    title: 'Try our 3D configurator yourself below',
     text: 'Put a product together and turn it around: everything updates as you go.',
   },
   aiFirst: {
@@ -131,7 +131,7 @@ const de: HomeContent = {
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI als Motor aber nur dort, wo es nachweisbar nützlich ist.' },
   ],
   tryHead: {
-    title: 'Ein Konfigurator, live in 3D',
+    title: 'Testen Sie unseren 3D\u2011Konfigurator gleich hier',
     text: 'Stellen Sie ein Produkt zusammen und drehen Sie es: alles passt sich sofort an.',
   },
   aiFirst: {
@@ -180,7 +180,7 @@ const fr: HomeContent = {
     { value: null, prefix: 'AI', label: 'driven', desc: 'L’AI comme moteur mais seulement là où elle est réellement utile.' },
   ],
   tryHead: {
-    title: 'Un configurateur, en direct en 3D',
+    title: 'Essayez vous-même notre configurateur 3D ci-dessous',
     text: 'Composez un produit et faites-le pivoter : tout s’adapte aussitôt.',
   },
   aiFirst: {
@@ -229,7 +229,7 @@ const es: HomeContent = {
     { value: null, prefix: 'AI', label: 'driven', desc: 'la AI como motor pero solo donde resulta demostrablemente útil.' },
   ],
   tryHead: {
-    title: 'Un configurador, en directo en 3D',
+    title: 'Pruebe usted mismo nuestro configurador 3D aquí abajo',
     text: 'Configure un producto y gírelo: todo se adapta al instante.',
   },
   aiFirst: {
@@ -278,7 +278,7 @@ const nl: HomeContent = {
     { value: null, prefix: 'AI', label: 'driven', desc: 'AI als motor maar alleen daar waar het aantoonbaar nuttig is.' },
   ],
   tryHead: {
-    title: 'Een configurator, live in 3D',
+    title: 'Probeer hieronder zelf onze 3D\u2011configurator',
     text: 'Stel een product samen en draai het rond: alles past zich meteen aan.',
   },
   aiFirst: {
@@ -306,23 +306,20 @@ const nl: HomeContent = {
 const HOME: Record<ServicesLocale, HomeContent> = { en, de, fr, es, nl };
 
 /** A reusable iO-style section header: a large title, an optional ghost pill link
- *  on the right and a hairline rule below. */
-function SectionHead({ title, link, href, onDark = false }: { title: string; link?: string; href?: string; onDark?: boolean }) {
+ *  on the right. */
+function SectionHead({ title, link, href, onDark = false, wide = false }: { title: string; link?: string; href?: string; onDark?: boolean; wide?: boolean }) {
   return (
-    <>
-      <div className="flex flex-wrap items-end justify-between gap-5">
-        <h2 className={`h2 max-w-[18ch] ${onDark ? 'text-white' : 'text-ink'}`}><BrandText>{title}</BrandText></h2>
-        {link && href ? (
-          <Link
-            href={href}
-            className={`btn ${onDark ? 'btn-ghost' : 'btn-ghost-ink'}`}
-          >
-            {link} <span aria-hidden className="btn-arrow" />
-          </Link>
-        ) : null}
-      </div>
-      <div className={`mt-7 h-px ${onDark ? 'bg-white/15' : 'bg-[var(--line)]'}`} />
-    </>
+    <div className="flex flex-wrap items-end justify-between gap-5">
+      <h2 className={`h2 ${wide ? 'text-balance' : 'max-w-[18ch]'} ${onDark ? 'text-white' : 'text-ink'}`}><BrandText>{title}</BrandText></h2>
+      {link && href ? (
+        <Link
+          href={href}
+          className={`btn ${onDark ? 'btn-ghost' : 'btn-ghost-ink'}`}
+        >
+          {link} <span aria-hidden className="btn-arrow" />
+        </Link>
+      ) : null}
+    </div>
   );
 }
 
@@ -405,7 +402,7 @@ export default async function HomePage({
       {/* ── LIVE DEMO: show a working configurator instead of describing the approach ── */}
       <section className="bg-band-tint py-[clamp(72px,11vh,140px)] text-ink">
         <div className="container-site">
-          <SectionHead title={h.tryHead.title} />
+          <SectionHead title={h.tryHead.title} wide />
           <p className="lead mt-5 text-ink-soft">{h.tryHead.text}</p>
           <div className="mt-10">
             <TryMeEmbed locale={locale} />

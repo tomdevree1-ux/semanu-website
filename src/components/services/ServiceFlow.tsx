@@ -319,7 +319,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
             <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               <BrandText>{detail.takeaways.title}</BrandText>
             </h2>
-            <div className="mt-[clamp(28px,3vw,44px)] max-w-[72ch] divide-y divide-[var(--line)] border-t border-[var(--line)]">
+            <div className="mt-[clamp(28px,3vw,44px)] max-w-[72ch] divide-y divide-[var(--line)]">
               {detail.takeaways.items.map((it) => (
                 <p key={it.q} className="py-5 text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-ink-soft">
                   <strong className="font-semibold text-navy">{it.q}</strong> {it.a}

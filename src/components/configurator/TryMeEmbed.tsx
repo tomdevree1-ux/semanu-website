@@ -7,7 +7,7 @@ import { TRY_ME, type ConfLocale } from '@/content/demo';
 /**
  * Embedded live configurator behind an activation layer. Until the visitor
  * clicks the button, the layer blocks interaction so scrolling the page never
- * gets captured by the 3D canvas. The layer also carries the demo notice.
+ * gets captured by the 3D canvas.
  */
 export function TryMeEmbed({ locale }: { locale: string }) {
   const [active, setActive] = useState(false);
@@ -23,7 +23,7 @@ export function TryMeEmbed({ locale }: { locale: string }) {
           className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-navy/25 px-5"
           onClick={() => setActive(true)}
         >
-          <div className="flex w-full max-w-[400px] flex-col items-center gap-5 rounded-[28px] bg-white px-[clamp(20px,5vw,36px)] pb-7 pt-8 text-center shadow-[0_30px_70px_-18px_rgba(22,35,61,.5)]">
+          <div className="flex w-full max-w-[400px] flex-col items-center gap-6 rounded-[28px] bg-white px-[clamp(20px,5vw,36px)] py-9 text-center shadow-[0_30px_70px_-18px_rgba(22,35,61,.5)]">
             {/* Animated hint: a slowly turning 3D cube with a pulsing mint ring and a tapping hand. */}
             <span aria-hidden className="relative flex h-24 w-24 items-center justify-center">
               <span className="absolute inset-0 rounded-full bg-mint/50 motion-safe:animate-ping" />
@@ -44,7 +44,6 @@ export function TryMeEmbed({ locale }: { locale: string }) {
             >
               {t.button} <span aria-hidden className="btn-arrow" />
             </button>
-            <p className="max-w-[32ch] text-[15px] leading-relaxed text-ink-soft [text-wrap:balance]">{t.text}</p>
           </div>
         </div>
       )}
