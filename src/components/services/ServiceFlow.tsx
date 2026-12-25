@@ -12,6 +12,7 @@ import { TrackedLink } from '@/components/TrackedLink';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { ConfiguratorBuilder } from '@/components/ConfiguratorBuilder';
 import { getConfCopy } from '@/content/configuratorCopy';
+import { DemoFrame } from '@/components/configurator/DemoFrame';
 import { TryMeEmbed } from '@/components/configurator/TryMeEmbed';
 import { FinalCTA } from './blocks';
 import type { Service, ServicesContent } from '@/content/services';
@@ -90,10 +91,10 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
               <div className="mx-auto w-full max-w-[840px] lg:ml-auto lg:mr-0 lg:max-w-[940px] lg:translate-x-[8%]">
                 <div className="rounded-[14px] bg-navy p-[1.4%] shadow-[var(--shadow-device)]">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[7px] bg-white">
-                    <iframe
+                    <DemoFrame
                       src={`/configurator-tafel/index.html?locale=${locale}`}
                       title="semanu tafelconfigurator"
-                      loading="lazy"
+                      marker="#gl"
                       className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0"
                     />
                   </div>

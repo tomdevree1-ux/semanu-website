@@ -100,9 +100,9 @@ function clampMessage(body: string, tail: string): string {
   return body.length + tail.length <= max ? body + tail : body.slice(0, max);
 }
 
-export function contactPayload(d: ContactLeadInput, now = Date.now()): SubmitContactPayload {
+export function contactPayload(d: ContactLeadInput, now = Date.now(), priceNote = ''): SubmitContactPayload {
   const { topic, label } = topicFor(d.interests);
-  const body = `${d.message}\n\nTelefoon: ${d.phone}`;
+  const body = `${d.message}${priceNote && `\n\n${priceNote}`}\n\nTelefoon: ${d.phone}`;
   return {
     name: `${d.firstname} ${d.lastname}`.trim(),
     first_name: d.firstname,

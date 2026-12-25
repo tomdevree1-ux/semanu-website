@@ -8,5 +8,5 @@ export type CabinetHandle = {
 
 export function mountCabinet(
   root: ShadowRoot,
-  options: { TX: CabinetStrings; css: string; contactHref: string; THREE: unknown; OrbitControls: unknown },
+  options: { TX: CabinetStrings; css: string; contactHref: string; money: { currency: string; fx: number }; THREE: unknown; OrbitControls: unknown },
 ): CabinetHandle;

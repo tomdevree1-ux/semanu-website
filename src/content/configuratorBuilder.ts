@@ -1,6 +1,6 @@
 // Price builder for a 3D configurator: on /services/3d-configurators and, without
 // the parts an ERP already has, on the configurator card of the ERP builder.
-// Amounts by Tom, 25 December 2026: euro, excluding VAT, exactly as shown.
+// No amounts here: this file reaches the browser.
 import { CONFIGURATOR_COPY } from './configuratorCopy';
 
 export type ConfSize = 'fixed' | 'free';
@@ -29,41 +29,15 @@ export type ConfChoice = {
 export const CONF_START: ConfChoice = { size: '', models: '', families: 1, products: 1, parts: [], dealers: 5, languages: 0, integrations: 0 };
 export const CONF_MAX = { families: 20, products: 200, dealers: 200, languages: 20, integrations: 10 };
 
-/** Free sizes make the work behind a price, a list or a drawing three times as big. */
-const FREE_FACTOR = 3;
-const BASE = 750;
-const PRICE_LOGIC = 750; // scaled
-const EXTRA_MODEL = 250; // within a family
-const EXTRA_FAMILY = 2500; // its first model included
-const LANGUAGE = 460;
-const INTEGRATION = 1500;
-
-type Rate = { group: ConfGroup; price: number; scaled?: boolean; monthly: [fixed: number, free: number] };
-export const CONF_PARTS: Record<ConfPart, Rate> = {
-  quote: { group: 'documents', price: 460, scaled: true, monthly: [25, 50] },
-  bom: { group: 'documents', price: 950, scaled: true, monthly: [25, 50] },
-  cutlist: { group: 'documents', price: 950, scaled: true, monthly: [25, 50] },
-  drawing: { group: 'documents', price: 950, scaled: true, monthly: [25, 50] },
-  cad: { group: 'documents', price: 2500, monthly: [25, 50] },
-  foundation: { group: 'plans', price: 2500, monthly: [25, 50] },
-  siteplan: { group: 'plans', price: 2500, monthly: [25, 50] },
-  plumbing: { group: 'plans', price: 2500, monthly: [25, 50] },
-  electrical: { group: 'plans', price: 2500, monthly: [50, 75] },
-  admin: { group: 'sales', price: 3500, monthly: [0, 0] },
-  dealers: { group: 'sales', price: 2950, monthly: [0, 0] }, // per dealer, see confMonthly
-  ar: { group: 'sales', price: 1370, monthly: [0, 0] },
-  shop: { group: 'sales', price: 1500, monthly: [0, 0] },
+/** The prices are on the server: src/lib/pricing/priceList.ts. */
+export const CONF_GROUPS: Record<ConfPart, ConfGroup> = {
+  quote: 'documents', bom: 'documents', cutlist: 'documents', drawing: 'documents', cad: 'documents',
+  foundation: 'plans', siteplan: 'plans', plumbing: 'plans', electrical: 'plans',
+  admin: 'sales', dealers: 'sales', ar: 'sales', shop: 'sales',
 };
-export const CONF_PART_IDS = Object.keys(CONF_PARTS) as ConfPart[];
+export const CONF_PART_IDS = Object.keys(CONF_GROUPS) as ConfPart[];
 /** An ERP has its own login and dealer module, and needs no link to itself. */
 export const CONF_NOT_IN_ERP: ConfPart[] = ['admin', 'dealers'];
-
-const MONTHLY_BASE = 99;
-const MONTHLY_PRICE_LOGIC = 25;
-const MONTHLY_INTEGRATION = 15;
-const DEALERS_INCLUDED = 5;
-const MONTHLY_DEALERS = 50;
-const MONTHLY_EXTRA_DEALER = 10;
 
 /** Keeps the number of models at or above the number of families. */
 export function confChange(c: ConfChoice, change: Partial<ConfChoice>): ConfChoice {
@@ -73,21 +47,6 @@ export function confChange(c: ConfChoice, change: Partial<ConfChoice>): ConfChoi
     else next.products = next.families;
   }
   return next;
-}
-
-/** One-off price. Making 3D models is not in it: that is on request. */
-export function confPrice(c: ConfChoice): number {
-  const f = c.size === 'free' ? FREE_FACTOR : 1;
-  const parts = c.parts.reduce((n, id) => n + CONF_PARTS[id].price * (CONF_PARTS[id].scaled ? f : 1), 0);
-  return BASE + PRICE_LOGIC * f + (c.families - 1) * EXTRA_FAMILY + (c.products - c.families) * EXTRA_MODEL + parts + c.languages * LANGUAGE + c.integrations * INTEGRATION;
-}
-
-/** Hosting, maintenance and SLA by SEMANU, per month. */
-export function confMonthly(c: ConfChoice): number {
-  const i = c.size === 'free' ? 1 : 0;
-  const parts = c.parts.reduce((n, id) => n + CONF_PARTS[id].monthly[i], 0);
-  const dealers = c.parts.includes('dealers') ? MONTHLY_DEALERS + Math.max(0, c.dealers - DEALERS_INCLUDED) * MONTHLY_EXTRA_DEALER : 0;
-  return MONTHLY_BASE + MONTHLY_PRICE_LOGIC + parts + dealers + c.integrations * MONTHLY_INTEGRATION;
 }
 
 /** 3D models still have to be made: price on request, on top of the amount shown. */
@@ -106,14 +65,13 @@ export function confFacts(c: ConfChoice): string[] {
   ].filter(Boolean);
 }
 
-export function confNote(c: ConfChoice, extra: { hosting?: string; price: string; product: string; wishes: string; language: string }): string {
+export function confNote(c: ConfChoice, extra: { hosting?: string; product: string; wishes: string; language: string }): string {
   return [
     'Offerteaanvraag 3D-configurator',
     ...confFacts(c).map((f) => `- ${f}`),
     '',
     extra.product.trim() && `Product: ${extra.product.trim()}`,
     extra.hosting && `Hosting en SLA: ${extra.hosting}`,
-    `Getoonde richtprijs: ${extra.price}`,
     `Taal van de bezoeker: ${extra.language}`,
     extra.wishes.trim() && `\nWat de configurator zeker moet kunnen:\n${extra.wishes.trim()}`,
   ]

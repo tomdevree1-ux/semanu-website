@@ -7,16 +7,15 @@ import { QuoteForm } from '@/components/ErpQuoteForm';
 import { Check, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
 import { ErpMiniSlots, ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
-  ERP_HOSTING_MONTHLY,
   erpNote,
-  erpPrice,
-  euro,
   type ErpBuilderCopy,
   type ErpHosting,
   type ErpSelection,
 } from '@/content/erpBuilder';
 import { CONF_START, confChange, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
 import { getConfCopy } from '@/content/configuratorCopy';
+import { useEstimate } from '@/components/useEstimate';
+import { erpRequest } from '@/lib/pricing/request';
 
 /** How long a card says "Added" before the module name is back. */
 const ADDED_MS = 1000;
@@ -70,12 +69,11 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const step = chosen.length ? wanted : 1;
   const filled = (id: string) => !!selection[id] && !flying.includes(id);
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
-  const amount = (n: number) => euro(n, locale);
-  const price = erpPrice(copy.phases, selection, conf);
-  const priceText = price ? amount(price) : '';
+  const request = erpRequest(modules, selection, conf);
+  // The price only shows from step 2 on, so step 1 asks for nothing.
+  const { price, busy } = useEstimate(step > 1 ? request : null);
+  const priceText = price?.once ?? '...';
   const hostingName = copy.hostingOptions.find((o) => o.id === hosting)?.name;
-  const hostingText =
-    hosting === 'semanu' ? `${hostingName} (${copy.perMonth.replace('{price}', amount(ERP_HOSTING_MONTHLY))})` : hostingName;
 
   function pickModule(id: string, pointer: boolean) {
     if (added.includes(id)) return; // second half of a double click
@@ -275,7 +273,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           <div data-erp-step={3} className="scroll-mt-28" hidden={step !== 3}>
             <h3 tabIndex={-1} className={title}>{copy.hostingTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.hostingText}</p>
-            <HostingStep copy={copy} value={hosting} amount={amount} onChange={setHosting} />
+            <HostingStep copy={copy} value={hosting} monthly={price?.monthly} onChange={setHosting} />
           </div>
         </div>
 
@@ -289,18 +287,18 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             <ErpSlots modules={order} total={modules.length} filled={filled} doomed={doomed} label={copy.removeLabel} onAim={aim} onRemove={tapSlot} />
           </div>
           {/* The price follows once the modules are settled */}
-          {price && step > 1 ? (
-            <div className="mt-6" data-erp-price>
+          {step > 1 ? (
+            <div className={`mt-6 transition-opacity ${busy ? 'opacity-60' : ''}`} data-erp-price aria-busy={busy}>
               <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
               <p className="font-display text-[clamp(24px,1.9vw,29px)] font-semibold leading-tight tracking-[-0.02em] text-white">{priceText}</p>
               <p className="mt-1 text-[16px] text-paper/85">{copy.priceOnce}</p>
               {selection.configurator && needsModels(conf) && <p className="mt-1 text-[16px] text-paper/85">{confCopy.priceModels}</p>}
-              {hosting === 'semanu' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', amount(ERP_HOSTING_MONTHLY))}</p>}
+              {price && hosting === 'semanu' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', price.monthly)}</p>}
             </div>
           ) : (
             <p className="mt-4 text-[16px] leading-relaxed text-paper/85">{copy.priceNote}</p>
           )}
-          {price && !sent && (
+          {chosen.length > 0 && !sent && (
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {step > 1 && (
                 <button type="button" onClick={goBack} className="btn btn-ghost !px-3 whitespace-nowrap">
@@ -328,8 +326,9 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           <QuoteForm
             copy={copy}
             interest="custom-erp"
+            estimate={request}
             ready={chosen.length > 0}
-            note={(answers) => erpNote(copy, selection, { ...answers, hosting: hostingText, price: priceText && `${priceText} ${copy.priceOnce}${selection.configurator && needsModels(conf) ? `, ${confCopy.priceModels}` : ''}` }, conf)}
+            note={(answers) => erpNote(copy, selection, { ...answers, hosting: hostingName }, conf)}
             onSent={() => {
               setSent(true);
               track('erp_quote_requested', { modules: chosen.length });

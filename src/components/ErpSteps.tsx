@@ -5,7 +5,7 @@ import { ErpIcon, TrashIcon } from '@/components/ErpSystem';
 import { PartQuestions, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
 import type { ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
-import { CONFIGURATOR, ERP_HOSTING_MONTHLY, ERP_OWN_LENGTH, ERP_OWN_MAX, ownParts, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
+import { CONFIGURATOR, ERP_OWN_LENGTH, ERP_OWN_MAX, ownParts, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
 // The three steps of the ERP builder: modules, their parts, hosting.
 
@@ -260,10 +260,11 @@ export function PartsStep({ copy, modules, selection, onToggle, conf, confCopy, 
 }
 
 /** Step 3: hosting and SLA by SEMANU or by the client. */
-export function HostingStep({ copy, value, amount, onChange }: {
+export function HostingStep({ copy, value, monthly, onChange }: {
   copy: ErpBuilderCopy;
   value: ErpHosting | '';
-  amount: (n: number) => string;
+  /** Formatted amount, once the server answered. */
+  monthly?: string;
   onChange: (v: ErpHosting) => void;
 }) {
   return (
@@ -284,7 +285,7 @@ export function HostingStep({ copy, value, amount, onChange }: {
             </span>
             <span className="mb-5 mt-3 text-[17px] leading-relaxed text-ink-soft">{o.text}</span>
             <span className="mt-auto text-[18px] font-semibold text-mint-deep">
-              {o.id === 'semanu' ? copy.perMonth.replace('{price}', amount(ERP_HOSTING_MONTHLY)) : copy.noMonthly}
+              {o.id !== 'semanu' ? copy.noMonthly : monthly ? copy.perMonth.replace('{price}', monthly) : '\u00a0'}
             </span>
           </button>
         );

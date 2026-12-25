@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { estimateSchema } from '@/lib/pricing/request';
 
 /**
  * Shared validation for the public lead forms. Used both server-side (the
@@ -55,6 +56,8 @@ export const contactLeadSchema = z.object({
   lang: z.enum(CONTACT_LANGS).default('nl'),
   // Which services the enquiry is about (multi-select on the contact form / ?interest=).
   interests: z.array(z.enum(CONTACT_INTERESTS)).max(CONTACT_INTERESTS.length).optional(),
+  /** Choices from a price builder; /api/leads turns them into the price lines of the note. */
+  estimate: estimateSchema.optional(),
   consent: z.literal(true, { errorMap: () => ({ message: 'consent_required' }) }),
   website: z.string().max(0).optional(), // honeypot: must be empty
   ...attribution,

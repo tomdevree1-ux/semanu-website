@@ -3,7 +3,7 @@
 // values such as 'planken' or 'vrij' are data keys and stay as they are.
 // Sizes are in cm; U converts them to the metres of the scene.
 const ASSETS='/configurator-kast/';
-export function mountCabinet(root,{TX,css,contactHref,THREE,OrbitControls}){
+export function mountCabinet(root,{TX,css,contactHref,THREE,OrbitControls,money:cash}){
 const gone=new AbortController(); let running=true;
 root.innerHTML=`<style>${css}</style><div class="root"><div class="app">
   <section class="viewer" id="viewer" aria-label="${TX.viewer}">
@@ -50,7 +50,7 @@ const BRAND = {
 };
 
 const CONFIG = {
-  locale:TX.intl, currency:'EUR', vat:0.21, fx:1,
+  locale:TX.intl, currency:cash.currency, vat:0.21, fx:cash.fx,
 
   palette:['eiklicht','eik','eikgrijs','noten','wenge'],
 leadWeeks:5, woodExtraWeeks:1,
@@ -133,7 +133,7 @@ const $ = s => root.querySelector(s);
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const money = new Intl.NumberFormat(CONFIG.locale,{style:'currency',currency:CONFIG.currency,minimumFractionDigits:0,maximumFractionDigits:0});
 const dec = new Intl.NumberFormat(CONFIG.locale,{minimumFractionDigits:1,maximumFractionDigits:1});
-const eur = v => money.format(Math.round(v*(CONFIG.fx||1)));
+const eur = v => money.format(Math.round(v*CONFIG.fx));
 
 const CHEV='<svg class="chev" viewBox="0 0 7 12" width="7" height="12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/></svg>';
 const TICK='<span class="tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5.2l2 2 4-4.4"/></svg></span>';
@@ -1533,7 +1533,7 @@ function renderRoom(){
 }
 function renderFoot(){
   const b=$('#priceBar'), n=S.cols.length; b.hidden=ui.sheet; b.classList.toggle('empty',!n);
-  b.innerHTML=`<div>${n?`<div class="amt">${eur(vatv(calc().total))}</div><div class="sub">${TX.inclVat}</div>`:`<div class="amt">${TX.priceEmpty}</div><div class="sub">${TX.priceEmptyText}</div>`}</div><button class="btn pri" data-act="sheet" ${n?'':'disabled'}>${TX.order} ${CHEV}</button>`;
+  b.innerHTML=`<div>${n?`<div class="amt">${eur(vatv(calc().total))}</div><div class="sub">${TX.inclVat}</div>`:`<div class="sub">${TX.priceEmptyText}</div>`}</div><button class="btn pri" data-act="sheet" ${n?'':'disabled'}>${TX.order} ${CHEV}</button>`;
 }
 
 const intro=(i,title,lead)=>`<header class="intro"><h1>${title}</h1><p>${lead}</p></header>`;

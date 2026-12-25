@@ -3,6 +3,15 @@
 import { useEffect, useRef } from 'react';
 import type { CabinetHandle } from './cabinet/engine';
 
+/** Currency of the visitor's country for the demo prices; euro when the server does not answer in time. */
+async function demoCurrency(): Promise<{ currency: string; fx: number }> {
+  try {
+    const res = await fetch('/api/demo-currency', { signal: AbortSignal.timeout(4000) });
+    if (res.ok) return await res.json();
+  } catch {}
+  return { currency: 'EUR', fx: 1 };
+}
+
 /**
  * The live 3D cabinet configurator, part of the site itself and in the language
  * of the page. Everything heavy (three.js, the engine, the wood photos) loads
@@ -21,18 +30,20 @@ export function CabinetConfigurator({ locale }: { locale: string }) {
 
     const start = async () => {
       started = true;
-      const [THREE, { OrbitControls }, { mountCabinet }, { CABINET_STRINGS }, { CABINET_CSS }] = await Promise.all([
+      const [THREE, { OrbitControls }, { mountCabinet }, { CABINET_STRINGS }, { CABINET_CSS }, money] = await Promise.all([
         import('three'),
         import('three/examples/jsm/controls/OrbitControls.js'),
         import('./cabinet/engine'),
         import('./cabinet/strings'),
         import('./cabinet/styles'),
+        demoCurrency(),
       ]);
       if (gone) return;
       cabinet = mountCabinet(el.shadowRoot ?? el.attachShadow({ mode: 'open' }), {
         TX: CABINET_STRINGS[locale] ?? CABINET_STRINGS.en,
         css: CABINET_CSS,
         contactHref: `/${locale}/contact`,
+        money,
         THREE,
         OrbitControls,
       });

@@ -5,9 +5,10 @@ import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import { QuoteForm } from '@/components/ErpQuoteForm';
 import { IncludedLine, OptionCard, PartQuestions, ProductQuestions } from '@/components/ConfiguratorOptions';
-import { CONF_PART_IDS, CONF_START, confChange, confMonthly, confNote, confPrice, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_PART_IDS, CONF_START, confChange, confNote, type ConfChoice } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY, type ConfCopy } from '@/content/configuratorCopy';
-import { euro } from '@/content/erpBuilder';
+import { useEstimate } from '@/components/useEstimate';
+import { confRequest } from '@/lib/pricing/request';
 
 /**
  * Price builder on the 3D configurator page, in three steps: the product, what
@@ -25,8 +26,9 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
   const formRef = useRef<HTMLDivElement>(null);
 
   const set = (change: Partial<ConfChoice>) => setChoice((cur) => confChange(cur, change));
-  const price = euro(confPrice(choice), locale);
-  const monthly = copy.perMonth.replace('{price}', euro(confMonthly(choice), locale));
+  const request = confRequest(choice);
+  const { price, busy } = useEstimate(request);
+  const monthly = price ? copy.perMonth.replace('{price}', price.monthly) : '\u00a0';
   const scroll = (el: Element | null | undefined) =>
     el?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 
@@ -96,13 +98,13 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6" data-conf-price aria-live="polite" aria-atomic="true">
+                <div className={`mt-6 min-h-[68px] transition-opacity ${busy ? 'opacity-60' : ''}`} data-conf-price aria-live="polite" aria-atomic="true" aria-busy={busy}>
                   <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
                   <p className="flex flex-wrap items-baseline gap-x-2.5">
-                    <span className="font-display text-[clamp(26px,2.1vw,33px)] font-semibold leading-tight tracking-[-0.02em] text-white">{price}</span>
-                    <span className="text-[16px] text-paper/85">{copy.priceVat}</span>
+                    <span className="font-display text-[clamp(26px,2.1vw,33px)] font-semibold leading-tight tracking-[-0.02em] text-white">{price?.once ?? '...'}</span>
+                    {price && <span className="text-[16px] text-paper/85">{copy.priceVat}</span>}
                   </p>
-                  {hosting === 'yes' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', euro(confMonthly(choice), locale))}</p>}
+                  {price && hosting === 'yes' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', price.monthly)}</p>}
                 </div>
                 {!sent && (
                   <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -135,6 +137,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
           <QuoteForm
             copy={{ formTitle: copy.formTitle, formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
             interest="3d-configurators"
+            estimate={request}
             onSent={() => {
               setSent(true);
               track('configurator_quote_requested', { size: choice.size, products: choice.products });
@@ -143,8 +146,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
               confNote(choice, {
                 product: a.software,
                 wishes: a.extra,
-                price: `${euro(confPrice(choice), 'nl')} ${nl.priceVat}${needsModels(choice) ? `, ${nl.priceModels}` : ''}`,
-                hosting: hosting === 'yes' ? `${nl.hostYes.name} (${nl.perMonth.replace('{price}', euro(confMonthly(choice), 'nl'))})` : hosting === 'no' ? nl.hostNo.name : undefined,
+                hosting: hosting === 'yes' ? nl.hostYes.name : hosting === 'no' ? nl.hostNo.name : undefined,
                 language: locale,
               })
             }

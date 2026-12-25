@@ -1,7 +1,7 @@
 'use client';
 
 import { CHIP, CHIP_ON, Check } from '@/components/ErpSteps';
-import { CONF_MAX, CONF_NOT_IN_ERP, CONF_PARTS, CONF_PART_IDS, type ConfChoice, type ConfGroup, type ConfPart } from '@/content/configuratorBuilder';
+import { CONF_MAX, CONF_NOT_IN_ERP, CONF_GROUPS, CONF_PART_IDS, type ConfChoice, type ConfGroup, type ConfPart } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 
 // The questions of the configurator price: used on the configurator page and on
@@ -99,7 +99,7 @@ export function PartQuestions({ copy, choice, set, inErp = false }: { copy: Conf
         <div key={group} role="group" aria-label={copy.groups[group]}>
           <h4 className={HEAD}>{copy.groups[group]}</h4>
           <div className="mt-3 flex flex-wrap gap-2.5">
-            {ids.filter((id) => CONF_PARTS[id].group === group).map((id) => {
+            {ids.filter((id) => CONF_GROUPS[id] === group).map((id) => {
               const on = choice.parts.includes(id);
               return (
                 <button key={id} type="button" aria-pressed={on} onClick={() => toggle(id)} className={`${CHIP} ${on ? CHIP_ON : 'border-dashed border-[#aeb8ca] bg-[#f4f6fa] text-ink-soft hover:border-mint-deep hover:bg-white'}`}>

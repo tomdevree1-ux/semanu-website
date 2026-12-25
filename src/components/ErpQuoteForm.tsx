@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CONTACT_LANGS, contactLeadSchema } from '@/lib/validation';
+import type { EstimateRequest } from '@/lib/pricing/request';
 import { readAttribution } from '@/lib/attribution';
 import { track } from '@/lib/analytics';
 import { CONTACT_EMAIL } from '@/lib/contact';
@@ -56,9 +57,11 @@ export type QuoteFormCopy = {
  * /api/leads like the contact form, with its own interest, so it lands on the OPS
  * leads board as the right kind of lead with every choice in the note.
  */
-export function QuoteForm({ copy, interest, ready = true, note, onSent }: {
+export function QuoteForm({ copy, interest, estimate, ready = true, note, onSent }: {
   copy: QuoteFormCopy;
   interest: 'custom-erp' | '3d-configurators';
+  /** The choices: the server adds the price to the lead itself. */
+  estimate: EstimateRequest | null;
   /** False while nothing is chosen yet. */
   ready?: boolean;
   note: (answers: ErpAnswers) => string;
@@ -103,6 +106,7 @@ export function QuoteForm({ copy, interest, ready = true, note, onSent }: {
       message: note({ users, make, software: text('software'), extra: text('extra') }),
       lang: (CONTACT_LANGS as readonly string[]).includes(locale) ? locale : 'en',
       interests: [interest],
+      estimate: estimate ?? undefined,
       consent: data.get('consent') === 'on',
       website: text('website'), // honeypot
       sourceLocale: locale,

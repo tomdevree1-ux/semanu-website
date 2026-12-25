@@ -3,6 +3,7 @@ import { leadSchema } from '@/lib/validation';
 import { verifyTurnstile } from '@/lib/security/turnstile';
 import { clientIp } from '@/lib/security/client-ip';
 import { contactPayload, forwardToSubmitContact } from '@/lib/semanu-leads';
+import { estimateNote, requestMarket } from '@/lib/pricing/estimate';
 import { hitRateLimit } from '@/lib/security/memory-ratelimit';
 
 export const runtime = 'nodejs';
@@ -43,7 +44,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'captcha' }, { status: 400 });
   }
 
-  const body = contactPayload(data);
+  // The price comes from our own list, never from the browser.
+  const priceNote = data.estimate ? await estimateNote(data.estimate, requestMarket(req)) : '';
+  const body = contactPayload(data, Date.now(), priceNote);
   const result = await forwardToSubmitContact(body, ip === 'unknown' ? undefined : ip);
   if (result === 'rate_limited') return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
   if (result !== 'ok') return NextResponse.json({ error: 'server_error' }, { status: 502 });

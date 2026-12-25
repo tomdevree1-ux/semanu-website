@@ -62,7 +62,6 @@ export type CabinetStrings = {
   slopeSplit: (n: number) => string;
   swapped: (from: string, n: number, to: string) => string;
   shrunk: string;
-  priceEmpty: string;
   priceEmptyText: string;
   inclVat: string;
   order: string;
@@ -158,7 +157,6 @@ const nl: CabinetStrings = {
   slopeSplit: (n) => `Module ${n} staat onder de schuine kant en werd opgesplitst in twee enkele modules.`,
   swapped: (from, n, to) => `${from} past niet meer in module ${n}, we maakten er ${to.toLowerCase()} van.`,
   shrunk: 'Je kast werd smaller, daarom vielen de laatste modules weg.',
-  priceEmpty: 'Je prijs volgt',
   priceEmptyText: 'Voeg een module toe',
   inclVat: 'incl. btw',
   order: 'Bestellen',
@@ -257,7 +255,6 @@ const en: CabinetStrings = {
   slopeSplit: (n) => `Module ${n} is under the slope and was split into two single modules.`,
   swapped: (from, n, to) => `${from} no longer fits in module ${n}, so we changed it to ${to.toLowerCase()}.`,
   shrunk: 'Your wardrobe became narrower, so the last modules were removed.',
-  priceEmpty: 'Your price will follow',
   priceEmptyText: 'Add a module',
   inclVat: 'incl. VAT',
   order: 'Order',
@@ -356,7 +353,6 @@ const de: CabinetStrings = {
   slopeSplit: (n) => `Modul ${n} steht unter der Schräge und wurde in zwei Einzelmodule geteilt.`,
   swapped: (from, n, to) => `„${from}“ passt nicht mehr in Modul ${n} und wurde durch „${to}“ ersetzt.`,
   shrunk: 'Ihr Schrank ist schmaler geworden, deshalb sind die letzten Module entfallen.',
-  priceEmpty: 'Ihr Preis folgt',
   priceEmptyText: 'Fügen Sie ein Modul hinzu',
   inclVat: 'inkl. MwSt.',
   order: 'Bestellen',
@@ -455,7 +451,6 @@ const fr: CabinetStrings = {
   slopeSplit: (n) => `Le module ${n} se trouve sous la pente et a été divisé en deux modules simples.`,
   swapped: (from, n, to) => `« ${from} » ne rentre plus dans le module ${n} et a été remplacé par « ${to} ».`,
   shrunk: 'Votre dressing est devenu plus étroit, les derniers modules ont donc été retirés.',
-  priceEmpty: 'Votre prix suivra',
   priceEmptyText: 'Ajoutez un module',
   inclVat: 'TVA comprise',
   order: 'Commander',
@@ -554,7 +549,6 @@ const es: CabinetStrings = {
   slopeSplit: (n) => `El módulo ${n} está bajo la inclinación y se ha dividido en dos módulos simples.`,
   swapped: (from, n, to) => `«${from}» ya no cabe en el módulo ${n} y se ha sustituido por «${to}».`,
   shrunk: 'Su armario es ahora más estrecho, por eso se han eliminado los últimos módulos.',
-  priceEmpty: 'Su precio aparecerá aquí',
   priceEmptyText: 'Añada un módulo',
   inclVat: 'IVA incl.',
   order: 'Pedir',
