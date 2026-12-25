@@ -98,11 +98,11 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
                 </ul>
                 <div className="mt-6" data-conf-price aria-live="polite" aria-atomic="true">
                   <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
-                  <p className="font-display text-[clamp(26px,2.1vw,33px)] font-semibold leading-tight tracking-[-0.02em] text-white">{price}</p>
-                  <p className="mt-1 text-[16px] text-paper/85">{copy.priceOnce}</p>
-                  {needsModels(choice) && <p className="mt-1 text-[16px] text-paper/85">{copy.priceModels}</p>}
+                  <p className="flex flex-wrap items-baseline gap-x-2.5">
+                    <span className="font-display text-[clamp(26px,2.1vw,33px)] font-semibold leading-tight tracking-[-0.02em] text-white">{price}</span>
+                    <span className="text-[16px] text-paper/85">{copy.priceVat}</span>
+                  </p>
                   {hosting === 'yes' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', euro(confMonthly(choice), locale))}</p>}
-                  <p className="mt-3 text-[15px] leading-relaxed text-paper/75">{copy.indicative}</p>
                 </div>
                 {!sent && (
                   <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -143,7 +143,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
               confNote(choice, {
                 product: a.software,
                 wishes: a.extra,
-                price: `${euro(confPrice(choice), 'nl')} ${nl.priceOnce}${needsModels(choice) ? `, ${nl.priceModels}` : ''}`,
+                price: `${euro(confPrice(choice), 'nl')} ${nl.priceVat}${needsModels(choice) ? `, ${nl.priceModels}` : ''}`,
                 hosting: hosting === 'yes' ? `${nl.hostYes.name} (${nl.perMonth.replace('{price}', euro(confMonthly(choice), 'nl'))})` : hosting === 'no' ? nl.hostNo.name : undefined,
                 language: locale,
               })
