@@ -4,6 +4,7 @@ import { Brand } from './Brand';
 import { LangSwitch } from './LangSwitch';
 import { CookieSettingsButton } from './CookieSettingsButton';
 import { serviceLinks, type ServicesLocale } from '@/content/services';
+import { SOLUTIONS_TITLE, solutionLinks } from '@/content/solutions';
 import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contact';
 
 // "Company" column — the pages about semanu and how it works.
@@ -22,8 +23,8 @@ const LEGAL_LINKS = [
 const headingCls = 'text-sm text-spark';
 const linkCls = 'text-paper/80 transition-colors hover:text-white';
 
-/** Footer — bordeaux. Brand header, then four columns: Services, Company,
- *  Popular topics, Contact. Legal links + copyright sit in the bottom bar. */
+/** Footer: brand header, then four columns: Services, Company, Solutions, Contact.
+ *  Legal links + copyright sit in the bottom bar. */
 export function Footer() {
   const t = useTranslations('footer');
   const tn = useTranslations('nav');
@@ -57,7 +58,7 @@ export function Footer() {
         </div>
 
         {/* Columns */}
-        <div className="mt-8 grid gap-10 sm:grid-cols-2 md:grid-cols-3">
+        <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Services */}
           <div>
             <h5 className={headingCls}>{t('servicesTitle')}</h5>
@@ -80,6 +81,20 @@ export function Footer() {
                 <li key={l.key}>
                   <Link href={l.href} className={linkCls}>
                     {tn(l.key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Solutions: landing pages outside the main menu */}
+          <div>
+            <h5 className={headingCls}>{SOLUTIONS_TITLE[locale] ?? SOLUTIONS_TITLE.en}</h5>
+            <ul className="mt-4 space-y-2 text-sm">
+              {solutionLinks(locale).map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className={linkCls}>
+                    {s.title}
                   </Link>
                 </li>
               ))}

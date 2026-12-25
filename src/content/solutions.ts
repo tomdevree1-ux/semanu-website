@@ -1,0 +1,24 @@
+import { CUSTOM_ERP_PATH, customErpLocales } from './customErp';
+
+// Footer column "Solutions": landing pages that are not in the main menu. A new
+// landing page (verandas, stables, ...) gets one entry here once it is online;
+// a page only shows in the languages it exists in, so there is never a dead link.
+
+type Solution = { href: string; names: Record<string, string>; /** Default: every language in `names`. */ locales?: () => string[] };
+
+const SOLUTIONS: Solution[] = [
+  {
+    href: CUSTOM_ERP_PATH,
+    names: { nl: 'ERP op maat', en: 'Custom ERP', de: 'Individuelles ERP', fr: 'ERP sur mesure', es: 'ERP a medida' },
+    locales: customErpLocales,
+  },
+  {
+    href: '/services/3d-configurators#builder',
+    names: { nl: 'Prijs van een 3D-configurator', en: '3D configurator pricing', de: 'Preis eines 3D-Konfigurators', fr: 'Prix d’un configurateur 3D', es: 'Precio de un configurador 3D' },
+  },
+];
+
+export const SOLUTIONS_TITLE: Record<string, string> = { nl: 'Oplossingen', en: 'Solutions', de: 'Lösungen', fr: 'Solutions', es: 'Soluciones' };
+
+export const solutionLinks = (locale: string) =>
+  SOLUTIONS.filter((s) => s.names[locale] && (s.locales?.() ?? Object.keys(s.names)).includes(locale)).map((s) => ({ href: s.href, title: s.names[locale] }));
