@@ -18,6 +18,7 @@
   /* ---- semanu rebrand palette (navy + mint · Instrument Sans · sharp 3px) ---- */
   --color-navy: #16233d;       /* primary brand — header, dark panels, primary CTA */
   --color-navy-deep: #0e1830;  /* navy hover/active */
+  --color-navy-soft: #22314f;  /* panel on a navy surface */
   --color-ink: #16233d;        /* ink = navy (unified dark, body text on light) */
   --color-ink-soft: #5b667c;   /* muted body text on light (~navy at 66%) */
   --color-paper: #f4f6fa;      /* cool light — page base, light sections & cards */
@@ -416,22 +417,22 @@ select {
    navy chevron is the default; a mint chevron signals clickable elements; text
    fields keep their caret. Hotspot sits on the chevron tip (19,14 of 28px). */
 @media (hover: hover) and (pointer: fine) {
-  * {
+  /* Set on the surface and inherited by everything on it. Never on `*`: then every
+     child sets the navy chevron again and it disappears on dark surfaces. */
+  :root,
+  :where(.bg-paper, .bg-white, .bg-mist, .bg-hero-wash, .bg-mint, .bg-mint-soft),
+  :where(.bg-navy, .bg-ink) :where(img, image, video) {
     cursor: url('/cursor.svg?v=3') 6 6, auto;
   }
-  /* Clickable elements use the native hand/pointer cursor. */
-  a, button, [role="button"], .btn, label, summary, select,
-  .bg-navy a, .bg-navy button, .bg-navy [role="button"], .bg-navy .btn, .bg-navy label, .bg-navy summary, .bg-navy select,
-  .bg-ink a, .bg-ink button, .bg-ink [role="button"], .bg-ink .btn, .bg-ink label, .bg-ink summary, .bg-ink select {
+  :where(.bg-navy, .bg-navy-soft, .bg-ink) {
+    cursor: url('/cursor-white.svg?v=3') 6 6, auto;
+  }
+  /* Clickable elements use the native hand cursor, text fields keep their caret. */
+  a, button, [role="button"], .btn, label, summary, select {
     cursor: pointer;
   }
   input, textarea, [contenteditable] {
     cursor: text;
-  }
-  /* On dark sections the navy chevron disappears, so the default (non-clickable)
-     cursor switches to a white chevron. Clickable elements keep the hand above. */
-  .bg-navy, .bg-ink {
-    cursor: url('/cursor-white.svg?v=3') 6 6, auto;
   }
 }
 

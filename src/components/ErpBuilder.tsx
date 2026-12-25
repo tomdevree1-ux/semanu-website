@@ -67,7 +67,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
   const amount = (n: number) => euro(n, locale);
   const price = erpPrice(copy.phases, selection);
-  const priceText = price ? copy.priceRange.replace('{low}', amount(price.low)).replace('{high}', amount(price.high)) : '';
+  const priceText = price ? amount(price) : '';
   const hostingName = copy.hostingOptions.find((o) => o.id === hosting)?.name;
   const hostingText =
     hosting === 'semanu' ? `${hostingName} (${copy.perMonth.replace('{price}', amount(ERP_HOSTING_MONTHLY))})` : hostingName;
@@ -275,7 +275,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
         </div>
 
         {/* Summary: the system, the indicative price and the way forward */}
-        <div className="rounded-[20px] bg-[#22314f] p-[clamp(18px,1.7vw,24px)] text-white lg:sticky lg:top-24 lg:self-start">
+        <div className="rounded-[20px] bg-navy-soft p-[clamp(18px,1.7vw,24px)] text-white lg:sticky lg:top-24 lg:self-start">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="font-display text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
             <p className="text-[17px] text-mint" aria-live="polite" aria-atomic="true">{countText}</p>
@@ -285,7 +285,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           </div>
           {/* The price follows once the modules are settled */}
           {price && step > 1 ? (
-            <div className="mt-4 border-t border-white/15 pt-4" data-erp-price>
+            <div className="mt-6" data-erp-price>
               <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
               <p className="font-display text-[clamp(24px,1.9vw,29px)] font-semibold leading-tight tracking-[-0.02em] text-white">{priceText}</p>
               <p className="mt-1 text-[16px] text-paper/85">{copy.priceOnce}</p>

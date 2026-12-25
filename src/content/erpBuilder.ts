@@ -27,8 +27,6 @@ export type ErpBuilderCopy = {
   next: string;
   back: string;
   priceLabel: string;
-  /** "{low}" and "{high}" are amounts. */
-  priceRange: string;
   priceOnce: string;
   priceHosting: string;
   /** Accessible name of the bin on a card or slot, with {module}. */
@@ -79,8 +77,10 @@ export type ErpAnswers = { users: string; make: string; software: string; extra:
 /*
  * Indicative price. Amounts are in euro, excluding VAT.
  * A module has a base price (medium or heavy) and every part adds to it. The
- * range is wide while only the module is known and narrows once parts are
- * chosen. Parts are listed by position, so the amounts hold in every language.
+ * page shows one amount, the estimate plus a margin (Tom, 25 December 2026: the
+ * top of the range, no range). The margin is the same with and without parts, so
+ * the price never drops when something is added. Parts are listed by position,
+ * so the amounts hold in every language.
  */
 const MODULE_MEDIUM = 2500;
 const MODULE_HEAVY = 4000;
@@ -110,8 +110,7 @@ const HEAVY_PARTS: Record<string, number[]> = {
   invoicing: [1, 2, 4, 5],
   reporting: [2, 4],
 };
-const SPREAD_OPEN = 1.5;
-const SPREAD_DETAILED = 1.2;
+const MARGIN = 1.2;
 
 /** Hosting, maintenance and SLA by SEMANU, per month. */
 export const ERP_HOSTING_MONTHLY = 195;
@@ -124,10 +123,9 @@ export const ERP_EXTRA_LENGTH = 800;
 /** What the visitor typed for a module, i.e. everything that is not one of its own parts. */
 export const ownParts = (m: ErpModule, selection: ErpSelection) => (selection[m.id] ?? []).filter((p) => !m.parts.includes(p));
 
-/** Low and high end for the selection, rounded to 100; null with nothing chosen. */
-export function erpPrice(phases: ErpPhase[], selection: ErpSelection): { low: number; high: number } | null {
-  let low = 0;
-  let high = 0;
+/** Price shown for the selection, rounded to 100; null with nothing chosen. */
+export function erpPrice(phases: ErpPhase[], selection: ErpSelection): number | null {
+  let total = 0;
   for (const m of phases.flatMap((p) => p.modules)) {
     const picked = selection[m.id];
     if (!picked) continue;
@@ -136,12 +134,9 @@ export function erpPrice(phases: ErpPhase[], selection: ErpSelection): { low: nu
       if (!picked.includes(part)) return;
       amount += HEAVY_PARTS[m.id]?.includes(i) ? PART_HEAVY : PART;
     });
-    amount += ownParts(m, selection).length * PART;
-    low += amount;
-    high += amount * (picked.length ? SPREAD_DETAILED : SPREAD_OPEN);
+    total += amount + ownParts(m, selection).length * PART;
   }
-  const round = (n: number) => Math.round(n / 100) * 100;
-  return low ? { low: round(low), high: round(high) } : null;
+  return total ? Math.round((total * MARGIN) / 100) * 100 : null;
 }
 
 /** €9.000, with the thousands separator of the page language. */
@@ -182,7 +177,7 @@ export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: 
 }
 
 export const ERP_BUILDER_NL: ErpBuilderCopy = {
-  title: 'Stel uw ERP samen',
+  title: 'Bereken de prijs van uw ERP op maat',
   phases: [
     {
       title: 'Verkopen',
@@ -347,18 +342,17 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   ],
   partsTitle: 'Wat moet elke module kunnen?',
   included: 'Inbegrepen',
-  hostingTitle: 'Wie zorgt voor hosting en onderhoud?',
+  hostingTitle: 'Wenst u een SLA, onderhoud en serverhosting via SEMANU?',
   hostingText: 'U wordt in beide gevallen eigenaar van uw software. Later wisselen kan ook.',
   hostingOptions: [
-    { id: 'semanu', name: 'SEMANU regelt het', text: 'Hosting in de EU, back-ups, beveiligingsupdates, onderhoud en een SLA.' },
-    { id: 'self', name: 'Wij regelen het zelf', text: 'U host het systeem in uw eigen omgeving en zorgt zelf voor het onderhoud.' },
+    { id: 'semanu', name: 'Ja, SEMANU regelt het', text: 'Hosting in de EU, back-ups, beveiligingsupdates, onderhoud en een SLA.' },
+    { id: 'self', name: 'Nee, wij regelen het zelf', text: 'U host het systeem in uw eigen omgeving en zorgt zelf voor het onderhoud.' },
   ],
   perMonth: '{price} per maand',
   noMonthly: 'Geen maandbedrag',
   next: 'Volgende',
   back: 'Vorige',
   priceLabel: 'Richtprijs',
-  priceRange: '{low} - {high}',
   priceOnce: 'eenmalig, exclusief btw',
   priceHosting: 'plus {price} per maand voor hosting en SLA',
   removeLabel: '{module} weglaten',
@@ -367,11 +361,11 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   ownPlaceholder: 'Typ wat u nodig hebt',
   ownConfirm: 'Toevoegen',
   summaryTitle: 'Uw systeem',
-  priceNote: 'Starten kan vanaf €2.500 eenmalig, exclusief btw. In de volgende stap ziet u uw richtprijs.',
+  priceNote: 'In de volgende stap ziet u uw richtprijs.',
   countOne: 'module gekozen',
   count: 'modules gekozen',
   baseTitle: 'Dit kan in elke module',
-  base: ['Op maat van uw processen', 'AI die aanvragen analyseert', 'Automatische meldingen', 'Rechten per gebruiker', 'Volledige audit trail: wie deed wat en wanneer', 'Koppeling met uw bestaande software'],
+  base: ['Rechten per gebruiker', 'Volledige audit trail: wie deed wat en wanneer', 'Koppeling met uw bestaande software', 'Op maat van uw processen', 'AI die aanvragen analyseert', 'Automatische meldingen'],
   openForm: 'Offerte aanvragen',
   formTitle: 'Offerte aanvragen',
   formText: 'Uw keuze gaat automatisch mee. Wij bellen u om uw manier van werken te begrijpen en maken daarna een offerte op maat.',

@@ -65,12 +65,12 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
   nl: {
     metaTitle: 'ERP op maat laten maken - bereken uw richtprijs',
     metaDescription:
-      'Kies uw modules en zie meteen wat uw ERP op maat kost. Vanaf €2.500 eenmalig en u wordt eigenaar. Voor maakbedrijven die maatwerk verkopen.',
+      'Kies uw modules en zie meteen wat uw ERP op maat kost. U wordt eigenaar van de software. Voor maakbedrijven die maatwerk verkopen.',
     serviceName: 'ERP op maat',
     h1: 'ERP op maat laten bouwen met AI',
     heroSub:
       'Van offerte en stuklijst tot planning en factuur. Eén systeem dat uw manier van werken volgt en waarvan u eigenaar wordt.',
-    heroCta: 'Stel uw ERP samen',
+    heroCta: 'Bereken uw prijs',
     heroImageAlt: 'Voorbeeld van een dashboard in bedrijfssoftware op maat',
     painTitle: 'Herkent u dit?',
     pains: [
@@ -100,7 +100,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       'Een eigen ERP was lang iets voor grote bedrijven. Wij gebruiken AI bij het hele ontwikkelwerk, waardoor er minder uren in de bouw kruipen. Een ontwikkelaar kijkt alles na voor het bij u in gebruik gaat. AI kan ook in het systeem zelf werk overnemen, zoals een aanvraag lezen of een conceptofferte klaarzetten.',
     startTitle: 'Twee manieren om te starten',
     startCards: [
-      { title: 'Eerste module', price: 'Vanaf €2.500 eenmalig', text: 'U begint waar vandaag de meeste tijd verloren gaat, zoals de offertes of de planning. Uitbreiden doet u wanneer u er klaar voor bent.' },
+      { title: 'Eerste module', price: 'Eenmalige prijs', text: 'U begint waar vandaag de meeste tijd verloren gaat, zoals de offertes of de planning. Uitbreiden doet u wanneer u er klaar voor bent.' },
       { title: 'Volledig ERP', price: 'Offerte op maat', text: 'U weet wat u nodig hebt en wilt het in één traject. U kent de prijs vooraf en krijgt het systeem module per module opgeleverd.' },
     ],
     stepsTitle: 'Zo gaan we te werk',
@@ -118,11 +118,11 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     caseImageAlt: 'Poortland op tablet en smartphone: het leadoverzicht in hun platform op maat en de website',
     teaserTitle: 'Hebt u een volledig systeem nodig?',
     teaserText: 'Van offerte tot factuur in één ERP op maat. Kies uw modules en zie meteen een richtprijs.',
-    teaserCta: 'Stel uw ERP samen',
+    teaserCta: 'Bereken uw prijs',
     calculatorCta: 'Bereken uw prijs',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
-      { q: 'Wat kost een ERP op maat?', a: 'Een eerste module kan vanaf €2.500 eenmalig, exclusief btw. Stel uw ERP samen op deze pagina en u ziet meteen een richtprijs. Daarna krijgt u een offerte op maat, zodat u de prijs kent voor we beginnen.' },
+      { q: 'Wat kost een ERP op maat?', a: 'Dat hangt af van de modules die u kiest. Bereken de prijs op deze pagina en u ziet meteen een richtprijs. Daarna krijgt u een offerte op maat, zodat u de prijs kent voor we beginnen.' },
       { q: 'Kan het samenwerken met mijn boekhoudpakket?', a: 'Ja, als het pakket een koppeling toelaat. Dat gaan we na voor u iets tekent.' },
       { q: 'Wat als we met SEMANU stoppen?', a: 'U bent eigenaar van uw software en hebt de volledige broncode. Een andere ontwikkelaar kan verder waar wij stoppen.' },
       { q: 'Moeten we alles in één keer vervangen?', a: 'Nee. De meeste bedrijven beginnen beter met één onderdeel, zoals de offertes of de planning.' },

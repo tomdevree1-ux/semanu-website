@@ -22,24 +22,29 @@ describe('ERP builder', () => {
   });
 
   it('adds hosting and the shown price to the note', () => {
-    const note = erpNote(copy, { crm: [] }, { users: '', make: '', software: '', extra: '', hosting: 'Wij regelen het zelf', price: '€2.500 - €3.800' });
-    expect(note).toBe('Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM\n\nHosting en SLA: Wij regelen het zelf\nGetoonde richtprijs: €2.500 - €3.800');
+    const note = erpNote(copy, { crm: [] }, { users: '', make: '', software: '', extra: '', hosting: 'Wij regelen het zelf', price: '€3.000' });
+    expect(note).toBe('Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM\n\nHosting en SLA: Wij regelen het zelf\nGetoonde richtprijs: €3.000');
   });
 
   it('prices medium and heavy modules and sharpens with the parts', () => {
     expect(erpPrice(copy.phases, {})).toBeNull();
-    expect(erpPrice(copy.phases, { crm: [] })).toEqual({ low: 2500, high: 3800 });
-    expect(erpPrice(copy.phases, { crm: [], quotes: [], invoicing: [] })).toEqual({ low: 9000, high: 13500 });
-    // 2500 + 380 + 1140, spread 1.2
-    expect(erpPrice(copy.phases, { crm: ['Leads en opvolging', 'Mails in het dossier'] })).toEqual({ low: 4000, high: 4800 });
-    expect(erpPrice(copy.phases, { configurator: [], quotes: [] })!.low).toBe(10800);
+    expect(erpPrice(copy.phases, { crm: [] })).toBe(3000);
+    expect(erpPrice(copy.phases, { crm: [], quotes: [], invoicing: [] })).toBe(10800);
+    // (2500 + 380 + 1140) x 1.2
+    expect(erpPrice(copy.phases, { crm: ['Leads en opvolging', 'Mails in het dossier'] })).toBe(4800);
+    expect(erpPrice(copy.phases, { configurator: [], quotes: [] })).toBe(13000);
     // Heavy parts are listed by position: Peppol and the CNC link are heavy, credit notes are not.
-    expect(erpPrice(copy.phases, { invoicing: ['Peppol'] })!.low).toBe(3600);
-    expect(erpPrice(copy.phases, { invoicing: ["Creditnota's"] })!.low).toBe(2900);
-    expect(erpPrice(copy.phases, { production: ['Koppeling met CNC-machines'] })!.low).toBe(5100);
-    // Everything together; the 16 modules before the split were 125,000 to 150,000 euro.
-    expect(erpPrice(copy.phases, Object.fromEntries(modules.map((m) => [m.id, m.parts])))).toEqual({ low: 146500, high: 175800 });
-    for (const m of modules) expect(erpPrice(copy.phases, { [m.id]: [] })!.low).toBeGreaterThanOrEqual(2500);
+    expect(erpPrice(copy.phases, { invoicing: ['Peppol'] })).toBe(4400);
+    expect(erpPrice(copy.phases, { invoicing: ["Creditnota's"] })).toBe(3500);
+    expect(erpPrice(copy.phases, { production: ['Koppeling met CNC-machines'] })).toBe(6200);
+    // Everything together, 20 modules.
+    expect(erpPrice(copy.phases, Object.fromEntries(modules.map((m) => [m.id, m.parts])))).toBe(175800);
+    // A part never makes the price drop.
+    for (const m of modules) {
+      const base = erpPrice(copy.phases, { [m.id]: [] })!;
+      expect(base).toBeGreaterThanOrEqual(3000);
+      expect(erpPrice(copy.phases, { [m.id]: [m.parts[0]] })!).toBeGreaterThan(base);
+    }
   });
 
   it('gives every module two included parts and at most ten in all, without doubles', () => {
@@ -55,7 +60,7 @@ describe('ERP builder', () => {
     const all = Object.fromEntries(modules.map((m) => [m.id, [...m.parts].sort((a, b) => b.length - a.length).slice(0, Math.floor(m.parts.length / 2))]));
     // Plus the most a visitor can type himself, spread over the modules.
     for (const m of modules.slice(0, ERP_OWN_MAX)) all[m.id].push(m.id.padEnd(ERP_OWN_LENGTH, 'y'));
-    const message = erpNote(copy, all, { users: 'Meer dan 50', make: 'Allebei', software: 'x'.repeat(200), hosting: 'SEMANU regelt het (€195 per maand)', price: '€100.000 - €150.000 eenmalig, exclusief btw', extra: 'x'.repeat(ERP_EXTRA_LENGTH) });
+    const message = erpNote(copy, all, { users: 'Meer dan 50', make: 'Allebei', software: 'x'.repeat(200), hosting: 'SEMANU regelt het (€195 per maand)', price: '€150.000 eenmalig, exclusief btw', extra: 'x'.repeat(ERP_EXTRA_LENGTH) });
     const r = contactLeadSchema.safeParse({
       formType: 'contact', firstname: 'A', lastname: 'B', company: 'C', phone: '+32 3 000 00 00', email: 'a@example.com',
       message, interests: ['custom-erp'], consent: true, website: '',
@@ -65,7 +70,7 @@ describe('ERP builder', () => {
 
   it('counts and lists parts the visitor typed', () => {
     const own = { crm: ['Leads en opvolging', 'Beurscontacten'] };
-    expect(erpPrice(copy.phases, own)!.low).toBe(3300); // 2500 + 2 x 380
+    expect(erpPrice(copy.phases, own)).toBe(3900); // (2500 + 2 x 380) x 1.2
     expect(erpNote(copy, own, { users: '', make: '', software: '', extra: '' })).toBe(
       'Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM: Leads en opvolging\n\nZelf toegevoegd:\n- CRM: Beurscontacten',
     );
