@@ -29,7 +29,7 @@ export type CustomErpCopy = {
   heroImageAlt: string;
   painTitle: string;
   /** One order as it travels through five loose documents. */
-  trace: { mail: string; docs: Record<'mail' | 'quote' | 'list' | 'board' | 'order', string>; product: string; day: string; width: string; height: string; wrong: string; gap: string; before: string; after: string; afterText: string };
+  trace: { mail: string; docs: Record<'mail' | 'quote' | 'list' | 'board' | 'order', string>; product: string; day: string; width: string; height: string; wrong: string; wrongNote: string; solution: string };
   builder: ErpBuilderCopy;
   compareTitle: string;
   compareText: string;
@@ -84,10 +84,8 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       width: 'Breedte',
       height: 'Hoogte',
       wrong: '3400',
-      gap: '90 cm te kort',
-      before: 'Vier keer overgetikt',
-      after: 'Eén keer ingegeven in uw eigen ERP',
-      afterText: 'De offerte, de stuklijst, de planning en de werkbon nemen de maat vanzelf over.',
+      wrongNote: 'De poort is 90 cm te kort.',
+      solution: 'In uw eigen ERP geeft u de maat één keer in. De offerte, de stuklijst, de planning en de werkbon nemen ze vanzelf over.',
     },
     builder: ERP_BUILDER_NL,
     compareTitle: 'Bestaand ERP-pakket of een ERP op maat?',
