@@ -98,10 +98,8 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     compareHead: { topic: 'Vergelijking', existing: 'Bestaand pakket', custom: 'ERP op maat' },
     compareRows: [
       { topic: 'Past het best bij', existing: 'Bedrijven die werken zoals de meeste andere in hun sector', custom: 'Bedrijven die maatwerk verkopen of een eigen manier van werken hebben' },
-      { topic: 'Werkwijze', existing: 'U past zich aan het pakket aan', custom: 'Het systeem past zich aan u aan' },
-      { topic: 'Kosten', existing: 'Meestal een licentie per gebruiker, zolang u het gebruikt', custom: 'Eenmalige kost per module, geen licentie per gebruiker' },
+      { topic: 'Kosten', existing: 'Meestal een licentie per gebruiker, zolang u het gebruikt', custom: 'Eenmalige prijs per module, geen licentie per gebruiker. Hosting en onderhoud via SEMANU kiest u zelf, per maand' },
       { topic: 'Eigendom', existing: 'Blijft bij de leverancier', custom: 'U wordt eigenaar en krijgt de volledige broncode' },
-      { topic: 'Stoppen of overstappen', existing: 'U vertrekt zonder het systeem', custom: 'U werkt verder met uw eigen software, ook met een andere partner' },
     ],
     compareNote:
       'Werkt uw huidige pakket goed voor de boekhouding of het magazijn? Dan laten we dat staan en bouwen we alleen het deel dat ontbreekt.',
