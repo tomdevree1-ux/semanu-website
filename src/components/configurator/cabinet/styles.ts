@@ -350,5 +350,12 @@ textarea.line{resize:vertical;min-height:72px;line-height:1.5}
 .root .pop .spl{--row:142px}
 .root .viewer.dark .addbtn{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(147,230,190,.45),0 14px 30px -8px rgba(0,0,0,.6)}
 .root .viewer.dark .addbtn::before{border-color:var(--mint)}
+/* Size buttons 25% smaller on a phone; the touch area stays 43px. The number keeps 16px (scaled) or iOS zooms in on focus */
+@container cabinet (max-width:600px){
+  .dc{height:32px;padding:2.5px}.dc button{position:relative;width:27px;height:27px}.dc button::after{content:"";position:absolute;inset:-8px}.dc button svg{width:12px;height:12px}
+  .dc .mid{position:relative;z-index:1;min-width:47px;padding:0 3px}.dc .mid label,.dc.v .mid label{font-size:9px;margin-bottom:1px}.dc .val{gap:2px}.dc .val i{font-size:9px}
+  .dc input{height:14px;font-size:16px;transform:scale(.78);transform-origin:100% 60%;margin-left:-6px}
+  .dc.v{height:auto}.dc.v .mid{min-width:0;padding:4px 0}.dc.v .val{gap:0}.dc.v input{width:30px;margin:0;transform-origin:50% 50%}
+}
 @container cabinet (min-width:900.1px){.root .roombtn{width:128px}}
 @container cabinet (max-width:400px){.root .sw span:last-child{font-size:10px;letter-spacing:-.02em}}`;
