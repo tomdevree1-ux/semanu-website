@@ -36,6 +36,10 @@
 # hand them to the app.
 (node) {
 	reverse_proxy 127.0.0.1:{args[0]} {
+		# A release restarts Node for about a second: hold requests until it answers
+		# again instead of a 502 (missing photos, empty demo frames).
+		lb_try_duration 20s
+		lb_try_interval 250ms
 		header_up X-Real-IP {remote_host}
 		header_up -X-Forward-Secret
 		header_up -X-Visitor-IP
