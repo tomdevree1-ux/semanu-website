@@ -30,6 +30,8 @@ export type CustomErpCopy = {
   painTitle: string;
   /** One order as it travels through five loose documents. */
   trace: { mail: string; docs: Record<'mail' | 'quote' | 'list' | 'board' | 'order', string>; product: string; day: string; width: string; height: string; wrong: string; wrongNote: string; solution: string };
+  /** Under the title of the builder. */
+  builderText: string;
   builder: ErpBuilderCopy;
   compareTitle: string;
   compareText: string;
@@ -87,6 +89,8 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       wrongNote: 'De poort is 90 cm te kort.',
       solution: 'In uw eigen ERP geeft u de maat één keer in. De offerte, de stuklijst, de planning en de werkbon nemen ze vanzelf over.',
     },
+    builderText:
+      'Een ERP-pakket op maat hoeft niet duur te zijn. U koopt alleen de functionaliteiten die u echt gaat gebruiken en dit op maat van uw huidige bedrijfsprocessen. Nieuwsgierig wat een ERP-pakket op maat kost? Vul dan zeker onze calculator hieronder in!',
     builder: ERP_BUILDER_NL,
     compareTitle: 'Bestaand ERP-pakket of een ERP op maat?',
     compareText: 'Niet elk bedrijf heeft maatwerk nodig. Zo kiest u.',

@@ -135,6 +135,7 @@ export default async function CustomErpPage({ params }: Props) {
         <div className="container-site">
           <ErpBuilder copy={c.builder}>
             <h2 className={`${H2} !text-white`}>{c.builder.title}</h2>
+            <p className="mt-4 max-w-[86ch] text-[clamp(17px,1.3vw,20px)] leading-[1.6] text-paper/85">{c.builderText}</p>
           </ErpBuilder>
         </div>
       </section>
