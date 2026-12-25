@@ -221,22 +221,6 @@ export default async function CustomErpPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Two ways to start */}
-      <section className={SECTION}>
-        <div className="container-site">
-          <h2 className={H2}>{c.startTitle}</h2>
-          <div className="mt-[clamp(24px,2.6vw,40px)] grid gap-6 lg:grid-cols-2">
-            {c.startCards.map((s) => (
-              <div key={s.title} className={CARD}>
-                <h3 className={CARD_TITLE}>{s.title}</h3>
-                <p className="mt-3 text-[clamp(22px,2vw,30px)] font-semibold text-mint-deep">{s.price}</p>
-                <p className={CARD_TEXT}>{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Steps */}
       <section className={SECTION}>
         <div className="container-site">

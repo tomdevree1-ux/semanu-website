@@ -42,8 +42,6 @@ export type CustomErpCopy = {
   investText: string;
   aiTitle: string;
   aiText: string;
-  startTitle: string;
-  startCards: { title: string; price: string; text: string }[];
   stepsTitle: string;
   steps: Card[];
   caseTitle: string;
@@ -108,11 +106,6 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     aiTitle: 'Waarom het met AI haalbaar is',
     aiText:
       'Een eigen ERP was lang iets voor grote bedrijven. Wij gebruiken AI bij het hele ontwikkelwerk, waardoor er minder uren in de bouw kruipen. Een ontwikkelaar kijkt alles na voor het bij u in gebruik gaat. AI kan ook in het systeem zelf werk overnemen, zoals een aanvraag lezen of een conceptofferte klaarzetten.',
-    startTitle: 'Twee manieren om te starten',
-    startCards: [
-      { title: 'Eerste module', price: 'Eenmalige prijs', text: 'U begint waar vandaag de meeste tijd verloren gaat, zoals de offertes of de planning. Uitbreiden doet u wanneer u er klaar voor bent.' },
-      { title: 'Volledig ERP', price: 'Offerte op maat', text: 'U weet wat u nodig hebt en wilt het in één traject. U kent de prijs vooraf en krijgt het systeem module per module opgeleverd.' },
-    ],
     stepsTitle: 'Zo gaan we te werk',
     steps: [
       { title: 'Kennismaking', text: 'U toont hoe een bestelling vandaag door uw bedrijf loopt.' },
