@@ -186,17 +186,17 @@ export default async function AiNativePage({
                 ))}
               </div>
               {erp && (
-                <p className="mt-8 text-[clamp(17px,1.4vw,21px)] font-semibold leading-[1.5] text-navy">
-                  {erp.priceQuestion}{' '}
+                <div className="mt-8">
+                  <p className="text-[clamp(17px,1.4vw,21px)] font-semibold leading-[1.5] text-navy">{erp.priceQuestion}</p>
                   <TrackedLink
                     href="/services/custom-erp#builder"
                     event="service_cta_clicked"
                     eventParams={{ service: 'custom-erp', from: 'intro' }}
-                    className="whitespace-nowrap text-mint-deep underline decoration-2 underline-offset-4 hover:text-navy"
+                    className="btn btn-primary mt-4"
                   >
                     {erp.priceLink} <span aria-hidden className="btn-arrow" />
                   </TrackedLink>
-                </p>
+                </div>
               )}
             </div>
             <div className="order-1 flex items-center justify-center bg-navy p-[clamp(16px,2.6vw,40px)] lg:order-2">
