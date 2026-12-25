@@ -53,6 +53,8 @@ export type CustomErpCopy = {
   teaserCta: string;
   /** Second button in the hero of the business software page. */
   calculatorCta: string;
+  priceQuestion: string;
+  priceLink: string;
   faqTitle: string;
   faq: { q: string; a: string }[];
   finalTitle: string;
@@ -120,6 +122,8 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     teaserText: 'Van offerte tot factuur in één ERP op maat. Kies uw modules en zie meteen een richtprijs.',
     teaserCta: 'Bereken uw prijs',
     calculatorCta: 'Bereken uw prijs',
+    priceQuestion: 'Nieuwsgierig wat een ERP op maat voor uw bedrijf kost?',
+    priceLink: 'Bereken het hier',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
       { q: 'Wat kost een ERP op maat?', a: 'Dat hangt af van de modules die u kiest. Bereken de prijs op deze pagina en u ziet meteen een richtprijs. Daarna krijgt u een offerte op maat, zodat u de prijs kent voor we beginnen.' },
