@@ -2,7 +2,10 @@
 
 import { useRef, useState } from 'react';
 import { ErpIcon, TrashIcon } from '@/components/ErpSystem';
-import { ERP_HOSTING_MONTHLY, ERP_OWN_LENGTH, ERP_OWN_MAX, ownParts, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
+import { PartQuestions, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import type { ConfChoice } from '@/content/configuratorBuilder';
+import type { ConfCopy } from '@/content/configuratorCopy';
+import { CONFIGURATOR, ERP_HOSTING_MONTHLY, ERP_OWN_LENGTH, ERP_OWN_MAX, ownParts, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
 // The three steps of the ERP builder: modules, their parts, hosting.
 
@@ -195,11 +198,14 @@ function OwnPart({ copy, module, onAdd }: { copy: ErpBuilderCopy; module: string
 }
 
 /** Step 2: the parts per chosen module. The others stay in the HTML, hidden, for search engines. */
-export function PartsStep({ copy, modules, selection, onToggle }: {
+export function PartsStep({ copy, modules, selection, onToggle, conf, confCopy, onConf }: {
   copy: ErpBuilderCopy;
   modules: ErpModule[];
   selection: ErpSelection;
   onToggle: (id: string, part: string) => void;
+  conf: ConfChoice;
+  confCopy: ConfCopy;
+  onConf: SetChoice;
 }) {
   const room = modules.reduce((n, m) => n + ownParts(m, selection).length, 0) < ERP_OWN_MAX;
   // Typing the name of an existing part picks that part; what is on already stays on.
@@ -226,6 +232,12 @@ export function PartsStep({ copy, modules, selection, onToggle }: {
                 </span>
               ))}
             </p>
+            {m.id === CONFIGURATOR && (
+              <div className="mt-6 space-y-7">
+                <ProductQuestions copy={confCopy} choice={conf} set={onConf} />
+                <PartQuestions copy={confCopy} choice={conf} set={onConf} inErp />
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap gap-2.5">
               {[...m.parts, ...ownParts(m, selection)].map((part) => {
                 const on = !!selection[m.id]?.includes(part);

@@ -9,7 +9,7 @@ import { CONTACT_EMAIL } from '@/lib/contact';
 import { Turnstile } from '@/components/Turnstile';
 import { CHIP, CHIP_OFF, CHIP_ON } from '@/components/ErpSteps';
 import { ConsentField, Field, fieldClass } from '@/components/formFields';
-import { ERP_EXTRA_LENGTH, type ErpAnswers, type ErpBuilderCopy } from '@/content/erpBuilder';
+import { ERP_EXTRA_LENGTH, type ErpAnswers } from '@/content/erpBuilder';
 
 type Status = 'idle' | 'submitting' | 'error' | 'rateLimited';
 
@@ -35,15 +35,32 @@ function ChipChoice({ id, label, options, value, onChange }: {
   );
 }
 
+export type QuoteFormCopy = {
+  formTitle: string;
+  formText: string;
+  /** Chip questions, only in the ERP builder. */
+  users?: string;
+  userOptions?: string[];
+  make?: string;
+  makeOptions?: string[];
+  software: string;
+  softwarePlaceholder: string;
+  extra: string;
+  extraPlaceholder: string;
+  submit: string;
+  needModule?: string;
+};
+
 /**
- * Last part of the ERP builder. Goes through /api/leads like the contact form,
- * with interest 'custom-erp', so it lands on the OPS leads board as an ERP lead
- * with every choice in the note.
+ * Last part of the ERP builder and of the configurator price builder. Goes through
+ * /api/leads like the contact form, with its own interest, so it lands on the OPS
+ * leads board as the right kind of lead with every choice in the note.
  */
-export function ErpQuoteForm({ copy, count, note, onSent }: {
-  copy: ErpBuilderCopy;
-  /** Number of chosen modules. */
-  count: number;
+export function QuoteForm({ copy, interest, ready = true, note, onSent }: {
+  copy: QuoteFormCopy;
+  interest: 'custom-erp' | '3d-configurators';
+  /** False while nothing is chosen yet. */
+  ready?: boolean;
   note: (answers: ErpAnswers) => string;
   onSent: () => void;
 }) {
@@ -70,7 +87,7 @@ export function ErpQuoteForm({ copy, count, note, onSent }: {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErrors({});
-    if (!count) {
+    if (!ready) {
       setErrors({ modules: copy.needModule });
       return;
     }
@@ -85,7 +102,7 @@ export function ErpQuoteForm({ copy, count, note, onSent }: {
       email: text('email'),
       message: note({ users, make, software: text('software'), extra: text('extra') }),
       lang: (CONTACT_LANGS as readonly string[]).includes(locale) ? locale : 'en',
-      interests: ['custom-erp'],
+      interests: [interest],
       consent: data.get('consent') === 'on',
       website: text('website'), // honeypot
       sourceLocale: locale,
@@ -114,7 +131,6 @@ export function ErpQuoteForm({ copy, count, note, onSent }: {
         return;
       }
       if (!res.ok) throw new Error('request failed');
-      track('erp_quote_requested', { modules: count });
       onSent();
     } catch {
       setStatus('error');
@@ -131,8 +147,8 @@ export function ErpQuoteForm({ copy, count, note, onSent }: {
         <Field label={t('company')} name="company" required error={errors.company} />
         <Field label={t('phone')} name="phone" type="tel" required error={errors.phone} />
         <Field label={t('email')} name="email" type="email" required error={errors.email} className="sm:col-span-2" />
-        <ChipChoice id="erp-users" label={copy.users} options={copy.userOptions} value={users} onChange={setUsers} />
-        <ChipChoice id="erp-make" label={copy.make} options={copy.makeOptions} value={make} onChange={setMake} />
+        {copy.users && copy.userOptions && <ChipChoice id="erp-users" label={copy.users} options={copy.userOptions} value={users} onChange={setUsers} />}
+        {copy.make && copy.makeOptions && <ChipChoice id="erp-make" label={copy.make} options={copy.makeOptions} value={make} onChange={setMake} />}
         <div className="sm:col-span-2">
           <label htmlFor="software" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.software}</label>
           <input id="software" name="software" type="text" maxLength={200} placeholder={copy.softwarePlaceholder} className={fieldClass(false)} />

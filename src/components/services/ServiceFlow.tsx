@@ -10,6 +10,8 @@ import { Link } from '@/i18n/navigation';
 import { BrandText } from '@/components/BrandText';
 import { TrackedLink } from '@/components/TrackedLink';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { ConfiguratorBuilder } from '@/components/ConfiguratorBuilder';
+import { getConfCopy } from '@/content/configuratorCopy';
 import { TryMeEmbed } from '@/components/configurator/TryMeEmbed';
 import { FinalCTA } from './blocks';
 import type { Service, ServicesContent } from '@/content/services';
@@ -29,6 +31,7 @@ const Arrow = () => <span aria-hidden className="btn-arrow" />;
 
 export function ServiceFlow({ service, detail, content, navServicesLabel, locale }: Props) {
   const isConfigurator = service.id === '3d-configurators';
+  const confCopy = getConfCopy(locale);
   return (
     <>
       {/* ── HERO ────────────────────────────────────────────────────
@@ -60,14 +63,24 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
               <p className="mt-[clamp(22px,2.2vw,34px)] max-w-[46ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft">
                 <BrandText>{detail.heroSub}</BrandText>
               </p>
+              <div className="mt-[clamp(32px,3.4vw,48px)] flex flex-wrap gap-3">
               <TrackedLink
                 href={service.ctaHref}
-                className="btn btn-primary mt-[clamp(32px,3.4vw,48px)]"
+                className="btn btn-primary"
                 event="service_cta_clicked"
                 eventParams={{ service: service.id, from: 'service_hero' }}
               >
                 <BrandText>{service.ctaLabel}</BrandText> <Arrow />
               </TrackedLink>
+              <TrackedLink
+                href="/services/3d-configurators#builder"
+                className="btn btn-ghost-ink"
+                event="service_cta_clicked"
+                eventParams={{ service: service.id, from: 'service_hero_price' }}
+              >
+                {confCopy.cta}
+              </TrackedLink>
+              </div>
             </div>
 
             {/* Laptop mockup with the live configurator as its screen. Pushed to
@@ -207,6 +220,17 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
         <section id="live-demo" className="scroll-mt-24 bg-paper py-[clamp(72px,11vw,150px)] text-ink">
           <div className="container-site">
             <TryMeEmbed locale={locale} />
+          </div>
+        </section>
+      )}
+
+      {/* ── PRICE BUILDER: the visitor answers, sees an indicative price and asks for a quote ── */}
+      {isConfigurator && (
+        <section id="builder" className="scroll-mt-24 bg-paper pb-[clamp(72px,11vw,150px)] text-ink">
+          <div className="container-site">
+            <ConfiguratorBuilder copy={confCopy}>
+              <h2 className="h2 text-balance text-white">{confCopy.title}</h2>
+            </ConfiguratorBuilder>
           </div>
         </section>
       )}

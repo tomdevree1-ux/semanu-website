@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
-import { ErpQuoteForm } from '@/components/ErpQuoteForm';
+import { QuoteForm } from '@/components/ErpQuoteForm';
 import { Check, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
 import { ErpMiniSlots, ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
@@ -15,6 +15,8 @@ import {
   type ErpHosting,
   type ErpSelection,
 } from '@/content/erpBuilder';
+import { CONF_START, confChange, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
+import { getConfCopy } from '@/content/configuratorCopy';
 
 /** How long a card says "Added" before the module name is back. */
 const ADDED_MS = 1000;
@@ -31,6 +33,9 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const locale = useLocale();
   const modules = copy.phases.flatMap((p) => p.modules);
   const [selection, setSelection] = useState<ErpSelection>({});
+  // The configurator asks its own questions; the usual case is filled in.
+  const [conf, setConf] = useState<ConfChoice>({ ...CONF_START, size: 'fixed' });
+  const confCopy = getConfCopy(locale);
   const [hosting, setHosting] = useState<ErpHosting | ''>('');
   const [wanted, setWanted] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
@@ -66,7 +71,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const filled = (id: string) => !!selection[id] && !flying.includes(id);
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
   const amount = (n: number) => euro(n, locale);
-  const price = erpPrice(copy.phases, selection);
+  const price = erpPrice(copy.phases, selection, conf);
   const priceText = price ? amount(price) : '';
   const hostingName = copy.hostingOptions.find((o) => o.id === hosting)?.name;
   const hostingText =
@@ -263,7 +268,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           {/* Step 2. Parts per chosen module */}
           <div data-erp-step={2} className="scroll-mt-28" hidden={step !== 2}>
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
-            <PartsStep copy={copy} modules={modules} selection={selection} onToggle={togglePart} />
+            <PartsStep copy={copy} modules={modules} selection={selection} onToggle={togglePart} conf={conf} confCopy={confCopy} onConf={(change) => setConf((cur) => confChange(cur, change))} />
           </div>
 
           {/* Step 3. Hosting and SLA */}
@@ -289,6 +294,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
               <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
               <p className="font-display text-[clamp(24px,1.9vw,29px)] font-semibold leading-tight tracking-[-0.02em] text-white">{priceText}</p>
               <p className="mt-1 text-[16px] text-paper/85">{copy.priceOnce}</p>
+              {selection.configurator && needsModels(conf) && <p className="mt-1 text-[16px] text-paper/85">{confCopy.priceModels}</p>}
               {hosting === 'semanu' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', amount(ERP_HOSTING_MONTHLY))}</p>}
             </div>
           ) : (
@@ -319,11 +325,15 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             <p className="mt-2 text-[17px] text-ink-soft">{copy.okText}</p>
           </div>
         ) : formOpen ? (
-          <ErpQuoteForm
+          <QuoteForm
             copy={copy}
-            count={chosen.length}
-            note={(answers) => erpNote(copy, selection, { ...answers, hosting: hostingText, price: priceText && `${priceText} ${copy.priceOnce}` })}
-            onSent={() => setSent(true)}
+            interest="custom-erp"
+            ready={chosen.length > 0}
+            note={(answers) => erpNote(copy, selection, { ...answers, hosting: hostingText, price: priceText && `${priceText} ${copy.priceOnce}${selection.configurator && needsModels(conf) ? `, ${confCopy.priceModels}` : ''}` }, conf)}
+            onSent={() => {
+              setSent(true);
+              track('erp_quote_requested', { modules: chosen.length });
+            }}
           />
         ) : null}
       </div>

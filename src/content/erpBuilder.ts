@@ -1,3 +1,5 @@
+import { CONF_START, confFacts, confPrice, type ConfChoice } from './configuratorBuilder';
+
 // Modules of the ERP builder on /services/custom-erp: the visitor picks what
 // the company needs and asks for a quote. The
 // modules follow the course of an order. Also holds the note text for OPS.
@@ -80,18 +82,18 @@ export type ErpAnswers = { users: string; make: string; software: string; extra:
  * page shows one amount, the estimate plus a margin (Tom, 25 December 2026: the
  * top of the range, no range). The margin is the same with and without parts, so
  * the price never drops when something is added. Parts are listed by position,
- * so the amounts hold in every language.
+ * so the amounts hold in every language. The configurator has its own price list
+ * (configuratorBuilder.ts), without the margin.
  */
+/** The module that asks its own questions. */
+export const CONFIGURATOR = 'configurator';
 const MODULE_MEDIUM = 2500;
 const MODULE_HEAVY = 4000;
 const HEAVY_MODULES = ['quotes', 'webshop', 'dealers', 'drawings', 'production', 'planning', 'installation'];
-/** Modules with a base price of their own. */
-const OWN_MODULE: Record<string, number> = { configurator: 6800 };
 const PART = 380; // about 4 hours
 const PART_HEAVY = 1140; // about 12 hours: integrations, scanning, generated drawings
 const HEAVY_PARTS: Record<string, number[]> = {
   crm: [1],
-  configurator: [1],
   quotes: [0, 3],
   webshop: [0, 1],
   dealers: [1, 2],
@@ -118,25 +120,27 @@ export const ERP_HOSTING_MONTHLY = 195;
 /** Parts the visitor typed: limited, so the note of a lead always stays under 4000 characters. */
 export const ERP_OWN_MAX = 12;
 export const ERP_OWN_LENGTH = 50;
-export const ERP_EXTRA_LENGTH = 800;
+export const ERP_EXTRA_LENGTH = 600;
 
 /** What the visitor typed for a module, i.e. everything that is not one of its own parts. */
 export const ownParts = (m: ErpModule, selection: ErpSelection) => (selection[m.id] ?? []).filter((p) => !m.parts.includes(p));
 
 /** Price shown for the selection, rounded to 100; null with nothing chosen. */
-export function erpPrice(phases: ErpPhase[], selection: ErpSelection): number | null {
+export function erpPrice(phases: ErpPhase[], selection: ErpSelection, conf: ConfChoice = CONF_START): number | null {
   let total = 0;
+  let own = 0;
   for (const m of phases.flatMap((p) => p.modules)) {
     const picked = selection[m.id];
     if (!picked) continue;
-    let amount = OWN_MODULE[m.id] ?? (HEAVY_MODULES.includes(m.id) ? MODULE_HEAVY : MODULE_MEDIUM);
+    if (m.id === CONFIGURATOR) own = confPrice(conf);
+    let amount = m.id === CONFIGURATOR ? 0 : HEAVY_MODULES.includes(m.id) ? MODULE_HEAVY : MODULE_MEDIUM;
     m.parts.forEach((part, i) => {
       if (!picked.includes(part)) return;
       amount += HEAVY_PARTS[m.id]?.includes(i) ? PART_HEAVY : PART;
     });
     total += amount + ownParts(m, selection).length * PART;
   }
-  return total ? Math.round((total * MARGIN) / 100) * 100 : null;
+  return total || own ? Math.round((total * MARGIN + own) / 100) * 100 : null;
 }
 
 /** €9.000, with the thousands separator of the page language. */
@@ -144,7 +148,7 @@ export const euro = (n: number, locale: string) => `€${n.toLocaleString(locale
 
 
 /** The selection as readable text for the lead card in OPS. */
-export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: ErpAnswers): string {
+export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: ErpAnswers, conf: ConfChoice = CONF_START): string {
   const modules = copy.phases.flatMap((p) => p.modules).filter((m) => selection[m.id]);
   const facts = [
     [copy.noteHosting, answers.hosting],
@@ -162,6 +166,7 @@ export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: 
   return [
     `${copy.noteTitle} (${modules.length})`,
     ...modules.map((m) => {
+      if (m.id === CONFIGURATOR) return `- ${m.name}: ${[...confFacts(conf), ...(selection[m.id] ?? [])].join(', ')}`;
       const parts = m.parts.filter((p) => selection[m.id].includes(p));
       const rest = m.parts.filter((p) => !parts.includes(p));
       // With most parts ticked, naming the missing ones is shorter; a lead holds 4000 characters.
@@ -193,8 +198,9 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'configurator',
           name: 'Configurator',
           text: 'Uw klant of verkoper stelt het product zelf samen (CPQ).',
-          included: ['3D-weergave', 'Prijs tijdens het samenstellen'],
-          parts: ['Regels voor wat wel en niet kan', 'Tekening en stuklijst na de keuze', 'Op uw website', 'Voor verkopers en dealers', 'Offerte als pdf', 'Meerdere talen'],
+          // Its questions, parts and prices are in configuratorBuilder.ts.
+          included: ['3D-weergave', 'Prijs tijdens het samenstellen', 'Productieregels', 'Offerteaanvraag per mail', 'Twee talen'],
+          parts: [],
         },
         {
           id: 'quotes',
