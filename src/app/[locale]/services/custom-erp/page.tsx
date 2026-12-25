@@ -203,7 +203,6 @@ export default async function CustomErpPage({ params }: Props) {
               </tbody>
             </table>
           </div>
-          <p className={LEAD}>{c.compareNote}</p>
         </div>
       </section>
 

@@ -38,7 +38,6 @@ export type CustomErpCopy = {
   compareText: string;
   compareHead: { topic: string; existing: string; custom: string };
   compareRows: { topic: string; existing: string; custom: string }[];
-  compareNote: string;
   investTitle: string;
   investText: string;
   aiTitle: string;
@@ -97,12 +96,12 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     compareText: 'Niet elk bedrijf heeft maatwerk nodig. Zo kiest u.',
     compareHead: { topic: 'Vergelijking', existing: 'Bestaand pakket', custom: 'ERP op maat' },
     compareRows: [
-      { topic: 'Past het best bij', existing: 'Bedrijven die werken zoals de meeste andere in hun sector', custom: 'Bedrijven die maatwerk verkopen of een eigen manier van werken hebben' },
-      { topic: 'Kosten', existing: 'Meestal een licentie per gebruiker, zolang u het gebruikt', custom: 'Eenmalige prijs per module, geen licentie per gebruiker. Hosting en onderhoud via SEMANU kiest u zelf, per maand' },
-      { topic: 'Eigendom', existing: 'Blijft bij de leverancier', custom: 'U wordt eigenaar en krijgt de volledige broncode' },
+      { topic: 'Een offerte voor maatwerk', existing: 'Vaak rekent u toch in Excel, want uw prijsregels passen niet in het pakket', custom: 'Uw prijsregels zitten in het systeem. Offerte en stuklijst volgen vanzelf' },
+      { topic: 'Dagelijks gebruik', existing: 'Uw team klikt langs velden en functies die u nooit gebruikt', custom: 'Alleen de schermen die uw team nodig heeft' },
+      { topic: 'Een nieuwe collega', existing: 'Meestal een extra licentie, elke maand opnieuw', custom: 'Geen licentie per gebruiker. Hosting en onderhoud via SEMANU kiest u zelf, per maand' },
+      { topic: 'Iets aanpassen', existing: 'U betaalt voor de aanpassing en vaak opnieuw bij een grote update', custom: 'U betaalt voor de aanpassing. De code is van u, dus ook een andere ontwikkelaar kan ze maken' },
+      { topic: 'Kies dit als', existing: 'U werkt zoals de meeste bedrijven in uw sector', custom: 'Bijna elke bestelling anders is en uw team om het pakket heen werkt' },
     ],
-    compareNote:
-      'Werkt uw huidige pakket goed voor de boekhouding of het magazijn? Dan laten we dat staan en bouwen we alleen het deel dat ontbreekt.',
     investTitle: 'Een investering die meegroeit',
     investText:
       'Een abonnement is elk jaar opnieuw een kost. Een ERP op maat is een investering die meegroeit met uw bedrijf. Uw boekhouder bekijkt of u ze kunt activeren en afschrijven.',
