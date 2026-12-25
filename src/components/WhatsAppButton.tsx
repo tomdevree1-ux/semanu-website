@@ -13,6 +13,9 @@ const ARIA: Record<string, string> = {
   en: 'Chat with semanu on WhatsApp',
 };
 
+// On a phone the button would cover the controls of an interactive demo (see useDemoInView).
+const STEP_ASIDE = 'max-sm:[[data-demo-in-view]_&]:invisible max-sm:[[data-demo-in-view]_&]:opacity-0';
+
 function Glyph({ size = 24 }: { size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden>
@@ -53,7 +56,7 @@ export function WhatsAppButton() {
         rel="noopener noreferrer"
         aria-label={aria}
         title={LABEL}
-        className="fixed bottom-4 right-4 z-[50] flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white shadow-[var(--shadow-float)] transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden"
+        className={`fixed bottom-4 right-4 z-[50] flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white shadow-[var(--shadow-float)] transition-[opacity,transform,visibility] duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden ${STEP_ASIDE}`}
       >
         <Glyph size={14} />
       </a>
@@ -67,7 +70,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={aria}
       onClick={collapseAfterClick}
-      className={`fixed bottom-4 right-4 z-[50] flex items-center gap-1.5 rounded-pill bg-navy py-1 pl-1 pr-3 text-white shadow-[var(--shadow-float)] transition-[opacity,transform] duration-300 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden ${
+      className={`fixed bottom-4 right-4 z-[50] flex items-center gap-1.5 rounded-pill bg-navy py-1 pl-1 pr-3 text-white shadow-[var(--shadow-float)] transition-[opacity,transform,visibility] duration-300 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden ${STEP_ASIDE} ${
         leaving ? 'translate-y-28 opacity-0' : 'translate-y-0 opacity-100'
       }`}
     >

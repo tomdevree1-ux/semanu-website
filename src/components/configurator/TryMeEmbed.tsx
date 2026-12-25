@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CabinetConfigurator } from './CabinetConfigurator';
+import { useDemoInView } from './useDemoInView';
 import { TRY_ME, type ConfLocale } from '@/content/demo';
 
 /**
@@ -11,10 +12,12 @@ import { TRY_ME, type ConfLocale } from '@/content/demo';
  */
 export function TryMeEmbed({ locale }: { locale: string }) {
   const [active, setActive] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  useDemoInView(frame);
   const t = TRY_ME[locale as ConfLocale] ?? TRY_ME.en;
 
   return (
-    <div className="relative w-full overflow-hidden rounded-[28px] border border-[var(--line)] bg-white shadow-[var(--shadow-device)]">
+    <div ref={frame} className="relative w-full overflow-hidden rounded-[28px] border border-[var(--line)] bg-white shadow-[var(--shadow-device)]">
       <div inert={!active} className="isolate h-[clamp(600px,82vh,900px)] w-full">
         <CabinetConfigurator locale={locale} />
       </div>

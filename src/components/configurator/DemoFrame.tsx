@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useDemoInView } from './useDemoInView';
 
 /**
  * Embedded demo page of our own site. When it did not load (the server restarts
@@ -8,6 +9,7 @@ import { useEffect, useRef } from 'react';
  */
 export function DemoFrame({ src, title, marker, className }: { src: string; title: string; /** Element that proves the demo is there. */ marker: string; className: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
+  useDemoInView(ref);
   useEffect(() => {
     const frame = ref.current;
     if (!frame) return;
