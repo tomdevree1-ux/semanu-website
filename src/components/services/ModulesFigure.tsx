@@ -14,14 +14,15 @@ const NAMES: Record<string, Names> = {
   es: { hub: 'Capa AI', modules: ['CRM', 'Configurador', 'Ofertas', 'Planificación', 'Producción', 'Facturación'] },
 };
 
-/** Icon, centre and top of each label, in pixels of the picture; placed clear of the tabs and sockets. */
+/** Icon, centre and top of each label, in pixels of the picture: the middle of the free
+ *  part of each piece, clear of the tabs and sockets. */
 const LABELS = [
-  { id: 'crm', x: 294, y: 102 },
-  { id: 'configurator', x: 746, y: 102 },
-  { id: 'quotes', x: 1198, y: 102 },
-  { id: 'planning', x: 294, y: 800 },
-  { id: 'production', x: 1198, y: 800 },
-  { id: 'invoicing', x: 746, y: 1340 },
+  { id: 'crm', x: 294, y: 232 },
+  { id: 'configurator', x: 806, y: 232 },
+  { id: 'quotes', x: 1254, y: 232 },
+  { id: 'planning', x: 294, y: 750 },
+  { id: 'production', x: 1198, y: 750 },
+  { id: 'invoicing', x: 746, y: 1296 },
 ];
 const ICON = 68;
 
@@ -30,13 +31,14 @@ export function ModulesFigure({ locale, label }: { locale: string; label: string
   return (
     <svg viewBox="0 0 1492 1580" role="img" aria-label={`${label}: ${t.modules.join(', ')}`} className="h-auto w-full max-w-[600px] font-display">
       <image href="/modules-puzzle.webp" width={1492} height={1580} />
-      <g fontSize={57} fontWeight={600} letterSpacing="-.02em" textAnchor="middle" fill="var(--color-navy)">
+      <g fontSize={50} fontWeight={600} letterSpacing="-.02em" textAnchor="middle" fill="var(--color-navy)">
         {LABELS.map(({ id, x, y }, i) => (
           <g key={id}>
-            <svg x={x - ICON / 2} y={y} width={ICON} height={ICON} className="text-mint-deep">
+            <svg x={x - ICON / 2} y={y} width={ICON} height={ICON} className="text-navy">
               <ErpIcon id={id} />
             </svg>
-            <text x={x} y={y + ICON + 53}>
+            {/* Longer French and Spanish names need a smaller size between the two sockets. */}
+            <text x={x} y={y + ICON + 50} fontSize={id === 'configurator' && /eur$|dor$/.test(t.modules[i]) ? 45 : undefined}>
               {t.modules[i]}
             </text>
           </g>
