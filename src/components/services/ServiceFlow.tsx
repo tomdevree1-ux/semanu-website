@@ -86,8 +86,9 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
 
             {/* Laptop mockup with the live configurator as its screen. Pushed to
                 the right (and allowed to bleed past the edge, clipped by the
-                section's overflow-hidden) so the text column gets more room. */}
-            <div className="lg:col-span-6">
+                section's overflow-hidden) so the text column gets more room.
+                Not on a phone: too small to use there, and hidden it is never loaded. */}
+            <div className="max-sm:hidden lg:col-span-6">
               <div className="mx-auto w-full max-w-[840px] lg:ml-auto lg:mr-0 lg:max-w-[940px] lg:translate-x-[8%]">
                 <div className="rounded-[14px] bg-navy p-[1.4%] shadow-[var(--shadow-device)]">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[7px] bg-white">
