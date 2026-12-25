@@ -28,6 +28,7 @@ export type CustomErpCopy = {
   heroCta: string;
   heroImageAlt: string;
   painTitle: string;
+  painText: string;
   /** One order as it travels through five loose documents. */
   trace: { mail: string; docs: Record<'mail' | 'quote' | 'list' | 'board' | 'order', string>; product: string; day: string; width: string; height: string; wrong: string; wrongNote: string; solution: string };
   /** Under the title of the builder. */
@@ -74,10 +75,11 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     serviceName: 'ERP op maat',
     h1: 'ERP op maat laten bouwen met AI',
     heroSub:
-      'Van offerte en stuklijst tot planning en factuur. Eén systeem dat uw manier van werken volgt en waarvan u eigenaar wordt.',
+      'Van offerte en stuklijst tot planning en factuur. Eén systeem dat uw manier van werken volgt en waarvan u eigenaar wordt. Geen onnodige functionaliteiten of vastzitten aan een leverancier. Een ERP-systeem op maat van uw bedrijf.',
     heroCta: 'Bereken uw prijs',
     heroImageAlt: 'Voorbeeld van een dashboard in bedrijfssoftware op maat',
-    painTitle: '1 poort, 4 keer overgetypt',
+    painTitle: 'Waar het nu vaak fout gaat',
+    painText: '1 poort, 4 keer overgetypt. Eén verkeerd cijfer en ze past niet meer.',
     trace: {
       docs: { mail: 'Mail van de klant', quote: 'Offerte in Word', list: 'Stuklijst in Excel', board: 'Planning op het whiteboard', order: 'Werkbon in het atelier' },
       mail: 'Kunt u een prijs maken voor een schuifpoort van {size}, in RAL\u00a07016?',
