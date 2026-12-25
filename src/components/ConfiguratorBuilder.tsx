@@ -137,7 +137,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
           <QuoteForm
             copy={{ formTitle: copy.formTitle, formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
             interest="3d-configurators"
-            estimate={request}
+            estimate={request && { ...request, hosted: hosting === 'yes' }}
             onSent={() => {
               setSent(true);
               track('configurator_quote_requested', { size: choice.size, products: choice.products });

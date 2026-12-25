@@ -116,8 +116,8 @@ describe('currencies', () => {
   it('shows one market price and tells OPS the price in euro too', async () => {
     const r = confRequest({ ...CONF_START, size: 'fixed' })!;
     expect(await estimate(r, 'CH', 'nl')).toEqual({ once: 'CHF\u00a01.520', monthly: 'CHF\u00a0126' });
-    expect(await estimateNote(r, 'CH')).toBe('Getoonde richtprijs: CHF\u00a01.520 (€1.500) exclusief btw\nHosting en SLA via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
-    expect(await estimateNote(r, null)).toBe('Getoonde richtprijs: €1.500 exclusief btw\nHosting en SLA via SEMANU: €124 per maand');
+    expect(await estimateNote({ ...r, hosted: true }, 'CH')).toBe('Getoonde richtprijs: CHF\u00a01.520 (€1.500) exclusief btw\nHosting en SLA via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
+    expect(await estimateNote({ ...r, hosted: false }, null)).toBe('Getoonde richtprijs: €1.500 exclusief btw');
   });
 });
 

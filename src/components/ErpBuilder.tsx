@@ -356,7 +356,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           <QuoteForm
             copy={copy}
             interest="custom-erp"
-            estimate={request}
+            estimate={request && { ...request, hosted: hosting === 'semanu' }}
             ready={chosen.length > 0}
             blocked={() => blocked(4)}
             note={(answers) => erpNote(copy, selection, { ...answers, hosting: hostingName }, conf)}

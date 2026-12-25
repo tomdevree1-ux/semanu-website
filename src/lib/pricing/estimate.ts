@@ -35,5 +35,5 @@ export async function estimateNote(r: EstimateRequest, market: Market | null): P
   const [shown, base] = await Promise.all([estimate(r, market, 'nl'), estimate(r, null, 'nl')]);
   if (!shown || !base) return '';
   const both = (k: keyof Estimate) => (market ? `${shown[k]} (${base[k]})` : base[k]);
-  return [`Getoonde richtprijs: ${both('once')} exclusief btw`, `Hosting en SLA via SEMANU: ${both('monthly')} per maand`, market && `Land van de bezoeker: ${market}`].filter(Boolean).join('\n');
+  return [`Getoonde richtprijs: ${both('once')} exclusief btw`, r.hosted && `Hosting en SLA via SEMANU: ${both('monthly')} per maand`, market && `Land van de bezoeker: ${market}`].filter(Boolean).join('\n');
 }
