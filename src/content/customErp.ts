@@ -75,7 +75,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       'Van offerte en stuklijst tot planning en factuur. Eén systeem dat uw manier van werken volgt en waarvan u eigenaar wordt.',
     heroCta: 'Bereken uw prijs',
     heroImageAlt: 'Voorbeeld van een dashboard in bedrijfssoftware op maat',
-    painTitle: 'Eén poort, vier keer overgetikt',
+    painTitle: '1 poort, 4 keer overgetypt',
     trace: {
       docs: { mail: 'Mail van de klant', quote: 'Offerte in Word', list: 'Stuklijst in Excel', board: 'Planning op het whiteboard', order: 'Werkbon in het atelier' },
       mail: 'Kunt u een prijs maken voor een schuifpoort van {size}, in RAL\u00a07016?',
