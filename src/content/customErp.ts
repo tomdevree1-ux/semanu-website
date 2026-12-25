@@ -75,11 +75,11 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     serviceName: 'ERP op maat',
     h1: 'ERP op maat laten bouwen met AI',
     heroSub:
-      'Van offerte en stuklijst tot planning en factuur. Eén systeem dat uw manier van werken volgt en waarvan u eigenaar wordt. Geen onnodige functionaliteiten of vastzitten aan een leverancier. Een ERP-systeem op maat van uw bedrijf.',
+      'Van offerte en stuklijst tot planning en factuur. Geen onnodige functionaliteiten of vastzitten aan een leverancier. Een ERP-systeem op maat van uw bedrijf, waarvan u eigenaar wordt.',
     heroCta: 'Bereken uw prijs',
     heroImageAlt: 'Voorbeeld van een dashboard in bedrijfssoftware op maat',
     painTitle: 'Waar het nu vaak fout gaat',
-    painText: 'Eén poort, vier keer overgetypt. Eén verkeerd cijfer en ze past niet meer. In uw eigen ERP geeft u de maat één keer in. De offerte, de stuklijst, de planning en de werkbon nemen ze vanzelf over.',
+    painText: 'Eén poort, vier keer overgetypt. In uw eigen ERP geeft u de maat één keer in. De offerte, de stuklijst, de planning en de werkbon nemen ze vanzelf over.',
     trace: {
       docs: { mail: 'Mail van de klant', quote: 'Offerte in Word', list: 'Stuklijst in Excel', board: 'Planning op het whiteboard', order: 'Werkbon in het atelier' },
       mail: 'Kunt u een prijs maken voor een schuifpoort van {size}, in RAL\u00a07016?',
