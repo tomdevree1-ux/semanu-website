@@ -28,7 +28,8 @@ export type CustomErpCopy = {
   heroCta: string;
   heroImageAlt: string;
   painTitle: string;
-  pains: string[];
+  /** One order as it travels through five loose documents. */
+  trace: { mail: string; docs: Record<'mail' | 'quote' | 'list' | 'board' | 'order', string>; product: string; day: string; width: string; height: string; wrong: string; wrongNote: string; solution: string };
   builder: ErpBuilderCopy;
   compareTitle: string;
   compareText: string;
@@ -74,13 +75,18 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       'Van offerte en stuklijst tot planning en factuur. Eén systeem dat uw manier van werken volgt en waarvan u eigenaar wordt.',
     heroCta: 'Bereken uw prijs',
     heroImageAlt: 'Voorbeeld van een dashboard in bedrijfssoftware op maat',
-    painTitle: 'Herkent u dit?',
-    pains: [
-      'De offerte staat in Word, de prijzen in Excel en de planning op een whiteboard.',
-      'Uw werkvoorbereider tikt elke bestelling opnieuw in.',
-      'Het ERP-pakket kan veel maar niet dat ene wat uw bedrijf anders maakt.',
-      'Elke nieuwe medewerker betekent weer een extra licentie.',
-    ],
+    painTitle: 'Eén poort, vier keer overgetikt',
+    trace: {
+      docs: { mail: 'Mail van de klant', quote: 'Offerte in Word', list: 'Stuklijst in Excel', board: 'Planning op het whiteboard', order: 'Werkbon in het atelier' },
+      mail: 'Kunt u een prijs maken voor een schuifpoort van {size}, in RAL\u00a07016?',
+      product: 'Schuifpoort',
+      day: 'Donderdag',
+      width: 'Breedte',
+      height: 'Hoogte',
+      wrong: '3400',
+      wrongNote: 'De poort is 90 cm te kort.',
+      solution: 'In uw eigen ERP geeft u de maat één keer in. De offerte, de stuklijst, de planning en de werkbon nemen ze vanzelf over.',
+    },
     builder: ERP_BUILDER_NL,
     compareTitle: 'Bestaand ERP-pakket of een ERP op maat?',
     compareText: 'Niet elk bedrijf heeft maatwerk nodig. Zo kiest u.',

@@ -94,25 +94,7 @@ export function ErpSlots({ modules, total, filled, doomed, label, onAim, onRemov
   );
 }
 
-/** Small version for the bar that stays in view. */
-export function ErpMiniSlots({ modules, total, filled }: SlotsProps) {
-  return (
-    <div aria-hidden className="grid grid-cols-10 gap-1 sm:grid-cols-[repeat(20,minmax(0,1fr))]">
-      {Array.from({ length: total }, (_, i) => {
-        const m: ErpModule | undefined = modules[i];
-        return (
-          <span
-            key={m?.id ?? `empty-${i}`}
-            data-erp-slot={m?.id}
-            className={`h-3.5 w-3.5 rounded-[4px] border sm:h-4 sm:w-4 ${m && filled(m.id) ? 'border-mint bg-mint' : 'border-white/30'}`}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
-/** Really visible: on screen and not underneath the bar. */
+/** Really visible: on screen and not covered. */
 const inView = (el: Element) => {
   const r = el.getBoundingClientRect();
   if (!r.width || r.top < 0 || r.bottom > window.innerHeight) return false;
@@ -122,7 +104,7 @@ const inView = (el: Element) => {
 
 /**
  * Carries the icon of a module from its card to the slot that is in view
- * (summary card or bar) and calls `onLand` when it arrives. Without motion, or
+ * (summary card) and calls `onLand` when it arrives. Without motion, or
  * with no slot in view, it lands at once.
  */
 export function flyToSlot(root: HTMLElement, id: string, onLand: () => void) {

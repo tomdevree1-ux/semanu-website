@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ErpIcon, TrashIcon } from '@/components/ErpSystem';
 import { ErpConfigurator } from '@/components/ErpConfigurator';
 import type { ConfChoice } from '@/content/configuratorBuilder';
@@ -303,6 +303,41 @@ export function HostingStep({ copy, value, missing, monthly, onChange }: {
           </button>
         );
       })}
+    </div>
+  );
+}
+
+const PER_VIEW = 3;
+const VIEW_MS = 4500;
+
+/**
+ * What every module can have, three at a time: the groups take turns and wait
+ * while the pointer is on them. All of it is in the HTML; without motion
+ * everything simply stays in view.
+ */
+export function BaseList({ title, items }: { title: string; items: string[] }) {
+  const groups = Array.from({ length: Math.ceil(items.length / PER_VIEW) }, (_, i) => items.slice(i * PER_VIEW, (i + 1) * PER_VIEW));
+  const [shown, setShown] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || groups.length < 2) return;
+    const timer = window.setInterval(() => setShown((n) => (n + 1) % groups.length), VIEW_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, groups.length]);
+  return (
+    <div role="group" aria-label={title} data-erp-base className="grid gap-y-3" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+      {groups.map((group, g) => (
+        <ul
+          key={group[0]}
+          className={`flex flex-wrap justify-start gap-x-8 gap-y-3 text-[17px] text-ink-soft transition-opacity duration-500 [grid-area:1/1] motion-reduce:!opacity-100 motion-reduce:[grid-area:auto] max-lg:flex-col lg:justify-center ${g === shown ? 'opacity-100 delay-300' : 'opacity-0'}`}
+        >
+          {group.map((b) => (
+            <li key={b} className="flex items-center gap-2.5">
+              <Check on /> {b}
+            </li>
+          ))}
+        </ul>
+      ))}
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { FinalCTA } from '@/components/services/blocks';
+import { RetypeTrace } from '@/components/services/RetypeTrace';
 import { ErpBuilder } from '@/components/ErpBuilder';
 import { TrackedLink } from '@/components/TrackedLink';
 import { pageMetadata } from '@/lib/seo/metadata';
@@ -121,17 +122,11 @@ export default async function CustomErpPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Pains */}
+      {/* The problem: one order, typed over four times */}
       <section className={SECTION}>
         <div className="container-site">
           <h2 className={H2}>{c.painTitle}</h2>
-          <ul className="mt-[clamp(24px,2.6vw,40px)] grid gap-6 sm:grid-cols-2">
-            {c.pains.map((p) => (
-              <li key={p} className={`${CARD} text-[clamp(18px,1.5vw,22px)] leading-snug text-navy`}>
-                {p}
-              </li>
-            ))}
-          </ul>
+          <RetypeTrace copy={c.trace} />
         </div>
       </section>
 

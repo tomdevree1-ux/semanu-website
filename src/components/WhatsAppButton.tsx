@@ -27,7 +27,6 @@ function Glyph({ size = 24 }: { size?: number }) {
  * (wa.me, no pre-filled message), then the pill slides down and collapses to a
  * compact round icon that stays reachable. Sits below the cookie banner
  * (z-50 < z-60) so it never covers the consent CTA. Reduced motion + print safe.
- * A page with a bar at the bottom sets --bottom-bar; the button then sits above it.
  */
 export function WhatsAppButton() {
   const locale = useLocale();
@@ -54,7 +53,7 @@ export function WhatsAppButton() {
         rel="noopener noreferrer"
         aria-label={aria}
         title={LABEL}
-        className="fixed bottom-[calc(1rem+var(--bottom-bar,0px))] right-4 z-[50] flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white shadow-[var(--shadow-float)] transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden"
+        className="fixed bottom-4 right-4 z-[50] flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white shadow-[var(--shadow-float)] transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden"
       >
         <Glyph size={14} />
       </a>
@@ -68,15 +67,14 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={aria}
       onClick={collapseAfterClick}
-      className={`fixed bottom-[calc(1rem+var(--bottom-bar,0px))] right-4 z-[50] flex items-center gap-1.5 rounded-pill bg-navy py-1 pl-1 pr-3 text-white [html[data-bottom-bar]_&]:pr-1 shadow-[var(--shadow-float)] transition-[opacity,transform,bottom] duration-300 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden ${
+      className={`fixed bottom-4 right-4 z-[50] flex items-center gap-1.5 rounded-pill bg-navy py-1 pl-1 pr-3 text-white shadow-[var(--shadow-float)] transition-[opacity,transform] duration-300 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint motion-reduce:transition-none print:hidden ${
         leaving ? 'translate-y-28 opacity-0' : 'translate-y-0 opacity-100'
       }`}
     >
       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-navy">
         <Glyph size={13} />
       </span>
-      {/* Icon only while a page shows its own bottom bar (html[data-bottom-bar]). */}
-      <span className="text-xs font-semibold [html[data-bottom-bar]_&]:hidden">{LABEL}</span>
+      <span className="text-xs font-semibold">{LABEL}</span>
     </a>
   );
 }

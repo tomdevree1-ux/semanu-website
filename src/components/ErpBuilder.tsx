@@ -1,11 +1,11 @@
 'use client';
 
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import { QuoteForm } from '@/components/ErpQuoteForm';
-import { Check, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
-import { ErpMiniSlots, ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
+import { BaseList, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
+import { ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
   erpNote,
   erpOnRequest,
@@ -57,8 +57,6 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const justRemoved = useRef(false);
   // Just added and the pointer has not left the card: no bin yet.
   const [fresh, setFresh] = useState('');
-  const [reached, setReached] = useState(false);
-  const [formInView, setFormInView] = useState(false);
   useEffect(() => {
     const timers = addedTimers.current;
     return () => {
@@ -161,42 +159,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
         setFlying((cur) => cur.filter((x) => x !== id));
         if (completes) hopRow(root, id);
       });
-    // On a phone the first block waits for the bar it lands in to slide up.
-    const barFirst = !chosen.length && !window.matchMedia('(min-width: 64rem)').matches;
-    if (barFirst) window.setTimeout(fly, 460);
-    else requestAnimationFrame(fly); // the slot exists once the choice is drawn
+    requestAnimationFrame(fly); // the slot exists once the choice is drawn
   }
-
-  // The bar slides up with the first module and stays until the visitor scrolls
-  // back above the builder title. Only the open form hides it, so it never
-  // covers the send button. The WhatsApp button moves up along (--bottom-bar).
-  useEffect(() => {
-    const root = rootRef.current;
-    const form = formRef.current;
-    if (!root || !form) return;
-    const title = root.closest('section')?.querySelector('h2') ?? root;
-    // The huge top margin counts everything above the screen as "in view".
-    const passed = new IntersectionObserver(([e]) => setReached(e.isIntersecting), { rootMargin: '100000px 0px 0px 0px' });
-    const atForm = new IntersectionObserver(([e]) => setFormInView(e.isIntersecting), { rootMargin: '0px 0px -25% 0px' });
-    passed.observe(title);
-    atForm.observe(form);
-    return () => {
-      passed.disconnect();
-      atForm.disconnect();
-    };
-  }, []);
-  const showBar = reached && chosen.length > 0 && !(formOpen && formInView) && !sent;
-  useEffect(() => {
-    document.documentElement.style.setProperty('--bottom-bar', showBar ? '76px' : '0px');
-    // Room under the footer, so the bar does not cover its last line.
-    document.body.style.paddingBottom = showBar ? '76px' : '';
-    document.documentElement.toggleAttribute('data-bottom-bar', showBar);
-    return () => {
-      document.documentElement.style.removeProperty('--bottom-bar');
-      document.body.style.paddingBottom = '';
-      document.documentElement.removeAttribute('data-bottom-bar');
-    };
-  }, [showBar]);
 
   function togglePart(id: string, part: string) {
     setSelection((cur) => {
@@ -377,42 +341,9 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
 
       {/* What every module can have */}
       <div className="mt-8">
-        <ul aria-label={copy.baseTitle} className="flex flex-wrap justify-start gap-x-8 gap-y-3 text-[17px] text-ink-soft lg:justify-center lg:gap-y-2">
-          {copy.base.map((b, i) => (
-            <Fragment key={b}>
-              {/* Two centred rows of three on a wide screen.  */}
-              {i === 3 && <li aria-hidden className="hidden h-0 basis-full lg:block" />}
-              <li className="flex items-center gap-2.5">
-                <Check on /> {b}
-              </li>
-            </Fragment>
-          ))}
-        </ul>
+        <BaseList title={copy.baseTitle} items={copy.base} />
       </div>
 
-      {/* Bar that keeps the slots, the price and the next step in view */}
-      <div
-        inert={!showBar}
-        className={`fixed inset-x-0 bottom-0 z-[45] bg-navy pb-[env(safe-area-inset-bottom)] text-white transition-[translate,visibility] duration-[450ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none print:hidden ${showBar ? 'visible translate-y-0' : 'invisible translate-y-full'}`}
-      >
-        <div className="container-site flex h-[76px] items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-col gap-1.5 md:flex-row md:items-center md:gap-5">
-            <ErpMiniSlots modules={order} total={modules.length} filled={filled} />
-            <span className="whitespace-nowrap text-[14px] font-semibold leading-none text-mint md:text-[18px]">{step > 1 && request ? priceText : countText}</span>
-            {step > 1 && request && <span className="hidden whitespace-nowrap text-[16px] text-paper/85 lg:inline">{copy.priceOnce}</span>}
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {step > 1 && (
-              <button type="button" onClick={goBack} aria-label={copy.back} className={`btn btn-ghost !px-3 sm:!px-4 ${step === 3 ? 'max-sm:hidden' : ''}`}>
-                {backArrow} <span className="max-sm:hidden">{copy.back}</span>
-              </button>
-            )}
-            <button type="button" onClick={forward} className="btn btn-spark">
-              {forwardLabel}
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
