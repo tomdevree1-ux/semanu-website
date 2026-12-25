@@ -2,10 +2,10 @@
 
 import { useRef, useState } from 'react';
 import { ErpIcon, TrashIcon } from '@/components/ErpSystem';
-import { PartQuestions, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import { ErpConfigurator } from '@/components/ErpConfigurator';
 import type { ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
-import { CONFIGURATOR, ERP_OWN_LENGTH, ERP_OWN_MAX, ownParts, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
+import { CONFIGURATOR, ERP_OWN_LENGTH, ERP_OWN_MAX, chosenConf, ownParts, partsInConfigurator, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
 // The three steps of the ERP builder: modules, their parts, hosting.
 
@@ -198,7 +198,7 @@ function OwnPart({ copy, module, onAdd }: { copy: ErpBuilderCopy; module: string
 }
 
 /** Step 2: the parts per chosen module. The others stay in the HTML, hidden, for search engines. */
-export function PartsStep({ copy, modules, selection, missing, onToggle, conf, confCopy, onConf }: {
+export function PartsStep({ copy, modules, selection, missing, onToggle, conf, confCopy, confPrice, onConf }: {
   copy: ErpBuilderCopy;
   modules: ErpModule[];
   selection: ErpSelection;
@@ -207,8 +207,10 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
   onToggle: (id: string, part: string) => void;
   conf: ConfChoice;
   confCopy: ConfCopy;
-  onConf: SetChoice;
+  confPrice?: string;
+  onConf: (c: ConfChoice) => void;
 }) {
+  const inConf = chosenConf(selection, conf);
   const room = modules.reduce((n, m) => n + ownParts(m, selection).length, 0) < ERP_OWN_MAX;
   // Typing the name of an existing part picks that part; what is on already stays on.
   function addOwn(m: ErpModule, text: string) {
@@ -236,13 +238,19 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
             </p>
             {missing.includes(m.id) && <p className="mt-4 text-[16px] font-semibold text-danger">{copy.needPartHere}</p>}
             {m.id === CONFIGURATOR && (
-              <div className="mt-6 space-y-7">
-                <ProductQuestions copy={confCopy} choice={conf} set={onConf} />
-                <PartQuestions copy={confCopy} choice={conf} set={onConf} inErp />
-              </div>
+              <ErpConfigurator copy={copy} confCopy={confCopy} value={conf} price={confPrice} onDone={onConf} />
             )}
             <div className="mt-4 flex flex-wrap gap-2.5">
-              {[...m.parts, ...ownParts(m, selection)].map((part) => {
+              {[...m.parts, ...ownParts(m, selection)].map((part, i) => {
+                // Chosen and paid for in the configurator: nothing left to pick here.
+                if (partsInConfigurator(m.id, inConf).includes(i)) {
+                  return (
+                    <span key={part} data-erp-inconf className={`${CHIP} ${CHIP_ON}`}>
+                      {part}
+                      <span className="rounded-full bg-mint px-2.5 py-0.5 text-[13px] font-semibold text-navy">{copy.inConf}</span>
+                    </span>
+                  );
+                }
                 const on = !!selection[m.id]?.includes(part);
                 return (
                   <button key={part} type="button" aria-pressed={on} onClick={() => onToggle(m.id, part)} className={`${CHIP} ${on ? CHIP_ON : 'border-dashed border-[#aeb8ca] bg-[#f4f6fa] text-ink-soft hover:border-mint-deep hover:bg-white'}`}>

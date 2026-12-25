@@ -1,4 +1,4 @@
-import { CONF_NOT_IN_ERP, CONF_START, confFacts, type ConfChoice } from './configuratorBuilder';
+import { CONF_NOT_IN_ERP, CONF_START, confFacts, type ConfChoice, type ConfPart } from './configuratorBuilder';
 
 // Modules of the ERP builder on /services/custom-erp: the visitor picks what
 // the company needs and asks for a quote. The
@@ -71,6 +71,15 @@ export type ErpBuilderCopy = {
   noteAll: string;
   noteAllBut: string;
   noteOwn: string;
+  noteInConf: string;
+  /** The configurator module opens the builder of the configurator page. */
+  confOpen: string;
+  confChange: string;
+  confDone: string;
+  confClose: string;
+  confFirst: string;
+  /** On a part that the configurator already has. */
+  inConf: string;
 };
 
 export type ErpSelection = Record<string, string[]>;
@@ -88,11 +97,38 @@ export const ERP_EXTRA_LENGTH = 600;
 /** What the visitor typed for a module, i.e. everything that is not one of its own parts. */
 export const ownParts = (m: ErpModule, selection: ErpSelection) => (selection[m.id] ?? []).filter((p) => !m.parts.includes(p));
 
-/** Chosen modules without a single part. The configurator counts the parts of its own questions. */
+/**
+ * Parts that the 3D configurator has too, by position in the module. They have one
+ * price: that of the configurator (src/lib/pricing/priceList.ts). 'logic' is the
+ * price logic every configurator includes.
+ */
+export type SharedPart = ConfPart | 'logic' | 'language' | 'integration';
+export const SHARED_PARTS: Record<string, Record<number, SharedPart>> = {
+  quotes: { 0: 'logic', 5: 'language' },
+  webshop: { 0: 'integration', 1: 'shop' },
+  documents: { 0: 'cutlist', 5: 'cad' },
+  drawings: { 2: 'siteplan', 3: 'foundation', 4: 'electrical', 5: 'plumbing' },
+};
+
+/** Positions of the parts of a module that the chosen configurator already brings along. */
+export function partsInConfigurator(module: string, conf: Pick<ConfChoice, 'parts' | 'languages' | 'integrations'> | null): number[] {
+  if (!conf) return [];
+  return Object.entries(SHARED_PARTS[module] ?? {})
+    .filter(([, key]) => (key === 'logic' ? true : key === 'language' ? conf.languages > 0 : key === 'integration' ? conf.integrations > 0 : conf.parts.includes(key)))
+    .map(([i]) => Number(i));
+}
+
+/** The configurator of this ERP, once the visitor put it together. */
+export const chosenConf = (selection: ErpSelection, conf: ConfChoice) => (selection[CONFIGURATOR] && conf.size ? conf : null);
+
+/** Chosen modules without a single part. What is in the configurator counts too. */
 export const modulesWithoutPart = (modules: ErpModule[], selection: ErpSelection, conf: ConfChoice) =>
   modules
-    .filter((m) => selection[m.id]?.length === 0)
-    .filter((m) => m.id !== CONFIGURATOR || conf.parts.every((p) => CONF_NOT_IN_ERP.includes(p)))
+    .filter((m) => {
+      if (!selection[m.id]) return false;
+      if (m.id === CONFIGURATOR) return !conf.size || (!selection[m.id].length && conf.parts.every((p) => CONF_NOT_IN_ERP.includes(p)));
+      return !selection[m.id].length && !partsInConfigurator(m.id, chosenConf(selection, conf)).length;
+    })
     .map((m) => m.id);
 
 /** The selection as readable text for the lead card in OPS. */
@@ -113,11 +149,12 @@ export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: 
     `${copy.noteTitle} (${modules.length})`,
     ...modules.map((m) => {
       if (m.id === CONFIGURATOR) return `- ${m.name}: ${[...confFacts(conf), ...(selection[m.id] ?? [])].join(', ')}`;
-      const parts = m.parts.filter((p) => selection[m.id].includes(p));
-      const rest = m.parts.filter((p) => !parts.includes(p));
+      const inConf = partsInConfigurator(m.id, chosenConf(selection, conf)).map((i) => m.parts[i]);
+      const parts = m.parts.filter((p) => selection[m.id].includes(p) && !inConf.includes(p));
+      const rest = m.parts.filter((p) => !parts.includes(p) && !inConf.includes(p));
       // With most parts ticked, naming the missing ones is shorter; a lead holds 4000 characters.
       const list = !rest.length ? copy.noteAll : rest.length < parts.length ? `${copy.noteAllBut} ${rest.join(', ')}` : parts.join(', ');
-      return `- ${m.name}${parts.length ? `: ${list}` : ''}`;
+      return `- ${m.name}${parts.length ? `: ${list}` : ''}${inConf.length ? ` (${copy.noteInConf})` : ''}`;
     }),
     own.length ? `\n${copy.noteOwn}:\n${own.join('\n')}` : '',
     facts.length ? `\n${facts.join('\n')}` : '',
@@ -153,7 +190,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           name: 'Offerte',
           text: 'Uw verkoper maakt een offerte en de prijs klopt meteen.',
           included: ['Voorcalculatie', 'Versies en historiek'],
-          parts: ['Prijslogica en marges', 'Kortingen en goedkeuring', 'Varianten', 'Online ondertekenen', 'Automatische opvolging', 'Orderbevestiging', 'Meerdere talen'],
+          parts: ['Prijslogica en marges', 'Kortingen en goedkeuring', 'Online ondertekenen', 'Automatische opvolging', 'Orderbevestiging', 'Meerdere talen'],
         },
         {
           id: 'webshop',
@@ -179,7 +216,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           name: 'Artikelen',
           text: 'Al uw producten, materialen en prijzen op één plaats.',
           included: ['Artikelen en varianten', 'Prijslijsten'],
-          parts: ['Vaste samenstellingen', 'Prijslijsten van leveranciers inlezen', 'Prijzen in bulk aanpassen', "Technische fiches en foto's", 'Eigen artikelcodes', 'Vertalingen'],
+          parts: ['Artikelcatalogus op maat', 'Prijslijsten van leveranciers inlezen', 'Prijzen in bulk aanpassen', "Technische fiches en foto's", 'Vertalingen'],
         },
         {
           id: 'documents',
@@ -193,7 +230,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           name: 'Tekeningen',
           text: 'Technische tekeningen en de voorbereiding van uw plannen, uit dezelfde gegevens.',
           included: ['Technische tekening', 'Revisiebeheer'],
-          parts: ['Stuklijst uit CAD inlezen', 'Gevelaanzichten', 'Inplantingsplan', 'Funderingsplan', 'Elektriciteits- en sanitair plan', 'Voorbereiding vergunningsdossier', 'Goedkeuring door de klant', 'STEP en 3D-bestanden'],
+          parts: ['Stuklijst overnemen uit uw tekenprogramma', 'Gevelaanzichten', 'Inplantingsplan', 'Funderingsplan', 'Elektriciteitsplan', 'Sanitair plan', 'Voorbereiding vergunningsdossier', 'Goedkeuring door de klant', 'STEP en 3D-bestanden'],
         },
         {
           id: 'purchasing',
@@ -342,4 +379,11 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   noteAll: 'alle onderdelen',
   noteAllBut: 'alles behalve',
   noteOwn: 'Zelf toegevoegd',
+  noteInConf: 'zie ook de configurator',
+  confOpen: 'Stel uw configurator samen',
+  confChange: 'Aanpassen',
+  confDone: 'Klaar',
+  confClose: 'Sluiten',
+  confFirst: 'Stel eerst uw configurator samen. Daarna ziet u uw richtprijs.',
+  inConf: 'Zit in uw configurator',
 };

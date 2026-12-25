@@ -5,11 +5,11 @@ import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/estimate/route';
 import { CONF_NOT_IN_ERP, CONF_PART_IDS, CONF_START, type ConfChoice } from '@/content/configuratorBuilder';
-import { ERP_BUILDER_NL as copy, type ErpSelection } from '@/content/erpBuilder';
+import { ERP_BUILDER_NL as copy, SHARED_PARTS, type ErpSelection } from '@/content/erpBuilder';
 import { resetRateLimits } from '@/lib/security/memory-ratelimit';
 import { estimate, estimateNote } from './estimate';
 import { convert, formatAmount, marketOf, ratesOfMonth, resetRates } from './markets';
-import { confMonthly, confPrice, erpPrice } from './priceList';
+import { confMonthly, confPrice, ERP_MODULES, erpPrice, sharedAmount } from './priceList';
 import { confRequest, erpRequest, type ErpEstimate } from './request';
 
 const modules = copy.phases.flatMap((p) => p.modules);
@@ -61,20 +61,63 @@ describe('configurator price', () => {
 });
 
 describe('ERP price', () => {
-  it('prices medium and heavy modules and sharpens with the parts', () => {
+  const inErp = CONF_PART_IDS.filter((p) => !CONF_NOT_IN_ERP.includes(p));
+
+  it('adds the base, the modules and their parts, once and per month', () => {
     expect(erpRequest(modules, {}, CONF_START)).toBeNull();
-    expect(erp({ crm: [] })).toBe(3000);
-    expect(erp({ crm: [], quotes: [], invoicing: [] })).toBe(10800);
-    // (2500 + 380 + 1140) x 1.2
-    expect(erp({ crm: ['Leads en opvolging', 'Mails in het dossier'] })).toBe(4800);
-    expect(erp({ crm: ['Zelf getypt'] })).toBe(erp({ crm: ['Leads en opvolging'] }));
-    expect(erp({ configurator: [], quotes: [] })).toBe(6300); // 1500 without the margin + 4000 x 1.2
-    expect(erp({ invoicing: ['Peppol'] })).toBe(4400);
-    expect(erp({ invoicing: ["Creditnota's"] })).toBe(3500);
-    expect(erp({ production: ['Koppeling met CNC-machines'] })).toBe(6200);
-    // Everything together, the configurator with free sizes and every part.
-    const full: ConfChoice = { ...CONF_START, size: 'free', parts: CONF_PART_IDS.filter((p) => !CONF_NOT_IN_ERP.includes(p)) };
-    expect(erp(Object.fromEntries(modules.map((m) => [m.id, m.parts])), full)).toBe(192300);
+    expect(erp({ crm: [] })).toEqual({ once: 1000 + 1500, monthly: 99 + 10 });
+    expect(erp({ crm: ['Leads en opvolging', 'Mails in het dossier'] })).toEqual({ once: 2500 + 750 + 955, monthly: 109 + 5 + 4 });
+    expect(erp({ crm: ['Zelf getypt'] })).toEqual({ once: 2500 + 456, monthly: 109 });
+  });
+
+  it('has an amount for every part, and only leaves out the shared ones', () => {
+    for (const m of modules.filter((x) => x.id !== 'configurator')) {
+      expect(ERP_MODULES[m.id].parts, m.id).toHaveLength(m.parts.length);
+      ERP_MODULES[m.id].parts.forEach((p, i) => expect(p === null, `${m.id} ${m.parts[i]}`).toBe(!!SHARED_PARTS[m.id]?.[i]));
+    }
+  });
+
+  it('points at the right parts for the shared prices', () => {
+    const names = Object.fromEntries(Object.entries(SHARED_PARTS).flatMap(([id, map]) => Object.entries(map).map(([i, key]) => [key, modules.find((m) => m.id === id)!.parts[Number(i)]])));
+    expect(names).toEqual({
+      logic: 'Prijslogica en marges', language: 'Meerdere talen', integration: 'Koppeling met uw bestaande webshop', shop: 'Online betalen',
+      cutlist: 'Zaaglijst', cad: 'CAD en DXF bestanden', siteplan: 'Inplantingsplan', foundation: 'Funderingsplan', electrical: 'Elektriciteitsplan', plumbing: 'Sanitair plan',
+    });
+  });
+
+  it('charges a shared part what it adds to a configurator', () => {
+    for (const size of ['fixed', 'free'] as const) {
+      for (const part of ['cutlist', 'cad', 'siteplan', 'foundation', 'electrical', 'plumbing', 'shop'] as const) {
+        const [once, monthly] = sharedAmount(part, size);
+        expect(confPrice(conf({ size, parts: [part] })) - confPrice(conf({ size }))).toBe(once);
+        expect(confMonthly(conf({ size, parts: [part] })) - confMonthly(conf({ size }))).toBe(monthly);
+      }
+      expect(sharedAmount('language', size)[0]).toBe(confPrice(conf({ size, languages: 1 })) - confPrice(conf({ size })));
+      expect(sharedAmount('integration', size)[0]).toBe(confPrice(conf({ size, integrations: 1 })) - confPrice(conf({ size })));
+    }
+  });
+
+  it('prices the configurator exactly as on its own page, its hosting included', async () => {
+    const choices: Partial<ConfChoice>[] = [{}, { size: 'free' }, { products: 4, families: 2 }, { size: 'free', parts: inErp, languages: 3 }, { parts: ['bom', 'cutlist'] }];
+    for (const c of choices) {
+      const choice = { ...CONF_START, size: 'fixed' as const, ...c };
+      const alone = (await estimate(confRequest(choice)!, 'CH', 'nl'))!;
+      expect((await estimate(erpRequest(modules, { configurator: [], crm: [] }, choice)!, 'CH', 'nl'))!.conf).toEqual(alone);
+      const without = erp({ crm: [] })!;
+      expect(erp({ crm: [], configurator: [] }, choice)).toEqual({ once: without.once + confPrice(conf(c)), monthly: without.monthly + confMonthly(conf(c)) });
+    }
+  });
+
+  it('does not charge twice what is in the configurator, and follows its sizes for the rest', () => {
+    const c: ConfChoice = { ...CONF_START, size: 'free', parts: ['cutlist'] };
+    expect(erp({ configurator: [], documents: ['Zaaglijst'], quotes: ['Prijslogica en marges'] }, c)).toEqual(erp({ configurator: [], documents: [], quotes: [] }, c));
+    expect(erp({ configurator: [], documents: ['Zaaglijst'] }, { ...c, parts: [] })!.once).toBe(erp({ configurator: [], documents: [] }, { ...c, parts: [] })!.once + 2850);
+    expect(erp({ documents: ['Zaaglijst'] })!.once).toBe(erp({ documents: [] })!.once + 950);
+  });
+
+  it('leaves the configurator out until it is put together', () => {
+    expect(erpRequest(modules, { configurator: [] }, CONF_START)).toBeNull();
+    expect(erp({ configurator: [], crm: [] }, CONF_START)).toEqual(erp({ crm: [] }));
   });
 });
 

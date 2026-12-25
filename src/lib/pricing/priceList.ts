@@ -1,5 +1,6 @@
 import 'server-only';
 import type { ConfPart } from '@/content/configuratorBuilder';
+import { partsInConfigurator, SHARED_PARTS, type SharedPart } from '@/content/erpBuilder';
 import type { ConfEstimate, ErpEstimate } from './request';
 
 // The price list of the ERP builder and the 3D configurator builder, in euro
@@ -57,49 +58,64 @@ export function confMonthly(c: ConfEstimate): number {
 }
 
 // ── ERP ─────────────────────────────────────────────────────────────────────
-// A module has a base price (medium or heavy) and every part adds to it. The
-// visitor sees one amount, the estimate plus a margin (the top of the range).
-// Parts go by position, so the amounts hold in every language. The configurator
-// module has the price list above, without the margin.
-const MODULE_MEDIUM = 2500;
-const MODULE_HEAVY = 4000;
-const HEAVY_MODULES = ['quotes', 'webshop', 'dealers', 'drawings', 'production', 'planning', 'installation'];
-const PART = 380; // about 4 hours
-const PART_HEAVY = 1140; // about 12 hours: integrations, scanning, generated drawings
-const HEAVY_PARTS: Record<string, number[]> = {
-  crm: [1],
-  quotes: [0, 3],
-  webshop: [0, 1],
-  dealers: [1, 2],
-  articles: [1],
-  documents: [1, 5],
-  drawings: [0, 1, 2, 3, 4, 5, 7],
-  purchasing: [1, 4],
-  stock: [3],
-  production: [1, 2],
-  planning: [2],
-  delivery: [0, 1, 4],
-  installation: [0, 5],
-  service: [4],
-  quality: [2, 3],
-  time: [2, 6],
-  invoicing: [1, 2, 4, 5],
-  reporting: [2, 4],
+// Final amounts [one-off, per month] as the visitor sees them, filled in by Tom in
+// the sheet "ERP opties - prijs eenmalig en per maand". Parts go by position, so
+// the amounts hold in every language. A SHARED part is in the configurator list too
+// (SHARED_PARTS in erpBuilder.ts) and takes its price from there.
+type Amount = [once: number, monthly: number];
+const SHARED = null;
+/** Every ERP: set-up, hosting, back-ups, maintenance and SLA. */
+const ERP_BASE: Amount = [1000, 99];
+/** A part the visitor typed. */
+const OWN_PART: Amount = [456, 0];
+export const ERP_MODULES: Record<string, { base: Amount; parts: (Amount | typeof SHARED)[] }> = {
+  crm: { base: [1500, 10], parts: [[750, 5], [955, 4], [655, 4], [1200, 4], [650, 3]] },
+  quotes: { base: [2500, 10], parts: [SHARED, [655, 4], [1000, 5], [650, 5], [455, 4], SHARED] },
+  webshop: { base: [3500, 10], parts: [SHARED, SHARED, [485, 3], [755, 4], [655, 4], [450, 3]] },
+  dealers: { base: [4500, 10], parts: [[456, 2], [1000, 5], [1250, 5], [650, 5], [955, 5]] },
+  articles: { base: [2500, 10], parts: [[1220, 5], [750, 5], [455, 5], [455, 5], [550, 5]] },
+  documents: { base: [2500, 10], parts: [SHARED, [1355, 6], [975, 6], [955, 6], [955, 6], SHARED, [655, 5], [855, 4]] },
+  // From here on Tom still has to fill in the sheet: the earlier one-off prices, no monthly amount yet.
+  drawings: { base: [4800, 0], parts: [[1368, 0], [1368, 0], SHARED, SHARED, SHARED, SHARED, [1368, 0], [456, 0], [1368, 0]] },
+  purchasing: { base: [3000, 0], parts: [[456, 0], [1368, 0], [456, 0], [456, 0], [1368, 0], [456, 0], [456, 0]] },
+  stock: { base: [3000, 0], parts: [[456, 0], [456, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
+  production: { base: [4800, 0], parts: [[456, 0], [1368, 0], [1368, 0], [456, 0], [456, 0], [456, 0], [456, 0], [456, 0]] },
+  planning: { base: [4800, 0], parts: [[456, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
+  delivery: { base: [3000, 0], parts: [[1368, 0], [1368, 0], [456, 0], [456, 0], [1368, 0], [456, 0], [456, 0]] },
+  installation: { base: [4800, 0], parts: [[1368, 0], [456, 0], [456, 0], [456, 0], [456, 0], [1368, 0], [456, 0]] },
+  service: { base: [3000, 0], parts: [[456, 0], [456, 0], [456, 0], [456, 0], [1368, 0], [456, 0]] },
+  portal: { base: [3000, 0], parts: [[456, 0], [456, 0], [456, 0], [456, 0], [456, 0], [456, 0]] },
+  quality: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
+  time: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0], [1368, 0]] },
+  invoicing: { base: [3000, 0], parts: [[456, 0], [1368, 0], [1368, 0], [456, 0], [1368, 0], [1368, 0], [456, 0], [456, 0]] },
+  reporting: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
 };
-const MARGIN = 1.2;
 
-/** Hosting, maintenance and SLA by SEMANU, per month. */
-export const ERP_MONTHLY = 195;
+/** The price of a part that the configurator has too: the same with fixed and with free sizes. */
+export function sharedAmount(key: SharedPart, size: 'fixed' | 'free'): Amount {
+  const free = size === 'free';
+  if (key === 'logic') return [PRICE_LOGIC * (free ? FREE_FACTOR : 1), MONTHLY_PRICE_LOGIC];
+  if (key === 'language') return [LANGUAGE, 0];
+  if (key === 'integration') return [INTEGRATION, MONTHLY_INTEGRATION];
+  return [PARTS[key].price * (free && PARTS[key].scaled ? FREE_FACTOR : 1), PARTS[key].monthly[free ? 1 : 0]];
+}
 
-/** Rounded to 100; null with nothing chosen. */
-export function erpPrice(e: ErpEstimate): number | null {
-  let total = 0;
-  let own = 0;
-  for (const [id, m] of Object.entries(e.modules)) {
-    if (id === 'configurator') own = confPrice(e.conf);
-    else total += HEAVY_MODULES.includes(id) ? MODULE_HEAVY : MODULE_MEDIUM;
-    for (const i of new Set(m.parts)) total += HEAVY_PARTS[id]?.includes(i) ? PART_HEAVY : PART;
-    total += m.own * PART;
+/** Everything chosen; the configurator in it is priced exactly as on its own page. Null with nothing chosen. */
+export function erpPrice(e: ErpEstimate): { once: number; monthly: number } | null {
+  const chosen = Object.entries(e.modules).filter(([id]) => id === 'configurator' || ERP_MODULES[id]);
+  if (!chosen.length) return null;
+  const conf = e.modules.configurator ? e.conf : null;
+  const amounts: Amount[] = [ERP_BASE];
+  for (const [id, m] of chosen) {
+    amounts.push(id === 'configurator' ? [confPrice(e.conf), confMonthly(e.conf)] : ERP_MODULES[id].base);
+    const inConf = partsInConfigurator(id, conf);
+    for (const i of new Set(m.parts)) {
+      if (inConf.includes(i)) continue;
+      const shared = SHARED_PARTS[id]?.[i];
+      const amount = shared ? sharedAmount(shared, conf?.size ?? 'fixed') : ERP_MODULES[id]?.parts[i];
+      if (amount) amounts.push(amount);
+    }
+    for (let n = 0; n < m.own; n++) amounts.push(OWN_PART);
   }
-  return total || own ? Math.round((total * MARGIN + own) / 100) * 100 : null;
+  return { once: amounts.reduce((n, a) => n + a[0], 0), monthly: amounts.reduce((n, a) => n + a[1], 0) };
 }

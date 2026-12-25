@@ -33,12 +33,12 @@ describe('ERP builder', () => {
     expect(note).toBe('Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM\n\nHosting en SLA: Wij regelen het zelf');
   });
 
-  it('gives every module two included parts and at most ten in all, without doubles', () => {
+  it('gives every module two included parts and at most eleven in all, without doubles', () => {
     // The configurator has its own questions (configuratorBuilder.test.ts).
     for (const m of modules.filter((x) => x.id !== CONFIGURATOR)) {
       const all = [...m.included, ...m.parts];
       expect(m.included).toHaveLength(2);
-      expect(all.length).toBeLessThanOrEqual(10);
+      expect(all.length).toBeLessThanOrEqual(11);
       expect(new Set(all).size).toBe(all.length);
     }
   });
@@ -75,10 +75,19 @@ describe('modulesWithoutPart', () => {
     expect(modulesWithoutPart(modules, { crm: [], stock: ['Scannen'], quotes: ['Eigen wens'] }, CONF_START)).toEqual(['crm']);
   });
 
+  it('counts what is already in the configurator, and says so in the note', () => {
+    const conf: ConfChoice = { ...CONF_START, size: 'fixed', parts: ['cutlist'] };
+    const chosen = { configurator: [], documents: [], quotes: [], drawings: [] };
+    expect(modulesWithoutPart(modules, chosen, conf)).toEqual(['drawings']);
+    expect(modulesWithoutPart(modules, chosen, CONF_START)).toEqual(['configurator', 'quotes', 'documents', 'drawings']);
+    const note = erpNote(copy, { ...chosen, documents: ['Zaaglijst', 'Picklijst'] }, { users: '', software: '', extra: '' }, conf);
+    expect(note).toContain('- Documenten: Picklijst (zie ook de configurator)');
+  });
+
   it('counts the own parts of the configurator, except those an ERP does not show', () => {
     expect(modulesWithoutPart(modules, { configurator: [] }, CONF_START)).toEqual(['configurator']);
-    expect(modulesWithoutPart(modules, { configurator: [] }, { ...CONF_START, parts: ['admin'] })).toEqual(['configurator']);
-    expect(modulesWithoutPart(modules, { configurator: [] }, { ...CONF_START, parts: ['bom'] })).toEqual([]);
-    expect(modulesWithoutPart(modules, { configurator: ['Eigen wens'] }, CONF_START)).toEqual([]);
+    expect(modulesWithoutPart(modules, { configurator: [] }, { ...CONF_START, size: 'fixed', parts: ['admin'] })).toEqual(['configurator']);
+    expect(modulesWithoutPart(modules, { configurator: [] }, { ...CONF_START, size: 'fixed', parts: ['bom'] })).toEqual([]);
+    expect(modulesWithoutPart(modules, { configurator: ['Eigen wens'] }, { ...CONF_START, size: 'fixed' })).toEqual([]);
   });
 });

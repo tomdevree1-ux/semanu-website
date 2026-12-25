@@ -1,7 +1,7 @@
 // Price builder for a 3D configurator: on /services/3d-configurators and, without
 // the parts an ERP already has, on the configurator card of the ERP builder.
 // No amounts here: this file reaches the browser.
-import { CONFIGURATOR_COPY } from './configuratorCopy';
+import { CONFIGURATOR_COPY, type ConfCopy } from './configuratorCopy';
 
 export type ConfSize = 'fixed' | 'free';
 export type ConfPart =
@@ -51,6 +51,19 @@ export function confChange(c: ConfChoice, change: Partial<ConfChoice>): ConfChoi
 
 /** 3D models still have to be made: price on request, on top of the amount shown. */
 export const needsModels = (c: ConfChoice) => c.size !== 'free' && c.models === 'no';
+
+/** The choices as short lines in the language of the page. */
+export function confLines(c: ConfChoice, copy: ConfCopy): string[] {
+  if (!c.size) return [];
+  return [
+    copy.sizes[c.size].name,
+    `${c.products} ${c.products === 1 ? copy.product : copy.products}`,
+    c.families > 1 ? `${c.families} ${copy.families}` : '',
+    ...CONF_PART_IDS.filter((id) => c.parts.includes(id)).map((id) => (id === 'dealers' ? `${copy.parts.dealers} (${c.dealers})` : copy.parts[id])),
+    c.languages ? `${copy.languages}: ${c.languages}` : '',
+    c.integrations ? `${copy.integrations}: ${c.integrations}` : '',
+  ].filter(Boolean);
+}
 
 /** The choices as short facts, always in Dutch: they end up on the lead card in OPS. */
 export function confFacts(c: ConfChoice): string[] {

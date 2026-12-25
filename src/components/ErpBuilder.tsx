@@ -13,7 +13,7 @@ import {
   type ErpHosting,
   type ErpSelection,
 } from '@/content/erpBuilder';
-import { CONF_START, confChange, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_START, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
 import { getConfCopy } from '@/content/configuratorCopy';
 import { useEstimate } from '@/components/useEstimate';
 import { erpRequest } from '@/lib/pricing/request';
@@ -33,8 +33,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const locale = useLocale();
   const modules = copy.phases.flatMap((p) => p.modules);
   const [selection, setSelection] = useState<ErpSelection>({});
-  // The configurator asks its own questions; the usual case is filled in.
-  const [conf, setConf] = useState<ConfChoice>({ ...CONF_START, size: 'fixed' });
+  // The configurator has its own wizard; no size means not put together yet.
+  const [conf, setConf] = useState<ConfChoice>(CONF_START);
   const confCopy = getConfCopy(locale);
   const [hosting, setHosting] = useState<ErpHosting | ''>('');
   const [wanted, setWanted] = useState(1);
@@ -291,7 +291,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           {/* Step 2. Parts per chosen module */}
           <div data-erp-step={2} className="scroll-mt-28" hidden={step !== 2}>
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
-            <PartsStep copy={copy} modules={modules} selection={selection} missing={tried ? withoutPart : []} onToggle={togglePart} conf={conf} confCopy={confCopy} onConf={(change) => setConf((cur) => confChange(cur, change))} />
+            <PartsStep copy={copy} modules={modules} selection={selection} missing={tried ? withoutPart : []} onToggle={togglePart} conf={conf} confCopy={confCopy} confPrice={price?.conf?.once} onConf={setConf} />
           </div>
 
           {/* Step 3. Hosting and SLA */}
@@ -313,7 +313,9 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             <ErpSlots modules={order} total={modules.length} filled={filled} doomed={doomed} label={copy.removeLabel} onAim={aim} onRemove={tapSlot} />
           </div>
           {/* The price follows once the modules are settled */}
-          {step > 1 ? (
+          {step > 1 && !request ? (
+            <p className="mt-6 text-[16px] leading-relaxed text-paper/85">{copy.confFirst}</p>
+          ) : step > 1 ? (
             <div className={`mt-6 transition-opacity ${busy ? 'opacity-60' : ''}`} data-erp-price aria-busy={busy}>
               <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
               <p className="font-display text-[clamp(24px,1.9vw,29px)] font-semibold leading-tight tracking-[-0.02em] text-white">{priceText}</p>
@@ -391,8 +393,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
         <div className="container-site flex h-[76px] items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1.5 md:flex-row md:items-center md:gap-5">
             <ErpMiniSlots modules={order} total={modules.length} filled={filled} />
-            <span className="whitespace-nowrap text-[14px] font-semibold leading-none text-mint md:text-[18px]">{step > 1 ? priceText : countText}</span>
-            {step > 1 && <span className="hidden whitespace-nowrap text-[16px] text-paper/85 lg:inline">{copy.priceOnce}</span>}
+            <span className="whitespace-nowrap text-[14px] font-semibold leading-none text-mint md:text-[18px]">{step > 1 && request ? priceText : countText}</span>
+            {step > 1 && request && <span className="hidden whitespace-nowrap text-[16px] text-paper/85 lg:inline">{copy.priceOnce}</span>}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {step > 1 && (

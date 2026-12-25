@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { CONF_MAX, CONF_PART_IDS, type ConfChoice, type ConfPart } from '@/content/configuratorBuilder';
-import type { ErpModule, ErpSelection } from '@/content/erpBuilder';
+import { CONFIGURATOR, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
 // What the browser sends to /api/estimate: the choices, no amounts.
 
@@ -31,7 +31,7 @@ export type EstimateRequest = z.infer<typeof estimateSchema>;
 export type ConfEstimate = z.infer<typeof confSchema>;
 export type ErpEstimate = z.infer<typeof erpSchema>;
 /** Finished amounts, ready to show. */
-export type Estimate = { once: string; monthly: string };
+export type Estimate = { once: string; monthly: string; /** Within an ERP: the configurator by itself. */ conf?: { once: string; monthly: string } };
 
 const confBody = (c: ConfChoice): ConfEstimate => ({
   size: c.size || 'fixed', families: c.families, products: c.products, parts: c.parts,
@@ -40,7 +40,8 @@ const confBody = (c: ConfChoice): ConfEstimate => ({
 export const confRequest = (c: ConfChoice): EstimateRequest | null => (c.size ? { kind: 'configurator', conf: confBody(c) } : null);
 
 export function erpRequest(modules: ErpModule[], selection: ErpSelection, conf: ConfChoice): EstimateRequest | null {
-  const chosen = modules.filter((m) => selection[m.id]);
+  // The configurator counts from the moment it is put together.
+  const chosen = modules.filter((m) => selection[m.id] && (m.id !== CONFIGURATOR || conf.size));
   if (!chosen.length) return null;
   return {
     kind: 'erp',
