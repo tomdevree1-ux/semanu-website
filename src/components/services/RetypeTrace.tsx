@@ -8,14 +8,56 @@ function Size({ children }: { children: React.ReactNode }) {
   return <span className="whitespace-nowrap rounded-[5px] bg-mint/60 px-1 font-semibold text-navy">{children}</span>;
 }
 
+/** The gate in its opening, to scale (1 unit is 10 mm). Too short: the gap in red. */
+function Gate({ width, label }: { width: number; label: string }) {
+  const open = Number(WIDTH) / 10;
+  const gate = width / 10;
+  const top = 74;
+  const high = Number(HEIGHT) / 10;
+  const ground = top + high + 10;
+  const x0 = 50;
+  const fits = gate >= open;
+  const from = fits ? x0 : x0 + gate;
+  const color = fits ? 'var(--color-mint-deep)' : 'var(--color-danger)';
+  const mid = (from + x0 + open) / 2;
+  const bars = Math.floor((gate - 16) / 17);
+  const step = (gate - 16) / bars;
+  return (
+    <svg viewBox={`0 0 ${open + 100} ${ground + 14}`} role="img" aria-label={label} className="w-full">
+      {!fits && <rect x={from} y={top} width={open - gate} height={ground - top} fill="var(--color-danger)" opacity={0.13} />}
+      {/* Pillars and ground */}
+      {[4, x0 + open].map((x) => (
+        <g key={x} fill="#c9d1de">
+          <rect x={x} y={top - 6} width={46} height={ground - top + 6} rx={3} />
+          <rect x={x - 4} y={top - 14} width={54} height={11} rx={3} fill="#aeb8ca" />
+        </g>
+      ))}
+      <rect x={0} y={ground} width={open + 100} height={6} rx={3} fill="#aeb8ca" />
+      {/* Gate */}
+      <g stroke="var(--color-navy)" fill="none">
+        <rect x={x0 + 4} y={top + 4} width={gate - 8} height={high - 8} strokeWidth={8} rx={2} />
+        {Array.from({ length: bars - 1 }, (_, i) => (
+          <line key={i} x1={x0 + 8 + step * (i + 1)} x2={x0 + 8 + step * (i + 1)} y1={top + 6} y2={top + high - 6} strokeWidth={5} />
+        ))}
+      </g>
+      {[x0 + 44, x0 + gate - 44].map((x) => <circle key={x} cx={x} cy={ground - 5} r={6} fill="var(--color-navy)" />)}
+      {/* Dimension */}
+      <g stroke={color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d={`M${from + 3} 46H${x0 + open - 3}M${from + 12} 38l-9 8 9 8M${x0 + open - 12} 38l9 8-9 8`} />
+      </g>
+      <text x={mid} y={25} textAnchor="middle" fill={color} fontSize={25} fontWeight={600} className="font-sans">{label}</text>
+    </svg>
+  );
+}
+
 /**
  * The problem in one picture: a customer's gate travels through five loose
  * documents, is typed over every time and arrives in the workshop with two
- * digits swapped. Every document looks like what it is.
+ * digits swapped. Every document looks like what it is; below them the gate itself.
  */
 export function RetypeTrace({ copy }: { copy: CustomErpCopy['trace'] }) {
   const [before, after] = copy.mail.split('{size}');
-  const paper = 'flex h-full min-h-[150px] flex-col rounded-[14px] bg-white p-4 text-[16px] leading-snug text-ink-soft shadow-[0_10px_30px_-16px_rgba(22,35,61,0.35)] lg:min-h-[208px]';
+  const paper = 'flex h-full min-h-[112px] flex-col rounded-[14px] bg-white p-4 text-[16px] leading-snug text-ink-soft shadow-[0_10px_30px_-16px_rgba(22,35,61,0.35)] lg:min-h-[208px]';
   const cell = 'border border-[#d5dbe6] px-2 py-1.5';
   const docs = [
     {
@@ -74,7 +116,6 @@ export function RetypeTrace({ copy }: { copy: CustomErpCopy['trace'] }) {
             <span className="whitespace-nowrap rounded-[5px] bg-[#fbe6e4] px-1 font-semibold text-danger">{copy.wrong} x {HEIGHT} mm</span>
           </p>
           <p className="mt-1.5">RAL 7016</p>
-          <p className="mt-auto pt-4 font-semibold leading-snug text-danger">{copy.wrongNote}</p>
         </div>
       ),
     },
@@ -94,7 +135,19 @@ export function RetypeTrace({ copy }: { copy: CustomErpCopy['trace'] }) {
           </li>
         ))}
       </ol>
-      <p className="mt-[clamp(28px,3vw,44px)] max-w-[62ch] text-[clamp(18px,1.5vw,23px)] leading-relaxed text-navy">{copy.solution}</p>
+      <div className="mt-[clamp(32px,3.4vw,52px)] grid gap-6 lg:grid-cols-2">
+        <figure className="flex flex-col rounded-[24px] bg-white p-[clamp(20px,2.4vw,36px)]">
+          <Gate width={Number(copy.wrong)} label={copy.gap} />
+          <figcaption className="mt-5 font-display text-[clamp(20px,1.7vw,26px)] font-semibold tracking-[-0.02em] text-danger">{copy.before}</figcaption>
+        </figure>
+        <figure className="flex flex-col rounded-[24px] bg-hero-wash p-[clamp(20px,2.4vw,36px)]">
+          <Gate width={Number(WIDTH)} label={`${WIDTH} mm`} />
+          <figcaption className="mt-5">
+            <span className="block font-display text-[clamp(20px,1.7vw,26px)] font-semibold tracking-[-0.02em] text-mint-deep">{copy.after}</span>
+            <span className="mt-2 block text-[17px] leading-relaxed text-ink-soft">{copy.afterText}</span>
+          </figcaption>
+        </figure>
+      </div>
     </>
   );
 }
