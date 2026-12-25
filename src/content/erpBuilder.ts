@@ -1,4 +1,4 @@
-import { CONF_START, confFacts, type ConfChoice } from './configuratorBuilder';
+import { CONF_NOT_IN_ERP, CONF_START, confFacts, type ConfChoice } from './configuratorBuilder';
 
 // Modules of the ERP builder on /services/custom-erp: the visitor picks what
 // the company needs and asks for a quote. The
@@ -50,19 +50,21 @@ export type ErpBuilderCopy = {
   formText: string;
   users: string;
   userOptions: string[];
-  make: string;
-  makeOptions: string[];
   software: string;
   softwarePlaceholder: string;
   extra: string;
   extraPlaceholder: string;
   submit: string;
   needModule: string;
+  /** Step 2: next to the buttons and on each module without a part. */
+  needPart: string;
+  needPartHere: string;
+  /** Step 3: no hosting chosen yet. */
+  needHosting: string;
   okTitle: string;
   okText: string;
   noteTitle: string;
   noteUsers: string;
-  noteMake: string;
   noteSoftware: string;
   noteExtra: string;
   noteHosting: string;
@@ -73,7 +75,7 @@ export type ErpBuilderCopy = {
 
 export type ErpSelection = Record<string, string[]>;
 export type ErpHosting = 'semanu' | 'self';
-export type ErpAnswers = { users: string; make: string; software: string; extra: string; hosting?: string };
+export type ErpAnswers = { users: string; software: string; extra: string; hosting?: string };
 
 /** The module that asks its own questions. */
 export const CONFIGURATOR = 'configurator';
@@ -86,13 +88,19 @@ export const ERP_EXTRA_LENGTH = 600;
 /** What the visitor typed for a module, i.e. everything that is not one of its own parts. */
 export const ownParts = (m: ErpModule, selection: ErpSelection) => (selection[m.id] ?? []).filter((p) => !m.parts.includes(p));
 
+/** Chosen modules without a single part. The configurator counts the parts of its own questions. */
+export const modulesWithoutPart = (modules: ErpModule[], selection: ErpSelection, conf: ConfChoice) =>
+  modules
+    .filter((m) => selection[m.id]?.length === 0)
+    .filter((m) => m.id !== CONFIGURATOR || conf.parts.every((p) => CONF_NOT_IN_ERP.includes(p)))
+    .map((m) => m.id);
+
 /** The selection as readable text for the lead card in OPS. */
 export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: ErpAnswers, conf: ConfChoice = CONF_START): string {
   const modules = copy.phases.flatMap((p) => p.modules).filter((m) => selection[m.id]);
   const facts = [
     [copy.noteHosting, answers.hosting],
     [copy.noteUsers, answers.users],
-    [copy.noteMake, answers.make],
     [copy.noteSoftware, answers.software.trim()],
   ]
     .filter(([, v]) => v)
@@ -315,19 +323,19 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   formText: 'Uw keuze gaat automatisch mee. Wij bellen u om uw manier van werken te begrijpen en maken daarna een offerte op maat.',
   users: 'Met hoeveel mensen zult u ermee werken?',
   userOptions: ['1 tot 5', '6 tot 20', '21 tot 50', 'Meer dan 50'],
-  make: 'Hoe produceert u?',
-  makeOptions: ['Op maat', 'In serie', 'Allebei'],
   software: 'Welke software gebruikt u vandaag? (optioneel)',
   softwarePlaceholder: 'Bijvoorbeeld Excel, een boekhoudpakket of een tekenprogramma',
   extra: 'Wat moet uw systeem zeker kunnen? (optioneel)',
   extraPlaceholder: 'Bijvoorbeeld: onze plaatsers willen de tekeningen op hun telefoon zien.',
   submit: 'Offerte aanvragen',
   needModule: 'Kies minstens één module.',
+  needPart: 'Duid in elke module minstens één blokje aan.',
+  needPartHere: 'Duid hier minstens één blokje aan.',
+  needHosting: 'Kies wie de hosting en het onderhoud regelt.',
   okTitle: 'Bedankt voor uw aanvraag!',
   okText: 'We hebben uw keuze goed ontvangen en nemen persoonlijk contact met u op.',
   noteTitle: 'Offerteaanvraag ERP op maat, gekozen modules',
   noteUsers: 'Aantal gebruikers',
-  noteMake: 'Productie',
   noteSoftware: 'Huidige software',
   noteExtra: 'Wat het systeem zeker moet kunnen',
   noteHosting: 'Hosting en SLA',

@@ -8,6 +8,7 @@ import { Check, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps
 import { ErpMiniSlots, ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
   erpNote,
+  modulesWithoutPart,
   type ErpBuilderCopy,
   type ErpHosting,
   type ErpSelection,
@@ -37,6 +38,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const confCopy = getConfCopy(locale);
   const [hosting, setHosting] = useState<ErpHosting | ''>('');
   const [wanted, setWanted] = useState(1);
+  // The visitor tried to move on while a choice was missing: point it out.
+  const [tried, setTried] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
@@ -67,6 +70,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const order = Object.keys(selection).flatMap((id) => modules.find((m) => m.id === id) ?? []);
   // Without modules there is nothing to detail: back to the first step.
   const step = chosen.length ? wanted : 1;
+  const withoutPart = modulesWithoutPart(chosen, selection, conf);
+  const problem = step === 2 && withoutPart.length ? copy.needPart : step === 3 && !hosting ? copy.needHosting : '';
   const filled = (id: string) => !!selection[id] && !flying.includes(id);
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
   const request = erpRequest(modules, selection, conf);
@@ -201,12 +206,28 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
 
   function goTo(n: number) {
     if (n > 1 && !chosen.length) return;
+    setTried(false);
     setWanted(n);
     if (n !== step) track('erp_builder_step', { step: n, modules: chosen.length });
     requestAnimationFrame(() => {
       rootRef.current?.querySelector(`[data-erp-step="${n}"]`)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
       rootRef.current?.querySelector<HTMLElement>(`[data-erp-step="${n}"] [tabindex="-1"]`)?.focus({ preventScroll: true });
     });
+  }
+
+  /** Every module needs a part and hosting an answer. Shows the first one missing before step `target`. */
+  function blocked(target: number): boolean {
+    const at = target > 2 && withoutPart.length ? 2 : target > 3 && !hosting ? 3 : 0;
+    if (!at) return false;
+    setWanted(at);
+    setTried(true);
+    requestAnimationFrame(() => {
+      const el = rootRef.current?.querySelector(`[data-erp-step="${at}"]`);
+      const spot = el?.querySelector('[data-erp-missing]') ?? el;
+      spot?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+      spot?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+    });
+    return true;
   }
 
   function openForm() {
@@ -220,7 +241,11 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
     });
   }
 
-  const forward = step < 3 ? () => goTo(step + 1) : openForm;
+  function forward() {
+    if (blocked(step + 1)) return;
+    if (step < 3) goTo(step + 1);
+    else openForm();
+  }
   const forwardLabel = step < 3 ? copy.next : copy.openForm;
   const title = 'font-display text-[clamp(22px,1.9vw,30px)] font-semibold tracking-[-0.02em] text-navy outline-none';
   const goBack = () => goTo(step - 1);
@@ -266,14 +291,15 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           {/* Step 2. Parts per chosen module */}
           <div data-erp-step={2} className="scroll-mt-28" hidden={step !== 2}>
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
-            <PartsStep copy={copy} modules={modules} selection={selection} onToggle={togglePart} conf={conf} confCopy={confCopy} onConf={(change) => setConf((cur) => confChange(cur, change))} />
+            <PartsStep copy={copy} modules={modules} selection={selection} missing={tried ? withoutPart : []} onToggle={togglePart} conf={conf} confCopy={confCopy} onConf={(change) => setConf((cur) => confChange(cur, change))} />
           </div>
 
           {/* Step 3. Hosting and SLA */}
           <div data-erp-step={3} className="scroll-mt-28" hidden={step !== 3}>
             <h3 tabIndex={-1} className={title}>{copy.hostingTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.hostingText}</p>
-            <HostingStep copy={copy} value={hosting} monthly={price?.monthly} onChange={setHosting} />
+            {tried && !hosting && <p className="mt-3 text-[16px] font-semibold text-danger">{copy.needHosting}</p>}
+            <HostingStep copy={copy} value={hosting} missing={tried && !hosting} monthly={price?.monthly} onChange={setHosting} />
           </div>
         </div>
 
@@ -298,6 +324,10 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           ) : (
             <p className="mt-4 text-[16px] leading-relaxed text-paper/85">{copy.priceNote}</p>
           )}
+          {/* On a navy card: a light red reads, the form red does not */}
+          <div aria-live="polite" data-erp-problem>
+            {tried && problem && <p className="mt-4 text-[16px] font-semibold text-[#ffb4ab]">{problem}</p>}
+          </div>
           {chosen.length > 0 && !sent && (
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {step > 1 && (
@@ -328,6 +358,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             interest="custom-erp"
             estimate={request}
             ready={chosen.length > 0}
+            blocked={() => blocked(4)}
             note={(answers) => erpNote(copy, selection, { ...answers, hosting: hostingName }, conf)}
             onSent={() => {
               setSent(true);

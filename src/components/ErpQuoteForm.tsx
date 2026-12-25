@@ -39,11 +39,9 @@ function ChipChoice({ id, label, options, value, onChange }: {
 export type QuoteFormCopy = {
   formTitle: string;
   formText: string;
-  /** Chip questions, only in the ERP builder. */
+  /** Chip question, only in the ERP builder. */
   users?: string;
   userOptions?: string[];
-  make?: string;
-  makeOptions?: string[];
   software: string;
   softwarePlaceholder: string;
   extra: string;
@@ -57,20 +55,21 @@ export type QuoteFormCopy = {
  * /api/leads like the contact form, with its own interest, so it lands on the OPS
  * leads board as the right kind of lead with every choice in the note.
  */
-export function QuoteForm({ copy, interest, estimate, ready = true, note, onSent }: {
+export function QuoteForm({ copy, interest, estimate, ready = true, blocked, note, onSent }: {
   copy: QuoteFormCopy;
   interest: 'custom-erp' | '3d-configurators';
   /** The choices: the server adds the price to the lead itself. */
   estimate: EstimateRequest | null;
   /** False while nothing is chosen yet. */
   ready?: boolean;
+  /** True when a choice in the builder is still missing; the builder then shows which one. */
+  blocked?: () => boolean;
   note: (answers: ErpAnswers) => string;
   onSent: () => void;
 }) {
   const t = useTranslations('form');
   const locale = useLocale();
   const [users, setUsers] = useState('');
-  const [make, setMake] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [captchaToken, setCaptchaToken] = useState('');
@@ -94,6 +93,7 @@ export function QuoteForm({ copy, interest, estimate, ready = true, note, onSent
       setErrors({ modules: copy.needModule });
       return;
     }
+    if (blocked?.()) return;
     const data = new FormData(e.currentTarget);
     const text = (name: string) => String(data.get(name) ?? '');
     const parsed = contactLeadSchema.safeParse({
@@ -103,7 +103,7 @@ export function QuoteForm({ copy, interest, estimate, ready = true, note, onSent
       company: text('company'),
       phone: text('phone'),
       email: text('email'),
-      message: note({ users, make, software: text('software'), extra: text('extra') }),
+      message: note({ users, software: text('software'), extra: text('extra') }),
       lang: (CONTACT_LANGS as readonly string[]).includes(locale) ? locale : 'en',
       interests: [interest],
       estimate: estimate ?? undefined,
@@ -145,19 +145,22 @@ export function QuoteForm({ copy, interest, estimate, ready = true, note, onSent
     <form noValidate onSubmit={onSubmit} className="mt-6 rounded-[24px] border border-[var(--line)] bg-white p-[clamp(20px,2.4vw,36px)]">
       <h3 className="font-display text-[clamp(22px,2vw,30px)] font-semibold tracking-[-0.02em] text-navy">{copy.formTitle}</h3>
       <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-ink-soft">{copy.formText}</p>
-      <div className="mt-6 grid gap-x-4 gap-y-4 sm:grid-cols-2">
-        <Field label={t('firstname')} name="firstname" required error={errors.firstname} />
-        <Field label={t('lastname')} name="lastname" required error={errors.lastname} />
-        <Field label={t('company')} name="company" required error={errors.company} />
-        <Field label={t('phone')} name="phone" type="tel" required error={errors.phone} />
-        <Field label={t('email')} name="email" type="email" required error={errors.email} className="sm:col-span-2" />
-        {copy.users && copy.userOptions && <ChipChoice id="erp-users" label={copy.users} options={copy.userOptions} value={users} onChange={setUsers} />}
-        {copy.make && copy.makeOptions && <ChipChoice id="erp-make" label={copy.make} options={copy.makeOptions} value={make} onChange={setMake} />}
-        <div className="sm:col-span-2">
+      <div className="mt-6 grid gap-x-4 gap-y-4 sm:grid-cols-6">
+        <Field label={t('firstname')} name="firstname" required error={errors.firstname} className="sm:col-span-3" />
+        <Field label={t('lastname')} name="lastname" required error={errors.lastname} className="sm:col-span-3" />
+        <Field label={t('company')} name="company" required error={errors.company} className="sm:col-span-3 md:col-span-2" />
+        <Field label={t('phone')} name="phone" type="tel" required error={errors.phone} className="sm:col-span-3 md:col-span-2" />
+        <Field label={t('email')} name="email" type="email" required error={errors.email} className="sm:col-span-6 md:col-span-2" />
+        {copy.users && copy.userOptions && (
+          <div className="sm:col-span-6">
+            <ChipChoice id="erp-users" label={copy.users} options={copy.userOptions} value={users} onChange={setUsers} />
+          </div>
+        )}
+        <div className="sm:col-span-6">
           <label htmlFor="software" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.software}</label>
           <input id="software" name="software" type="text" maxLength={200} placeholder={copy.softwarePlaceholder} className={fieldClass(false)} />
         </div>
-        <div className="sm:col-span-2">
+        <div className="sm:col-span-6">
           <label htmlFor="extra" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.extra}</label>
           <textarea id="extra" name="extra" rows={3} maxLength={ERP_EXTRA_LENGTH} placeholder={copy.extraPlaceholder} className={fieldClass(false)} />
         </div>

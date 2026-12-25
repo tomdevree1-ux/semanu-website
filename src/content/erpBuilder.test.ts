@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { contactLeadSchema } from '@/lib/validation';
 import { ERP_ICONS } from './erpIcons';
-import { CONFIGURATOR, ERP_BUILDER_NL as copy, ERP_EXTRA_LENGTH, ERP_OWN_LENGTH, ERP_OWN_MAX, erpNote } from './erpBuilder';
+import { CONFIGURATOR, ERP_BUILDER_NL as copy, ERP_EXTRA_LENGTH, ERP_OWN_LENGTH, ERP_OWN_MAX, erpNote, modulesWithoutPart } from './erpBuilder';
 import { CONF_MAX, CONF_NOT_IN_ERP, CONF_PART_IDS, CONF_START, type ConfChoice } from './configuratorBuilder';
 
 const fullConf: ConfChoice = { size: 'free', models: '', families: 1, products: 1, parts: CONF_PART_IDS.filter((p) => !CONF_NOT_IN_ERP.includes(p)), dealers: 5, languages: 0, integrations: 0 };
@@ -17,19 +17,19 @@ describe('ERP builder', () => {
   });
 
   it('writes the selection as a readable note', () => {
-    const note = erpNote(copy, { stock: ['Scannen'], crm: [] }, { users: '6 tot 20', make: '', software: ' Excel ', extra: ' Tekeningen op de telefoon. ' });
+    const note = erpNote(copy, { stock: ['Scannen'], crm: [] }, { users: '6 tot 20', software: ' Excel ', extra: ' Tekeningen op de telefoon. ' });
     expect(note).toBe(
       'Offerteaanvraag ERP op maat, gekozen modules (2)\n- CRM\n- Voorraad: Scannen\n\nAantal gebruikers: 6 tot 20\nHuidige software: Excel\n\nWat het systeem zeker moet kunnen:\nTekeningen op de telefoon.',
     );
   });
 
   it('writes the configurator answers and typed wishes in the note', () => {
-    const note = erpNote(copy, { configurator: ['Eigen wens'] }, { users: '', make: '', software: '', extra: '' }, { ...CONF_START, size: 'fixed', models: 'no', parts: ['bom'] });
+    const note = erpNote(copy, { configurator: ['Eigen wens'] }, { users: '', software: '', extra: '' }, { ...CONF_START, size: 'fixed', models: 'no', parts: ['bom'] });
     expect(note).toContain('Configurator: Vaste afmetingen, 1 model in 1 productfamilie, GEEN 3D-modellen: prijs op aanvraag, Stuklijst, Eigen wens');
   });
 
   it('adds the hosting choice to the note', () => {
-    const note = erpNote(copy, { crm: [] }, { users: '', make: '', software: '', extra: '', hosting: 'Wij regelen het zelf' });
+    const note = erpNote(copy, { crm: [] }, { users: '', software: '', extra: '', hosting: 'Wij regelen het zelf' });
     expect(note).toBe('Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM\n\nHosting en SLA: Wij regelen het zelf');
   });
 
@@ -47,7 +47,7 @@ describe('ERP builder', () => {
     const all = Object.fromEntries(modules.map((m) => [m.id, [...m.parts].sort((a, b) => b.length - a.length).slice(0, Math.floor(m.parts.length / 2))]));
     // Plus the most a visitor can type himself, spread over the modules.
     for (const m of modules.slice(0, ERP_OWN_MAX)) all[m.id].push(m.id.padEnd(ERP_OWN_LENGTH, 'y'));
-    const message = erpNote(copy, all, { users: 'Meer dan 50', make: 'Allebei', software: 'x'.repeat(200), hosting: 'SEMANU regelt het', extra: 'x'.repeat(ERP_EXTRA_LENGTH) }, { ...fullConf, families: CONF_MAX.families, products: CONF_MAX.products, languages: CONF_MAX.languages });
+    const message = erpNote(copy, all, { users: 'Meer dan 50', software: 'x'.repeat(200), hosting: 'SEMANU regelt het', extra: 'x'.repeat(ERP_EXTRA_LENGTH) }, { ...fullConf, families: CONF_MAX.families, products: CONF_MAX.products, languages: CONF_MAX.languages });
     const r = contactLeadSchema.safeParse({
       formType: 'contact', firstname: 'A', lastname: 'B', company: 'C', phone: '+32 3 000 00 00', email: 'a@example.com',
       message, interests: ['custom-erp'], consent: true, website: '',
@@ -57,15 +57,28 @@ describe('ERP builder', () => {
 
   it('counts and lists parts the visitor typed', () => {
     const own = { crm: ['Leads en opvolging', 'Beurscontacten'] };
-    expect(erpNote(copy, own, { users: '', make: '', software: '', extra: '' })).toBe(
+    expect(erpNote(copy, own, { users: '', software: '', extra: '' })).toBe(
       'Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM: Leads en opvolging\n\nZelf toegevoegd:\n- CRM: Beurscontacten',
     );
   });
 
   it('shortens the note when most parts are ticked', () => {
     const crm = modules.find((m) => m.id === 'crm')!;
-    const none = { users: '', make: '', software: '', extra: '' };
+    const none = { users: '', software: '', extra: '' };
     expect(erpNote(copy, { crm: crm.parts }, none)).toContain('- CRM: alle onderdelen');
     expect(erpNote(copy, { crm: crm.parts.slice(1) }, none)).toContain('- CRM: alles behalve Leads en opvolging');
+  });
+});
+
+describe('modulesWithoutPart', () => {
+  it('names the chosen modules without a part', () => {
+    expect(modulesWithoutPart(modules, { crm: [], stock: ['Scannen'], quotes: ['Eigen wens'] }, CONF_START)).toEqual(['crm']);
+  });
+
+  it('counts the own parts of the configurator, except those an ERP does not show', () => {
+    expect(modulesWithoutPart(modules, { configurator: [] }, CONF_START)).toEqual(['configurator']);
+    expect(modulesWithoutPart(modules, { configurator: [] }, { ...CONF_START, parts: ['admin'] })).toEqual(['configurator']);
+    expect(modulesWithoutPart(modules, { configurator: [] }, { ...CONF_START, parts: ['bom'] })).toEqual([]);
+    expect(modulesWithoutPart(modules, { configurator: ['Eigen wens'] }, CONF_START)).toEqual([]);
   });
 });

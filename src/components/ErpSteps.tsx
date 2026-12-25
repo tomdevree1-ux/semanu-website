@@ -198,10 +198,12 @@ function OwnPart({ copy, module, onAdd }: { copy: ErpBuilderCopy; module: string
 }
 
 /** Step 2: the parts per chosen module. The others stay in the HTML, hidden, for search engines. */
-export function PartsStep({ copy, modules, selection, onToggle, conf, confCopy, onConf }: {
+export function PartsStep({ copy, modules, selection, missing, onToggle, conf, confCopy, onConf }: {
   copy: ErpBuilderCopy;
   modules: ErpModule[];
   selection: ErpSelection;
+  /** Modules to point out: they still need a part. */
+  missing: string[];
   onToggle: (id: string, part: string) => void;
   conf: ConfChoice;
   confCopy: ConfCopy;
@@ -218,7 +220,7 @@ export function PartsStep({ copy, modules, selection, onToggle, conf, confCopy, 
     <>
       <div className="mt-6 space-y-4">
         {modules.map((m) => (
-          <div key={m.id} hidden={!selection[m.id]} role="group" aria-label={m.name} className="rounded-[20px] border border-[var(--line)] bg-white p-[clamp(18px,1.9vw,28px)]">
+          <div key={m.id} hidden={!selection[m.id]} data-erp-missing={missing.includes(m.id) ? '' : undefined} role="group" aria-label={m.name} className={`scroll-mt-28 rounded-[20px] border bg-white p-[clamp(18px,1.9vw,28px)] ${missing.includes(m.id) ? 'border-danger' : 'border-[var(--line)]'}`}>
             <h4 className="flex items-center gap-3 font-display text-[clamp(20px,1.5vw,24px)] font-semibold tracking-[-0.02em] text-navy">
               <ErpIcon id={m.id} className="h-7 w-7 shrink-0 text-mint-deep" />
               {m.name}
@@ -232,6 +234,7 @@ export function PartsStep({ copy, modules, selection, onToggle, conf, confCopy, 
                 </span>
               ))}
             </p>
+            {missing.includes(m.id) && <p className="mt-4 text-[16px] font-semibold text-danger">{copy.needPartHere}</p>}
             {m.id === CONFIGURATOR && (
               <div className="mt-6 space-y-7">
                 <ProductQuestions copy={confCopy} choice={conf} set={onConf} />
@@ -260,9 +263,10 @@ export function PartsStep({ copy, modules, selection, onToggle, conf, confCopy, 
 }
 
 /** Step 3: hosting and SLA by SEMANU or by the client. */
-export function HostingStep({ copy, value, monthly, onChange }: {
+export function HostingStep({ copy, value, missing, monthly, onChange }: {
   copy: ErpBuilderCopy;
   value: ErpHosting | '';
+  missing: boolean;
   /** Formatted amount, once the server answered. */
   monthly?: string;
   onChange: (v: ErpHosting) => void;
@@ -277,7 +281,7 @@ export function HostingStep({ copy, value, monthly, onChange }: {
             type="button"
             aria-pressed={on}
             onClick={() => onChange(o.id)}
-            className={`flex flex-col rounded-[20px] border p-[clamp(20px,2vw,30px)] text-left transition-[scale,border-color,background-color] duration-150 active:scale-[0.98] ${on ? 'border-mint-deep bg-hero-wash' : 'border-dashed border-[#aeb8ca] bg-white hover:border-mint-deep'}`}
+            className={`flex flex-col rounded-[20px] border p-[clamp(20px,2vw,30px)] text-left transition-[scale,border-color,background-color] duration-150 active:scale-[0.98] ${on ? 'border-mint-deep bg-hero-wash' : missing ? 'border-danger bg-white hover:border-mint-deep' : 'border-dashed border-[#aeb8ca] bg-white hover:border-mint-deep'}`}
           >
             <span className="flex items-start justify-between gap-3">
               <span className="font-display text-[clamp(20px,1.6vw,25px)] font-semibold leading-tight tracking-[-0.02em] text-navy">{o.name}</span>
