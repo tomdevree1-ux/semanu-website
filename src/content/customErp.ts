@@ -104,7 +104,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     ],
     investTitle: 'Een investering die meegroeit',
     investText:
-      'Een abonnement is elk jaar opnieuw een kost. Een ERP op maat is een investering die meegroeit met uw bedrijf. Uw boekhouder bekijkt of u ze kunt activeren en afschrijven.',
+      'Een abonnement is elk jaar opnieuw een kost. Een ERP op maat is een investering die meegroeit met uw bedrijf. Zo zit uw bedrijfskennis niet alleen in de hoofden van mensen maar centraal op één platform.',
     aiTitle: 'Waarom het met AI haalbaar is',
     aiText:
       'Een eigen ERP was lang iets voor grote bedrijven. Wij gebruiken AI bij het hele ontwikkelwerk, waardoor er minder uren in de bouw kruipen. Een ontwikkelaar kijkt alles na voor het bij u in gebruik gaat. AI kan ook in het systeem zelf werk overnemen, zoals een aanvraag lezen of een conceptofferte klaarzetten.',
