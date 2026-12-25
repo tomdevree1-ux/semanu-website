@@ -8,6 +8,7 @@ import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { FinalCTA } from '@/components/services/blocks';
+import { StepLine } from '@/components/services/StepLine';
 import { RetypeTrace } from '@/components/services/RetypeTrace';
 import { ErpBuilder } from '@/components/ErpBuilder';
 import { TrackedLink } from '@/components/TrackedLink';
@@ -240,14 +241,7 @@ export default async function CustomErpPage({ params }: Props) {
       <section className={SECTION}>
         <div className="container-site">
           <h2 className={H2}>{c.stepsTitle}</h2>
-          <ol className="mt-[clamp(24px,2.6vw,40px)] grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {c.steps.map((s, i) => (
-              <li key={s.title} className="border-t-2 border-mint-deep pt-5">
-                <h3 className={CARD_TITLE}>{`${i + 1}. ${s.title}`}</h3>
-                <p className={CARD_TEXT}>{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <StepLine steps={c.steps} />
         </div>
       </section>
 

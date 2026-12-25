@@ -7,7 +7,7 @@
 // Reusing the service FAQs keeps the answers in one place; edit them there.
 //
 // House style in every language: no em/en dashes, no comma before a coordinating
-// conjunction, standard German spelling (ß), no prices (only "on request").
+// conjunction, standard German spelling (ß), no amounts (the calculators show those).
 // All five locales keep the same groups in the same order with the same counts.
 
 import { AI_NATIVE_FAQ } from './aiNativeFaq';
@@ -110,8 +110,8 @@ const GROUP_NAMES: Record<FaqLocale, { configurators: string; software: string; 
 
 // General questions about working with semanu. Every fact here is already stated
 // elsewhere on the site: reply within one working day and no obligation (contact
-// page), written quote in EUR excl. VAT and prices on request (llms.txt, service
-// FAQs), direct contact with the founder (about page), source code plus usage right
+// page), written quote excl. VAT, indicative price of a configurator online
+// (its calculator), direct contact with the founder (about page), source code plus usage right
 // with only the engine staying at semanu (business software FAQ), one-off implementation, then self-hosting or a monthly
 // fee for SLA, hosting and maintenance (3D configurator and business software FAQ), EU hosting at Hetzner in Germany or Finland,
 // five languages and ongoing support (llms.txt, contact page, service process steps).
@@ -123,11 +123,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Wat kost een project?',
-      a: 'Prijzen zijn op aanvraag. U betaalt een eenmalige implementatie. Daarna kiest u: zelf hosten zonder maandbedrag of ons laten zorgen voor hosting, SLA en onderhoud. Elk project krijgt een schriftelijke offerte op basis van de scope die we samen afbakenen. Alle bedragen zijn in euro, exclusief btw.',
+      a: 'Voor een 3D-configurator berekent u de richtprijs zelf op onze website. Voor andere bedrijfssoftware krijgt u een prijs na een eerste gesprek. U betaalt een eenmalig bedrag. Daarna kiest u: zelf hosten zonder maandbedrag of ons laten zorgen voor hosting, SLA en onderhoud. Elk project krijgt een schriftelijke offerte op basis van de scope die we samen afbakenen. Alle bedragen zijn exclusief btw.',
     },
     {
       q: 'Met wie werk ik samen?',
-      a: 'semanu wordt geleid door oprichter Tom de Vree en is gevestigd in Antwerpen. U praat rechtstreeks met de persoon die uw oplossing bouwt en onderhoudt, niet met een anoniem ticketsysteem. We werken met kmo’s en fabrikanten in heel Europa.',
+      a: 'semanu wordt geleid door oprichter Tom de Vree en is gevestigd in Antwerpen. U praat rechtstreeks met de mensen die uw oplossing bouwen en onderhouden, niet met een anoniem ticketsysteem. We werken met kmo’s en fabrikanten in heel Europa.',
     },
     {
       q: 'Wat mag ik met de broncode doen?',
@@ -153,11 +153,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'What does a project cost?',
-      a: 'Prices are on request. You pay a one-off implementation fee. Then you choose: host it yourself without a monthly fee or let us take care of hosting, SLA and maintenance. Every project gets a written quote based on the scope we define together. All amounts are in euro, excluding VAT.',
+      a: 'For a 3D configurator you calculate the indicative price yourself on our website. For other business software you get a price after a first conversation. You pay a one-off amount. Then you choose: host it yourself without a monthly fee or let us take care of hosting, SLA and maintenance. Every project gets a written quote based on the scope we define together. All amounts exclude VAT.',
     },
     {
       q: 'Who will I be working with?',
-      a: 'semanu is led by founder Tom de Vree and is based in Antwerp. You talk directly to the person who builds and maintains your solution, not to an anonymous ticket system. We work with SMEs and manufacturers across Europe.',
+      a: 'semanu is led by founder Tom de Vree and is based in Antwerp. You talk directly to the people who build and maintain your solution, not to an anonymous ticket system. We work with SMEs and manufacturers across Europe.',
     },
     {
       q: 'What may I do with the source code?',
@@ -183,11 +183,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Was kostet ein Projekt?',
-      a: 'Preise auf Anfrage. Sie zahlen eine einmalige Implementierung. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Jedes Projekt erhält ein schriftliches Angebot auf Basis des Umfangs, den wir gemeinsam festlegen. Alle Beträge verstehen sich in Euro, zuzüglich MwSt.',
+      a: 'Für einen 3D-Konfigurator berechnen Sie den Richtpreis selbst auf unserer Website. Für andere Unternehmenssoftware erhalten Sie nach einem ersten Gespräch einen Preis. Sie zahlen einen einmaligen Betrag. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Jedes Projekt erhält ein schriftliches Angebot auf Basis des Umfangs, den wir gemeinsam festlegen. Alle Beträge verstehen sich zuzüglich MwSt.',
     },
     {
       q: 'Mit wem arbeite ich zusammen?',
-      a: 'semanu wird von Gründer Tom de Vree geführt und hat seinen Sitz in Antwerpen. Sie sprechen direkt mit der Person, die Ihre Lösung entwickelt und betreut, nicht mit einem anonymen Ticketsystem. Wir arbeiten mit KMU und Herstellern in ganz Europa.',
+      a: 'semanu wird von Gründer Tom de Vree geführt und hat seinen Sitz in Antwerpen. Sie sprechen direkt mit den Menschen, die Ihre Lösung entwickeln und betreuen, nicht mit einem anonymen Ticketsystem. Wir arbeiten mit KMU und Herstellern in ganz Europa.',
     },
     {
       q: 'Was darf ich mit dem Quellcode tun?',
@@ -213,11 +213,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Combien coûte un projet ?',
-      a: 'Les prix sont sur demande. Vous payez une implémentation unique. Ensuite, vous choisissez : héberger vous-même sans montant mensuel ou nous confier l’hébergement, le SLA et la maintenance. Chaque projet fait l’objet d’un devis écrit basé sur le périmètre que nous définissons ensemble. Tous les montants sont en euros, hors TVA.',
+      a: 'Pour un configurateur 3D, vous calculez vous-même le prix indicatif sur notre site. Pour les autres logiciels d’entreprise, vous recevez un prix après un premier entretien. Vous payez un montant unique. Ensuite, vous choisissez : héberger vous-même sans montant mensuel ou nous confier l’hébergement, le SLA et la maintenance. Chaque projet fait l’objet d’un devis écrit basé sur le périmètre que nous définissons ensemble. Tous les montants sont hors TVA.',
     },
     {
       q: 'Avec qui vais-je travailler ?',
-      a: 'semanu est dirigé par son fondateur Tom de Vree et est basé à Anvers. Vous parlez directement à la personne qui construit et entretient votre solution, pas à un système de tickets anonyme. Nous travaillons avec des PME et des fabricants dans toute l’Europe.',
+      a: 'semanu est dirigé par son fondateur Tom de Vree et est basé à Anvers. Vous parlez directement aux personnes qui construisent et entretiennent votre solution, pas à un système de tickets anonyme. Nous travaillons avec des PME et des fabricants dans toute l’Europe.',
     },
     {
       q: 'Que puis-je faire du code source ?',
@@ -243,11 +243,11 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: '¿Cuánto cuesta un proyecto?',
-      a: 'Los precios son bajo petición. Paga una implementación única. Después elige: alojarlo usted mismo sin cuota mensual o dejar en nuestras manos el alojamiento, el SLA y el mantenimiento. Cada proyecto recibe un presupuesto por escrito según el alcance que definimos juntos. Todos los importes son en euros, sin IVA.',
+      a: 'Para un configurador 3D usted mismo calcula el precio orientativo en nuestra web. Para otro software empresarial recibe un precio tras una primera conversación. Paga un importe único. Después elige: alojarlo usted mismo sin cuota mensual o dejar en nuestras manos el alojamiento, el SLA y el mantenimiento. Cada proyecto recibe un presupuesto por escrito según el alcance que definimos juntos. Todos los importes son sin IVA.',
     },
     {
       q: '¿Con quién voy a trabajar?',
-      a: 'semanu está dirigida por su fundador Tom de Vree y tiene su sede en Amberes. Usted habla directamente con la persona que desarrolla y mantiene su solución, no con un sistema de tickets anónimo. Trabajamos con pymes y fabricantes de toda Europa.',
+      a: 'semanu está dirigida por su fundador Tom de Vree y tiene su sede en Amberes. Usted habla directamente con las personas que desarrollan y mantienen su solución, no con un sistema de tickets anónimo. Trabajamos con pymes y fabricantes de toda Europa.',
     },
     {
       q: '¿Qué puedo hacer con el código fuente?',

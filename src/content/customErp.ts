@@ -134,10 +134,10 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     priceLink: 'Bereken het hier',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
-      { q: 'Wat kost een ERP op maat?', a: 'Dat hangt af van de modules die u kiest. Bereken de prijs op deze pagina en u ziet meteen een richtprijs. Daarna krijgt u een offerte op maat, zodat u de prijs kent voor we beginnen.' },
+      { q: 'Wat kost een ERP op maat?', a: 'Dat hangt af van de modules en onderdelen die u kiest. Bereken de prijs op deze pagina en u ziet meteen een richtprijs: een eenmalig bedrag en een maandbedrag als SEMANU de hosting en het onderhoud doet. Typt u zelf een optie in, dan bekijken we die eerst en zit ze nog niet in de richtprijs. Daarna krijgt u een offerte op maat, zodat u de prijs kent voor we beginnen.' },
       { q: 'Kan het samenwerken met mijn boekhoudpakket?', a: 'Ja, als het pakket een koppeling toelaat. Dat gaan we na voor u iets tekent.' },
       { q: 'Wat als we met SEMANU stoppen?', a: 'U bent eigenaar van uw software en hebt de volledige broncode. Een andere ontwikkelaar kan verder waar wij stoppen.' },
-      { q: 'Moeten we alles in één keer vervangen?', a: 'Nee. De meeste bedrijven beginnen beter met één onderdeel, zoals de offertes of de planning.' },
+      { q: 'Moeten we alles in één keer vervangen?', a: 'Nee. Kies in de calculator alleen de modules waarmee u wilt starten, bijvoorbeeld de offertes of de planning. Uitbreiden doet u wanneer u er klaar voor bent. Werkt een deel van uw huidige software goed, dan laten we dat staan.' },
     ],
     finalTitle: 'Toon ons één bestelling, van aanvraag tot factuur.',
     finalText: 'Dan zeggen wij u eerlijk of maatwerk de moeite loont.',

@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { Chevron } from '@/components/Chevron';
 import { Link } from '@/i18n/navigation';
 import type { FaqService, FaqUi } from '@/content/faqServices';
 
@@ -265,14 +266,7 @@ export function FaqSearch({
                             <span>
                               {highlight(f.q, trimmed, `${svc.id}-${i}-q`)}
                             </span>
-                            <span
-                              aria-hidden
-                              className={`shrink-0 font-mono text-xl text-navy transition-transform motion-reduce:transition-none ${
-                                open ? 'rotate-45' : ''
-                              }`}
-                            >
-                              +
-                            </span>
+                            <span className="text-mint-deep"><Chevron open={open} className="h-5 w-5" /></span>
                           </button>
                         </h3>
                         <div
