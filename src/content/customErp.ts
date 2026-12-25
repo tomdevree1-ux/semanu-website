@@ -30,7 +30,7 @@ export type CustomErpCopy = {
   painTitle: string;
   painText: string;
   /** One order as it travels through five loose documents. */
-  trace: { mail: string; docs: Record<'mail' | 'quote' | 'list' | 'board' | 'order', string>; product: string; day: string; width: string; height: string; wrong: string; wrongNote: string; solution: string };
+  trace: { mail: string; docs: Record<'mail' | 'quote' | 'list' | 'board' | 'order', string>; product: string; day: string; width: string; height: string; wrong: string; wrongNote: string };
   /** Under the title of the builder. */
   builderText: string;
   builder: ErpBuilderCopy;
@@ -79,7 +79,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     heroCta: 'Bereken uw prijs',
     heroImageAlt: 'Voorbeeld van een dashboard in bedrijfssoftware op maat',
     painTitle: 'Waar het nu vaak fout gaat',
-    painText: '1 poort, 4 keer overgetypt. Eén verkeerd cijfer en ze past niet meer.',
+    painText: 'Eén poort, vier keer overgetypt. Eén verkeerd cijfer en ze past niet meer. In uw eigen ERP geeft u de maat één keer in. De offerte, de stuklijst, de planning en de werkbon nemen ze vanzelf over.',
     trace: {
       docs: { mail: 'Mail van de klant', quote: 'Offerte in Word', list: 'Stuklijst in Excel', board: 'Planning op het whiteboard', order: 'Werkbon in het atelier' },
       mail: 'Kunt u een prijs maken voor een schuifpoort van {size}, in RAL\u00a07016?',
@@ -89,7 +89,6 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       height: 'Hoogte',
       wrong: '3400',
       wrongNote: 'De poort is 90 cm te kort.',
-      solution: 'In uw eigen ERP geeft u de maat één keer in. De offerte, de stuklijst, de planning en de werkbon nemen ze vanzelf over.',
     },
     builderText:
       'Een ERP-pakket op maat hoeft niet duur te zijn. U koopt alleen de functionaliteiten die u echt gaat gebruiken en dit op maat van uw huidige bedrijfsprocessen. Nieuwsgierig wat een ERP-pakket op maat kost? Vul dan zeker onze calculator hieronder in!',

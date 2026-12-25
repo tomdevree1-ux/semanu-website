@@ -80,21 +80,18 @@ export function RetypeTrace({ copy }: { copy: CustomErpCopy['trace'] }) {
     },
   ];
   return (
-    <>
-      <ol className="mt-[clamp(28px,3vw,48px)] grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-5">
-        {docs.map((d, i) => (
-          <li key={d.name} className="relative flex flex-col">
-            <h3 className="mb-3 font-sans text-[16px] font-semibold tracking-normal text-navy">{d.name}</h3>
-            {d.body}
-            {i > 0 && (
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="absolute -left-[22px] top-[calc(50%+10px)] hidden h-4 w-4 text-mint-deep lg:block">
-                <path d="M6 3l5 5-5 5" />
-              </svg>
-            )}
-          </li>
-        ))}
-      </ol>
-      <p className="mt-[clamp(28px,3vw,44px)] max-w-[62ch] text-[clamp(18px,1.5vw,23px)] leading-relaxed text-navy">{copy.solution}</p>
-    </>
+    <ol className="mt-[clamp(28px,3vw,48px)] grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-5">
+      {docs.map((d, i) => (
+        <li key={d.name} className="relative flex flex-col">
+          <h3 className="mb-3 font-sans text-[16px] font-semibold tracking-normal text-navy">{d.name}</h3>
+          {d.body}
+          {i > 0 && (
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="absolute -left-[22px] top-[calc(50%+10px)] hidden h-4 w-4 text-mint-deep lg:block">
+              <path d="M6 3l5 5-5 5" />
+            </svg>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }
