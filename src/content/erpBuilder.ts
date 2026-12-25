@@ -130,7 +130,7 @@ export const modulesWithoutPart = (modules: ErpModule[], selection: ErpSelection
   modules
     .filter((m) => {
       if (!selection[m.id]) return false;
-      if (m.id === CONFIGURATOR) return !conf.size || (!selection[m.id].length && conf.parts.every((p) => CONF_NOT_IN_ERP.includes(p)));
+      if (m.id === CONFIGURATOR) return !conf.size || (!selection[m.id].length && !conf.own.length && conf.parts.every((p) => CONF_NOT_IN_ERP.includes(p)));
       return !selection[m.id].length && !partsInConfigurator(m.id, chosenConf(selection, conf)).length;
     })
     .map((m) => m.id);

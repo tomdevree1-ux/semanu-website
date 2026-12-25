@@ -39,10 +39,8 @@ describe('configurator price', () => {
     expect(confPrice(conf({ size: 'free', parts: ['quote', 'bom', 'foundation'] }))).toBe(3000 + 1380 + 2850 + 2500);
   });
 
-  it('adds 250 per model in a family and 2,500 per new family', () => {
-    expect(confPrice(conf({ products: 3 }))).toBe(1500 + 500);
-    expect(confPrice(conf({ families: 2, products: 2 }))).toBe(1500 + 2500);
-    expect(confPrice(conf({ families: 2, products: 5 }))).toBe(1500 + 2500 + 750);
+  it('adds 2,500 per extra family', () => {
+    expect(confPrice(conf({ families: 2 }))).toBe(1500 + 2500);
   });
 
   it('matches the full list with one model and one integration', () => {
@@ -99,7 +97,7 @@ describe('ERP price', () => {
   });
 
   it('prices the configurator exactly as on its own page, its hosting included', async () => {
-    const choices: Partial<ConfChoice>[] = [{}, { size: 'free' }, { products: 4, families: 2 }, { size: 'free', parts: inErp, languages: 3 }, { parts: ['bom', 'cutlist'] }];
+    const choices: Partial<ConfChoice>[] = [{}, { size: 'free' }, { families: 2 }, { size: 'free', parts: inErp, languages: 3 }, { parts: ['bom', 'cutlist'] }];
     for (const c of choices) {
       const choice = { ...CONF_START, size: 'fixed' as const, ...c };
       const alone = (await estimate(confRequest(choice)!, 'CH', 'nl'))!;

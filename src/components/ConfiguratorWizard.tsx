@@ -2,7 +2,9 @@
 
 import { useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
-import { IncludedLine, OptionCard, PartQuestions, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import { IncludedLine, OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import { PartQuestions } from '@/components/ConfiguratorParts';
+import { StepButtons } from '@/components/StepButtons';
 import { confLines, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import { useEstimate } from '@/components/useEstimate';
@@ -95,17 +97,7 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
               </div>
               {problem && <p role="alert" className="mt-4 text-[16px] font-semibold text-[#ffb4ab]">{problem}</p>}
               {!finished && (
-                <div className="mt-5 flex flex-wrap items-center gap-2">
-                  {step > 1 && (
-                    <button type="button" onClick={() => goTo(step - 1)} className="btn btn-ghost !px-3 whitespace-nowrap">
-                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4"><path d="M10 3L5 8l5 5" /></svg>
-                      {copy.back}
-                    </button>
-                  )}
-                  <button type="button" onClick={step < last ? () => goTo(step + 1) : () => onFinish(step)} className="btn btn-spark !px-4 whitespace-nowrap">
-                    {step < last ? copy.next : finishLabel} <span aria-hidden className="btn-arrow" />
-                  </button>
-                </div>
+                <StepButtons back={step > 1 ? () => goTo(step - 1) : undefined} backLabel={copy.back} next={step < last ? () => goTo(step + 1) : () => onFinish(step)} nextLabel={step < last ? copy.next : finishLabel} />
               )}
             </>
           ) : (

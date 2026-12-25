@@ -5,7 +5,7 @@ import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import { QuoteForm } from '@/components/ErpQuoteForm';
 import { ConfiguratorWizard, type ConfHosting } from '@/components/ConfiguratorWizard';
-import { CONF_START, confChange, confNote, confOnRequest, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_START, confNote, confOnRequest, type ConfChoice } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY, type ConfCopy } from '@/content/configuratorCopy';
 import { confRequest } from '@/lib/pricing/request';
 
@@ -38,7 +38,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
       <ConfiguratorWizard
         copy={copy}
         choice={choice}
-        set={(change) => setChoice((cur) => confChange(cur, change))}
+        set={(change) => setChoice((cur) => ({ ...cur, ...change }))}
         hosting={hosting}
         onHosting={setHosting}
         finishLabel={copy.openForm}
@@ -62,7 +62,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
             onRequest={confOnRequest(choice)}
             onSent={() => {
               setSent(true);
-              track('configurator_quote_requested', { size: choice.size, products: choice.products });
+              track('configurator_quote_requested', { size: choice.size, families: choice.families });
             }}
             note={(a) =>
               confNote(choice, {

@@ -10,17 +10,19 @@ export type ConfCopy = {
   modelsTitle: string;
   modelsYes: Option;
   modelsNo: Option;
-  /** Shown instead of the models question with free sizes. */
-  modelsFree: string;
   familiesLabel: string;
   familiesHint: string;
-  productsLabel: string;
-  productsHint: string;
   partsTitle: string;
   included: string;
   includedItems: string[];
   groups: Record<ConfGroup, string>;
   parts: Record<ConfPart, string>;
+  /** Tile to type an option that is not in the list. */
+  other: string;
+  otherPlaceholder: string;
+  otherAdd: string;
+  otherRemove: string;
+  onRequest: string;
   dealersLabel: string;
   languages: string;
   integrations: string;
@@ -37,8 +39,6 @@ export type ConfCopy = {
   openForm: string;
   summaryTitle: string;
   start: string;
-  product: string;
-  products: string;
   families: string;
   priceLabel: string;
   priceVat: string;
@@ -60,17 +60,14 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     title: 'Bereken de richtprijs van uw 3D\u2011configurator',
     sizeTitle: 'Hoe kiest uw klant de afmetingen?',
     sizes: {
-      fixed: { name: 'Vaste afmetingen', text: 'Uw klant kiest uit maten die u vooraf bepaalt, zoals 120, 160 of 200 cm. Kleuren, materialen en opties blijven vrij te kiezen.' },
-      free: { name: 'Vrije afmetingen', text: 'Uw klant geeft zelf de maten in, tot op de millimeter. Het 3D-model, de prijs, de stuklijst en de tekeningen rekenen mee.' },
+      fixed: { name: 'Vaste afmetingen', text: 'Uw klant kiest uit maten die u vooraf bepaalt, zoals 120, 160 of 200 cm.' },
+      free: { name: 'Vrije afmetingen', text: 'Uw klant geeft zelf de maten in, tot op de millimeter.' },
     },
     modelsTitle: 'Hebt u al 3D-modellen van uw producten?',
     modelsYes: { name: 'Ja, wij hebben 3D-modellen', text: 'U bezorgt ons de bestanden, bijvoorbeeld STEP, OBJ of GLB.' },
     modelsNo: { name: 'Nee, nog niet', text: 'Wij maken de 3D-modellen voor u. Dit is een prijs op aanvraag.' },
-    modelsFree: 'Bij vrije afmetingen bouwen wij het 3D-model zelf op, zodat het kan meerekenen. Uw tekeningen of een voorbeeldmodel zijn ons vertrekpunt.',
     familiesLabel: 'Hoeveel productfamilies hebt u?',
     familiesHint: 'Een familie is een productgroep met een eigen opbouw, zoals tuinkamers of carports.',
-    productsLabel: 'Hoeveel modellen wilt u in totaal aanbieden?',
-    productsHint: 'Binnen de familie tuinkamers zijn een plat dak en een zadeldak bijvoorbeeld twee modellen. Kleuren en opties tellen niet mee.',
     partsTitle: 'Wat moet uw configurator kunnen?',
     included: 'Inbegrepen',
     includedItems: ['3D-weergave', 'Prijs tijdens het samenstellen', 'Productieregels', 'Offerteaanvraag per mail', 'Twee talen'],
@@ -80,6 +77,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
       foundation: 'Funderingsplan', siteplan: 'Inplantingsplan', plumbing: 'Sanitair plan', electrical: 'Elektriciteitsplan',
       admin: 'Adminpaneel met projecten en versies', dealers: 'Dealermodule', ar: 'Bekijken in uw ruimte (AR)', shop: 'Online bestellen en betalen',
     },
+    other: 'Iets anders', otherPlaceholder: 'Typ wat u nodig hebt', otherAdd: 'Toevoegen', otherRemove: 'Weglaten', onRequest: 'prijs op aanvraag',
     dealersLabel: 'Aantal dealers',
     languages: 'Extra talen',
     integrations: 'Koppelingen met webshop, CRM of ERP',
@@ -92,7 +90,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     next: 'Volgende', back: 'Vorige', openForm: 'Offerte aanvragen',
     summaryTitle: 'Uw configurator',
     start: 'Kies hoe uw klant de afmetingen bepaalt. Daarna ziet u meteen uw richtprijs.',
-    product: 'model', products: 'modellen', families: 'productfamilies',
+    families: 'productfamilies',
     priceLabel: 'Richtprijs', priceVat: 'exclusief btw',
     priceHosting: 'plus {price} per maand voor hosting en SLA',
     priceModels: 'exclusief het maken van 3D-modellen, prijs op aanvraag',
@@ -110,17 +108,14 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     title: 'Calculate the indicative price of your 3D configurator',
     sizeTitle: 'How does your customer choose the dimensions?',
     sizes: {
-      fixed: { name: 'Fixed dimensions', text: 'Your customer picks from sizes you set in advance, such as 120, 160 or 200 cm. Colours, materials and options stay free to choose.' },
-      free: { name: 'Free dimensions', text: 'Your customer enters the dimensions, down to the millimetre. The 3D model, the price, the bill of materials and the drawings follow.' },
+      fixed: { name: 'Fixed dimensions', text: 'Your customer picks from sizes you set in advance, such as 120, 160 or 200 cm.' },
+      free: { name: 'Free dimensions', text: 'Your customer enters the dimensions, down to the millimetre.' },
     },
     modelsTitle: 'Do you already have 3D models of your products?',
     modelsYes: { name: 'Yes, we have 3D models', text: 'You send us the files, for example STEP, OBJ or GLB.' },
     modelsNo: { name: 'No, not yet', text: 'We make the 3D models for you. This price is on request.' },
-    modelsFree: 'With free dimensions we build the 3D model ourselves so it can follow every size. Your drawings or a sample model are our starting point.',
     familiesLabel: 'How many product families do you have?',
     familiesHint: 'A family is a product group with its own structure, such as garden rooms or carports.',
-    productsLabel: 'How many models do you want to offer in total?',
-    productsHint: 'Within garden rooms, for example, a flat roof and a gable roof are two models. Colours and options do not count.',
     partsTitle: 'What should your configurator do?',
     included: 'Included',
     includedItems: ['3D view', 'Price while configuring', 'Production rules', 'Quote request by email', 'Two languages'],
@@ -130,6 +125,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
       foundation: 'Foundation plan', siteplan: 'Site plan', plumbing: 'Plumbing plan', electrical: 'Electrical plan',
       admin: 'Admin panel with projects and versions', dealers: 'Dealer module', ar: 'View in your space (AR)', shop: 'Online ordering and payment',
     },
+    other: 'Something else', otherPlaceholder: 'Type what you need', otherAdd: 'Add', otherRemove: 'Remove', onRequest: 'price on request',
     dealersLabel: 'Number of dealers',
     languages: 'Extra languages',
     integrations: 'Integrations with webshop, CRM or ERP',
@@ -142,7 +138,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     next: 'Next', back: 'Back', openForm: 'Request a quote',
     summaryTitle: 'Your configurator',
     start: 'Choose how your customer sets the dimensions. You then see your indicative price straight away.',
-    product: 'model', products: 'models', families: 'product families',
+    families: 'product families',
     priceLabel: 'Indicative price', priceVat: 'excluding VAT',
     priceHosting: 'plus {price} per month for hosting and SLA',
     priceModels: 'excluding the making of 3D models, price on request',
@@ -160,17 +156,14 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     title: 'Berechnen Sie den Richtpreis Ihres 3D\u2011Konfigurators',
     sizeTitle: 'Wie wählt Ihr Kunde die Abmessungen?',
     sizes: {
-      fixed: { name: 'Feste Abmessungen', text: 'Ihr Kunde wählt aus Maßen, die Sie vorab festlegen, zum Beispiel 120, 160 oder 200 cm. Farben, Materialien und Optionen bleiben frei wählbar.' },
-      free: { name: 'Freie Abmessungen', text: 'Ihr Kunde gibt die Maße selbst ein, auf den Millimeter genau. 3D-Modell, Preis, Stückliste und Zeichnungen rechnen mit.' },
+      fixed: { name: 'Feste Abmessungen', text: 'Ihr Kunde wählt aus Maßen, die Sie vorab festlegen, zum Beispiel 120, 160 oder 200 cm.' },
+      free: { name: 'Freie Abmessungen', text: 'Ihr Kunde gibt die Maße selbst ein, auf den Millimeter genau.' },
     },
     modelsTitle: 'Haben Sie bereits 3D-Modelle Ihrer Produkte?',
     modelsYes: { name: 'Ja, wir haben 3D-Modelle', text: 'Sie senden uns die Dateien, zum Beispiel STEP, OBJ oder GLB.' },
     modelsNo: { name: 'Nein, noch nicht', text: 'Wir erstellen die 3D-Modelle für Sie. Den Preis dafür erhalten Sie auf Anfrage.' },
-    modelsFree: 'Bei freien Abmessungen bauen wir das 3D-Modell selbst auf, damit es mitrechnen kann. Ihre Zeichnungen oder ein Beispielmodell sind unser Ausgangspunkt.',
     familiesLabel: 'Wie viele Produktfamilien haben Sie?',
     familiesHint: 'Eine Familie ist eine Produktgruppe mit eigenem Aufbau, zum Beispiel Gartenzimmer oder Carports.',
-    productsLabel: 'Wie viele Modelle möchten Sie insgesamt anbieten?',
-    productsHint: 'Bei Gartenzimmern sind zum Beispiel ein Flachdach und ein Satteldach zwei Modelle. Farben und Optionen zählen nicht mit.',
     partsTitle: 'Was soll Ihr Konfigurator können?',
     included: 'Inbegriffen',
     includedItems: ['3D-Ansicht', 'Preis beim Zusammenstellen', 'Produktionsregeln', 'Angebotsanfrage per E-Mail', 'Zwei Sprachen'],
@@ -180,6 +173,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
       foundation: 'Fundamentplan', siteplan: 'Lageplan', plumbing: 'Sanitärplan', electrical: 'Elektroplan',
       admin: 'Adminbereich mit Projekten und Versionen', dealers: 'Händlermodul', ar: 'Im eigenen Raum ansehen (AR)', shop: 'Online bestellen und bezahlen',
     },
+    other: 'Etwas anderes', otherPlaceholder: 'Was brauchen Sie?', otherAdd: 'Hinzufügen', otherRemove: 'Entfernen', onRequest: 'Preis auf Anfrage',
     dealersLabel: 'Anzahl Händler',
     languages: 'Weitere Sprachen',
     integrations: 'Schnittstellen zu Webshop, CRM oder ERP',
@@ -192,7 +186,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     next: 'Weiter', back: 'Zurück', openForm: 'Angebot anfragen',
     summaryTitle: 'Ihr Konfigurator',
     start: 'Wählen Sie, wie Ihr Kunde die Abmessungen bestimmt. Danach sehen Sie sofort Ihren Richtpreis.',
-    product: 'Modell', products: 'Modelle', families: 'Produktfamilien',
+    families: 'Produktfamilien',
     priceLabel: 'Richtpreis', priceVat: 'zuzüglich MwSt.',
     priceHosting: 'plus {price} pro Monat für Hosting und SLA',
     priceModels: 'ohne die Erstellung von 3D-Modellen, Preis auf Anfrage',
@@ -210,17 +204,14 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     title: 'Calculez le prix indicatif de votre configurateur 3D',
     sizeTitle: 'Comment votre client choisit-il les dimensions ?',
     sizes: {
-      fixed: { name: 'Dimensions fixes', text: 'Votre client choisit parmi des tailles que vous définissez à l’avance, par exemple 120, 160 ou 200 cm. Les couleurs, les matériaux et les options restent libres.' },
-      free: { name: 'Dimensions libres', text: 'Votre client saisit lui-même les dimensions, au millimètre près. Le modèle 3D, le prix, la nomenclature et les dessins s’adaptent.' },
+      fixed: { name: 'Dimensions fixes', text: 'Votre client choisit parmi des tailles que vous définissez à l’avance, par exemple 120, 160 ou 200 cm.' },
+      free: { name: 'Dimensions libres', text: 'Votre client saisit lui-même les dimensions, au millimètre près.' },
     },
     modelsTitle: 'Avez-vous déjà des modèles 3D de vos produits ?',
     modelsYes: { name: 'Oui, nous avons des modèles 3D', text: 'Vous nous envoyez les fichiers, par exemple STEP, OBJ ou GLB.' },
     modelsNo: { name: 'Non, pas encore', text: 'Nous créons les modèles 3D pour vous. Ce prix est sur demande.' },
-    modelsFree: 'Avec des dimensions libres, nous construisons nous-mêmes le modèle 3D pour qu’il suive chaque mesure. Vos dessins ou un modèle d’exemple servent de point de départ.',
     familiesLabel: 'Combien de familles de produits avez-vous ?',
     familiesHint: 'Une famille est un groupe de produits avec sa propre structure, comme les pièces de jardin ou les carports.',
-    productsLabel: 'Combien de modèles voulez-vous proposer au total ?',
-    productsHint: 'Pour les pièces de jardin, un toit plat et un toit à deux pans sont par exemple deux modèles. Les couleurs et les options ne comptent pas.',
     partsTitle: 'Que doit faire votre configurateur ?',
     included: 'Inclus',
     includedItems: ['Vue 3D', 'Prix pendant la configuration', 'Règles de production', 'Demande de devis par e-mail', 'Deux langues'],
@@ -230,6 +221,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
       foundation: 'Plan de fondation', siteplan: 'Plan d’implantation', plumbing: 'Plan sanitaire', electrical: 'Plan électrique',
       admin: 'Espace d’administration avec projets et versions', dealers: 'Module revendeurs', ar: 'Voir dans votre espace (AR)', shop: 'Commande et paiement en ligne',
     },
+    other: 'Autre chose', otherPlaceholder: 'Indiquez votre besoin', otherAdd: 'Ajouter', otherRemove: 'Retirer', onRequest: 'prix sur demande',
     dealersLabel: 'Nombre de revendeurs',
     languages: 'Langues supplémentaires',
     integrations: 'Connexions avec webshop, CRM ou ERP',
@@ -242,7 +234,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     next: 'Suivant', back: 'Précédent', openForm: 'Demander un devis',
     summaryTitle: 'Votre configurateur',
     start: 'Choisissez comment votre client fixe les dimensions. Vous voyez ensuite aussitôt votre prix indicatif.',
-    product: 'modèle', products: 'modèles', families: 'familles de produits',
+    families: 'familles de produits',
     priceLabel: 'Prix indicatif', priceVat: 'hors TVA',
     priceHosting: 'plus {price} par mois pour l’hébergement et le SLA',
     priceModels: 'hors création des modèles 3D, prix sur demande',
@@ -260,17 +252,14 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     title: 'Calcule el precio orientativo de su configurador 3D',
     sizeTitle: '¿Cómo elige su cliente las medidas?',
     sizes: {
-      fixed: { name: 'Medidas fijas', text: 'Su cliente elige entre medidas que usted define de antemano, por ejemplo 120, 160 o 200 cm. Los colores, los materiales y las opciones siguen siendo libres.' },
-      free: { name: 'Medidas libres', text: 'Su cliente introduce las medidas, al milímetro. El modelo 3D, el precio, la lista de materiales y los planos se adaptan.' },
+      fixed: { name: 'Medidas fijas', text: 'Su cliente elige entre medidas que usted define de antemano, por ejemplo 120, 160 o 200 cm.' },
+      free: { name: 'Medidas libres', text: 'Su cliente introduce las medidas, al milímetro.' },
     },
     modelsTitle: '¿Ya tiene modelos 3D de sus productos?',
     modelsYes: { name: 'Sí, tenemos modelos 3D', text: 'Usted nos envía los archivos, por ejemplo STEP, OBJ o GLB.' },
     modelsNo: { name: 'No, todavía no', text: 'Creamos los modelos 3D para usted. Este precio es a consultar.' },
-    modelsFree: 'Con medidas libres construimos nosotros el modelo 3D para que siga cada medida. Sus planos o un modelo de ejemplo son nuestro punto de partida.',
     familiesLabel: '¿Cuántas familias de productos tiene?',
     familiesHint: 'Una familia es un grupo de productos con su propia estructura, como cuartos de jardín o carports.',
-    productsLabel: '¿Cuántos modelos quiere ofrecer en total?',
-    productsHint: 'En los cuartos de jardín, por ejemplo, una cubierta plana y una a dos aguas son dos modelos. Los colores y las opciones no cuentan.',
     partsTitle: '¿Qué debe hacer su configurador?',
     included: 'Incluido',
     includedItems: ['Vista 3D', 'Precio al configurar', 'Reglas de producción', 'Solicitud de presupuesto por correo', 'Dos idiomas'],
@@ -280,6 +269,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
       foundation: 'Plano de cimentación', siteplan: 'Plano de emplazamiento', plumbing: 'Plano de fontanería', electrical: 'Plano eléctrico',
       admin: 'Panel de administración con proyectos y versiones', dealers: 'Módulo de distribuidores', ar: 'Ver en su espacio (AR)', shop: 'Pedido y pago en línea',
     },
+    other: 'Otra cosa', otherPlaceholder: 'Escriba lo que necesita', otherAdd: 'Añadir', otherRemove: 'Quitar', onRequest: 'precio a consultar',
     dealersLabel: 'Número de distribuidores',
     languages: 'Idiomas adicionales',
     integrations: 'Conexiones con tienda en línea, CRM o ERP',
@@ -292,7 +282,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     next: 'Siguiente', back: 'Anterior', openForm: 'Solicitar presupuesto',
     summaryTitle: 'Su configurador',
     start: 'Elija cómo define su cliente las medidas. Después verá al instante su precio orientativo.',
-    product: 'modelo', products: 'modelos', families: 'familias de productos',
+    families: 'familias de productos',
     priceLabel: 'Precio orientativo', priceVat: 'sin IVA',
     priceHosting: 'más {price} al mes por alojamiento y SLA',
     priceModels: 'sin incluir la creación de modelos 3D, precio a consultar',

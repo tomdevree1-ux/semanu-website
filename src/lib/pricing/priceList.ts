@@ -12,8 +12,7 @@ import type { ConfEstimate, ErpEstimate } from './request';
 const FREE_FACTOR = 3;
 const BASE = 750;
 const PRICE_LOGIC = 750; // scaled
-const EXTRA_MODEL = 250; // within a family
-const EXTRA_FAMILY = 2500; // its first model included
+const EXTRA_FAMILY = 2500;
 const LANGUAGE = 460;
 const INTEGRATION = 1500;
 
@@ -44,9 +43,8 @@ const MONTHLY_EXTRA_DEALER = 10;
 /** One-off price. Making 3D models is not in it: that is on request. */
 export function confPrice(c: ConfEstimate): number {
   const f = c.size === 'free' ? FREE_FACTOR : 1;
-  const families = Math.min(c.families, c.products);
   const parts = c.parts.reduce((n, id) => n + PARTS[id].price * (PARTS[id].scaled ? f : 1), 0);
-  return BASE + PRICE_LOGIC * f + (families - 1) * EXTRA_FAMILY + (c.products - families) * EXTRA_MODEL + parts + c.languages * LANGUAGE + c.integrations * INTEGRATION;
+  return BASE + PRICE_LOGIC * f + (c.families - 1) * EXTRA_FAMILY + parts + c.languages * LANGUAGE + c.integrations * INTEGRATION;
 }
 
 /** Hosting, maintenance and SLA by SEMANU, per month. */

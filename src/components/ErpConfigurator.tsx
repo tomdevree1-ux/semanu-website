@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ConfiguratorWizard } from '@/components/ConfiguratorWizard';
-import { confChange, confLines, type ConfChoice } from '@/content/configuratorBuilder';
+import { confLines, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import type { ErpBuilderCopy } from '@/content/erpBuilder';
 
@@ -25,6 +25,8 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
   const unlock = () => void document.documentElement.style.removeProperty('overflow');
   useEffect(() => unlock, []);
 
+  const empty = !draft.parts.length && !draft.own.length;
+
   function open() {
     setDraft(value);
     setTried(false);
@@ -35,7 +37,7 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
   }
 
   function finish() {
-    if (!draft.parts.length) {
+    if (empty) {
       setTried(true);
       return;
     }
@@ -73,11 +75,11 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
           key={opened}
           copy={confCopy}
           choice={draft}
-          set={(change) => setDraft((cur) => confChange(cur, change))}
+          set={(change) => setDraft((cur) => ({ ...cur, ...change }))}
           inErp
           finishLabel={copy.confDone}
           onFinish={finish}
-          problem={tried && !draft.parts.length ? copy.needPartHere : undefined}
+          problem={tried && empty ? copy.needPartHere : undefined}
         >
           <div className="flex items-start justify-between gap-4">
             <h3 className="font-display text-[clamp(24px,2.6vw,40px)] font-semibold leading-tight tracking-[-0.03em] text-white">{confCopy.title}</h3>

@@ -7,6 +7,7 @@ import { QuoteForm } from '@/components/ErpQuoteForm';
 import { BaseList, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
 import { ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
+  chosenConf,
   erpNote,
   erpOnRequest,
   ownParts,
@@ -17,6 +18,7 @@ import {
 } from '@/content/erpBuilder';
 import { CONF_START, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
 import { getConfCopy } from '@/content/configuratorCopy';
+import { StepButtons } from '@/components/StepButtons';
 import { useEstimate } from '@/components/useEstimate';
 import { erpRequest } from '@/lib/pricing/request';
 
@@ -72,7 +74,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const step = chosen.length ? wanted : 1;
   const withoutPart = modulesWithoutPart(chosen, selection, conf);
   const problem = step === 2 && withoutPart.length ? copy.needPart : step === 3 && !hosting ? copy.needHosting : '';
-  const own = chosen.reduce((n, m) => n + ownParts(m, selection).length, 0);
+  const own = chosen.reduce((n, m) => n + ownParts(m, selection).length, 0) + (chosenConf(selection, conf)?.own.length ?? 0);
   const filled = (id: string) => !!selection[id] && !flying.includes(id);
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
   const request = erpRequest(modules, selection, conf);
@@ -216,11 +218,6 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const forwardLabel = step < 3 ? copy.next : copy.openForm;
   const title = 'font-display text-[clamp(22px,1.9vw,30px)] font-semibold tracking-[-0.02em] text-navy outline-none';
   const goBack = () => goTo(step - 1);
-  const backArrow = (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4">
-      <path d="M10 3L5 8l5 5" />
-    </svg>
-  );
 
   return (
     <div ref={rootRef}>
@@ -298,18 +295,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           <div aria-live="polite" data-erp-problem>
             {tried && problem && <p className="mt-4 text-[16px] font-semibold text-[#ffb4ab]">{problem}</p>}
           </div>
-          {chosen.length > 0 && !sent && (
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {step > 1 && (
-                <button type="button" onClick={goBack} className="btn btn-ghost !px-3 whitespace-nowrap">
-                  {backArrow} {copy.back}
-                </button>
-              )}
-              <button type="button" onClick={forward} className="btn btn-spark !px-4 whitespace-nowrap">
-                {forwardLabel} <span aria-hidden className="btn-arrow max-xl:hidden" />
-              </button>
-            </div>
-          )}
+          {chosen.length > 0 && !sent && <StepButtons back={step > 1 ? goBack : undefined} backLabel={copy.back} next={forward} nextLabel={forwardLabel} />}
         </div>
       </div>
 

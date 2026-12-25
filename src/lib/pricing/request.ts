@@ -8,7 +8,6 @@ const count = (min: number, max: number) => z.number().int().min(min).max(max);
 const confSchema = z.object({
   size: z.enum(['fixed', 'free']),
   families: count(1, CONF_MAX.families),
-  products: count(1, CONF_MAX.products),
   parts: z.array(z.enum(CONF_PART_IDS as [ConfPart, ...ConfPart[]])).max(CONF_PART_IDS.length).transform((p) => [...new Set(p)]),
   dealers: count(1, CONF_MAX.dealers),
   languages: count(0, CONF_MAX.languages),
@@ -34,7 +33,7 @@ export type ErpEstimate = z.infer<typeof erpSchema>;
 export type Estimate = { once: string; monthly: string; /** Within an ERP: the configurator by itself. */ conf?: { once: string; monthly: string } };
 
 const confBody = (c: ConfChoice): ConfEstimate => ({
-  size: c.size || 'fixed', families: c.families, products: c.products, parts: c.parts,
+  size: c.size || 'fixed', families: c.families, parts: c.parts,
   dealers: c.dealers, languages: c.languages, integrations: c.integrations,
 });
 export const confRequest = (c: ConfChoice): EstimateRequest | null => (c.size ? { kind: 'configurator', conf: confBody(c) } : null);
