@@ -371,7 +371,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   countOne: 'module gekozen',
   count: 'modules gekozen',
   baseTitle: 'Dit kan in elke module',
-  base: ['Rechten per gebruiker', 'Volledige audit trail: wie deed wat en wanneer', 'Koppeling met uw bestaande software', 'Op maat van uw processen', 'AI die aanvragen analyseert', 'Automatische meldingen'],
+  base: ['Rechten per gebruiker', 'Koppeling met uw bestaande software', 'Volledige audit trail: wie deed wat en wanneer', 'Op maat van uw processen', 'AI die aanvragen analyseert', 'Automatische meldingen'],
   openForm: 'Offerte aanvragen',
   formTitle: 'Offerte aanvragen',
   formText: 'Uw keuze gaat automatisch mee. Wij bellen u om uw manier van werken te begrijpen en maken daarna een offerte op maat.',
