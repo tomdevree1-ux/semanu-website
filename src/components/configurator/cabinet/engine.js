@@ -692,9 +692,8 @@ function fitCamera(instant){
   if(!camera) return;
   const w=Math.max(S.W,90)*U, h=S.H*U, vf=camera.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*freeAspect);
   const nar=$('#viewer').clientWidth<=860, dist=Math.max((w+(nar?.35:1.5))*1.12/(2*Math.tan(hf/2)), h*1.6/(2*Math.tan(vf/2)));
-  let cx=dist*.07; if(S.type==='ingebouwd') cx=Math.min(cx,w*.3);
   camGoal.target=new THREE.Vector3(0,h*.385,S.D*U*.4);
-  camGoal.pos=new THREE.Vector3(cx,h*.56,S.D*U+dist);
+  camGoal.pos=new THREE.Vector3(0,h*.56,S.D*U+dist); // straight in front of the cabinet
   const distFull=Math.max(w*1.08/(2*Math.tan(hf/2)), h*1.1/(2*Math.tan(vf/2)))+S.D*U*.6;
   controls.minDistance=Math.min(distFull,dist*.95); controls.maxDistance=dist*1.4;
   applyCamLimits();
