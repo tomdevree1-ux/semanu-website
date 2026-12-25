@@ -94,7 +94,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     builder: ERP_BUILDER_NL,
     compareTitle: 'Bestaand ERP-pakket of een ERP op maat?',
     compareText: 'Niet elk bedrijf heeft maatwerk nodig. Zo kiest u.',
-    compareHead: { topic: 'Vergelijking', existing: 'Bestaand pakket', custom: 'ERP op maat' },
+    compareHead: { topic: 'Vergelijking', existing: 'Bestaand pakket', custom: 'ERP op maat bij SEMANU' },
     compareRows: [
       { topic: 'Een offerte voor maatwerk', existing: 'Vaak rekent u toch in Excel, want uw prijsregels passen niet in het pakket', custom: 'Uw prijsregels zitten in het systeem. Offerte en stuklijst volgen vanzelf' },
       { topic: 'Dagelijks gebruik', existing: 'Uw team klikt langs velden en functies die u nooit gebruikt', custom: 'Alleen de schermen die uw team nodig heeft' },
