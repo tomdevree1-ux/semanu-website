@@ -58,6 +58,8 @@ export const contactLeadSchema = z.object({
   interests: z.array(z.enum(CONTACT_INTERESTS)).max(CONTACT_INTERESTS.length).optional(),
   /** Choices from a price builder; /api/leads turns them into the price lines of the note. */
   estimate: estimateSchema.optional(),
+  /** Wishes without a price yet; OPS marks them on the card until they are analysed. */
+  onRequest: z.array(z.string().trim().min(1).max(120)).max(20).optional(),
   consent: z.literal(true, { errorMap: () => ({ message: 'consent_required' }) }),
   website: z.string().max(0).optional(), // honeypot: must be empty
   ...attribution,

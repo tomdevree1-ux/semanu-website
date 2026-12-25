@@ -67,7 +67,8 @@ describe('ERP price', () => {
     expect(erpRequest(modules, {}, CONF_START)).toBeNull();
     expect(erp({ crm: [] })).toEqual({ once: 1000 + 1500, monthly: 99 + 10 });
     expect(erp({ crm: ['Leads en opvolging', 'Mails in het dossier'] })).toEqual({ once: 2500 + 750 + 955, monthly: 109 + 5 + 4 });
-    expect(erp({ crm: ['Zelf getypt'] })).toEqual({ once: 2500 + 456, monthly: 109 });
+    // Typed by the visitor: analysed first, price on request.
+    expect(erp({ crm: ['Zelf getypt'] })).toEqual(erp({ crm: [] }));
   });
 
   it('has an amount for every part, and only leaves out the shared ones', () => {

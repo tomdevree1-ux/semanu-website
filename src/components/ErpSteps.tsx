@@ -255,6 +255,7 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
                 return (
                   <button key={part} type="button" aria-pressed={on} onClick={() => onToggle(m.id, part)} className={`${CHIP} ${on ? CHIP_ON : 'border-dashed border-[#aeb8ca] bg-[#f4f6fa] text-ink-soft hover:border-mint-deep hover:bg-white'}`}>
                     {part}
+                    {i >= m.parts.length && <span className="rounded-full bg-white px-2.5 py-0.5 text-[13px] font-semibold text-navy">{copy.ownPrice}</span>}
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-3.5 w-3.5 shrink-0 text-mint-deep">
                       <path d={on ? 'M3 8.5l3.5 3.5L13 4.5' : 'M8 3v10M3 8h10'} />
                     </svg>

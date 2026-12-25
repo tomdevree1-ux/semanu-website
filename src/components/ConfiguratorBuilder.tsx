@@ -5,7 +5,7 @@ import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import { QuoteForm } from '@/components/ErpQuoteForm';
 import { ConfiguratorWizard, type ConfHosting } from '@/components/ConfiguratorWizard';
-import { CONF_START, confChange, confNote, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_START, confChange, confNote, confOnRequest, type ConfChoice } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY, type ConfCopy } from '@/content/configuratorCopy';
 import { confRequest } from '@/lib/pricing/request';
 
@@ -59,6 +59,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
             copy={{ formTitle: copy.formTitle, formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
             interest="3d-configurators"
             estimate={request && { ...request, hosted: hosting === 'yes' }}
+            onRequest={confOnRequest(choice)}
             onSent={() => {
               setSent(true);
               track('configurator_quote_requested', { size: choice.size, products: choice.products });

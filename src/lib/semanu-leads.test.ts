@@ -48,6 +48,11 @@ describe('contact form → submit-contact payload', () => {
     expect(p).toMatchObject({ name: 'Tom de Vree', first_name: 'Tom', last_name: 'de Vree', phone: '+32 3 123 45 67' });
   });
 
+  it('passes on what has no price yet', () => {
+    expect(contactPayload(contactLeadSchema.parse({ ...base, onRequest: ['CRM: Beurscontacten'] })).custom_options).toEqual(['CRM: Beurscontacten']);
+    expect(contactPayload(contactLeadSchema.parse(base)).custom_options).toEqual([]);
+  });
+
   it('business software maps to custom, nothing ticked to the consultancy default', () => {
     expect(contactPayload(contactLeadSchema.parse({ ...base, interests: ['ai-native'] })).topic).toBe('custom');
     expect(contactPayload(contactLeadSchema.parse({ ...base, interests: [] })).topic).toBe('');

@@ -8,6 +8,8 @@ import { Check, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps
 import { ErpMiniSlots, ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
   erpNote,
+  erpOnRequest,
+  ownParts,
   modulesWithoutPart,
   type ErpBuilderCopy,
   type ErpHosting,
@@ -72,6 +74,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const step = chosen.length ? wanted : 1;
   const withoutPart = modulesWithoutPart(chosen, selection, conf);
   const problem = step === 2 && withoutPart.length ? copy.needPart : step === 3 && !hosting ? copy.needHosting : '';
+  const own = chosen.reduce((n, m) => n + ownParts(m, selection).length, 0);
   const filled = (id: string) => !!selection[id] && !flying.includes(id);
   const countText = `${chosen.length} ${chosen.length === 1 ? copy.countOne : copy.count}`;
   const request = erpRequest(modules, selection, conf);
@@ -320,6 +323,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
               <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
               <p className="font-display text-[clamp(24px,1.9vw,29px)] font-semibold leading-tight tracking-[-0.02em] text-white">{priceText}</p>
               <p className="mt-1 text-[16px] text-paper/85">{copy.priceOnce}</p>
+              {own > 0 && <p className="mt-1 text-[16px] text-paper/85">{own === 1 ? copy.ownPriceOne : copy.ownPriceMany.replace('{count}', String(own))}</p>}
               {selection.configurator && needsModels(conf) && <p className="mt-1 text-[16px] text-paper/85">{confCopy.priceModels}</p>}
               {price && hosting === 'semanu' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', price.monthly)}</p>}
             </div>
@@ -361,6 +365,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             estimate={request && { ...request, hosted: hosting === 'semanu' }}
             ready={chosen.length > 0}
             blocked={() => blocked(4)}
+            onRequest={erpOnRequest(modules, selection, conf)}
             note={(answers) => erpNote(copy, selection, { ...answers, hosting: hostingName }, conf)}
             onSent={() => {
               setSent(true);

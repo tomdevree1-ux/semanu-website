@@ -55,7 +55,7 @@ export type QuoteFormCopy = {
  * /api/leads like the contact form, with its own interest, so it lands on the OPS
  * leads board as the right kind of lead with every choice in the note.
  */
-export function QuoteForm({ copy, interest, estimate, ready = true, blocked, note, onSent }: {
+export function QuoteForm({ copy, interest, estimate, ready = true, blocked, onRequest, note, onSent }: {
   copy: QuoteFormCopy;
   interest: 'custom-erp' | '3d-configurators';
   /** The choices: the server adds the price to the lead itself. */
@@ -64,6 +64,8 @@ export function QuoteForm({ copy, interest, estimate, ready = true, blocked, not
   ready?: boolean;
   /** True when a choice in the builder is still missing; the builder then shows which one. */
   blocked?: () => boolean;
+  /** Wishes without a price yet, for the mark on the card in OPS. */
+  onRequest?: string[];
   note: (answers: ErpAnswers) => string;
   onSent: () => void;
 }) {
@@ -107,6 +109,7 @@ export function QuoteForm({ copy, interest, estimate, ready = true, blocked, not
       lang: (CONTACT_LANGS as readonly string[]).includes(locale) ? locale : 'en',
       interests: [interest],
       estimate: estimate ?? undefined,
+      onRequest,
       consent: data.get('consent') === 'on',
       website: text('website'), // honeypot
       sourceLocale: locale,

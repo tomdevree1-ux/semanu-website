@@ -91,6 +91,8 @@ export type SubmitContactPayload = {
   utm_source: string | null;
   utm_medium: string | null;
   utm_campaign: string | null;
+  /** Price on request: marked on the lead card until analysed. */
+  custom_options: string[];
   _company_url: string;
   _ts: number;
 };
@@ -117,6 +119,7 @@ export function contactPayload(d: ContactLeadInput, now = Date.now(), priceNote 
     utm_source: d.utmSource ?? null,
     utm_medium: d.utmMedium ?? null,
     utm_campaign: d.utmCampaign ?? null,
+    custom_options: d.onRequest ?? [],
     _company_url: d.website ?? '',
     _ts: d.renderedAt ?? now - 5000,
   };

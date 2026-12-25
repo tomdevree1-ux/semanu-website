@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { contactLeadSchema } from '@/lib/validation';
 import { ERP_ICONS } from './erpIcons';
-import { CONFIGURATOR, ERP_BUILDER_NL as copy, ERP_EXTRA_LENGTH, ERP_OWN_LENGTH, ERP_OWN_MAX, erpNote, modulesWithoutPart } from './erpBuilder';
+import { CONFIGURATOR, ERP_BUILDER_NL as copy, ERP_EXTRA_LENGTH, ERP_OWN_LENGTH, ERP_OWN_MAX, erpNote, erpOnRequest, modulesWithoutPart } from './erpBuilder';
 import { CONF_MAX, CONF_NOT_IN_ERP, CONF_PART_IDS, CONF_START, type ConfChoice } from './configuratorBuilder';
 
 const fullConf: ConfChoice = { size: 'free', models: '', families: 1, products: 1, parts: CONF_PART_IDS.filter((p) => !CONF_NOT_IN_ERP.includes(p)), dealers: 5, languages: 0, integrations: 0 };
@@ -58,8 +58,14 @@ describe('ERP builder', () => {
   it('counts and lists parts the visitor typed', () => {
     const own = { crm: ['Leads en opvolging', 'Beurscontacten'] };
     expect(erpNote(copy, own, { users: '', software: '', extra: '' })).toBe(
-      'Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM: Leads en opvolging\n\nZelf toegevoegd:\n- CRM: Beurscontacten',
+      'Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM: Leads en opvolging\n\nLET OP, eigen opties: eerst analyseren, prijs op aanvraag (niet in de richtprijs):\n- CRM: Beurscontacten',
     );
+  });
+
+  it('lists what has no price yet, for the mark in OPS', () => {
+    const conf: ConfChoice = { ...CONF_START, size: 'fixed', models: 'no' };
+    expect(erpOnRequest(modules, { crm: ['Leads en opvolging', 'Beurscontacten'], configurator: ['AR-bril'] }, conf)).toEqual(['CRM: Beurscontacten', 'Configurator: AR-bril', '3D-modellen maken voor de configurator']);
+    expect(erpOnRequest(modules, { crm: ['Leads en opvolging'] }, conf)).toEqual([]);
   });
 
   it('shortens the note when most parts are ticked', () => {

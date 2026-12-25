@@ -65,6 +65,9 @@ export function confLines(c: ConfChoice, copy: ConfCopy): string[] {
   ].filter(Boolean);
 }
 
+/** What still has to be priced, in Dutch for OPS. */
+export const confOnRequest = (c: ConfChoice) => (needsModels(c) ? ['3D-modellen maken voor de configurator'] : []);
+
 /** The choices as short facts, always in Dutch: they end up on the lead card in OPS. */
 export function confFacts(c: ConfChoice): string[] {
   const nl = CONFIGURATOR_COPY.nl;

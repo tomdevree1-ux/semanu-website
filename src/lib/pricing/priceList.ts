@@ -66,8 +66,6 @@ type Amount = [once: number, monthly: number];
 const SHARED = null;
 /** Every ERP: set-up, hosting, back-ups, maintenance and SLA. */
 const ERP_BASE: Amount = [1000, 99];
-/** A part the visitor typed. */
-const OWN_PART: Amount = [456, 0];
 export const ERP_MODULES: Record<string, { base: Amount; parts: (Amount | typeof SHARED)[] }> = {
   crm: { base: [1500, 10], parts: [[750, 5], [955, 4], [655, 4], [1200, 4], [650, 3]] },
   quotes: { base: [2500, 10], parts: [SHARED, [655, 4], [1000, 5], [650, 5], [455, 4], SHARED] },
@@ -100,7 +98,8 @@ export function sharedAmount(key: SharedPart, size: 'fixed' | 'free'): Amount {
   return [PARTS[key].price * (free && PARTS[key].scaled ? FREE_FACTOR : 1), PARTS[key].monthly[free ? 1 : 0]];
 }
 
-/** Everything chosen; the configurator in it is priced exactly as on its own page. Null with nothing chosen. */
+/** Everything chosen; the configurator in it is priced exactly as on its own page. Parts the
+ * visitor typed are not in it: those are analysed first, price on request. Null with nothing chosen. */
 export function erpPrice(e: ErpEstimate): { once: number; monthly: number } | null {
   const chosen = Object.entries(e.modules).filter(([id]) => id === 'configurator' || ERP_MODULES[id]);
   if (!chosen.length) return null;
@@ -115,7 +114,6 @@ export function erpPrice(e: ErpEstimate): { once: number; monthly: number } | nu
       const amount = shared ? sharedAmount(shared, conf?.size ?? 'fixed') : ERP_MODULES[id]?.parts[i];
       if (amount) amounts.push(amount);
     }
-    for (let n = 0; n < m.own; n++) amounts.push(OWN_PART);
   }
   return { once: amounts.reduce((n, a) => n + a[0], 0), monthly: amounts.reduce((n, a) => n + a[1], 0) };
 }

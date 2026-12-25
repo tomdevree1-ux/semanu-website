@@ -1,4 +1,4 @@
-import { CONF_NOT_IN_ERP, CONF_START, confFacts, type ConfChoice, type ConfPart } from './configuratorBuilder';
+import { CONF_NOT_IN_ERP, CONF_START, confFacts, confOnRequest, type ConfChoice, type ConfPart } from './configuratorBuilder';
 
 // Modules of the ERP builder on /services/custom-erp: the visitor picks what
 // the company needs and asks for a quote. The
@@ -71,6 +71,10 @@ export type ErpBuilderCopy = {
   noteAll: string;
   noteAllBut: string;
   noteOwn: string;
+  /** On a typed part, and under the price. */
+  ownPrice: string;
+  ownPriceOne: string;
+  ownPriceMany: string;
   noteInConf: string;
   /** The configurator module opens the builder of the configurator page. */
   confOpen: string;
@@ -130,6 +134,12 @@ export const modulesWithoutPart = (modules: ErpModule[], selection: ErpSelection
       return !selection[m.id].length && !partsInConfigurator(m.id, chosenConf(selection, conf)).length;
     })
     .map((m) => m.id);
+
+/** Everything without a price yet: what the visitor typed and 3D models that still have to be made. */
+export function erpOnRequest(modules: ErpModule[], selection: ErpSelection, conf: ConfChoice): string[] {
+  const chosen = chosenConf(selection, conf);
+  return [...modules.flatMap((m) => ownParts(m, selection).map((p) => `${m.name}: ${p}`)), ...(chosen ? confOnRequest(chosen) : [])];
+}
 
 /** The selection as readable text for the lead card in OPS. */
 export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: ErpAnswers, conf: ConfChoice = CONF_START): string {
@@ -378,7 +388,10 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   noteHosting: 'Hosting en SLA',
   noteAll: 'alle onderdelen',
   noteAllBut: 'alles behalve',
-  noteOwn: 'Zelf toegevoegd',
+  noteOwn: 'LET OP, eigen opties: eerst analyseren, prijs op aanvraag (niet in de richtprijs)',
+  ownPrice: 'prijs op aanvraag',
+  ownPriceOne: 'plus 1 eigen optie, prijs op aanvraag',
+  ownPriceMany: 'plus {count} eigen opties, prijs op aanvraag',
   noteInConf: 'zie ook de configurator',
   confOpen: 'Stel uw configurator samen',
   confChange: 'Aanpassen',
