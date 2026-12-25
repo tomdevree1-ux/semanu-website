@@ -121,7 +121,7 @@ const S = {
   step:1, env:'foto', kind:'kleding', tvar:'hoog', type:'vrij', wall:'links', slope:'rechts',
   W:320, H:250, R:270, D:60, kneeL:110, slopeWL:100, kneeR:120, slopeWR:110,
   cols:[], sel:-1, custom:false, addSize:1, addFront:'deuren', addLow:false,
-  back:true, out:'eiklicht', inn:'eiklicht', handle:'knop', metal:'zwart', paslat:'overmaat',
+  back:true, out:'wenge', inn:'wenge', handle:'knop', metal:'zwart', paslat:'overmaat',
   doors:false, dims:true, props:false, vat:true, note:'', sent:false, visited:[true,false,false,false]
 };
 Object.defineProperty(S,'flat',{ get(){ return S.W-(slopeL()?S.slopeWL:0)-(slopeR()?S.slopeWR:0); },
