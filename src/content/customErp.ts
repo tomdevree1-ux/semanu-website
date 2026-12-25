@@ -99,7 +99,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       { topic: 'Een offerte voor maatwerk', existing: 'Vaak rekent u toch in Excel, want uw prijsregels passen niet in het pakket', custom: 'Uw prijsregels zitten in het systeem. Offerte en stuklijst volgen vanzelf' },
       { topic: 'Dagelijks gebruik', existing: 'Uw team klikt langs velden en functies die u nooit gebruikt', custom: 'Alleen de schermen die uw team nodig heeft' },
       { topic: 'Een nieuwe collega', existing: 'Meestal een extra licentie, elke maand opnieuw', custom: 'Geen licentie per gebruiker. Hosting en onderhoud via SEMANU kiest u zelf, per maand' },
-      { topic: 'Iets aanpassen', existing: 'U betaalt voor de aanpassing en vaak opnieuw bij een grote update', custom: 'U betaalt voor de aanpassing. De code is van u, dus ook een andere ontwikkelaar kan ze maken' },
+      { topic: 'Iets aanpassen', existing: 'U betaalt voor de aanpassing en vaak opnieuw bij een grote update', custom: 'U betaalt voor de aanpassing maar de code is van u' },
       { topic: 'Kies dit als', existing: 'U werkt zoals de meeste bedrijven in uw sector', custom: 'Bijna elke bestelling anders is en uw team om het pakket heen werkt' },
     ],
     investTitle: 'Een investering die meegroeit',
