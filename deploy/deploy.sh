@@ -84,6 +84,8 @@ deploy() {
   (
     cd "$tmp"
     npm ci --no-audit --no-fund --loglevel=error
+    # Demo configurators: unreadable code that only runs on this domain.
+    node scripts/protect-configurators.mjs "${URL#https://}"
     set -a
     # shellcheck disable=SC1090
     source "$ROOT_DIR/$BUILD_ENV"

@@ -13,6 +13,8 @@ export type CabinetStrings = {
   module: string;
   overview: string;
   close: string;
+  /** Closes the panel of an existing module. */
+  done: string;
   back: string;
   smaller: (name: string) => string;
   larger: (name: string) => string;
@@ -51,8 +53,6 @@ export type CabinetStrings = {
   door: string;
   doors: string;
   open: string;
-  moveLeft: string;
-  moveRight: string;
   flip: string;
   flipForced: string;
   remove: string;
@@ -108,6 +108,7 @@ const nl: CabinetStrings = {
   module: 'Module',
   overview: 'Overzicht en bestelling',
   close: 'Sluiten',
+  done: 'Klaar',
   back: 'Terug',
   smaller: (n) => `${n} kleiner`,
   larger: (n) => `${n} groter`,
@@ -146,8 +147,6 @@ const nl: CabinetStrings = {
   door: 'Deur',
   doors: 'Deuren',
   open: 'Open',
-  moveLeft: 'Naar links',
-  moveRight: 'Naar rechts',
   flip: 'Draairichting omkeren',
   flipForced: 'Onder een schuinte draait de deur altijd naar de hoge kant',
   remove: 'Module verwijderen',
@@ -206,6 +205,7 @@ const en: CabinetStrings = {
   module: 'Module',
   overview: 'Overview and order',
   close: 'Close',
+  done: 'Done',
   back: 'Back',
   smaller: (n) => `Decrease ${n.toLowerCase()}`,
   larger: (n) => `Increase ${n.toLowerCase()}`,
@@ -244,8 +244,6 @@ const en: CabinetStrings = {
   door: 'Door',
   doors: 'Doors',
   open: 'Open',
-  moveLeft: 'Move left',
-  moveRight: 'Move right',
   flip: 'Reverse door swing',
   flipForced: 'Under a slope the door always opens towards the high side',
   remove: 'Remove module',
@@ -304,6 +302,7 @@ const de: CabinetStrings = {
   module: 'Modul',
   overview: 'Übersicht und Bestellung',
   close: 'Schließen',
+  done: 'Fertig',
   back: 'Zurück',
   smaller: (n) => `${n} verkleinern`,
   larger: (n) => `${n} vergrößern`,
@@ -342,8 +341,6 @@ const de: CabinetStrings = {
   door: 'Tür',
   doors: 'Türen',
   open: 'Offen',
-  moveLeft: 'Nach links',
-  moveRight: 'Nach rechts',
   flip: 'Anschlag wechseln',
   flipForced: 'Unter einer Schräge öffnet die Tür immer zur hohen Seite',
   remove: 'Modul entfernen',
@@ -402,6 +399,7 @@ const fr: CabinetStrings = {
   module: 'Module',
   overview: 'Récapitulatif et commande',
   close: 'Fermer',
+  done: 'Terminé',
   back: 'Retour',
   smaller: (n) => `Réduire : ${n.toLowerCase()}`,
   larger: (n) => `Augmenter : ${n.toLowerCase()}`,
@@ -440,8 +438,6 @@ const fr: CabinetStrings = {
   door: 'Porte',
   doors: 'Portes',
   open: 'Ouvert',
-  moveLeft: 'Vers la gauche',
-  moveRight: 'Vers la droite',
   flip: "Inverser le sens d'ouverture",
   flipForced: "Sous une pente, la porte s'ouvre toujours vers le côté haut",
   remove: 'Supprimer le module',
@@ -500,6 +496,7 @@ const es: CabinetStrings = {
   module: 'Módulo',
   overview: 'Resumen y pedido',
   close: 'Cerrar',
+  done: 'Listo',
   back: 'Volver',
   smaller: (n) => `Reducir ${n.toLowerCase()}`,
   larger: (n) => `Aumentar ${n.toLowerCase()}`,
@@ -538,8 +535,6 @@ const es: CabinetStrings = {
   door: 'Puerta',
   doors: 'Puertas',
   open: 'Abierto',
-  moveLeft: 'Mover a la izquierda',
-  moveRight: 'Mover a la derecha',
   flip: 'Invertir la apertura',
   flipForced: 'Bajo una inclinación, la puerta siempre se abre hacia el lado alto',
   remove: 'Eliminar módulo',

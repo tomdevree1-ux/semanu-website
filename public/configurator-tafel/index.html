@@ -272,12 +272,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--r
   <section class="stage" id="stage" aria-label="3D voorbeeld van je tafel">
     <canvas id="gl"></canvas>
     <div class="stage-head">
-      <div class="lbl"><svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg>Your table</div>
+      <div class="lbl"><svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg><span data-t="yours">Your table</span></div>
       <h1 id="vName">Golf</h1>
       <p id="vLine"></p>
     </div>
     <div id="dims"></div>
-    <button class="tool" id="tDims" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 11h14M1 8v6M15 8v6M4 3h8"/></svg>Sizes</button>
+    <button class="tool" id="tDims" aria-pressed="true" aria-label="Sizes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 11h14M1 8v6M15 8v6M4 3h8"/></svg>Sizes</button>
     <div class="disc" id="disc" role="note">
       <b>Commercieel prototype</b>
       Deze configurator is ontwikkeld als commercieel prototype om de mogelijkheden en werking van de configurator te demonstreren. De getoonde 3D-modellen, materialen, kleuren en productopties zijn daarom nog niet volledig afgestemd op het werkelijke productaanbod. Bij een samenwerking wordt de configurator verder uitgewerkt en volledig afgestemd op de producten, specificaties en huisstijl van de klant.
@@ -285,9 +285,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--r
     </div>
     <div class="stage-tools">
       <button class="tool" id="tExt" aria-pressed="false" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8H1m0 0l2.5-2.5M1 8l2.5 2.5M10 8h5m0 0l-2.5-2.5M15 8l-2.5 2.5"/></svg><span>Schuif uit</span></button>
-      <button class="tool" id="tReset"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2 2v3h3"/></svg>View</button>
+      <button class="tool" id="tReset"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2 2v3h3"/></svg><span data-t="view">View</span></button>
     </div>
-    <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h10M7 12l3-3M7 12l3 3M17 12l-3-3M17 12l-3 3"/></svg>Drag to rotate &middot; tap the options to customise</div>
+    <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h10M7 12l3-3M7 12l3 3M17 12l-3-3M17 12l-3 3"/></svg><span data-t="hint">Drag to rotate, tap the options to customise</span></div>
   </section>
 
   <aside class="panel">
@@ -299,7 +299,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--r
       </section>
 
       <section class="step" id="s2">
-        <div class="step-h"><div class="lbl"><svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg>Step 1</div><h2>Shape</h2><p>Oval or rectangle.</p></div>
+        <div class="step-h"><div class="lbl"><svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg><span data-t="s1">Step 1</span></div><h2 data-t="s1h">Shape</h2><p>Oval or rectangle.</p></div>
         <div class="shapes" id="shapes"></div>
         <p class="note" id="shapeNote"></p>
         <div id="ranges"></div>
@@ -309,7 +309,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--r
       </section>
 
       <section class="step" id="s3">
-        <div class="step-h"><div class="lbl"><svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg>Step 2</div><h2>Tabletop</h2><p>Oak, walnut, linoleum or a coated finish.</p></div>
+        <div class="step-h"><div class="lbl"><svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg><span data-t="s2">Step 2</span></div><h2 data-t="s2h">Tabletop</h2><p>Oak, walnut, linoleum or a coated finish.</p></div>
         <div class="swatches" id="tops"></div>
         <div class="selname" id="topSel"></div>
         <div id="topSub"></div>
@@ -317,7 +317,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--r
       </section>
 
       <section class="step" id="s4">
-        <div class="step-h"><div class="lbl"><svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg>Step 3</div><h2>Base colour</h2><p>Powder-coated steel.</p></div>
+        <div class="step-h"><div class="lbl"><svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg><span data-t="s3">Step 3</span></div><h2 data-t="s3h">Base colour</h2><p>Powder-coated steel.</p></div>
         <div class="swatches small" id="rals"></div>
         <div class="selname" id="ralSel"></div>
         <div class="lbl sub">Eigen RAL kleur</div>
@@ -784,7 +784,7 @@ function buildUI(){
     b.addEventListener('click',function(){touched=true;S.s=id;commit(true);});sw.appendChild(b);});
   var tw=$('#tops');TOPS.forEach(function(T){var key=(T.coat||T.id==='ceramic'||T.id==='lino'||T.id==='powder')?null:T.id;if(T.id==='ceramic')key='cer-wit';
     var bg=T.coat?'background:'+(RALX[T.coat]||'#888'):key?'background-image:url('+swatchUrl(key,160)+')':T.id==='lino'?'background:linear-gradient(90deg,#E4572E 50%,#CFE3D0 50%)':'background:linear-gradient(100deg,#B9BBBD 48%,#D4D6D8 50%,#AEB0B3 52%)';
-    var b=el('button',{class:'sw','data-id':T.id,'aria-pressed':'false'},'<i style="'+bg+'"></i><span>'+T.name+'</span>');
+    var b=el('button',{class:'sw','data-id':T.id,'aria-pressed':'false','aria-label':T.name},'<i style="'+bg+'"></i><span>'+T.name+'</span>');
     b.addEventListener('click',function(){touched=true;S.top=T.id;commit(true);camView('top');});tw.appendChild(b);});
   var rw=$('#rals');RALS.forEach(function(r){var b=el('button',{class:'sw','data-id':r[0],'aria-pressed':'false','aria-label':'RAL '+r[0]},'<i style="background:'+r[1]+'"></i><span>RAL '+r[0]+'</span>');
     b.addEventListener('click',function(){touched=true;S.ral=r[0];$('#ralIn').value='';commit(true);camView('base');});rw.appendChild(b);});
@@ -868,12 +868,28 @@ function demoMessage(){
   $('#shTitle').textContent=t.h;$('#demoText').textContent=t.p;$('#contactLbl').textContent=t.cta;
   $('#contact').href='/'+loc+'/contact?interest=3d-configurators';
 }
+/* Texts of the embedded view, in the language of the page. */
+var UI_TEXT={
+ nl:{yours:'Jouw tafel',s1:'Stap 1',s2:'Stap 2',s3:'Stap 3',s1h:'Vorm',s2h:'Tafelblad',s3h:'Kleur van het onderstel',hint:'Sleep om te draaien, tik op een optie om aan te passen',view:'Beginstand',sizes:'Maten',stage:'3D-voorbeeld van je tafel',names:['Ovaal','Rechthoek','Rond','Eik','Notelaar','Linoleum']},
+ en:{yours:'Your table',s1:'Step 1',s2:'Step 2',s3:'Step 3',s1h:'Shape',s2h:'Tabletop',s3h:'Base colour',hint:'Drag to rotate, tap an option to customise',view:'Reset view',sizes:'Sizes',stage:'3D preview of your table',names:['Oval','Rectangle','Round','Oak','Walnut','Linoleum']},
+ de:{yours:'Ihr Tisch',s1:'Schritt 1',s2:'Schritt 2',s3:'Schritt 3',s1h:'Form',s2h:'Tischplatte',s3h:'Farbe des Gestells',hint:'Zum Drehen ziehen, zum Anpassen eine Option antippen',view:'Ausgangsansicht',sizes:'Maße',stage:'3D-Vorschau Ihres Tisches',names:['Oval','Rechteck','Rund','Eiche','Nussbaum','Linoleum']},
+ fr:{yours:'Votre table',s1:'Étape 1',s2:'Étape 2',s3:'Étape 3',s1h:'Forme',s2h:'Plateau',s3h:'Couleur du piètement',hint:'Glissez pour tourner, touchez une option pour personnaliser',view:'Vue initiale',sizes:'Dimensions',stage:'Aperçu 3D de votre table',names:['Ovale','Rectangle','Ronde','Chêne','Noyer','Linoléum']},
+ es:{yours:'Su mesa',s1:'Paso 1',s2:'Paso 2',s3:'Paso 3',s1h:'Forma',s2h:'Tablero',s3h:'Color de la base',hint:'Arrastre para girar, toque una opción para personalizar',view:'Vista inicial',sizes:'Medidas',stage:'Vista 3D de su mesa',names:['Ovalada','Rectangular','Redonda','Roble','Nogal','Linóleo']}
+};
+function translate(){
+  var loc=demoLocale(),t=UI_TEXT[loc]||UI_TEXT.en;
+  document.documentElement.lang=loc;
+  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.getAttribute('data-t')];});
+  $('#tDims').setAttribute('aria-label',t.sizes);$('#stage').setAttribute('aria-label',t.stage);
+  SHAPES.oval.name=t.names[0];SHAPES.rect.name=t.names[1];SHAPES.round.name=t.names[2];
+  byId(TOPS,'oak').name=t.names[3];byId(TOPS,'walnut').name=t.names[4];byId(TOPS,'lino').name=t.names[5];
+}
 var toastT;function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true;},2600);}
 
 /* ---------------------------------------------------------------- start */
 readHash();
 (function first(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();})();
-buildUI();commit(false);fit(true);
+translate();buildUI();commit(false);fit(true);
 window.addEventListener('resize',resize);
 if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);
 setTimeout(nextThumb,60);

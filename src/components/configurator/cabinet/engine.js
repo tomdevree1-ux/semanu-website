@@ -280,8 +280,6 @@ function editSizes(i){
     const old=c.size; c.size=sz; relayout(); const ok=fits(c.interior,c.w,colSpans()[i]) && dblSlopeOk(); c.size=old; relayout(); return ok; });
 }
 
-function moveOk(i,j){ if(j<0||j>=S.cols.length) return false; const C=S.cols; [C[i],C[j]]=[C[j],C[i]]; const ok=dblSlopeOk(); [C[i],C[j]]=[C[j],C[i]]; return ok;
-}
 const SLOPE_DBL=TX.slopeDouble;
 function slopeBlocksDbl(i){ const c=S.cols[i]; if(c.size===2) return false; const n=units()+1; if(!unitOk(n) || free()<unitFor()-.5) return false; c.size=2; relayout(); const hit=!dblSlopeOk(); c.size=1; relayout(); return hit; }
 function addBlockedBySlope(){ if(S.addFront!=='deuren') return false; if(!unitOk(units()+2) || free()<2*unitFor()-.5) return false; const sl=slotSpan(addPreviewW(2)); return dblHitsSlope(sl.x0,sl.x1); }
@@ -1510,12 +1508,12 @@ function renderPop(){
     p.innerHTML=popHead(sizeName(sz),TX.pickInterior(Math.round(w)),true)+seg('addfront',[['deuren',TX.withDoors,hit],['open',TX.open]],S.addFront,TX.front)
       +(hit?`<p class="note" style="margin:0 2px 12px">${SLOPE_DBL}</p>`:'')+ints(INTERIORS.filter(allowedInt).filter(it=>fits(it.id,w,s)),sz,S.addFront==='deuren','add',null);
   } else {
-    const i=S.sel, c=S.cols[i], s=colSpans()[i], zs=editSizes(i), flip=c.front==='deuren'&&c.size!==2, forced=flip&&doorForced(s), n=S.cols.length;
+    const i=S.sel, c=S.cols[i], s=colSpans()[i], zs=editSizes(i), flip=c.front==='deuren'&&c.size!==2, forced=flip&&doorForced(s);
     const ic=(act,icon,label,dis,x='')=>`<button class="ic" data-act="${act}" ${x} ${dis?'disabled':''} aria-label="${label}" title="${label}">${icon}</button>`;
-    p.innerHTML=popHead(`${TX.module} ${i+1}`,TX.wide(Math.round(c.w)),false,(n>1?ic('move',ICO.left,TX.moveLeft,!moveOk(i,i-1),'data-d="-1"')+ic('move',ICO.right,TX.moveRight,!moveOk(i,i+1),'data-d="1"'):'')
-        +(flip?ic('flip',TI.flip,forced?TX.flipForced:TX.flip,forced):'')+ic('del',TI.del,TX.remove))
+    p.innerHTML=popHead(`${TX.module} ${i+1}`,TX.wide(Math.round(c.w)),false,(flip?ic('flip',TI.flip,forced?TX.flipForced:TX.flip,forced):'')+ic('del',TI.del,TX.remove))
       +`<div class="two">${seg('setsize',[[1,TX.singleShort,!zs.includes(1)],[2,TX.doubleShort,!zs.includes(2)]],c.size,TX.module)}${seg('front',[['deuren',c.size===2?TX.doors:TX.door],['open',TX.open]],c.front,TX.front)}</div>`
-      +ints(INTERIORS.filter(allowedInt).filter(it=>fits(it.id,c.w,s)),c.size,c.front==='deuren','setint',c.interior);
+      +ints(INTERIORS.filter(allowedInt).filter(it=>fits(it.id,c.w,s)),c.size,c.front==='deuren','setint',c.interior)
+      +`<button class="btn pri done" data-act="closepop">${TX.done}</button>`;
   }
   const same=p.dataset.key===key; if(!same) { p.style.animation='none'; void p.offsetWidth; p.style.animation=''; }
   p.dataset.key=key; p.hidden=false;
@@ -1661,7 +1659,6 @@ root.addEventListener('click',e=>{
     case 'setint': S.cols[S.sel].interior=v; custom(); refresh(); break;
     case 'front': { S.cols[S.sel].front=v; custom(); const m=fixLayout(); if(m.length) toast(m[0]); } refresh(); break;
     case 'setsize': { S.cols[S.sel].size=+v; custom(); relayout(); const m=fixLayout(); if(m.length) toast(m[0]); refresh(); break; }
-    case 'move': { const i=S.sel, j=i+(+el.dataset.d); [S.cols[i],S.cols[j]]=[S.cols[j],S.cols[i]]; S.sel=j; custom(); const m=fixLayout(); if(m.length) toast(m[0]); refresh(); break; }
     case 'clearall': S.cols=[]; ui.room=false; S.sel=-1; custom(); relayout(); refresh(); toast(TX.emptied); break;
     case 'del': S.cols.splice(S.sel,1); S.sel=-1; ui.pop=null; custom(); relayout(); { const m=fixLayout(); if(m.length) toast(m[0]); } refresh(); break;
     case 'out': S.out=v; refresh(); break;

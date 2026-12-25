@@ -256,6 +256,11 @@ textarea.line{resize:vertical;min-height:72px;line-height:1.5}
 .pop .spl::-webkit-scrollbar{display:none}
 .pop .spl .spi{scroll-snap-align:start;justify-content:flex-start}
 .pop .more{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;margin:8px 0 -8px;border-radius:999px;font-size:13px;font-weight:500;color:var(--mint-deep)}
+.pop .done{width:100%;flex:none;height:44px;margin-top:12px;border-radius:999px}
+/* Room for the button, so the panel stays above the colours. */
+#ui .pop:has(.done) .spl{--row:110px}
+#ui .pop:has(.done) .spi{gap:5px;padding-top:9px}
+#ui .pop:has(.done) .spi svg{height:62px}
 .pop .more:hover{background:rgba(147,230,190,.2)}
 .pop .more svg{width:7px;height:12px;transform:rotate(90deg);transition:transform .2s var(--ease)}
 .pop .more.up svg{transform:rotate(-90deg)}

@@ -399,17 +399,6 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* ── LIVE DEMO: show a working configurator instead of describing the approach ── */}
-      <section className="bg-band-tint py-[clamp(72px,11vh,140px)] text-ink">
-        <div className="container-site">
-          <SectionHead title={h.tryHead.title} wide />
-          <p className="lead mt-5 text-ink-soft">{h.tryHead.text}</p>
-          <div className="mt-10">
-            <TryMeEmbed locale={locale} />
-          </div>
-        </div>
-      </section>
-
       {/* ── REFERENTIES: uitgelichte cases (vroeg op de pagina als proof) ── */}
       <section className="bg-paper py-[clamp(64px,10vh,120px)] text-ink">
         <div className="container-site">
@@ -452,8 +441,19 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* ── LIVE DEMO: show a working configurator instead of describing the approach ── */}
+      <section className="bg-band-tint py-[clamp(72px,11vh,140px)] text-ink">
+        <div className="container-site">
+          <SectionHead title={h.tryHead.title} wide />
+          <p className="lead mt-5 text-ink-soft">{h.tryHead.text}</p>
+          <div className="mt-10">
+            <TryMeEmbed locale={locale} />
+          </div>
+        </div>
+      </section>
+
       {/* ── DIENSTEN ─────────────────────────────────────────── */}
-      <section className="bg-band-tint py-[clamp(64px,10vh,120px)] text-ink">
+      <section className="bg-paper py-[clamp(64px,10vh,120px)] text-ink">
         <div className="container-site">
           <SectionHead title={h.servicesHead.title} />
           <div className="mt-14">
