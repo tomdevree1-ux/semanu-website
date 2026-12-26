@@ -34,7 +34,7 @@ export function FaqAccordion({ items, topGap = true }: { items: FaqItem[]; topGa
                 aria-expanded={isOpen}
                 aria-controls={`faq-panel-${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex min-h-[clamp(112px,9vw,150px)] w-full items-center justify-between gap-4 p-[clamp(20px,2vw,30px)] text-left"
+                className="flex min-h-[clamp(95px,7.65vw,128px)] w-full items-center justify-between gap-4 px-[clamp(20px,2vw,30px)] py-[clamp(17px,1.7vw,25px)] text-left"
               >
                 <span className="text-[clamp(18px,1.7vw,22px)] font-semibold leading-snug text-navy">
                   <BrandText>{item.q}</BrandText>

@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 type Step = { title: string; text: string };
 
 /** Time the dot takes from one step to the next, and how long it rests on the last one. */
-const PACE = 1600;
-const REST = 3500;
+const PACE = 1100;
+const REST = 2400;
 
 /**
  * Steps on one continuous line. Once in view, a dot travels along it and each
@@ -62,9 +62,9 @@ export function StepLine({ steps }: { steps: Step[] }) {
       {/* The line, from the first number to the last, and the dot on it. */}
       <li aria-hidden role="presentation" className="pointer-events-none absolute inset-x-0 top-0 hidden h-12 lg:block">
         <span className="absolute left-6 top-[23px] h-[3px] rounded-full bg-[var(--line-strong)]" style={{ width: `${share * last}%` }} />
-        <span className="absolute left-6 top-[23px] h-[3px] rounded-full bg-mint-deep transition-[width] duration-700 ease-in-out motion-reduce:transition-none" style={{ width: `${share * at}%` }} />
+        <span className="absolute left-6 top-[23px] h-[3px] rounded-full bg-mint-deep transition-[width] duration-500 ease-in-out motion-reduce:transition-none" style={{ width: `${share * at}%` }} />
         <span className="absolute right-0 top-[23px] border-t-[3px] border-dashed border-[var(--line-strong)]" style={{ left: `calc(${share * last}% + 60px)` }} />
-        <span className="absolute top-[15px] h-5 w-5 rounded-full bg-mint shadow-[0_0_0_6px_rgb(147_230_190/0.35)] transition-[left] duration-700 ease-in-out motion-reduce:transition-none" style={{ left: `calc(${share * at}% + 14px)` }} />
+        <span className="absolute top-[15px] h-5 w-5 rounded-full bg-mint shadow-[0_0_0_6px_rgb(147_230_190/0.35)] transition-[left] duration-500 ease-in-out motion-reduce:transition-none" style={{ left: `calc(${share * at}% + 14px)` }} />
       </li>
       {steps.map((s, i) => {
         const lit = i <= at;
@@ -72,13 +72,13 @@ export function StepLine({ steps }: { steps: Step[] }) {
           <li key={s.title} onPointerMove={(e) => e.pointerType === 'mouse' && pointAt(i)} className="relative flex gap-5 pb-9 last:pb-0 lg:block lg:pb-0 lg:pr-6">
             {i < last && (
               <span aria-hidden className="absolute bottom-0 left-[22.5px] top-12 w-[3px] bg-[var(--line-strong)] lg:hidden">
-                <span className={`absolute inset-0 origin-top bg-mint-deep transition-transform duration-700 ease-in-out motion-reduce:transition-none ${i < at ? 'scale-y-100' : 'scale-y-0'}`} />
+                <span className={`absolute inset-0 origin-top bg-mint-deep transition-transform duration-500 ease-in-out motion-reduce:transition-none ${i < at ? 'scale-y-100' : 'scale-y-0'}`} />
               </span>
             )}
             <span
               aria-hidden
               className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 text-[19px] font-semibold transition-[background-color,border-color,color,box-shadow] duration-300 motion-reduce:transition-none ${
-                lit ? 'border-mint-deep bg-mint-deep text-white delay-500' : 'border-[var(--line-strong)] bg-white text-ink-soft'
+                lit ? 'border-mint-deep bg-mint-deep text-white delay-[350ms]' : 'border-[var(--line-strong)] bg-white text-ink-soft'
               } ${i === at ? 'shadow-[0_0_0_7px_rgb(147_230_190/0.45)]' : ''}`}
             >
               {i + 1}
