@@ -77,7 +77,7 @@ export function convert(eur: number, rate: number, currency: Currency, step: num
 const FORMAT: Record<string, string> = { nl: 'nl-BE', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' };
 
 export function formatAmount(amount: number, currency: Currency, locale: string): string {
-  const number = amount.toLocaleString(FORMAT[locale] ?? 'en-GB', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+  const number = amount.toLocaleString(FORMAT[locale] ?? 'en-GB', { useGrouping: 'always', minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 } as Intl.NumberFormatOptions);
   if (currency === 'EUR') return `€${number}`;
   if (currency === 'GBP') return `£${number}`;
   return `${currency}\u00a0${number}`;

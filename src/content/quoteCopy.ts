@@ -1,6 +1,6 @@
 import type { QuoteLang } from '@/lib/quote/input';
 
-// Texts of the indicative quote (pdf) and the mail that carries it. The ERP page is only
+// Texts of the price estimate (pdf) and the mail that carries it. The ERP page is only
 // in Dutch for now, so the ERP texts are too. {x} are filled in by src/lib/quote.
 
 export type QuoteCopy = {
@@ -72,7 +72,7 @@ export type QuoteCopy = {
 };
 
 const nl: QuoteCopy = {
-  title: 'Richtofferte',
+  title: 'Prijsraming',
   version: 'versie {n}',
   confTitle: '3D configurator op maat',
   for: 'voor',
@@ -137,10 +137,10 @@ const nl: QuoteCopy = {
   indicative: 'Dit is een richtprijs op basis van uw keuzes, exclusief btw. Ze verbindt u en ons tot niets.',
   valid: 'Deze richtprijs is 30 dagen geldig, tot en met {date}.',
   owner: 'U wordt eigenaar van uw software.',
-  subject: 'Uw richtofferte {number} van SEMANU',
-  mailTitle: 'Uw richtofferte staat klaar',
+  subject: 'Uw prijsraming {number} van SEMANU',
+  mailTitle: 'Uw prijsraming staat klaar',
   hello: 'Beste {name},',
-  mailText: ['Bedankt voor uw aanvraag en interesse in SEMANU.', 'In bijlage vindt u alvast onze offerte met richtprijs, zodat u meteen een goed idee hebt van de prijs. Alles is nog aanpasbaar naar uw wensen.'],
+  mailText: ['Bedankt voor uw aanvraag en interesse in SEMANU.', 'In bijlage vindt u alvast onze prijsraming, zodat u meteen een goed idee hebt van de prijs. Alles is nog aanpasbaar naar uw wensen.'],
   once: 'Eenmalig',
   hosting: 'Hosting en SLA',
   mailNotIncluded: 'Deze onderdelen zitten nog niet in het bedrag. We hebben er eerst wat meer info voor nodig:',
@@ -148,7 +148,7 @@ const nl: QuoteCopy = {
   mailPlan: 'Kiest u liever zelf een moment voor ons gesprek? Dat kan ook.',
   mailButton: 'Plan een gesprek',
   mailQuestion: 'Hebt u intussen een vraag? Antwoord gerust op deze mail, dan leest u snel van mij.',
-  file: 'Richtofferte',
+  file: 'Prijsraming',
 };
 
 /** What an ERP quote says differently. */
@@ -180,7 +180,7 @@ export const ERP_QUOTE_NL = {
 };
 
 const en: QuoteCopy = {
-  title: 'Indicative quote',
+  title: 'Price estimate',
   version: 'version {n}',
   confTitle: 'Custom 3D configurator',
   for: 'for',
@@ -245,10 +245,10 @@ const en: QuoteCopy = {
   indicative: 'This is an indicative price based on your choices, excluding VAT. It commits neither you nor us to anything.',
   valid: 'This indicative price is valid for 30 days, until {date}.',
   owner: 'You become the owner of your software.',
-  subject: 'Your indicative quote {number} from SEMANU',
-  mailTitle: 'Your indicative quote is ready',
+  subject: 'Your price estimate {number} from SEMANU',
+  mailTitle: 'Your price estimate is ready',
   hello: 'Dear {name},',
-  mailText: ['Thank you for your request and your interest in SEMANU.', 'Attached you will find our quote with an indicative price, so you have a good idea of the cost right away. Everything can still be adapted to your wishes.'],
+  mailText: ['Thank you for your request and your interest in SEMANU.', 'Attached you will find our price estimate, so you have a good idea of the cost right away. Everything can still be adapted to your wishes.'],
   once: 'One-off',
   hosting: 'Hosting and SLA',
   mailNotIncluded: 'These items are not in the amount yet. We need a bit more information first:',
@@ -256,11 +256,11 @@ const en: QuoteCopy = {
   mailPlan: 'Would you rather pick a time for our call yourself? That is possible too.',
   mailButton: 'Schedule a call',
   mailQuestion: 'Do you have a question in the meantime? Just reply to this email and you will hear from me soon.',
-  file: 'Indicative quote',
+  file: 'Price estimate',
 };
 
 const de: QuoteCopy = {
-  title: 'Richtangebot',
+  title: 'Kostenschätzung',
   version: 'Version {n}',
   confTitle: '3D-Konfigurator nach Maß',
   for: 'für',
@@ -325,10 +325,10 @@ const de: QuoteCopy = {
   indicative: 'Dies ist ein Richtpreis auf Basis Ihrer Auswahl, zzgl. MwSt. Er verpflichtet weder Sie noch uns.',
   valid: 'Dieser Richtpreis gilt 30 Tage, bis einschließlich {date}.',
   owner: 'Die Software wird Ihr Eigentum.',
-  subject: 'Ihr Richtangebot {number} von SEMANU',
-  mailTitle: 'Ihr Richtangebot liegt bereit',
+  subject: 'Ihre Kostenschätzung {number} von SEMANU',
+  mailTitle: 'Ihre Kostenschätzung liegt bereit',
   hello: 'Guten Tag {name},',
-  mailText: ['vielen Dank für Ihre Anfrage und Ihr Interesse an SEMANU.', 'Im Anhang finden Sie unser Angebot mit einem Richtpreis, damit Sie sofort eine gute Vorstellung vom Preis haben. Alles lässt sich noch an Ihre Wünsche anpassen.'],
+  mailText: ['vielen Dank für Ihre Anfrage und Ihr Interesse an SEMANU.', 'Im Anhang finden Sie unsere Kostenschätzung, damit Sie sofort eine gute Vorstellung vom Preis haben. Alles lässt sich noch an Ihre Wünsche anpassen.'],
   once: 'Einmalig',
   hosting: 'Hosting und SLA',
   mailNotIncluded: 'Diese Teile sind noch nicht im Betrag enthalten. Dafür brauchen wir zuerst noch einige Informationen:',
@@ -336,11 +336,11 @@ const de: QuoteCopy = {
   mailPlan: 'Möchten Sie den Zeitpunkt für unser Gespräch lieber selbst wählen? Auch das geht.',
   mailButton: 'Gespräch planen',
   mailQuestion: 'Haben Sie inzwischen eine Frage? Antworten Sie einfach auf diese E-Mail, dann hören Sie bald von mir.',
-  file: 'Richtangebot',
+  file: 'Kostenschätzung',
 };
 
 const fr: QuoteCopy = {
-  title: 'Offre indicative',
+  title: 'Estimation de prix',
   version: 'version {n}',
   confTitle: 'Configurateur 3D sur mesure',
   for: 'pour',
@@ -405,10 +405,10 @@ const fr: QuoteCopy = {
   indicative: 'Ceci est un prix indicatif basé sur vos choix, hors TVA. Il ne vous engage à rien, et nous non plus.',
   valid: 'Ce prix indicatif est valable 30 jours, jusqu’au {date} inclus.',
   owner: 'Vous devenez propriétaire de votre logiciel.',
-  subject: 'Votre offre indicative {number} de SEMANU',
-  mailTitle: 'Votre offre indicative est prête',
+  subject: 'Votre estimation de prix {number} de SEMANU',
+  mailTitle: 'Votre estimation de prix est prête',
   hello: 'Bonjour {name},',
-  mailText: ['Merci pour votre demande et votre intérêt pour SEMANU.', 'Vous trouverez en annexe notre offre avec un prix indicatif, pour que vous ayez tout de suite une bonne idée du prix. Tout peut encore être adapté à vos souhaits.'],
+  mailText: ['Merci pour votre demande et votre intérêt pour SEMANU.', 'Vous trouverez en annexe notre estimation de prix, pour que vous ayez tout de suite une bonne idée du prix. Tout peut encore être adapté à vos souhaits.'],
   once: 'Montant unique',
   hosting: 'Hébergement et SLA',
   mailNotIncluded: 'Ces éléments ne sont pas encore compris dans le montant. Il nous faut d’abord quelques informations :',
@@ -416,11 +416,11 @@ const fr: QuoteCopy = {
   mailPlan: 'Vous préférez choisir vous-même le moment de notre entretien ? C’est possible aussi.',
   mailButton: 'Planifier un entretien',
   mailQuestion: 'Vous avez une question entre-temps ? Répondez simplement à cet e-mail, je vous répondrai rapidement.',
-  file: 'Offre indicative',
+  file: 'Estimation de prix',
 };
 
 const es: QuoteCopy = {
-  title: 'Oferta orientativa',
+  title: 'Estimación de precio',
   version: 'versión {n}',
   confTitle: 'Configurador 3D a medida',
   for: 'para',
@@ -485,10 +485,10 @@ const es: QuoteCopy = {
   indicative: 'Este es un precio orientativo basado en sus opciones, IVA no incluido. No le compromete a nada, ni a nosotros tampoco.',
   valid: 'Este precio orientativo es válido durante 30 días, hasta el {date} inclusive.',
   owner: 'Usted pasa a ser propietario de su software.',
-  subject: 'Su oferta orientativa {number} de SEMANU',
-  mailTitle: 'Su oferta orientativa está lista',
+  subject: 'Su estimación de precio {number} de SEMANU',
+  mailTitle: 'Su estimación de precio está lista',
   hello: 'Hola, {name}:',
-  mailText: ['Gracias por su solicitud y su interés en SEMANU.', 'Adjunta encontrará nuestra oferta con un precio orientativo, para que tenga enseguida una buena idea del precio. Todo se puede adaptar todavía a sus deseos.'],
+  mailText: ['Gracias por su solicitud y su interés en SEMANU.', 'Adjunta encontrará nuestra estimación de precio, para que tenga enseguida una buena idea del precio. Todo se puede adaptar todavía a sus deseos.'],
   once: 'Importe único',
   hosting: 'Alojamiento y SLA',
   mailNotIncluded: 'Estos elementos todavía no están en el importe. Primero necesitamos un poco más de información:',
@@ -496,7 +496,7 @@ const es: QuoteCopy = {
   mailPlan: '¿Prefiere elegir usted mismo el momento de nuestra conversación? También es posible.',
   mailButton: 'Planificar una llamada',
   mailQuestion: '¿Tiene alguna pregunta mientras tanto? Responda a este correo y tendrá noticias mías pronto.',
-  file: 'Oferta orientativa',
+  file: 'Estimación de precio',
 };
 
 export const QUOTE_COPY: Record<QuoteLang, QuoteCopy> = { nl, en, de, fr, es };

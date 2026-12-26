@@ -1,0 +1,482 @@
+{
+ "terms": [
+  {
+   "title": "Definitions",
+   "items": [
+    {
+     "bullets": [
+      "SEMANU: SEMANU BV, with registered office at Kattendijkdok-Oostkaai 9, 2000 Antwerp, Belgium, company number BE 0828.291.116.",
+      "Client: the party that signs the Order Form.",
+      "Configurator: the online 3D application that SEMANU builds, hosts and maintains for the Client, including all underlying software.",
+      "Software: the technology of SEMANU: the configurator engine, modules, scripts, 3D logic, templates and documentation that SEMANU also uses for other clients, even where they have been adapted for the Client.",
+      "Source Code: the program code and server configuration that SEMANU develops specifically for the Client’s Configurator, excluding the Software.",
+      "Client Materials: all data and content supplied by the Client, such as logo, photos, texts, product data and prices.",
+      "Leads: the data that visitors enter and send through the Configurator.",
+      "Defect: a reproducible deviation of the Configurator from Annex 2 to the Order Form.",
+      "Go-live: the day on which the Configurator first becomes publicly available on the Client’s website.",
+      "Additional Work: any service not included in Annex 2 to the Order Form."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Application",
+   "items": [
+    {
+     "text": "These terms apply to every Order Form between SEMANU and the Client. Deviations only apply if they are set out in writing in the Order Form. The Client’s terms are excluded, even if communicated later."
+    }
+   ]
+  },
+  {
+   "title": "Performance and cooperation",
+   "items": [
+    {
+     "text": "SEMANU performs the assignment in a professional manner. It undertakes to achieve the result that, at delivery, a working 3D configurator is in place that presents the Client’s products as described in Annex 2 and correctly applies the price logic supplied. Whether that result has been achieved is determined by delivery and acceptance (clause 5). For everything else, such as the availability of hosting and third party services, the time frames and the accuracy of the Client Materials and of the price logic itself, SEMANU’s obligation is one of means."
+    },
+    {
+     "text": "The Client supplies the Client Materials on time, completely and correctly and appoints one contact person who can take decisions. The Client also provides the web addresses for the test environment and the live Configurator, the thank you page on its website and, where needed, the access and technical information for links with its software. If materials are late or incomplete, the planning is postponed accordingly. Any extra work resulting from this is Additional Work."
+    },
+    {
+     "text": "SEMANU may use subcontractors and external services (such as hosting partners) to perform the assignment, under its own responsibility."
+    }
+   ]
+  },
+  {
+   "title": "Additional Work and changes",
+   "items": [
+    {
+     "text": "Changes or extensions after signing are carried out as Additional Work at the rate in the Order Form. SEMANU gives an estimate in advance. Additional Work is only carried out after the Client’s written approval. Email is sufficient."
+    }
+   ]
+  },
+  {
+   "title": "Delivery and acceptance",
+   "items": [
+    {
+     "text": "SEMANU makes a test version available. The Client tests it within 10 working days and reports any Defects in writing, with reasons. SEMANU remedies reported Defects within a reasonable time and makes a new version available, after which a new test period of 5 working days applies to those Defects."
+    },
+    {
+     "text": "The Configurator is deemed accepted as soon as one of the following occurs, whichever comes first:",
+     "bullets": [
+      "the Client accepts the Configurator in writing;",
+      "the Client reports no reasoned comments within the test period;",
+      "the Client puts the Configurator into public use."
+     ]
+    },
+    {
+     "text": "Minor Defects that do not materially hinder use do not prevent acceptance. They are followed up under the SLA."
+    }
+   ]
+  },
+  {
+   "title": "Intellectual property",
+   "items": [
+    {
+     "text": "The Client becomes the owner of the Source Code once it has paid the implementation fee in full. From then on, the Client may request the Source Code at any time and may adapt, extend and host it for its own use, itself or through a third party. Clause 6.8 then applies."
+    },
+    {
+     "text": "SEMANU remains the owner of the Software. This also applies where the Software forms part of the Source Code the Client receives. The Client only receives a right of use to the Software under clause 7."
+    },
+    {
+     "text": "Ownership of the Source Code does not give the Client any right to distribute the Configurator. The Client may not sell, rent out, license, distribute or otherwise trade the Configurator (in whole or in part) or the Software or make them available to third parties. Nor may the Client use them to build a configurator for third parties or a competing product."
+    },
+    {
+     "text": "The Client Materials and the Leads remain the property of the Client. The Client grants SEMANU the right to use the Client Materials to the extent needed to perform the assignment."
+    },
+    {
+     "text": "SEMANU may freely reuse the knowledge, methods and generic components it gains or uses during the assignment for other clients, without using Client Materials or confidential information of the Client."
+    },
+    {
+     "text": "Unless the Client objects in writing, SEMANU may show the Client’s name and an image of the Configurator as a reference."
+    },
+    {
+     "text": "SEMANU places a discreet credit “Developed by SEMANU” with the SEMANU logo at the bottom of the Configurator. Clicking the credit leads to SEMANU’s page about 3D configurators. The Client does not remove, hide or change this credit without SEMANU’s written consent."
+    },
+    {
+     "text": "If the Client requests the Source Code, the Client is responsible for the operation of the Configurator from the handover onwards. SEMANU is then no longer bound by the SLA and is not liable for Defects, disruptions or damage, including changes made by the Client or a third party. Hosting continues at the monthly fee, without SLA. SEMANU only takes the code back into its care after a thorough inspection of the code and of the history in version control and after SEMANU has given written approval. That inspection and any repairs are Additional Work."
+    }
+   ]
+  },
+  {
+   "title": "Right of use to the Software",
+   "items": [
+    {
+     "text": "The Client receives a free, perpetual, non-exclusive and non-transferable right to use the Software, solely to use, host and have adapted its own Configurator on its own website(s) stated in the Order Form. This right of use starts once the implementation fee has been paid in full and continues after the end of the agreement."
+    },
+    {
+     "text": "Outside its own Configurator, the Client may not copy, decompile or replicate the Software. Nor may the Client have others do so."
+    }
+   ]
+  },
+  {
+   "title": "Hosting and availability",
+   "items": [
+    {
+     "text": "For as long as the agreement runs, SEMANU hosts the Configurator itself or through a hosting partner of its choice. Hosting is included in the monthly fee for hosting, maintenance and SLA."
+    },
+    {
+     "text": "SEMANU aims for the highest possible availability but does not guarantee uninterrupted or error-free operation. Planned maintenance takes place outside office hours where possible and is announced in advance."
+    },
+    {
+     "text": "The Client is responsible for its own website, domain name and the correct embedding of the Configurator in line with SEMANU’s instructions, except where SEMANU has developed and manages the Client’s website. In that case SEMANU ensures the correct embedding of the Configurator in that website. The website itself is governed by the arrangements the parties have made about it."
+    },
+    {
+     "text": "The Configurator works in recent versions of common browsers on laptop, tablet and smartphone, to the extent that the product and its use allow. Where this is not the case on a smartphone, the parties record in Annex 2 whether there will be a simplified mobile version or a message advising the visitor to use a computer. Augmented reality only works on devices that support it."
+    }
+   ]
+  },
+  {
+   "title": "Maintenance and service (SLA)",
+   "items": [
+    {
+     "text": "SEMANU provides support and maintenance at the level chosen in the Order Form and as described in Annex 1. Corrective maintenance of Defects is included. New features and changes requested by the Client are Additional Work."
+    },
+    {
+     "text": "SEMANU carries out the security and technical updates needed for safe operation. Such updates may not materially reduce the agreed functionality."
+    },
+    {
+     "text": "A link with software of the Client or of third parties, such as a CRM or ERP, works as described in Annex 2. The Client provides the necessary access and technical information and bears the cost of that software. If the third party changes its software or interface, adapting the link is Additional Work."
+    }
+   ]
+  },
+  {
+   "title": "Prices, invoicing and payment",
+   "items": [
+    {
+     "text": "Prices are set out in the Order Form and are exclusive of VAT. VAT is charged or reverse charged in accordance with the rules applicable at the time of invoicing. Invoices are payable within 30 days of the invoice date."
+    },
+    {
+     "text": "The monthly fee for hosting, maintenance and SLA is invoiced monthly in advance, from the Go-live or the start date set out in the Order Form. If that start date is not the first day of a month, the first month is invoiced pro rata."
+    },
+    {
+     "text": "The fees for hosting, maintenance and SLA and the hourly rate for Additional Work are automatically revised every year on 1 January according to the formula P = P0 × (0.20 + 0.80 × S/S0), where:",
+     "bullets": [
+      "P is the revised price;",
+      "P0 is the original price as stated in the Order Form;",
+      "S is, for prices in euro or in any currency other than Swiss francs, the reference wage (including social charges) published by Agoria for the month of December before the revision and, for prices in Swiss francs, the nominal wage index (Schweizerischer Lohnindex) of the Federal Statistical Office as last published before the revision;",
+      "S0 is the same parameter for the month before the Order Form was signed or, for the Swiss wage index, as last published before that signature."
+     ]
+    },
+    {
+     "text": "The revised prices apply from 1 January of the calendar year concerned. There is no revision during the first 12 months after the Order Form is signed. The first revision takes place on the first 1 January after those 12 months."
+    },
+    {
+     "text": "If this parameter is no longer published or its calculation method changes materially, the parameter designated by the publisher as its successor applies or, failing that, the most comparable objective parameter reflecting the evolution of labour costs."
+    },
+    {
+     "text": "In case of late payment, interest for late payment is due by law and without notice of default in accordance with the Belgian Act of 2 August 2002 on combating late payment in commercial transactions, plus a fixed compensation of 10% of the outstanding amount with a minimum of € 125 or, for invoices in Swiss francs, CHF 125."
+    },
+    {
+     "text": "If an invoice remains unpaid 15 days after a written reminder, SEMANU may suspend its services and take the Configurator offline until payment in full. The fees remain due during that period."
+    }
+   ]
+  },
+  {
+   "title": "Client’s responsibility for content and prices",
+   "items": [
+    {
+     "text": "The Client is solely responsible for the accuracy of the Client Materials, in particular the product data, dimensions, technical possibilities and prices that the Configurator shows or calculates."
+    },
+    {
+     "text": "Prices, visualisations and summaries from the Configurator are indicative and do not bind the Client towards its own customers. The Client states this in the Configurator and in its own terms. Only a quote drawn up by the Client itself is binding."
+    },
+    {
+     "text": "SEMANU is not liable for damage resulting from incorrect, incomplete or outdated Client Materials. The Client indemnifies SEMANU against third party claims in that respect, including claims relating to intellectual property rights in the Client Materials."
+    }
+   ]
+  },
+  {
+   "title": "Liability",
+   "items": [
+    {
+     "text": "SEMANU is only liable for damage that is the direct result of its own wilful misconduct or gross negligence or that of its agents. The same applies to damage that is the direct result of a failure to perform an essential obligation under this agreement. SEMANU is not liable for any other fault."
+    },
+    {
+     "text": "SEMANU is never liable for indirect damage, such as loss of profit, missed turnover or orders, loss of Leads or data, reputational damage or third party claims."
+    },
+    {
+     "text": "SEMANU’s total liability is limited, per incident and in aggregate, to the amount the Client paid to SEMANU under the relevant Order Form in the 12 months before the incident."
+    },
+    {
+     "text": "Any claim for damages must be brought in writing, on pain of forfeiture, within 12 months after the Client discovered the damage or should reasonably have discovered it."
+    },
+    {
+     "text": "These limitations do not apply in case of wilful misconduct or fraud."
+    }
+   ]
+  },
+  {
+   "title": "Personal data",
+   "items": [
+    {
+     "text": "For the Leads, the Client is the controller and SEMANU the processor within the meaning of the General Data Protection Regulation (GDPR). For a Client in Switzerland this also applies within the meaning of the Swiss Federal Act on Data Protection (FADP) and for a Client in Australia within the meaning of the Privacy Act 1988 and the Australian Privacy Principles. A Client outside the European Union remains responsible for compliance with data protection law in its own country."
+    },
+    {
+     "text": "SEMANU processes the identification and contact details (such as name, email address, telephone number and address) and the configuration of visitors who send a request through the Configurator. It also processes the data of users of the admin environment, such as the Client’s staff and dealers. It does so for as long as the agreement runs and solely to operate the Configurator and deliver the requests to the Client."
+    },
+    {
+     "text": "SEMANU processes the Leads only on the Client’s written instructions and informs the Client immediately if, in its view, an instruction breaches the GDPR. SEMANU takes appropriate technical and organisational measures, imposes confidentiality on its staff and subcontractors and reports a data breach to the Client without undue delay. SEMANU reasonably assists the Client with requests from data subjects and with its obligations regarding security, data breaches and data protection impact assessments."
+    },
+    {
+     "text": "SEMANU hosts the Configurator and the database with Leads on servers within the European Union, unless Annex 3 states a region closer to the Client for a Client outside Europe. Data is not transferred outside the European Economic Area, except to a country with an adequate level of protection or with appropriate safeguards as provided for in the GDPR. This may be the case for a subprocessor that sends emails or protects the request form against spam and abuse, such as Cloudflare."
+    },
+    {
+     "text": "SEMANU may use subprocessors, such as a hosting partner or email service. The current list of subprocessors is set out in Annex 3 to the Order Form. SEMANU informs the Client in advance of a new subprocessor. The Client may raise a reasoned objection within 14 days."
+    },
+    {
+     "text": "On request, SEMANU provides the Client with the information needed to demonstrate that it meets these obligations. It cooperates with reasonable audits, after reasonable prior notice and at the Client’s expense."
+    },
+    {
+     "text": "At the end of the agreement, SEMANU provides the Client with the Leads still stored on request and then deletes them within 30 days."
+    },
+    {
+     "text": "The Client ensures a correct privacy statement on its website and a legal basis for the processing."
+    }
+   ]
+  },
+  {
+   "title": "Confidentiality",
+   "items": [
+    {
+     "text": "Both parties keep the other party’s confidential information secret and only use it to perform the agreement. This applies during the agreement and for 3 years after its end."
+    }
+   ]
+  },
+  {
+   "title": "Term and termination",
+   "items": [
+    {
+     "text": "The term, the minimum term and the notice period are set out in the Order Form. Clause 15.4 applies to termination before acceptance and clause 15.6 to early termination after acceptance."
+    },
+    {
+     "text": "Either party may terminate the agreement with immediate effect in writing if the other party fails to perform an essential obligation and does not remedy this within 30 days of a written notice of default. The same applies in case of bankruptcy or cessation of business of the other party."
+    },
+    {
+     "text": "At the end of the agreement, SEMANU stops the hosting, maintenance and SLA and removes the Configurator from its servers. On request, it provides the Client with the Source Code, provided all invoices have been paid. The right of use under clause 7.1 continues. Fees paid in advance are not refunded."
+    },
+    {
+     "text": "If the Client terminates the agreement before acceptance, for whatever reason and without fault on the part of SEMANU, the implementation fee remains due in full and any Additional Work already carried out is invoiced."
+    },
+    {
+     "text": "If the Client does not supply the Client Materials or does not respond to SEMANU’s requests for 60 days, SEMANU may treat the agreement as terminated by the Client and apply clause 15.4."
+    },
+    {
+     "text": "If the Client terminates the agreement after acceptance but before the end of the minimum term, without fault on the part of SEMANU, the monthly fees remain due until the end of the minimum term."
+    }
+   ]
+  },
+  {
+   "title": "Force majeure",
+   "items": [
+    {
+     "text": "Neither party is liable for a failure caused by force majeure, such as disruptions at hosting, network or energy providers, cyber attacks, illness, government measures or other circumstances beyond its control. If the force majeure lasts longer than 60 days, either party may terminate the agreement in writing without compensation."
+    }
+   ]
+  },
+  {
+   "title": "Assignment",
+   "items": [
+    {
+     "text": "SEMANU may assign this agreement in whole or in part to a company that continues its activities or is controlled by its managing director, whether that company is established in Belgium or abroad. The Client hereby expressly consents to this."
+    },
+    {
+     "text": "SEMANU gives the Client at least 30 days’ written notice of the assignment, with the details of the assignee. From the assignment, the assignee takes over all rights and obligations of SEMANU and SEMANU is fully released."
+    },
+    {
+     "text": "The assignment does not change the prices, the currency, the SLA level, the governing law or the competent court."
+    },
+    {
+     "text": "The Client may only assign the agreement with SEMANU’s prior written consent."
+    }
+   ]
+  },
+  {
+   "title": "Usage statistics of the Configurator",
+   "items": [
+    {
+     "text": "SEMANU may include anonymous usage statistics in the Configurator it builds or hosts for the Client. These statistics serve to give the Client insight into the use and results of the Configurator and to improve the Configurator for the Client."
+    },
+    {
+     "text": "The statistics count the number of visits and the main steps in the Configurator, such as starting a design, completing a design, sharing a design and requesting a quote. They also record the type of device (computer or mobile) and where the visitor came from (search engine, advertisement, social media, email, referring website or direct)."
+    },
+    {
+     "text": "SEMANU uses no cookies for this and does not store IP addresses. It does not create visitor profiles and does not link the data to other sources. A visitor is only recognised within one calendar day, using a code that changes daily and cannot be traced to the person. Only daily totals are stored."
+    },
+    {
+     "text": "Visitors can switch off the measurement at any time through the link “Don’t count my visit” or a translation of it in the Configurator. The Configurator automatically respects the browser’s Global Privacy Control setting. Tests on the test environment are not counted."
+    },
+    {
+     "text": "For these statistics SEMANU acts as processor on behalf of the Client. The Client is the controller. SEMANU uses the data solely for the purposes in clause 18.1."
+    },
+    {
+     "text": "The Client ensures that its privacy policy informs visitors about these statistics. SEMANU provides a standard text for this. As long as the Client has not published a privacy policy, SEMANU may leave the statistics switched off."
+    }
+   ]
+  },
+  {
+   "title": "Final provisions",
+   "items": [
+    {
+     "text": "If a provision is void, the other provisions remain in force. The parties replace the void provision with a valid provision that comes as close as possible to their intention."
+    },
+    {
+     "text": "Notices are given in writing. Email to the address each party provides for this purpose is sufficient."
+    },
+    {
+     "text": "This agreement is governed exclusively by Belgian law. The parties first try to settle a dispute amicably. If this fails within 30 days, either party may propose to refer the dispute to a mediator chosen jointly by the parties, preferably online. If the dispute has not been resolved 60 days after the start of the mediation or if mediation is refused, the courts of the judicial district of Antwerp, Antwerp division, have exclusive jurisdiction. The collection of unpaid invoices may always be brought directly before the court."
+    },
+    {
+     "text": "This agreement is drawn up in English. A translation is for information only."
+    }
+   ]
+  }
+ ],
+ "sla": [
+  {
+   "title": "Reporting a Defect",
+   "items": [
+    {
+     "text": "The Client reports a Defect by email to SEMANU, at the address SEMANU provides for this. A report contains at least: a description, the steps to reproduce the Defect, the browser and device used and, if possible, a screenshot."
+    },
+    {
+     "text": "The time frames start when a complete report is received within the hours of availability. A report outside those hours is deemed received at the start of the next period of availability."
+    }
+   ]
+  },
+  {
+   "title": "Severity of a Defect",
+   "items": [
+    {
+     "table": {
+      "head": [
+       "Severity",
+       "Description"
+      ],
+      "rows": [
+       [
+        "Critical",
+        "The Configurator cannot be reached, does not load or visitors cannot send a request."
+       ],
+       [
+        "Normal",
+        "A feature does not work correctly but the Configurator remains usable and requests come through."
+       ],
+       [
+        "Low",
+        "Cosmetic errors, typos or minor deviations that do not affect use."
+       ]
+      ]
+     }
+    },
+    {
+     "text": "SEMANU determines the severity in consultation with the Client, based on the impact on visitors.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Service levels",
+   "items": [
+    {
+     "text": "All hours and time frames in this annex are in Central European Time (CET, UTC+1; CEST, UTC+2 in summer), the time zone of Brussels.",
+     "plain": true
+    },
+    {
+     "table": {
+      "head": [
+       "",
+       "SLA Essential",
+       "SLA Premium"
+      ],
+      "rows": [
+       [
+        "Availability",
+        "Working days (Mon to Fri), 9:00 to 16:00",
+        "7 days a week, 9:00 to 18:00"
+       ],
+       [
+        "Response time",
+        "Within 48 hours",
+        "Within 4 hours"
+       ],
+       [
+        "Critical Defect",
+        "Resolution within 5 working days",
+        "Resolution within 24 hours"
+       ],
+       [
+        "Normal Defect",
+        "Resolution within 5 working days",
+        "Resolution within 24 hours"
+       ],
+       [
+        "Low Defect",
+        "With the next planned update",
+        "With the next planned update"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Response time is the time between the report and a first substantive response from SEMANU with an initial assessment.",
+     "plain": true
+    },
+    {
+     "text": "Workaround is a temporary solution that makes the Configurator usable again and lets requests come through, pending the final resolution.",
+     "plain": true
+    },
+    {
+     "text": "Resolution is the final correction of the Defect.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Transparency on complex Defects",
+   "items": [
+    {
+     "text": "If the nature or severity of a Defect does not allow SEMANU to deliver a workaround or resolution within the stated time frame, SEMANU informs the Client of this in good time and transparently. SEMANU gives the reason, the steps it is taking and a realistic new time frame.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Nature of the obligation",
+   "items": [
+    {
+     "text": "The time frames in this annex are obligations of means. Missing a time frame does not entitle the Client to damages or a price reduction, except in case of repeated and serious failures that SEMANU does not remedy after a written notice of default, as provided in clause 15 of the General Terms and Conditions.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Exclusions",
+   "items": [
+    {
+     "text": "The SLA does not apply to problems resulting from:",
+     "bullets": [
+      "errors, changes or disruptions in the website, server, domain name or other systems of the Client or third parties, except where SEMANU develops and manages the website as provided in clause 8.3 of the General Terms and Conditions;",
+      "incorrect, incomplete or late Client Materials;",
+      "changes to the Configurator not made by SEMANU;",
+      "outdated or unsupported browsers and devices;",
+      "force majeure, as described in clause 16 of the General Terms and Conditions."
+     ],
+     "plain": true
+    },
+    {
+     "text": "SEMANU may carry out interventions for such problems as Additional Work.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Change of level",
+   "items": [
+    {
+     "text": "The Client may change the SLA level at any time, with immediate effect. The change is recorded in a written addendum signed by both parties. From the date of that addendum, the fee for the new level as stated in the Order Form applies or, failing that, SEMANU’s current prices.",
+     "plain": true
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import { currencyOf, type Market } from '@/lib/pricing/markets';
 import { submitContactHeaders } from '@/lib/semanu-leads';
 import type { ContactLeadInput } from '@/lib/validation';
 import { lookupVat, type VatResult } from '@/lib/vat/vies';
-import { QUOTE_LANGS, type QuoteCustomer, type QuoteInput, type QuoteLang } from './input';
+import { QUOTE_LANGS, quoteInputSchema, type QuoteCustomer, type QuoteInput, type QuoteLang } from './input';
 
 const STATUS: Record<VatResult['status'], QuoteCustomer['vatStatus']> = { valid: 'valid', not_found: 'not_found', malformed: 'not_found', unavailable: 'unchecked', outside_eu: 'unchecked' };
 
@@ -14,7 +14,7 @@ export async function quoteFromLead(d: ContactLeadInput, market: Market | null):
   const found = d.vat ? await lookupVat(d.vat) : null;
   // What the visitor typed wins; the register fills the gaps.
   const own = !!(d.street || d.city);
-  return {
+  return quoteInputSchema.parse({
     lang: (QUOTE_LANGS as readonly string[]).includes(d.sourceLocale ?? '') ? (d.sourceLocale as QuoteLang) : 'nl',
     currency: currencyOf(market),
     customer: {
@@ -31,7 +31,7 @@ export async function quoteFromLead(d: ContactLeadInput, market: Market | null):
     choices: d.quote,
     once: null,
     monthly: null,
-  };
+  });
 }
 
 /**

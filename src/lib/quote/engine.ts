@@ -1,30 +1,73 @@
 import 'server-only';
-import { CONF_GROUPS, CONF_MAX, CONF_NOT_IN_ERP, CONF_PART_IDS } from '@/content/configuratorBuilder';
+import { CONF_GROUPS, CONF_MAX, CONF_NOT_IN_ERP, CONF_PART_IDS, type ConfPart } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY } from '@/content/configuratorCopy';
 import { ERP_BUILDER_NL, SHARED_PARTS } from '@/content/erpBuilder';
-import { amountsIn } from '@/lib/pricing/estimate';
-import { CURRENCIES, type Currency } from '@/lib/pricing/markets';
-import { quoteContent, quoteFacts } from './content';
-import { QUOTE_LANGS, toEstimate, type QuoteInput } from './input';
+import { EXTRA_COPY } from '@/content/offerCopy';
+import { ORDER_COPY } from '@/content/order/orderCopy';
+import { orderTerms, type OrderLang } from '@/content/order/orderTerms';
+import { ERP_QUOTE_NL, QUOTE_COPY } from '@/content/quoteCopy';
+import { env } from '@/lib/env';
+import { breakdownIn } from '@/lib/pricing/breakdown';
+import { CURRENCIES, localNumber, type Currency } from '@/lib/pricing/markets';
+import { confLines, ERP_MODULES, sharedAmount, sumLines, type PriceLine } from '@/lib/pricing/priceList';
+import { fill, quoteContent, quoteFacts, type OnRequest } from './content';
+import { QUOTE_LANGS, toEstimate, type QuoteChoices, type QuoteInput, type QuoteLang } from './input';
 import { quoteMail } from './mail';
+import { orderPdf } from './orderPdf';
 import { quoteAmountText, quotePdf, type QuoteAmounts, type QuoteMeta } from './pdf';
 
 // One place that makes a quote, for the website and for the wizard in SEMANU OPS. The
-// price list never leaves this server: OPS gets names and finished totals.
+// browser of a visitor only gets totals; the prices per part go to OPS, for Tom alone.
 
-export async function quoteAmounts(input: QuoteInput): Promise<{ amounts: QuoteAmounts; calculated: QuoteAmounts } | null> {
+export type PricedLine = { family: string; name: string; once: number; monthly: number };
+export type Priced = { /** What has no price yet. */ open: OnRequest[]; amounts: QuoteAmounts; calculated: QuoteAmounts; lines: PricedLine[] };
+
+/** Name of a line of the price list, in the language of the quote. */
+function lineName(l: PriceLine, choices: QuoteChoices, lang: QuoteLang): Pick<PricedLine, 'family' | 'name'> {
+  const extra = EXTRA_COPY[lang];
+  const erp = choices.kind === 'erp' ? ERP_BUILDER_NL.phases.flatMap((p) => p.modules).find((m) => m.id === l.family) : undefined;
+  if (l.family === 'premium') return { family: 'SLA Premium', name: 'SLA Premium' };
+  if (l.family === 'base') return { family: ERP_QUOTE_NL.base, name: ERP_QUOTE_NL.base };
+  if (l.family !== 'configurator') return { family: erp?.name ?? l.family, name: l.key === 'base' ? extra.base : (erp?.parts[Number(l.key)] ?? l.key) };
+  const copy = QUOTE_COPY[lang];
+  const site = CONFIGURATOR_COPY[lang];
+  const n = l.n ?? 0;
+  const name: Record<string, string> = {
+    base: `${extra.base}, ${copy.logic.toLowerCase()}`,
+    families: `+${n} ${fill(copy.families, { n: '' }).trim()}`,
+    languages: `${copy.languages} (+${n})`,
+    integrations: n > 1 ? `${copy.integrations} (${n})` : copy.integrations,
+    dealers: fill(copy.dealers, { n }),
+  };
+  return { family: erp?.name ?? copy.confTitle, name: name[l.key] ?? site.parts[l.key as ConfPart] };
+}
+
+export async function quoteAmounts(input: QuoteInput): Promise<Priced | null> {
   if (!CURRENCIES.includes(input.currency as Currency)) return null;
-  const calculated = await amountsIn(toEstimate(input.choices), input.currency as Currency);
-  if (!calculated) return null;
-  const self = input.choices.hosting === 'self';
-  return { calculated: { once: calculated.once, monthly: self ? 0 : calculated.monthly }, amounts: { once: input.once ?? calculated.once, monthly: self ? 0 : (input.monthly ?? calculated.monthly) } };
+  const { choices } = input;
+  const asked = toEstimate(choices);
+  const list = asked ? await breakdownIn(asked, input.currency as Currency) : { lines: [], once: 0, monthly: 0 };
+  if (asked && !list.lines.length) return null;
+  const lang = choices.kind === 'erp' ? 'nl' : input.lang;
+  const self = choices.hosting === 'self';
+  const names = Object.fromEntries(ERP_BUILDER_NL.phases.flatMap((p) => p.modules).map((m) => [m.id, m.name]));
+  const own = input.families.flatMap((f): PricedLine[] => {
+    const family = f.id.startsWith('own-') ? f.name : choices.kind === 'configurator' ? QUOTE_COPY[lang].confTitle : (names[f.id] ?? ERP_QUOTE_NL.base);
+    return [
+      ...(f.id.startsWith('own-') && (f.once || f.monthly || !f.lines.length) ? [{ family, name: f.name, once: f.once, monthly: f.monthly }] : []),
+      ...f.lines.map((l) => ({ family, name: l.name, once: l.once, monthly: l.monthly })),
+    ];
+  });
+  const lines = [...list.lines.map((l) => ({ ...lineName(l, choices, lang), once: l.once, monthly: l.monthly })), ...own].map((l) => (self ? { ...l, monthly: 0 } : l));
+  const calculated = sumLines(lines);
+  return { open: quoteContent(input).onRequest, lines, calculated, amounts: { once: input.once ?? calculated.once, monthly: self ? 0 : (input.monthly ?? calculated.monthly) } };
 }
 
 export async function makeQuote(input: QuoteInput, meta: QuoteMeta) {
   const priced = await quoteAmounts(input);
   if (!priced) return null;
   const { amounts } = priced;
-  const pdf = await quotePdf(input, amounts, meta);
+  const pdf = await quotePdf(input, amounts, meta, input.terms.showPrices ? priced.lines : []);
   const text = { once: quoteAmountText(amounts.once, input), monthly: quoteAmountText(amounts.monthly, input) };
   const version = meta.version > 1 ? ` v${meta.version}` : '';
   return {
@@ -35,6 +78,34 @@ export async function makeQuote(input: QuoteInput, meta: QuoteMeta) {
     filename: `${quoteContent(input).copy.file} ${meta.number}${version} - SEMANU.pdf`,
     pdf: pdf.toString('base64'),
   };
+}
+
+const TITLES: Record<QuoteLang, string> = { nl: 'Opdrachtbon', en: 'Order Form', de: 'Auftrag', fr: 'Bon de commande', es: 'Pedido' };
+
+/**
+ * The order form. No pdf when there is no text for it in this language or for this kind of
+ * software: SEMANU OPS then makes the draft without one and Tom adds his own.
+ */
+export async function makeOrder(input: QuoteInput, meta: { number: string; issued: string }) {
+  const priced = await quoteAmounts(input);
+  if (!priced) return null;
+  const lang: OrderLang = input.lang === 'nl' || input.choices.kind === 'erp' ? 'nl' : 'en';
+  const terms = orderTerms(input.choices.kind, input.choices.kind === 'erp' ? 'nl' : input.lang, env.isProduction);
+  const c = ORDER_COPY[lang];
+  const subject = input.terms.subject || fill(c.defaultSubject, { product: quoteContent({ ...input, lang }).product });
+  const base = { ...priced, subject, title: `${TITLES[input.lang]} ${meta.number} - ${subject}`, filename: `${TITLES[input.lang]} ${meta.number} - SEMANU.pdf` };
+  if (!terms) return { ...base, pdf: null, fields: null };
+  const { pdf, fields } = await orderPdf(input, priced.amounts, priced.lines, meta, terms, lang);
+  return { ...base, pdf: pdf.toString('base64'), fields };
+}
+
+/** Amounts of the saved article lines are in euro: the wizard asks them in the currency of the quote. */
+export const inCurrency = (amounts: number[], currency: string) => Promise.all(amounts.map((n) => localNumber(n, currency as Currency, 1)));
+
+/** One part with fixed sizes and one product family. */
+function partPrice(id: ConfPart): [number, number] {
+  const l = confLines({ size: 'fixed', families: 1, parts: [id], dealers: 1, languages: 0, integrations: 0 }).find((x) => x.key === id)!;
+  return [l.once, l.monthly];
 }
 
 /** Everything the wizard in OPS can choose from. */
@@ -48,8 +119,8 @@ export function quoteCatalog() {
       sizes: nl.sizes,
       models: { yes: nl.modelsYes.name, no: nl.modelsNo.name },
       groups: nl.groups,
-      parts: CONF_PART_IDS.map((id) => ({ id, name: nl.parts[id], group: CONF_GROUPS[id], inErp: !CONF_NOT_IN_ERP.includes(id) })),
+      parts: CONF_PART_IDS.map((id) => ({ id, name: nl.parts[id], group: CONF_GROUPS[id], price: partPrice(id), inErp: !CONF_NOT_IN_ERP.includes(id) })),
     },
-    erp: ERP_BUILDER_NL.phases.map((p) => ({ title: p.title, modules: p.modules.map((m) => ({ id: m.id, name: m.name, text: m.text, parts: m.parts, onRequest: !!m.onRequest, shared: SHARED_PARTS[m.id] ?? {} })) })),
+    erp: ERP_BUILDER_NL.phases.map((p) => ({ title: p.title, modules: p.modules.map((m) => ({ id: m.id, name: m.name, text: m.text, parts: m.parts, price: ERP_MODULES[m.id]?.base ?? null, prices: m.parts.map((_, i) => (SHARED_PARTS[m.id]?.[i] ? sharedAmount(SHARED_PARTS[m.id][i], 'fixed') : (ERP_MODULES[m.id]?.parts[i] ?? null))), onRequest: !!m.onRequest, shared: SHARED_PARTS[m.id] ?? {} })) })),
   };
 }

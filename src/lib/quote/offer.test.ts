@@ -1,0 +1,121 @@
+// @vitest-environment node
+import fs from 'node:fs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { CONF_START } from '@/content/configuratorBuilder';
+import { ERP_BUILDER_NL } from '@/content/erpBuilder';
+import { EXTRA_COPY, OFFER_COPY } from '@/content/offerCopy';
+import { orderTerms } from '@/content/order/orderTerms';
+import { resetRates } from '@/lib/pricing/markets';
+import { quoteContent } from './content';
+import { makeOrder, makeQuote, quoteAmounts } from './engine';
+import { QUOTE_LANGS, quoteInputSchema, type QuoteInput } from './input';
+import { installments, priceRows } from './pdfTerms';
+
+const customer = { company: 'Voorbeeld NV', name: 'Jan Peeters', email: 'jan@voorbeeld.be', vat: 'BE 0123.456.789', vatStatus: 'valid', street: 'Voorbeeldstraat 1', postcode: '9000', city: 'Gent', country: 'BE' };
+const conf = { ...CONF_START, size: 'free' as const, models: '' as const, families: 3, languages: 2, integrations: 2, dealers: 9, parts: ['quote', 'bom', 'dealers'] };
+const own = { id: 'own-a1', name: 'Opmeting', text: 'Bij u ter plaatse', once: 500, monthly: 5, lines: [{ name: 'Laserscan', once: 250.5, monthly: 0 }] };
+const parse = (o: Record<string, unknown> = {}): QuoteInput => quoteInputSchema.parse({ lang: 'nl', currency: 'EUR', customer, choices: { kind: 'configurator', conf, hosting: 'essential' }, ...o });
+const modules = ERP_BUILDER_NL.phases.flatMap((p) => p.modules);
+const erp = (hosting = 'essential') => ({ kind: 'erp', modules: Object.fromEntries(modules.map((m) => [m.id, { parts: m.parts.map((_, i) => i), own: [] as string[] }])), conf: { ...conf, parts: ['quote', 'bom'], models: '' }, hosting });
+const terms = { subject: '3D configurator voor poorten', signer: 'Jan Peeters', signerRole: 'zaakvoerder', planning: [{ name: 'Eerste testversie', when: '4 weken na de start' }], schedule: [{ pct: 30, trigger: 'signed' }, { pct: 30, trigger: 'date', date: '2027-03-01', due_days: 14 }, { pct: 40, trigger: 'delivered' }] };
+const meta = { number: 'OF-2026-001', version: 1, issued: '2026-12-26', validUntil: '2027-01-25' };
+const sum = (l: { once: number; monthly: number }[]) => [l.reduce((n, x) => n + x.once, 0), l.reduce((n, x) => n + x.monthly, 0)];
+/** `QUOTE_OUT=/some/folder` keeps the pdfs to look at. */
+const keep = (name: string, pdf: string | null) => { if (process.env.QUOTE_OUT && pdf) fs.writeFileSync(`${process.env.QUOTE_OUT}/${name}.pdf`, Buffer.from(pdf, 'base64')); };
+
+beforeEach(() => {
+  resetRates();
+  vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('no network'); }));
+});
+
+describe('price per part', () => {
+  it.each(['EUR', 'CHF', 'SEK'])('the lines add up to the total in %s', async (currency) => {
+    for (const choices of [parse().choices, erp(), erp('premium')]) {
+      const without = (await quoteAmounts(parse({ currency, choices })))!;
+      const r = (await quoteAmounts(parse({ currency, choices, families: [own] })))!;
+      expect(sum(r.lines)).toEqual([r.calculated.once, r.calculated.monthly]);
+      expect(r.calculated.once).toBeCloseTo(without.calculated.once + 750.5);
+      expect(r.calculated.monthly).toBeCloseTo(without.calculated.monthly + 5);
+      expect(r.lines.every((l) => l.name && !l.name.includes('undefined'))).toBe(true);
+    }
+  });
+  it('an own total shows as an adjustment, never as a sum that is wrong', () => {
+    const rows = priceRows([{ family: 'A', name: 'x', once: 100, monthly: 10 }, { family: 'A', name: 'y', once: 50, monthly: 0 }], { once: 120, monthly: 10 }, true, 'Aanpassing');
+    expect(rows).toEqual([{ family: 'A', name: 'A', once: 150, monthly: 10 }, { family: 'Aanpassing', name: 'Aanpassing', once: -30, monthly: 0 }]);
+  });
+  it('the client only sees it when it is switched on', async () => {
+    const of = async (showPrices: boolean) => (await makeQuote(parse({ doc: 'offer', terms: { ...terms, showPrices } }), meta))!;
+    expect((await of(true)).pdf.length).toBeGreaterThan((await of(false)).pdf.length);
+  });
+});
+
+describe('own product families and article lines', () => {
+  it('stand in the document and in the history', async () => {
+    const input = parse({ families: [own, { id: 'configurator', lines: [{ name: 'Plaatsing op uw site', once: 100, monthly: 0 }] }] });
+    const c = quoteContent(input);
+    expect(c.groups.at(-1)).toEqual({ title: EXTRA_COPY.nl.ownGroup, rows: [{ name: 'Opmeting', text: 'Bij u ter plaatse. Laserscan' }] });
+    expect(c.groups.find((g) => g.title === EXTRA_COPY.nl.extraGroup)!.rows[0].name).toBe('Plaatsing op uw site');
+    expect((await makeQuote(input, meta))!.facts.join('\n')).toContain('Eigen prijs Laserscan: 250.5 eenmalig');
+  });
+  it('a price for something on request takes it off that list', () => {
+    const before = quoteContent(parse({ choices: erp() })).onRequest.map((r) => r.name);
+    const after = quoteContent(parse({ choices: erp(), families: [{ id: 'base', lines: [{ name: 'Migratie', once: 2000, settles: 'migration' }] }, { id: 'reporting', lines: [{ name: 'Dashboard', once: 900, settles: 'reporting' }] }] })).onRequest.map((r) => r.name);
+    expect(before).toEqual(expect.arrayContaining(['Rapportage', 'Migratie van uw huidige systeem']));
+    expect(after).toEqual([]);
+  });
+  it('can be the whole quote', async () => {
+    const custom = parse({ choices: { kind: 'custom', hosting: 'essential' }, families: [own] });
+    expect((await quoteAmounts(custom))!.amounts).toEqual({ once: 750.5, monthly: 5 });
+    expect(quoteInputSchema.safeParse({ ...custom, families: [] }).success).toBe(false);
+  });
+});
+
+describe('offer', () => {
+  it.each(QUOTE_LANGS)('is a full document in %s', async (lang) => {
+    const made = (await makeQuote(parse({ lang, doc: 'offer', families: [own], terms: { ...terms, showPrices: true, term: 12, renewal: 12 } }), meta))!;
+    keep(`offer-${lang}`, made.pdf);
+    expect(made.subject).toContain('OF-2026-001');
+    expect(made.filename).toContain(OFFER_COPY[lang].file);
+    expect(made.html).not.toMatch(/\{\w+\}/);
+  });
+  it('an ERP offer no longer sells the business analysis as the next step', async () => {
+    const made = (await makeQuote(parse({ doc: 'offer', choices: erp('premium'), terms: { ...terms, showPrices: true } }), meta))!;
+    keep('offer-erp', made.pdf);
+    expect(made.html).not.toContain('Business analyse');
+  });
+  it('splits the total in whole cents', () => {
+    expect(installments(100.01, [{ pct: 33.33 }, { pct: 33.33 }, { pct: 33.34 }]).map((i) => i.amount)).toEqual([33.33, 33.33, 33.35]);
+  });
+  it('refuses instalments that are not 100%', () => {
+    expect(quoteInputSchema.safeParse({ ...parse(), terms: { ...terms, schedule: [{ pct: 50, trigger: 'signed' }] } }).success).toBe(false);
+  });
+});
+
+describe('order form', () => {
+  const order = { number: '2026-024', issued: '2026-12-26' };
+  it.each([['nl', 'essential'], ['en', 'essential'], ['nl', 'self']])('configurator in %s with %s', async (lang, hosting) => {
+    const made = (await makeOrder(parse({ lang, families: [own], choices: { kind: 'configurator', conf: { ...conf, own: [{ group: 'documents', text: 'Handleiding' }] }, hosting }, terms: { ...terms, domain: 'configurator.voorbeeld.be', extra: 'De Klant levert de 3D modellen aan.', reverseCharge: lang === 'en' } }), order))!;
+    keep(`order-${lang}-${hosting}`, made.pdf);
+    expect(made.pdf).toBeTruthy();
+    expect(made.title).toBe(`${lang === 'nl' ? 'Opdrachtbon' : 'Order Form'} 2026-024 - 3D configurator voor poorten`);
+    const { client, semanu, page } = made.fields!;
+    expect(page).toBeGreaterThan(1);
+    for (const f of [client, semanu]) expect(f.y).toBeGreaterThan(40);
+    expect(client.x).toBeGreaterThan(semanu.x + semanu.w);
+  });
+  it('an ERP gets its own words', async () => {
+    const made = (await makeOrder(parse({ choices: erp(), terms: { ...terms, subject: 'ERP op maat' } }), order))!;
+    keep('order-erp', made.pdf);
+    const t = JSON.stringify(orderTerms('erp', 'nl', false));
+    expect(t).not.toMatch(/Configurator|Leads|bezoekers|iFrame/);
+    expect(t).toContain('eigenaar van de Broncode');
+  });
+  it('no text, no pdf: other languages, and software terms on production', async () => {
+    expect((await makeOrder(parse({ lang: 'de' }), order))!.pdf).toBeNull();
+    expect(orderTerms('erp', 'nl', true)).toBeNull();
+    expect(orderTerms('configurator', 'nl', true)).not.toBeNull();
+  });
+  it('the client becomes the owner', () => {
+    for (const lang of ['nl', 'en'] as const) expect(JSON.stringify(orderTerms('configurator', lang, true)!.terms[5])).toMatch(/wordt eigenaar van de Broncode|becomes the owner of the Source Code/);
+  });
+});

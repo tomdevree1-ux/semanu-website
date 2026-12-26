@@ -12,8 +12,8 @@ const FONT = "'Instrument Sans',-apple-system,'Segoe UI',Roboto,Arial,sans-serif
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function quoteMail(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMeta): { subject: string; html: string } {
-  const { copy, onRequest, modules, erp } = quoteContent(input);
-  const lang = erp ? 'nl' : input.lang;
+  const { copy, onRequest, modules, erp, lang } = quoteContent(input);
+  const own = input.doc === 'estimate' ? erp : null;
   const hosting = input.choices.hosting;
   const P = `margin:0 0 18px;font-size:16px;line-height:26px;color:${NAVY}`;
   const p = (s: string) => `<p style="${P}">${esc(s)}</p>`;
@@ -36,7 +36,7 @@ export function quoteMail(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteM
 ${p(fill(copy.hello, { name: first }))}${copy.mailText.map(p).join('')}
 ${table(`<tr><td style="padding:10px 22px">${table(facts.map(fact).join(''), '', 'width="100%"')}</td></tr>`, 'background:#E9F3EE;border-radius:16px;margin:4px 0 24px', 'width="100%"')}
 ${onRequest.length ? `${h2(copy.notIncluded)}<p style="${P};margin-bottom:10px">${esc(copy.mailNotIncluded)}</p>${table(list, 'margin:0 0 24px')}` : ''}
-${h2(copy.next)}${p(erp ? erp.mailNext : copy.mailNext)}${p(copy.mailPlan)}
+${h2(copy.next)}${p(own ? own.mailNext : copy.mailNext)}${p(copy.mailPlan)}
 ${table(`<tr><td style="background:#93E6BE;border-radius:8px"><a href="https://calendly.com/semanu/30min" style="display:inline-block;padding:14px 24px;font-size:16px;font-weight:bold;color:${NAVY};text-decoration:none">${esc(copy.mailButton)} &nbsp;&rsaquo;</a></td></tr>`, 'margin:0 0 26px')}
 ${p(copy.mailQuestion)}${p(copy.regards)}
 ${table(`<tr><td><img src="https://www.semanu.eu/email/tom-de-vree.png" width="76" height="76" alt="Tom de Vree" style="display:block;border:0"></td><td width="16"></td><td width="3" bgcolor="#93E6BE"></td><td width="16"></td><td style="font-size:14px;line-height:21px;color:${NAVY}"><b style="font-size:16px">Tom de Vree</b><br>${esc(copy.role)}<br><a href="tel:+32496045606" style="color:${NAVY};text-decoration:none">+32 496 04 56 06</a><br><a href="https://www.semanu.eu/${lang}" style="color:${DEEP};text-decoration:none">www.semanu.eu</a></td></tr>`)}

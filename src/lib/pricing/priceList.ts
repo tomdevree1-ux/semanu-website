@@ -45,20 +45,28 @@ const MONTHLY_EXTRA_DEALER = 10;
 
 const familyFiles = (part: ConfPart, families: number) => (CONF_GROUPS[part] === 'sales' ? 0 : (families - 1) * EXTRA_FAMILY_FILE);
 
-/** One-off price. Making 3D models is not in it: that is on request. */
-export function confPrice(c: ConfEstimate): number {
-  const f = c.size === 'free' ? FREE_FACTOR : 1;
-  const parts = c.parts.reduce((n, id) => n + PARTS[id].price * (PARTS[id].scaled ? f : 1) + familyFiles(id, c.families), 0);
-  return BASE + PRICE_LOGIC * f + (c.families - 1) * EXTRA_FAMILY + parts + c.languages * LANGUAGE + c.integrations * INTEGRATION;
-}
+/** One line of a price: `key` says what it is, `n` how many. */
+export type PriceLine = { family: string; key: string; n?: number; once: number; monthly: number };
 
-/** Hosting, maintenance and SLA by SEMANU, per month. */
-export function confMonthly(c: ConfEstimate): number {
-  const i = c.size === 'free' ? 1 : 0;
-  const parts = c.parts.reduce((n, id) => n + PARTS[id].monthly[i], 0);
-  const dealers = c.parts.includes('dealers') ? MONTHLY_DEALERS + Math.max(0, c.dealers - DEALERS_INCLUDED) * MONTHLY_EXTRA_DEALER : 0;
-  return MONTHLY_BASE + MONTHLY_PRICE_LOGIC + parts + dealers + c.integrations * MONTHLY_INTEGRATION;
+/** Making 3D models is not in it: that is on request. */
+export function confLines(c: ConfEstimate): PriceLine[] {
+  const free = c.size === 'free';
+  const f = free ? FREE_FACTOR : 1;
+  const line = (key: string, once: number, monthly: number, n?: number): PriceLine => ({ family: 'configurator', key, once, monthly, ...(n ? { n } : {}) });
+  const dealers = MONTHLY_DEALERS + Math.max(0, c.dealers - DEALERS_INCLUDED) * MONTHLY_EXTRA_DEALER;
+  return [
+    line('base', BASE + PRICE_LOGIC * f, MONTHLY_BASE + MONTHLY_PRICE_LOGIC),
+    ...(c.families > 1 ? [line('families', (c.families - 1) * EXTRA_FAMILY, 0, c.families - 1)] : []),
+    ...c.parts.map((id) => line(id, PARTS[id].price * (PARTS[id].scaled ? f : 1) + familyFiles(id, c.families), PARTS[id].monthly[free ? 1 : 0] + (id === 'dealers' ? dealers : 0), id === 'dealers' ? c.dealers : undefined)),
+    ...(c.languages ? [line('languages', c.languages * LANGUAGE, 0, c.languages)] : []),
+    ...(c.integrations ? [line('integrations', c.integrations * INTEGRATION, c.integrations * MONTHLY_INTEGRATION, c.integrations)] : []),
+  ];
 }
+export const sumLines = (lines: { once: number; monthly: number }[]) => lines.reduce((n, l) => ({ once: n.once + l.once, monthly: n.monthly + l.monthly }), { once: 0, monthly: 0 });
+
+export const confPrice = (c: ConfEstimate): number => sumLines(confLines(c)).once;
+/** Hosting, maintenance and SLA by SEMANU, per month. */
+export const confMonthly = (c: ConfEstimate): number => sumLines(confLines(c)).monthly;
 
 // ── ERP ─────────────────────────────────────────────────────────────────────
 // Final amounts [one-off, per month] as the visitor sees them, filled in by Tom in
@@ -107,21 +115,29 @@ export function sharedAmount(key: SharedPart, size: 'fixed' | 'free'): Amount {
 }
 
 /** Everything chosen; the configurator in it is priced exactly as on its own page. Parts the
- * visitor typed are not in it: those are analysed first, price on request. Null with nothing chosen. */
-export function erpPrice(e: ErpEstimate): { once: number; monthly: number } | null {
+ * visitor typed are not in it: those are analysed first, price on request. A part has its
+ * position as key. */
+export function erpLines(e: ErpEstimate): PriceLine[] {
   const chosen = Object.entries(e.modules).filter(([id]) => id === 'configurator' || ERP_MODULES[id]);
-  if (!chosen.length) return null;
+  if (!chosen.length) return [];
   const conf = e.modules.configurator ? e.conf : null;
-  const amounts: Amount[] = [ERP_BASE];
+  const lines: PriceLine[] = [{ family: 'base', key: 'base', once: ERP_BASE[0], monthly: ERP_BASE[1] }];
   for (const [id, m] of chosen) {
-    amounts.push(id === 'configurator' ? [confPrice(e.conf), confMonthly(e.conf)] : ERP_MODULES[id].base);
+    if (id === 'configurator') lines.push(...confLines(e.conf));
+    else lines.push({ family: id, key: 'base', once: ERP_MODULES[id].base[0], monthly: ERP_MODULES[id].base[1] });
     const inConf = partsInConfigurator(id, conf);
     for (const i of new Set(m.parts)) {
       if (inConf.includes(i)) continue;
       const shared = SHARED_PARTS[id]?.[i];
       const amount = shared ? sharedAmount(shared, conf?.size ?? 'fixed') : ERP_MODULES[id]?.parts[i];
-      if (amount) amounts.push(amount);
+      if (amount) lines.push({ family: id, key: String(i), once: amount[0], monthly: amount[1] });
     }
   }
-  return { once: amounts.reduce((n, a) => n + a[0], 0), monthly: amounts.reduce((n, a) => n + a[1], 0) };
+  return lines;
+}
+
+/** Null with nothing chosen. */
+export function erpPrice(e: ErpEstimate): { once: number; monthly: number } | null {
+  const lines = erpLines(e);
+  return lines.length ? sumLines(lines) : null;
 }

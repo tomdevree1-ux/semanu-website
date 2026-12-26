@@ -39,7 +39,7 @@ describe('amounts', () => {
   it.each(['EUR', 'CHF'] as const)('are those of the calculator in %s', async (currency) => {
     for (const choices of [input().choices, input({ choices: fullErp() }).choices, input({ choices: fullErp('premium') }).choices]) {
       const made = (await makeQuote(input({ currency, choices }), meta))!;
-      const shown = (await estimate(toEstimate(choices), currency === 'CHF' ? 'CH' : null, 'nl'))!;
+      const shown = (await estimate(toEstimate(choices)!, currency === 'CHF' ? 'CH' : null, 'nl'))!;
       const plain = (s: string) => s.replace(/\s/g, '');
       expect(plain(made.text.once)).toBe(plain(shown.once));
       expect(plain(made.text.monthly)).toBe(plain((choices.hosting === 'premium' && shown.premium) || shown.monthly));
@@ -140,10 +140,11 @@ describe('/api/quote-engine', () => {
     delete process.env.SEMANU_EU_FORWARD_SECRET;
     expect((await ask({ action: 'catalog' }, '')).status).toBe(404);
   });
-  it('gives the wizard names, never a price', async () => {
-    const text = await (await ask({ action: 'catalog' }, SECRET)).text();
-    expect(text).toContain('Stuklijst');
-    for (const price of ['2500', '4500', '1368', '750', '999']) expect(text).not.toContain(price);
+  it('gives the wizard names and prices, only with the secret', async () => {
+    expect((await ask({ action: 'catalog' }, 'x'.repeat(40))).status).toBe(404);
+    const c = await (await ask({ action: 'catalog' }, SECRET)).json();
+    expect(c.configurator.parts.find((p: { id: string }) => p.id === 'bom')).toMatchObject({ name: 'Stuklijst', price: [999, 25] });
+    for (const m of c.erp.flatMap((p: { modules: { parts: string[]; prices: unknown[] }[] }) => p.modules)) expect(m.prices).toHaveLength(m.parts.length);
   });
   it('looks up a VAT number for OPS', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ isValid: true, name: 'V', address: 'Straat 1\n9000 Gent' }))));

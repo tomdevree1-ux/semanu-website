@@ -1,0 +1,479 @@
+{
+ "terms": [
+  {
+   "title": "Definities",
+   "items": [
+    {
+     "bullets": [
+      "SEMANU: SEMANU BV, met zetel te Kattendijkdok-Oostkaai 9, 2000 Antwerpen, België, ondernemingsnummer BE 0828.291.116.",
+      "Klant: de partij die de Opdrachtbon ondertekent.",
+      "Configurator: de online 3D toepassing die SEMANU voor de Klant bouwt, host en onderhoudt, inclusief alle onderliggende software.",
+      "Software: de technologie van SEMANU: de configurator engine, modules, scripts, 3D logica, sjablonen en documentatie die SEMANU ook voor andere klanten gebruikt, ook als ze voor de Klant zijn aangepast.",
+      "Broncode: de programmacode en de serverconfiguratie die SEMANU specifiek voor de Configurator van de Klant ontwikkelt, met uitzondering van de Software.",
+      "Klantmateriaal: alle gegevens en inhoud die de Klant aanlevert, zoals logo, foto's, teksten, productdata en prijzen.",
+      "Leads: de gegevens die bezoekers via de Configurator invullen en versturen.",
+      "Defect: een reproduceerbare afwijking van de Configurator ten opzichte van Bijlage 2 bij de Opdrachtbon.",
+      "Livegang: de dag waarop de Configurator voor het eerst publiek beschikbaar is op de website van de Klant.",
+      "Meerwerk: elke prestatie die niet in Bijlage 2 bij de Opdrachtbon staat."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Toepassing",
+   "items": [
+    {
+     "text": "Deze voorwaarden gelden voor elke Opdrachtbon tussen SEMANU en de Klant. Afwijkingen gelden alleen als ze schriftelijk in de Opdrachtbon staan. Voorwaarden van de Klant zijn uitgesloten, ook als ze later worden meegedeeld."
+    }
+   ]
+  },
+  {
+   "title": "Uitvoering en medewerking",
+   "items": [
+    {
+     "text": "SEMANU voert de opdracht uit als een goede vakman. Ze verbindt zich tot het resultaat dat bij de oplevering een werkende 3D configurator klaarstaat die de producten van de Klant toont zoals beschreven in Bijlage 2 en die de aangeleverde prijslogica correct toepast. Of dat resultaat bereikt is, blijkt uit de oplevering en aanvaarding (artikel 5). Voor al het overige, zoals de beschikbaarheid van hosting en diensten van derden, de termijnen en de juistheid van het Klantmateriaal en van de prijslogica zelf, is het een inspanningsverbintenis."
+    },
+    {
+     "text": "De Klant levert tijdig, volledig en correct het Klantmateriaal aan en duidt één contactpersoon aan die beslissingen kan nemen. Hij voorziet ook de webadressen voor de testomgeving en de live Configurator, de bedankpagina op zijn website en, waar nodig, de toegang en technische informatie voor koppelingen met zijn software. Bij laattijdige of onvolledige aanlevering schuift de planning evenredig op. Extra werk dat daaruit volgt, is Meerwerk."
+    },
+    {
+     "text": "SEMANU mag voor de uitvoering beroep doen op onderaannemers en externe diensten (zoals hostingpartners), onder haar eigen verantwoordelijkheid."
+    }
+   ]
+  },
+  {
+   "title": "Meerwerk en wijzigingen",
+   "items": [
+    {
+     "text": "Wijzigingen of uitbreidingen na ondertekening worden uitgevoerd als Meerwerk tegen het tarief uit de Opdrachtbon. SEMANU meldt vooraf een raming. Meerwerk wordt pas uitgevoerd na schriftelijk akkoord van de Klant, e-mail volstaat."
+    }
+   ]
+  },
+  {
+   "title": "Oplevering en aanvaarding",
+   "items": [
+    {
+     "text": "SEMANU stelt een testversie ter beschikking. De Klant test binnen 10 werkdagen en meldt eventuele Defecten schriftelijk en gemotiveerd. SEMANU verhelpt gemelde Defecten binnen een redelijke termijn en stelt een nieuwe versie ter beschikking, waarna een nieuwe testperiode van 5 werkdagen loopt voor die Defecten."
+    },
+    {
+     "text": "De Configurator geldt als aanvaard zodra een van de volgende situaties zich voordoet, naargelang wat eerst gebeurt:",
+     "bullets": [
+      "de Klant aanvaardt de Configurator schriftelijk;",
+      "de Klant meldt binnen de testperiode geen gemotiveerde opmerkingen;",
+      "de Klant neemt de Configurator publiek in gebruik."
+     ]
+    },
+    {
+     "text": "Kleine Defecten die het gebruik niet wezenlijk belemmeren, verhinderen de aanvaarding niet. Ze worden verder opgevolgd onder de SLA."
+    }
+   ]
+  },
+  {
+   "title": "Intellectuele eigendom",
+   "items": [
+    {
+     "text": "De Klant wordt eigenaar van de Broncode zodra hij de implementatiekost volledig heeft betaald. Vanaf dan kan hij de Broncode op elk moment opvragen en mag hij ze zelf of via een derde aanpassen, uitbreiden en hosten voor zijn eigen gebruik. Artikel 6.8 is dan van toepassing."
+    },
+    {
+     "text": "SEMANU blijft eigenaar van de Software. Dat geldt ook als die deel uitmaakt van de Broncode die de Klant ontvangt. De Klant krijgt op de Software alleen een gebruiksrecht volgens artikel 7."
+    },
+    {
+     "text": "Het eigendom van de Broncode geeft de Klant geen recht om de Configurator te verdelen. De Klant mag de Configurator (als geheel of in delen) en de Software niet verkopen, verhuren, in licentie geven, verdelen of op een andere manier verhandelen of ter beschikking stellen van derden. Hij mag ze evenmin gebruiken om een configurator voor derden of een concurrerend product te maken."
+    },
+    {
+     "text": "Het Klantmateriaal en de Leads blijven eigendom van de Klant. De Klant geeft SEMANU het recht om het Klantmateriaal te gebruiken voor zover nodig om de opdracht uit te voeren."
+    },
+    {
+     "text": "SEMANU mag de kennis, methodes en generieke onderdelen die zij bij de opdracht opdoet of gebruikt, vrij hergebruiken voor andere klanten, zonder Klantmateriaal of vertrouwelijke informatie van de Klant te gebruiken."
+    },
+    {
+     "text": "Tenzij de Klant schriftelijk bezwaar maakt, mag SEMANU de naam van de Klant en een beeld van de Configurator als referentie tonen."
+    },
+    {
+     "text": "SEMANU plaatst onderaan de Configurator een discrete vermelding “Developed by SEMANU” met het logo van SEMANU. Een klik op die vermelding leidt naar de pagina van SEMANU over 3D configurators. De Klant verwijdert, verbergt of wijzigt deze vermelding niet zonder schriftelijk akkoord van SEMANU."
+    },
+    {
+     "text": "Vraagt de Klant de Broncode op, dan draagt hij vanaf de overdracht zelf de verantwoordelijkheid voor de werking van de Configurator. SEMANU is dan niet langer gebonden door de SLA en is niet aansprakelijk voor Defecten, storingen of schade, ook niet voor wijzigingen die de Klant of een derde aanbrengt. De hosting loopt door aan de maandelijkse vergoeding, zonder SLA. SEMANU neemt de code pas opnieuw in beheer na een grondige inspectie van de code en van de historiek in het versiebeheer en na schriftelijk groen licht van SEMANU. Die inspectie en de eventuele herstellingen zijn Meerwerk."
+    }
+   ]
+  },
+  {
+   "title": "Gebruiksrecht op de Software",
+   "items": [
+    {
+     "text": "De Klant krijgt op de Software een kosteloos, eeuwigdurend, niet exclusief en niet overdraagbaar gebruiksrecht, alleen om zijn eigen Configurator te gebruiken, te hosten en te laten aanpassen op de eigen website(s) vermeld in de Opdrachtbon. Dit gebruiksrecht gaat in zodra de implementatiekost volledig betaald is en blijft ook na het einde van de overeenkomst gelden."
+    },
+    {
+     "text": "Buiten zijn eigen Configurator mag de Klant de Software niet kopiëren, decompileren of nabouwen. De Klant mag dit evenmin door anderen laten doen."
+    }
+   ]
+  },
+  {
+   "title": "Hosting en beschikbaarheid",
+   "items": [
+    {
+     "text": "Zolang de overeenkomst loopt, host SEMANU de Configurator zelf of via een hostingpartner naar haar keuze. De hosting is inbegrepen in de maandelijkse vergoeding voor hosting, onderhoud en SLA."
+    },
+    {
+     "text": "SEMANU streeft naar een zo hoog mogelijke beschikbaarheid maar garandeert geen ononderbroken of foutloze werking. Gepland onderhoud gebeurt waar mogelijk buiten de kantooruren en wordt vooraf gemeld."
+    },
+    {
+     "text": "De Klant is verantwoordelijk voor zijn eigen website, domeinnaam en de correcte inbedding van de Configurator volgens de instructies van SEMANU, behalve wanneer SEMANU de website van de Klant heeft ontwikkeld en beheert. In dat geval staat SEMANU in voor de correcte inbedding van de Configurator in die website. Voor de website zelf gelden de afspraken die partijen daarover hebben gemaakt."
+    },
+    {
+     "text": "De Configurator werkt in de recente versies van de gangbare browsers op laptop, tablet en smartphone, voor zover het product en het gebruik dit toelaten. Is dat op een smartphone niet zo, dan leggen partijen in Bijlage 2 vast of er een vereenvoudigde mobiele versie komt of een melding dat de bezoeker beter een computer gebruikt. Augmented reality werkt alleen op toestellen die dit ondersteunen."
+    }
+   ]
+  },
+  {
+   "title": "Onderhoud en service (SLA)",
+   "items": [
+    {
+     "text": "SEMANU verleent support en onderhoud volgens het niveau gekozen in de Opdrachtbon en zoals beschreven in Bijlage 1. Het corrigerend onderhoud van Defecten is inbegrepen. Nieuwe functies en aanpassingen op vraag van de Klant zijn Meerwerk."
+    },
+    {
+     "text": "SEMANU voert beveiligingsupdates en technische updates uit die nodig zijn voor een veilige werking. Zulke updates mogen de afgesproken functionaliteit niet wezenlijk verminderen."
+    },
+    {
+     "text": "Een koppeling met software van de Klant of van derden, zoals een CRM of ERP, werkt zoals beschreven in Bijlage 2. De Klant zorgt voor de nodige toegang en technische informatie en draagt de kosten van die software. Past de derde zijn software of koppelvlak aan, dan is het aanpassen van de koppeling Meerwerk."
+    }
+   ]
+  },
+  {
+   "title": "Prijzen, facturatie en betaling",
+   "items": [
+    {
+     "text": "De prijzen staan in de Opdrachtbon en zijn exclusief btw. De btw wordt aangerekend of verlegd volgens de regeling die van toepassing is op het ogenblik van facturatie. Facturen zijn betaalbaar binnen 30 dagen na factuurdatum."
+    },
+    {
+     "text": "De maandelijkse vergoeding voor hosting, onderhoud en SLA wordt maandelijks vooraf gefactureerd, vanaf de Livegang of de start zoals bepaald in de Opdrachtbon. Valt die start niet op de eerste dag van een maand, dan wordt de eerste maand pro rata gefactureerd."
+    },
+    {
+     "text": "De vergoedingen voor hosting, onderhoud en SLA en het uurtarief voor Meerwerk worden jaarlijks op 1 januari automatisch herzien volgens de formule P = P0 × (0,20 + 0,80 × S/S0), waarbij:",
+     "bullets": [
+      "P de herziene prijs is;",
+      "P0 de oorspronkelijke prijs is zoals vermeld in de Opdrachtbon;",
+      "S voor prijzen in euro het referentieloon (sociale lasten inbegrepen) is zoals gepubliceerd door Agoria voor de maand december vóór de prijsherziening en voor prijzen in Zwitserse frank de nominale loonindex (Schweizerischer Lohnindex) van het Bundesamt für Statistik, zoals laatst gepubliceerd vóór de prijsherziening;",
+      "S0 dezelfde parameter is voor de maand vóór de ondertekening van de Opdrachtbon of, voor de Zwitserse loonindex, zoals laatst gepubliceerd vóór die ondertekening."
+     ]
+    },
+    {
+     "text": "De herziene prijzen gelden vanaf 1 januari van het betreffende kalenderjaar. Gedurende de eerste 12 maanden na de ondertekening van de Opdrachtbon gebeurt er geen herziening. De eerste herziening gebeurt op de eerste 1 januari na het verstrijken van die 12 maanden."
+    },
+    {
+     "text": "Wordt deze parameter niet langer gepubliceerd of wordt de berekeningswijze ervan wezenlijk gewijzigd, dan geldt de parameter die de uitgever als opvolger aanduidt of, bij gebrek daaraan, de meest vergelijkbare objectieve parameter die de evolutie van de loonkosten weerspiegelt."
+    },
+    {
+     "text": "Bij niet tijdige betaling is van rechtswege en zonder ingebrekestelling een verwijlintrest verschuldigd volgens de wet van 2 augustus 2002 betreffende de bestrijding van de betalingsachterstand bij handelstransacties, vermeerderd met een forfaitaire schadevergoeding van 10% van het openstaande bedrag met een minimum van € 125 of, bij facturatie in Zwitserse frank, CHF 125."
+    },
+    {
+     "text": "Blijft een factuur 15 dagen na een schriftelijke herinnering onbetaald, dan mag SEMANU haar prestaties opschorten en de Configurator offline halen, tot volledige betaling. De vergoedingen blijven tijdens die periode verschuldigd."
+    }
+   ]
+  },
+  {
+   "title": "Verantwoordelijkheid van de Klant voor inhoud en prijzen",
+   "items": [
+    {
+     "text": "De Klant is als enige verantwoordelijk voor de juistheid van het Klantmateriaal, in het bijzonder productgegevens, afmetingen, technische mogelijkheden en prijzen die de Configurator toont of berekent."
+    },
+    {
+     "text": "Prijzen, visualisaties en samenvattingen uit de Configurator zijn indicatief en binden de Klant niet tegenover zijn eigen klanten. De Klant vermeldt dit in de Configurator en in zijn eigen voorwaarden. Alleen een door de Klant zelf opgemaakte offerte is bindend."
+    },
+    {
+     "text": "SEMANU is niet aansprakelijk voor schade die volgt uit onjuist, onvolledig of verouderd Klantmateriaal. De Klant vrijwaart SEMANU tegen aanspraken van derden daarover, ook met betrekking tot intellectuele eigendomsrechten op het Klantmateriaal."
+    }
+   ]
+  },
+  {
+   "title": "Aansprakelijkheid",
+   "items": [
+    {
+     "text": "SEMANU is alleen aansprakelijk voor schade die het rechtstreekse gevolg is van haar opzet of grove fout of die van haar aangestelden. Hetzelfde geldt voor schade die het rechtstreekse gevolg is van het niet uitvoeren van een wezenlijke verbintenis uit deze overeenkomst. Voor elke andere fout is SEMANU niet aansprakelijk."
+    },
+    {
+     "text": "SEMANU is nooit aansprakelijk voor indirecte schade, zoals gederfde winst, gemiste omzet of opdrachten, verlies van Leads of gegevens, reputatieschade of aanspraken van derden."
+    },
+    {
+     "text": "De totale aansprakelijkheid van SEMANU is per schadegeval en in totaal beperkt tot het bedrag dat de Klant in de 12 maanden vóór het schadegeval aan SEMANU betaalde onder de betrokken Opdrachtbon."
+    },
+    {
+     "text": "Elke vordering tot schadevergoeding moet op straffe van verval schriftelijk worden ingesteld binnen 12 maanden nadat de Klant de schade heeft vastgesteld of redelijkerwijs had moeten vaststellen."
+    },
+    {
+     "text": "Deze beperkingen gelden niet bij opzet of fraude."
+    }
+   ]
+  },
+  {
+   "title": "Persoonsgegevens",
+   "items": [
+    {
+     "text": "Voor de Leads is de Klant verwerkingsverantwoordelijke en SEMANU verwerker in de zin van de Algemene Verordening Gegevensbescherming (AVG). Voor een Klant in Zwitserland geldt dit ook in de zin van de Zwitserse federale wet betreffende de gegevensbescherming (DSG), voor een Klant in Australië in de zin van de Privacy Act 1988 en de Australian Privacy Principles. Voor een Klant buiten de Europese Unie blijft de Klant verantwoordelijk voor de naleving van de gegevensbescherming in zijn eigen land."
+    },
+    {
+     "text": "SEMANU verwerkt de identificatie- en contactgegevens (zoals naam, e-mailadres, telefoonnummer en adres) en de configuratie van bezoekers die via de Configurator een aanvraag versturen. Ze verwerkt ook de gegevens van de gebruikers van de beheeromgeving, zoals medewerkers en dealers van de Klant. Dat gebeurt zolang de overeenkomst loopt en uitsluitend om de Configurator te laten werken en de aanvragen aan de Klant te bezorgen."
+    },
+    {
+     "text": "SEMANU verwerkt de Leads alleen volgens de schriftelijke instructies van de Klant en meldt het de Klant onmiddellijk als een instructie volgens haar in strijd is met de AVG. SEMANU neemt passende technische en organisatorische maatregelen, legt haar medewerkers en onderaannemers geheimhouding op en meldt een datalek zonder onredelijke vertraging aan de Klant. SEMANU helpt de Klant redelijkerwijs bij verzoeken van betrokkenen en bij zijn verplichtingen inzake beveiliging, datalekken en gegevensbeschermingseffectbeoordelingen."
+    },
+    {
+     "text": "SEMANU host de Configurator en de databank met Leads op servers binnen de Europese Unie, tenzij Bijlage 3 voor een Klant buiten Europa een regio dichter bij de Klant vermeldt. Gegevens worden niet buiten de Europese Economische Ruimte doorgegeven, tenzij naar een land met een passend beschermingsniveau of met passende waarborgen zoals voorzien in de AVG. Dat kan het geval zijn voor een subverwerker die e-mails verstuurt of die het aanvraagformulier beveiligt tegen spam en misbruik, zoals Cloudflare."
+    },
+    {
+     "text": "SEMANU mag subverwerkers inschakelen, zoals een hostingpartner of e-maildienst. De actuele lijst van subverwerkers staat in Bijlage 3, die bij de Opdrachtbon hoort. SEMANU meldt een nieuwe subverwerker vooraf aan de Klant, die daartegen binnen 14 dagen gemotiveerd bezwaar kan maken."
+    },
+    {
+     "text": "SEMANU stelt de Klant op verzoek de informatie ter beschikking die nodig is om aan te tonen dat zij deze verplichtingen nakomt. Zij werkt mee aan redelijke audits, na redelijke voorafgaande kennisgeving en op kosten van de Klant."
+    },
+    {
+     "text": "Bij het einde van de overeenkomst bezorgt SEMANU op verzoek de nog opgeslagen Leads aan de Klant en verwijdert ze daarna binnen 30 dagen."
+    },
+    {
+     "text": "De Klant zorgt voor een correcte privacyverklaring op zijn website en voor een rechtsgrond voor de verwerking."
+    }
+   ]
+  },
+  {
+   "title": "Vertrouwelijkheid",
+   "items": [
+    {
+     "text": "Beide partijen houden vertrouwelijke informatie van de andere partij geheim en gebruiken ze alleen voor de uitvoering van de overeenkomst. Dit geldt tijdens de overeenkomst en tot 3 jaar na het einde ervan."
+    }
+   ]
+  },
+  {
+   "title": "Duur en beëindiging",
+   "items": [
+    {
+     "text": "De duur, de minimale looptijd en de opzegtermijn staan in de Opdrachtbon. Bij beëindiging vóór de aanvaarding geldt artikel 15.4, bij vroegtijdige beëindiging na de aanvaarding artikel 15.6."
+    },
+    {
+     "text": "Elke partij mag de overeenkomst met onmiddellijke ingang schriftelijk beëindigen als de andere partij een wezenlijke verplichting niet nakomt en dit niet herstelt binnen 30 dagen na een schriftelijke ingebrekestelling. Hetzelfde geldt bij faillissement of stopzetting van de activiteiten van de andere partij."
+    },
+    {
+     "text": "Bij het einde van de overeenkomst stopt SEMANU met de hosting, het onderhoud en de SLA en haalt ze de Configurator van haar servers. Op verzoek bezorgt ze de Klant de Broncode, op voorwaarde dat alle facturen betaald zijn. Het gebruiksrecht uit artikel 7.1 blijft gelden. Vooruitbetaalde vergoedingen worden niet terugbetaald."
+    },
+    {
+     "text": "Beëindigt de Klant de overeenkomst vóór de aanvaarding, om welke reden ook en zonder dat SEMANU in fout is, dan blijft de implementatiekost volledig verschuldigd en wordt het reeds uitgevoerde Meerwerk gefactureerd."
+    },
+    {
+     "text": "Levert de Klant het Klantmateriaal niet aan of reageert hij gedurende 60 dagen niet op verzoeken van SEMANU, dan mag SEMANU de overeenkomst als door de Klant beëindigd beschouwen en artikel 15.4 toepassen."
+    },
+    {
+     "text": "Beëindigt de Klant de overeenkomst na de aanvaarding maar vóór het einde van de minimale looptijd, zonder dat SEMANU in fout is, dan blijven de maandelijkse vergoedingen tot het einde van de minimale looptijd verschuldigd."
+    }
+   ]
+  },
+  {
+   "title": "Overmacht",
+   "items": [
+    {
+     "text": "Geen enkele partij is aansprakelijk voor een tekortkoming door overmacht, zoals storingen bij hosting, netwerk of energieleveranciers, cyberaanvallen, ziekte, overheidsmaatregelen of andere omstandigheden buiten haar wil. Duurt de overmacht langer dan 60 dagen, dan mag elke partij de overeenkomst schriftelijk beëindigen zonder schadevergoeding."
+    }
+   ]
+  },
+  {
+   "title": "Overdracht",
+   "items": [
+    {
+     "text": "SEMANU mag deze overeenkomst geheel of gedeeltelijk overdragen aan een vennootschap die haar activiteiten verderzet of die door haar zaakvoerder wordt gecontroleerd, ongeacht of die vennootschap in België of in het buitenland is gevestigd. De Klant stemt hier nu reeds uitdrukkelijk mee in."
+    },
+    {
+     "text": "SEMANU meldt de overdracht minstens 30 dagen vooraf schriftelijk aan de Klant, met de gegevens van de overnemer. Vanaf de overdracht treedt de overnemer in alle rechten en plichten van SEMANU en is SEMANU volledig bevrijd."
+    },
+    {
+     "text": "De overdracht wijzigt niets aan de prijzen, de munt, het SLA niveau, het toepasselijk recht en de bevoegde rechtbank."
+    },
+    {
+     "text": "De Klant mag de overeenkomst alleen overdragen met voorafgaand schriftelijk akkoord van SEMANU."
+    }
+   ]
+  },
+  {
+   "title": "Gebruiksstatistiek van de Configurator",
+   "items": [
+    {
+     "text": "SEMANU kan in de Configurator die zij voor de Klant bouwt of host een anonieme gebruiksstatistiek inbouwen. Die statistiek dient om de Klant inzicht te geven in het gebruik en de resultaten van de Configurator en om de Configurator voor de Klant te verbeteren."
+    },
+    {
+     "text": "De statistiek telt het aantal bezoeken en de belangrijkste stappen in de Configurator. Voorbeelden zijn het starten van een ontwerp, het afwerken van een ontwerp, het delen van een ontwerp en het aanvragen van een offerte. Daarnaast registreert ze het type toestel (computer of mobiel) en de herkomst van de bezoeker (zoekmachine, advertentie, sociale media, e-mail, verwijzende website of rechtstreeks)."
+    },
+    {
+     "text": "SEMANU gebruikt daarvoor geen cookies en slaat geen IP adressen op. Ze maakt geen profielen van bezoekers en koppelt de gegevens niet aan andere bronnen. Een bezoeker wordt alleen binnen één kalenderdag herkend, aan de hand van een code die dagelijks verandert en niet tot de persoon te herleiden is. Bewaard worden enkel totalen per dag."
+    },
+    {
+     "text": "Bezoekers kunnen het meten op elk moment uitschakelen via de link “Don’t count my visit” of een vertaling daarvan in de Configurator. De Configurator respecteert automatisch de instelling Global Privacy Control van de browser. Tests op de testomgeving tellen niet mee."
+    },
+    {
+     "text": "Voor deze statistiek treedt SEMANU op als verwerker in opdracht van de Klant. De Klant is de verwerkingsverantwoordelijke. SEMANU gebruikt de gegevens uitsluitend voor de doelen in artikel 18.1."
+    },
+    {
+     "text": "De Klant zorgt ervoor dat zijn privacybeleid de bezoekers informeert over deze statistiek. SEMANU levert daarvoor een standaardtekst aan. Zolang de Klant geen privacybeleid publiceert, mag SEMANU de statistiek uitgeschakeld laten."
+    }
+   ]
+  },
+  {
+   "title": "Slotbepalingen",
+   "items": [
+    {
+     "text": "Als een bepaling nietig is, blijven de andere bepalingen gelden. Partijen vervangen de nietige bepaling door een geldige bepaling die zo dicht mogelijk aansluit bij hun bedoeling."
+    },
+    {
+     "text": "Mededelingen gebeuren schriftelijk. E-mail naar het e-mailadres dat elke partij daarvoor opgeeft, volstaat."
+    },
+    {
+     "text": "Op deze overeenkomst is uitsluitend het Belgisch recht van toepassing. Partijen proberen een geschil eerst in der minne op te lossen. Lukt dat niet binnen 30 dagen, dan kan elke partij voorstellen het geschil voor te leggen aan een bemiddelaar die partijen samen kiezen, bij voorkeur online. Is het geschil 60 dagen na de start van de bemiddeling niet opgelost of wordt bemiddeling geweigerd, dan zijn uitsluitend de rechtbanken van het rechtsgebied Antwerpen, afdeling Antwerpen, bevoegd. De invordering van onbetaalde facturen kan altijd rechtstreeks via de rechtbank."
+    }
+   ]
+  }
+ ],
+ "sla": [
+  {
+   "title": "Melden van een Defect",
+   "items": [
+    {
+     "text": "De Klant meldt een Defect per e-mail aan SEMANU, op het adres dat SEMANU daarvoor meedeelt. Een melding bevat minstens: een omschrijving, de stappen om het Defect te reproduceren, de gebruikte browser en het toestel en indien mogelijk een schermafbeelding."
+    },
+    {
+     "text": "De termijnen starten op het moment van een volledige melding binnen de bereikbaarheidsuren. Een melding buiten de bereikbaarheidsuren geldt als ontvangen bij het begin van de eerstvolgende bereikbaarheidsperiode."
+    }
+   ]
+  },
+  {
+   "title": "Ernst van een Defect",
+   "items": [
+    {
+     "table": {
+      "head": [
+       "Ernst",
+       "Omschrijving"
+      ],
+      "rows": [
+       [
+        "Kritiek",
+        "De Configurator is niet bereikbaar, laadt niet of bezoekers kunnen geen aanvraag versturen."
+       ],
+       [
+        "Normaal",
+        "Een functie werkt niet correct maar de Configurator blijft bruikbaar en aanvragen komen toe."
+       ],
+       [
+        "Laag",
+        "Cosmetische fouten, tekstfouten of beperkte afwijkingen zonder invloed op het gebruik."
+       ]
+      ]
+     }
+    },
+    {
+     "text": "SEMANU bepaalt de ernst in overleg met de Klant, op basis van de impact voor bezoekers.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Serviceniveaus",
+   "items": [
+    {
+     "text": "Alle uren en termijnen in deze bijlage gelden in Centraal-Europese tijd (CET, UTC+1; in de zomer CEST, UTC+2), de tijdzone van Brussel.",
+     "plain": true
+    },
+    {
+     "table": {
+      "head": [
+       "",
+       "SLA Essential",
+       "SLA Premium"
+      ],
+      "rows": [
+       [
+        "Bereikbaarheid",
+        "Werkdagen (ma tot vr), 9:00 tot 16:00",
+        "7 op 7, 9:00 tot 18:00"
+       ],
+       [
+        "Reactietijd",
+        "Binnen 48 uur",
+        "Binnen 4 uur"
+       ],
+       [
+        "Kritiek Defect",
+        "Oplossing binnen 5 werkdagen",
+        "Oplossing binnen 24 uur"
+       ],
+       [
+        "Normaal Defect",
+        "Oplossing binnen 5 werkdagen",
+        "Oplossing binnen 24 uur"
+       ],
+       [
+        "Laag Defect",
+        "Bij de volgende geplande update",
+        "Bij de volgende geplande update"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Reactietijd is de tijd tussen de melding en een eerste inhoudelijke reactie van SEMANU met een eerste inschatting.",
+     "plain": true
+    },
+    {
+     "text": "Workaround is een tijdelijke oplossing waardoor de Configurator weer bruikbaar is en aanvragen weer toekomen, in afwachting van de definitieve oplossing.",
+     "plain": true
+    },
+    {
+     "text": "Oplossing is de definitieve correctie van het Defect.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Transparantie bij complexe Defecten",
+   "items": [
+    {
+     "text": "Als de aard of de ernst van een Defect niet toelaat dat SEMANU binnen de vermelde termijn een workaround of oplossing levert, meldt SEMANU dit tijdig en transparant aan de Klant. SEMANU geeft daarbij de reden, de stappen die ze onderneemt en een realistische nieuwe termijn.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Aard van de verbintenis",
+   "items": [
+    {
+     "text": "De termijnen in deze bijlage zijn inspanningsverbintenissen. Het niet halen van een termijn geeft de Klant geen recht op schadevergoeding of prijsvermindering, behalve bij herhaalde en ernstige tekortkomingen die SEMANU niet herstelt na schriftelijke ingebrekestelling, zoals bepaald in artikel 15 van de Algemene Voorwaarden.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Uitsluitingen",
+   "items": [
+    {
+     "text": "De SLA is niet van toepassing op problemen die het gevolg zijn van:",
+     "bullets": [
+      "fouten, wijzigingen of storingen in de website, server, domeinnaam of andere systemen van de Klant of van derden, behalve wanneer SEMANU de website ontwikkelt en beheert zoals bepaald in artikel 8.3 van de Algemene Voorwaarden;",
+      "onjuist, onvolledig of laattijdig aangeleverd Klantmateriaal;",
+      "wijzigingen aan de Configurator die niet door SEMANU zijn uitgevoerd;",
+      "verouderde of niet ondersteunde browsers en toestellen;",
+      "overmacht, zoals beschreven in artikel 16 van de Algemene Voorwaarden."
+     ],
+     "plain": true
+    },
+    {
+     "text": "Interventies voor zulke problemen kan SEMANU uitvoeren als Meerwerk.",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "title": "Wijziging van niveau",
+   "items": [
+    {
+     "text": "De Klant kan het SLA niveau op elk moment wijzigen, met onmiddellijke ingang. De wijziging wordt vastgelegd in een schriftelijk addendum dat beide partijen ondertekenen. Vanaf de datum van dat addendum geldt de vergoeding voor het nieuwe niveau zoals vermeld in de Opdrachtbon of, bij gebrek daaraan, volgens de geldende prijzen van SEMANU.",
+     "plain": true
+    }
+   ]
+  }
+ ]
+}
