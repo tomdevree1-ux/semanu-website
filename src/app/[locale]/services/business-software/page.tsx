@@ -271,6 +271,18 @@ export default async function AiNativePage({
               </ul>
             </div>
           </div>
+          {erp && (
+            <p className="mt-6 text-[clamp(17px,1.3vw,20px)]">
+              <TrackedLink
+                href="/services/custom-erp#compare"
+                event="service_cta_clicked"
+                eventParams={{ service: 'custom-erp', from: 'comparison' }}
+                className="font-semibold text-mint-deep underline underline-offset-4 hover:no-underline"
+              >
+                {erp.compareLink}
+              </TrackedLink>
+            </p>
+          )}
         </div>
       </section>
 

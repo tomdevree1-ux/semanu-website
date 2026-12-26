@@ -56,6 +56,8 @@ export type CustomErpCopy = {
   calculatorCta: string;
   priceQuestion: string;
   priceLink: string;
+  /** Link on the business software page to the full comparison on this page. */
+  compareLink: string;
   faqTitle: string;
   faq: { q: string; a: string }[];
   finalTitle: string;
@@ -121,10 +123,11 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     caseImageAlt: 'Poortland op tablet en smartphone: het leadoverzicht in hun platform op maat en de website',
     teaserTitle: 'Hebt u een volledig systeem nodig?',
     teaserText: 'Van offerte tot factuur in één ERP op maat. Kies uw modules en zie meteen een richtprijs.',
-    teaserCta: 'Bereken uw prijs',
-    calculatorCta: 'Bereken uw prijs',
+    teaserCta: 'Bereken de prijs van uw ERP op maat',
+    calculatorCta: 'Bereken de prijs van uw ERP',
     priceQuestion: 'Nieuwsgierig wat een ERP op maat voor uw bedrijf kost?',
-    priceLink: 'Bereken het hier',
+    priceLink: 'Bereken de prijs van uw ERP op maat',
+    compareLink: 'Vergelijk een bestaand ERP-pakket met een ERP op maat',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
       { q: 'Wat kost een ERP op maat?', a: 'Dat hangt af van de modules en onderdelen die u kiest. Bereken de prijs op deze pagina en u ziet meteen een richtprijs: een eenmalig bedrag en een maandbedrag als SEMANU de hosting en het onderhoud doet. Typt u zelf een optie in, dan bekijken we die eerst en zit ze nog niet in de richtprijs. De business analyse zit in de prijs en is onze eerste stap. Daarna krijgt u een definitieve offerte, zodat u de prijs kent voor we beginnen te bouwen.' },

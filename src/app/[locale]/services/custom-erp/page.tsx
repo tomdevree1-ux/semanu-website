@@ -15,6 +15,7 @@ import { TrackedLink } from '@/components/TrackedLink';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { env } from '@/lib/env';
 import { AREA_SERVED } from '@/lib/seo/area-served';
+import { getBusinessSoftware } from '@/content/businessSoftware';
 import { CUSTOM_ERP_PATH, customErpLocales, getCustomErp } from '@/content/customErp';
 
 // Custom ERP landing page. Same visual language as the business-software page.
@@ -59,7 +60,13 @@ export default async function CustomErpPage({ params }: Props) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'semanu.eu', item: `${env.siteUrl}/${locale}` },
-        { '@type': 'ListItem', position: 2, name: c.serviceName, item: url },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: getBusinessSoftware(locale).serviceName,
+          item: `${env.siteUrl}/${locale}/services/business-software`,
+        },
+        { '@type': 'ListItem', position: 3, name: c.serviceName, item: url },
       ],
     },
     {
@@ -161,7 +168,7 @@ export default async function CustomErpPage({ params }: Props) {
       </section>
 
       {/* Existing package or custom: stacked cards on a phone, a table from md up */}
-      <section className={SECTION}>
+      <section id="compare" className={`${SECTION} scroll-mt-24`}>
         <div className="container-site">
           <h2 className={H2}>{c.compareTitle}</h2>
           <p className={LEAD}>{c.compareText}</p>

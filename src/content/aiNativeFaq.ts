@@ -31,6 +31,10 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
         a: 'Ja. Onze bedrijfssoftware op maat kan gekoppeld worden aan bestaande ERP-, CRM- en productiesystemen, zolang er geschikte interfaces beschikbaar zijn. Zo wordt informatie automatisch uitgewisseld tussen verschillende systemen. Dat vermindert handmatige invoer, voorkomt dubbel werk en zorgt voor efficiëntere bedrijfsprocessen.',
       },
       {
+        q: 'Kan de software gekoppeld worden aan onze machines?',
+        a: 'Ja, via wat uw machines ondersteunen, zoals OPC UA, MQTT, bestandsuitwisseling of de software van de leverancier. Een goedgekeurde order wordt dan een productieopdracht met de juiste bestanden en de voortgang komt vanzelf terug in uw planning. Welke koppeling mogelijk is, bekijken we per machine.',
+      },
+      {
         q: 'Moeten we onze bestaande software vervangen?',
         a: 'Nee. U hoeft uw bestaande systemen niet volledig te vervangen. We kunnen gericht afzonderlijke processen digitaliseren en nieuwe functies ontwikkelen die uw huidige software aanvullen. Bestaande ERP-, CRM- of andere bedrijfssystemen blijft u daarbij gewoon gebruiken. Zo verbetert u uw werking stap voor stap zonder uw volledige IT-infrastructuur om te gooien.',
       },
@@ -66,6 +70,10 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       {
         q: 'Can the software connect to our existing ERP or CRM?',
         a: 'Yes. Our custom business software can be connected to existing ERP, CRM and production systems, provided suitable interfaces are available. Information is then exchanged automatically between the different systems. This reduces manual data entry, prevents duplicate work and makes business processes more efficient.',
+      },
+      {
+        q: 'Can the software connect to our machines?',
+        a: 'Yes, through what your machines support, such as OPC UA, MQTT, file exchange or the vendor’s own software. An approved order then becomes a production order with the right files and progress comes back into your planning automatically. We check per machine which connection is possible.',
       },
       {
         q: 'Do we have to replace our existing software?',
@@ -105,6 +113,10 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
         a: 'Ja. Unsere maßgeschneiderte Unternehmenssoftware kann mit bestehenden ERP-, CRM- und Produktionssystemen verbunden werden, sofern entsprechende Schnittstellen verfügbar sind. Dadurch können Informationen automatisch zwischen verschiedenen Systemen ausgetauscht werden. Das reduziert manuelle Dateneingaben, verhindert doppelte Arbeit und sorgt für effizientere Geschäftsprozesse.',
       },
       {
+        q: 'Kann die Software mit unseren Maschinen verbunden werden?',
+        a: 'Ja, über das, was Ihre Maschinen unterstützen, etwa OPC UA, MQTT, Dateiaustausch oder die Software des Herstellers. Ein freigegebener Auftrag wird dann zum Produktionsauftrag mit den richtigen Dateien und der Fortschritt kommt automatisch in Ihre Planung zurück. Welche Anbindung möglich ist, prüfen wir pro Maschine.',
+      },
+      {
         q: 'Müssen wir unsere bestehende Software ersetzen?',
         a: 'Nein. Sie müssen Ihre bestehenden Systeme nicht vollständig ersetzen. Wir können gezielt einzelne Prozesse digitalisieren und neue Funktionen entwickeln, die Ihre aktuelle Software ergänzen. Bestehende ERP-, CRM- oder andere Unternehmenssysteme können dabei weiterhin genutzt werden. So verbessern Sie Ihre Abläufe schrittweise, ohne Ihre gesamte IT-Infrastruktur umstellen zu müssen.',
       },
@@ -142,6 +154,10 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
         a: 'Oui. Notre logiciel d’entreprise sur mesure peut être relié à des systèmes ERP, CRM et de production existants, pour autant que des interfaces adaptées soient disponibles. Les informations s’échangent alors automatiquement entre les différents systèmes. Cela réduit la saisie manuelle, évite le travail en double et rend vos processus plus efficaces.',
       },
       {
+        q: 'Le logiciel peut-il être connecté à nos machines ?',
+        a: 'Oui, via ce que vos machines prennent en charge, comme OPC UA, MQTT, l’échange de fichiers ou le logiciel du fabricant. Une commande approuvée devient alors un ordre de production avec les bons fichiers et l’avancement revient automatiquement dans votre planning. Nous vérifions machine par machine quelle connexion est possible.',
+      },
+      {
         q: 'Devons-nous remplacer notre logiciel actuel ?',
         a: 'Non. Vous ne devez pas remplacer entièrement vos systèmes existants. Nous pouvons digitaliser des processus précis et développer de nouvelles fonctions qui complètent votre logiciel actuel. Vos systèmes ERP, CRM ou autres logiciels d’entreprise restent en service. Vous améliorez ainsi votre fonctionnement pas à pas sans devoir revoir toute votre infrastructure informatique.',
       },
@@ -177,6 +193,10 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       {
         q: '¿Se puede conectar el software con nuestro ERP o CRM actual?',
         a: 'Sí. Nuestro software empresarial a medida puede conectarse con sistemas ERP, CRM y de producción existentes, siempre que haya interfaces adecuadas disponibles. Así la información se intercambia automáticamente entre los distintos sistemas. Esto reduce la introducción manual de datos, evita el trabajo duplicado y hace que los procesos de negocio sean más eficientes.',
+      },
+      {
+        q: '¿Se puede conectar el software con nuestras máquinas?',
+        a: 'Sí, a través de lo que admiten sus máquinas, como OPC UA, MQTT, intercambio de archivos o el software del fabricante. Un pedido aprobado se convierte entonces en una orden de producción con los archivos correctos y el avance vuelve automáticamente a su planificación. Comprobamos máquina por máquina qué conexión es posible.',
       },
       {
         q: '¿Tenemos que sustituir nuestro software actual?',
