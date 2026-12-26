@@ -188,7 +188,7 @@ describe('currencies', () => {
 describe('SLA of the ERP', () => {
   it('asks 1.2 times as much for Premium, and tells OPS the level', async () => {
     const r = erpRequest(modules, { crm: [] }, CONF_START)!;
-    expect(await estimate(r, null, 'nl')).toEqual({ once: '€2.500', monthly: '€109', premium: '€131' });
+    expect(await estimate(r, null, 'nl')).toEqual({ once: '€2.500', monthly: '€109', premium: '€131', analysis: '€750' });
     expect(await estimateNote({ ...r, hosted: true }, null)).toContain('Hosting en SLA Essential via SEMANU: €109 per maand');
     expect(await estimateNote({ ...r, hosted: true, premium: true } as typeof r, null)).toContain('Hosting en SLA Premium via SEMANU: €131 per maand');
   });
