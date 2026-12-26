@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { estimateSchema } from '@/lib/pricing/request';
+import { choicesSchema } from '@/lib/quote/input';
 
 /**
  * Shared validation for the public lead forms. Used both server-side (the
@@ -58,6 +59,13 @@ export const contactLeadSchema = z.object({
   interests: z.array(z.enum(CONTACT_INTERESTS)).max(CONTACT_INTERESTS.length).optional(),
   /** Choices from a price builder; /api/leads turns them into the price lines of the note. */
   estimate: estimateSchema.optional(),
+  /** The same choices in full, for the indicative quote we mail back. */
+  quote: choicesSchema.optional(),
+  vat: z.string().trim().max(24).optional(),
+  street: z.string().trim().max(120).optional(),
+  postalCode: z.string().trim().max(12).optional(),
+  city: z.string().trim().max(80).optional(),
+  country: z.string().regex(/^([A-Z]{2})?$/).optional(),
   /** Wishes without a price yet; OPS marks them on the card until they are analysed. */
   onRequest: z.array(z.string().trim().min(1).max(120)).max(20).optional(),
   consent: z.literal(true, { errorMap: () => ({ message: 'consent_required' }) }),

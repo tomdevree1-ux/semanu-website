@@ -104,7 +104,9 @@ function clampMessage(body: string, tail: string): string {
 
 export function contactPayload(d: ContactLeadInput, now = Date.now(), priceNote = ''): SubmitContactPayload {
   const { topic, label } = topicFor(d.interests);
-  const body = `${d.message}${priceNote && `\n\n${priceNote}`}\n\nTelefoon: ${d.phone}`;
+  const address = [d.street, [d.postalCode, d.city].filter(Boolean).join(' '), d.city && d.country].filter(Boolean).join(', ');
+  const extra = [d.vat && `Btw-nummer: ${d.vat}`, address && `Adres: ${address}`, `Telefoon: ${d.phone}`].filter(Boolean).join('\n');
+  const body = `${d.message}${priceNote && `\n\n${priceNote}`}\n\n${extra}`;
   return {
     name: `${d.firstname} ${d.lastname}`.trim(),
     first_name: d.firstname,
@@ -166,11 +168,11 @@ export function interpretSubmitContact(status: number, data: { ok?: boolean; err
 export async function forwardToSubmitContact(
   payload: SubmitContactPayload,
   visitorIp?: string,
-): Promise<ForwardResult> {
+): Promise<{ result: ForwardResult; projectId: string | null }> {
   const key = env.semanuSupabaseAnonKey;
   if (!key) {
     console.error('[leads] SEMANU_SUPABASE_ANON_KEY is not set; submission not forwarded');
-    return 'error';
+    return { result: 'error', projectId: null };
   }
   try {
     const res = await fetch(`${env.semanuSupabaseUrl}/functions/v1/submit-contact`, {
@@ -179,12 +181,12 @@ export async function forwardToSubmitContact(
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(15000),
     });
-    const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+    const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; project_id?: string } | null;
     const result = interpretSubmitContact(res.status, data);
     if (result !== 'ok') console.error(`[leads] submit-contact answered ${res.status} (${result})`);
-    return result;
+    return { result, projectId: result === 'ok' && data?.project_id ? data.project_id : null };
   } catch (err) {
     console.error('[leads] submit-contact unreachable:', err);
-    return 'error';
+    return { result: 'error', projectId: null };
   }
 }

@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
-import { OptionCard, ProductQuestions, Reveal, type SetChoice } from '@/components/ConfiguratorOptions';
+import { OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import { Reveal } from '@/components/Reveal';
 import { PartQuestions } from '@/components/ConfiguratorParts';
 import { StepButtons } from '@/components/StepButtons';
 import { confLines, needsModels, productAnswered, type ConfChoice } from '@/content/configuratorBuilder';

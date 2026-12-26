@@ -4,6 +4,7 @@ import { verifyTurnstile } from '@/lib/security/turnstile';
 import { clientIp } from '@/lib/security/client-ip';
 import { contactPayload, forwardToSubmitContact } from '@/lib/semanu-leads';
 import { estimateNote, requestMarket } from '@/lib/pricing/estimate';
+import { requestQuote } from '@/lib/quote/request';
 import { hitRateLimit } from '@/lib/security/memory-ratelimit';
 
 export const runtime = 'nodejs';
@@ -47,8 +48,10 @@ export async function POST(req: NextRequest) {
   // The price comes from our own list, never from the browser.
   const priceNote = data.estimate ? await estimateNote(data.estimate, requestMarket(req)) : '';
   const body = contactPayload(data, Date.now(), priceNote);
-  const result = await forwardToSubmitContact(body, ip === 'unknown' ? undefined : ip);
+  const { result, projectId } = await forwardToSubmitContact(body, ip === 'unknown' ? undefined : ip);
   if (result === 'rate_limited') return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
   if (result !== 'ok') return NextResponse.json({ error: 'server_error' }, { status: 502 });
+  // The visitor does not wait for the quote. Without a card (spam in quarantine) there is none.
+  if (data.quote && projectId) void requestQuote(data, projectId, requestMarket(req));
   return NextResponse.json({ ok: true });
 }

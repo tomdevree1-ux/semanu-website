@@ -21,6 +21,7 @@ import { getConfCopy } from '@/content/configuratorCopy';
 import { StepButtons } from '@/components/StepButtons';
 import { useEstimate } from '@/components/useEstimate';
 import { erpRequest } from '@/lib/pricing/request';
+import { erpChoices } from '@/lib/quote/input';
 
 /** How long a card says "Added" before the module name is back. */
 const ADDED_MS = 1000;
@@ -319,6 +320,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             copy={copy}
             interest="custom-erp"
             estimate={request?.kind === 'erp' ? { ...request, hosted: !!hosting && hosting !== 'self', premium: hosting === 'premium' } : null}
+            quote={erpChoices(modules, selection, conf, hosting)}
             ready={chosen.length > 0}
             blocked={() => blocked(4)}
             onRequest={erpOnRequest(modules, selection, conf)}

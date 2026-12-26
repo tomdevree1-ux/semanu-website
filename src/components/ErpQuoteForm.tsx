@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CONTACT_LANGS, contactLeadSchema } from '@/lib/validation';
 import type { EstimateRequest } from '@/lib/pricing/request';
+import type { QuoteChoices } from '@/lib/quote/input';
 import { readAttribution } from '@/lib/attribution';
 import { track } from '@/lib/analytics';
 import { CONTACT_EMAIL } from '@/lib/contact';
+import { CompanyFields } from '@/components/CompanyFields';
 import { Turnstile } from '@/components/Turnstile';
 import { CHIP, CHIP_OFF, CHIP_ON } from '@/components/ErpSteps';
 import { ConsentField, Field, fieldClass } from '@/components/formFields';
@@ -55,11 +57,13 @@ export type QuoteFormCopy = {
  * /api/leads like the contact form, with its own interest, so it lands on the OPS
  * leads board as the right kind of lead with every choice in the note.
  */
-export function QuoteForm({ copy, interest, estimate, ready = true, blocked, onRequest, note, onSent }: {
+export function QuoteForm({ copy, interest, estimate, quote, ready = true, blocked, onRequest, note, onSent }: {
   copy: QuoteFormCopy;
   interest: 'custom-erp' | '3d-configurators';
   /** The choices: the server adds the price to the lead itself. */
   estimate: EstimateRequest | null;
+  /** The choices in full, for the quote we mail back. */
+  quote: QuoteChoices | null;
   /** False while nothing is chosen yet. */
   ready?: boolean;
   /** True when a choice in the builder is still missing; the builder then shows which one. */
@@ -109,6 +113,12 @@ export function QuoteForm({ copy, interest, estimate, ready = true, blocked, onR
       lang: (CONTACT_LANGS as readonly string[]).includes(locale) ? locale : 'en',
       interests: [interest],
       estimate: estimate ?? undefined,
+      quote: quote ?? undefined,
+      vat: text('vat'),
+      street: text('street'),
+      postalCode: text('postalCode'),
+      city: text('city'),
+      country: text('street') || text('city') ? text('country') : '',
       onRequest,
       consent: data.get('consent') === 'on',
       website: text('website'), // honeypot
@@ -154,6 +164,7 @@ export function QuoteForm({ copy, interest, estimate, ready = true, blocked, onR
         <Field label={t('company')} name="company" required error={errors.company} className="sm:col-span-3 md:col-span-2" />
         <Field label={t('phone')} name="phone" type="tel" required error={errors.phone} className="sm:col-span-3 md:col-span-2" />
         <Field label={t('email')} name="email" type="email" required error={errors.email} className="sm:col-span-6 md:col-span-2" />
+        <CompanyFields />
         {copy.users && copy.userOptions && (
           <div className="sm:col-span-6">
             <ChipChoice id="erp-users" label={copy.users} options={copy.userOptions} value={users} onChange={setUsers} />

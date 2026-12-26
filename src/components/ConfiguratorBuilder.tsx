@@ -8,6 +8,7 @@ import { ConfiguratorWizard, type ConfHosting } from '@/components/ConfiguratorW
 import { CONF_START, confNote, confOnRequest, type ConfChoice } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY, type ConfCopy } from '@/content/configuratorCopy';
 import { confRequest } from '@/lib/pricing/request';
+import { confChoices } from '@/lib/quote/input';
 
 /** Price builder on the 3D configurator page: the wizard and the quote form. */
 export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; children: React.ReactNode }) {
@@ -59,6 +60,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
             copy={{ formTitle: copy.formTitle, formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
             interest="3d-configurators"
             estimate={request && { ...request, hosted: hosting === 'yes' }}
+            quote={confChoices(choice, hosting === 'yes')}
             onRequest={confOnRequest(choice)}
             onSent={() => {
               setSent(true);

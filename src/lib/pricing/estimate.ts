@@ -1,7 +1,7 @@
 import 'server-only';
 import { env } from '@/lib/env';
 import { clientIp } from '@/lib/security/client-ip';
-import { currencyOf, localAmount, marketOf, MARKET_CODES, type Market } from './markets';
+import { currencyOf, localAmount, localNumber, marketOf, MARKET_CODES, type Currency, type Market } from './markets';
 import { confMonthly, confPrice, erpPrice, premiumMonthly } from './priceList';
 import type { Estimate, EstimateRequest } from './request';
 
@@ -30,6 +30,14 @@ export async function estimate(r: EstimateRequest, market: Market | null, locale
   if (r.kind !== 'erp') return show(e);
   const total = { ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly), currency, 1, locale) };
   return r.modules.configurator ? { ...total, conf: await show({ once: confPrice(r.conf), monthly: confMonthly(r.conf) }) } : total;
+}
+
+/** The amounts of a quote: exactly what the calculator shows for the same choices. */
+export async function amountsIn(r: EstimateRequest, currency: Currency): Promise<{ once: number; monthly: number } | null> {
+  const e = euros(r);
+  if (!e) return null;
+  const monthly = r.kind === 'erp' && r.premium ? premiumMonthly(e.monthly) : e.monthly;
+  return { once: await localNumber(e.once, currency, 10), monthly: await localNumber(monthly, currency, 1) };
 }
 
 /** Lines for the lead card in OPS: what the visitor saw and the price in euro. */

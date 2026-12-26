@@ -51,8 +51,10 @@ const nextConfig = {
   // Self-contained server bundle (.next/standalone) for the Hetzner deploy:
   // rsync it with .next/static and public, then `node server.js`.
   output: 'standalone',
-  // Read at runtime by src/lib/pricing/markets.ts.
-  outputFileTracingIncludes: { '/api/*': ['./data/ip-markets.bin'] },
+  // Read at runtime by src/lib/pricing/markets.ts, src/lib/address and src/lib/quote.
+  outputFileTracingIncludes: { '/api/*': ['./data/ip-markets.bin', './data/postcodes/*.json', './assets/quote/*'] },
+  // Reads its own font tables from disk (src/lib/quote/pdf.ts).
+  serverExternalPackages: ['pdfkit'],
   // The site sits behind Caddy, which compresses responses itself.
   compress: false,
   poweredByHeader: false,

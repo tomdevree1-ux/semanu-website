@@ -89,6 +89,12 @@ export async function localAmount(eur: number, currency: Currency, step: number,
   return formatAmount(convert(eur, rate, currency, step), currency, locale);
 }
 
+/** The same amount as a number, for a quote. */
+export async function localNumber(eur: number, currency: Currency, step: number): Promise<number> {
+  return convert(eur, currency === 'EUR' ? 1 : await rateOf(currency), currency, step);
+}
+export const CURRENCIES = [...new Set<Currency>(['EUR', ...Object.values(MARKETS)])];
+
 /** Currency and plain rate for the prices inside the demo configurators (fictional products). */
 export async function demoRate(currency: Currency): Promise<number> {
   return currency === 'EUR' ? 1 : Number((await rateOf(currency)).toPrecision(2));

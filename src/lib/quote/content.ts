@@ -1,0 +1,133 @@
+import 'server-only';
+import { CONF_PART_IDS, type ConfPart } from '@/content/configuratorBuilder';
+import { CONFIGURATOR_COPY } from '@/content/configuratorCopy';
+import { CONFIGURATOR, ERP_BUILDER_NL, partsInConfigurator } from '@/content/erpBuilder';
+import { ERP_QUOTE_NL, QUOTE_COPY, type QuoteCopy } from '@/content/quoteCopy';
+import type { QuoteChoices, QuoteConf as Conf, QuoteInput, QuoteLang } from './input';
+
+// Turns the choices into what the quote says. The pdf, the mail and the audit trail in
+// OPS all read this, so they can never disagree.
+
+export type Row = { name: string; text: string; inConf?: string; onRequest?: boolean };
+export type Group = { title: string; rows: Row[] };
+export type OnRequest = { name: string; text: string };
+export type QuoteContent = { copy: QuoteCopy; product: string; groups: Group[]; onRequest: OnRequest[]; modules: number; erp: typeof ERP_QUOTE_NL | null };
+
+export const fill = (s: string, values: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (all, k: string) => (k in values ? String(values[k]) : all));
+
+/** "Stuklijst, zaaglijst, CAD- of CNC-bestand": a word after the first loses its capital, an abbreviation keeps it. */
+export const sentence = (parts: string[], lang: QuoteLang) =>
+  parts.map((p, i) => (i && /^IJ[a-z]/.test(p) ? `ij${p.slice(2)}` : i && lang !== 'de' && !/^\S*[A-Z0-9]\S*[A-Z0-9]/.test(p.slice(0, 4)) ? p[0].toLowerCase() + p.slice(1) : p)).join(', ');
+
+function confParts(conf: Conf, copy: QuoteCopy): string[] {
+  const names = CONFIGURATOR_COPY.nl.parts;
+  const name = (id: ConfPart) => (id === 'dealers' ? fill(copy.dealers, { n: conf.dealers }) : names[id]);
+  return CONF_PART_IDS.filter((id) => conf.parts.includes(id)).map(name);
+}
+
+const familiesText = (n: number, copy: QuoteCopy) => (n === 1 ? copy.family : fill(copy.families, { n }));
+
+function confOnRequest(conf: Conf, copy: QuoteCopy): OnRequest[] {
+  return [
+    ...(conf.size === 'fixed' && conf.models === 'no' ? [{ name: copy.models, text: copy.modelsText }] : []),
+    ...conf.own.map((o) => ({ name: o.text, text: copy.ownText })),
+  ];
+}
+
+function configurator(conf: Conf, lang: QuoteLang, copy: QuoteCopy): Pick<QuoteContent, 'groups' | 'onRequest'> {
+  const site = CONFIGURATOR_COPY[lang];
+  const first: Row[] = [
+    { name: copy.sizes, text: `${site.sizes[conf.size].name}. ${site.sizes[conf.size].text.replace(/\.$/, '')}` },
+    { name: copy.products, text: familiesText(conf.families, copy) },
+    { name: copy.logic, text: copy.logicText },
+  ];
+  const part = (id: ConfPart) => (conf.parts.includes(id) ? [id === 'dealers' ? fill(copy.dealers, { n: conf.dealers }) : site.parts[id]] : []);
+  const row = (name: string, ...ids: ConfPart[]): Row[] => {
+    const parts = ids.flatMap(part);
+    return parts.length ? [{ name, text: sentence(parts, lang) }] : [];
+  };
+  const r = copy.rows;
+  const groups: Group[] = [
+    { title: copy.yourConfigurator, rows: first },
+    { title: site.groups.documents, rows: [...row(r.customer, 'quote'), ...row(r.production, 'bom', 'cutlist', 'drawing', 'cad')] },
+    { title: site.groups.plans, rows: row(r.plans, 'foundation', 'siteplan', 'plumbing', 'electrical') },
+    {
+      title: site.groups.sales,
+      rows: [
+        ...row(r.admin, 'admin'), ...row(r.dealers, 'dealers'), ...row(r.ar, 'ar'), ...row(r.shop, 'shop'),
+        ...(conf.languages ? [{ name: copy.languages, text: fill(copy.languagesText, { n: conf.languages + 2 }) }] : []),
+        ...(conf.integrations ? [{ name: copy.integrations, text: conf.integrations === 1 ? copy.integrationOne : fill(copy.integrationsText, { n: conf.integrations }) }] : []),
+      ],
+    },
+  ];
+  return { groups: groups.filter((g) => g.rows.length), onRequest: confOnRequest(conf, copy) };
+}
+
+function erp(c: Extract<QuoteChoices, { kind: 'erp' }>, copy: QuoteCopy): Pick<QuoteContent, 'groups' | 'onRequest' | 'modules'> {
+  const e = ERP_QUOTE_NL;
+  const onRequest: OnRequest[] = [];
+  const groups: Group[] = [];
+  let modules = 0;
+  for (const phase of ERP_BUILDER_NL.phases) {
+    const rows: Row[] = [];
+    for (const m of phase.modules) {
+      const chosen = c.modules[m.id];
+      if (!chosen) continue;
+      modules += 1;
+      if (m.id === CONFIGURATOR && c.conf) {
+        const conf = c.conf;
+        rows.push({
+          name: m.name,
+          text: sentence([
+            CONFIGURATOR_COPY.nl.sizes[conf.size].name, familiesText(conf.families, copy), ...confParts(conf, copy),
+            ...(conf.languages ? [`${conf.languages + 2} talen`] : []),
+            ...(conf.integrations ? [`${conf.integrations} ${conf.integrations === 1 ? 'koppeling' : 'koppelingen'}`] : []),
+          ], 'nl'),
+        });
+        onRequest.push(...confOnRequest(conf, copy));
+        continue;
+      }
+      const inConf = partsInConfigurator(m.id, c.modules[CONFIGURATOR] ? c.conf : null);
+      const parts = m.parts.filter((_, i) => chosen.parts.includes(i) && !inConf.includes(i));
+      rows.push({
+        name: m.name,
+        text: parts.length ? sentence(parts, 'nl') : m.text,
+        ...(inConf.length ? { inConf: fill(e.inConf, { parts: sentence(inConf.map((i) => m.parts[i]), 'nl') }) } : {}),
+        ...(m.onRequest ? { onRequest: true } : {}),
+      });
+      if (m.onRequest) onRequest.push({ name: m.name, text: e.reporting });
+      onRequest.push(...chosen.own.map((o) => ({ name: `${m.name}: ${o}`, text: copy.ownText })));
+    }
+    if (rows.length) groups.push({ title: phase.title, rows });
+  }
+  groups.unshift({ title: '', rows: [{ name: e.base, text: e.baseText }] });
+  onRequest.push({ name: e.migration, text: e.migrationText });
+  return { groups, onRequest, modules };
+}
+
+export function quoteContent(input: Pick<QuoteInput, 'choices' | 'lang'>): QuoteContent {
+  // The ERP texts exist in Dutch only.
+  const lang = input.choices.kind === 'erp' ? 'nl' : input.lang;
+  const copy = QUOTE_COPY[lang];
+  if (input.choices.kind === 'erp') return { copy, product: ERP_QUOTE_NL.title, erp: ERP_QUOTE_NL, ...erp(input.choices, copy) };
+  return { copy, product: copy.confTitle, erp: null, modules: 0, ...configurator(input.choices.conf, lang, copy) };
+}
+
+export function customerLines(c: QuoteInput['customer'], lang: QuoteLang = 'nl'): string[] {
+  const country = c.country ? new Intl.DisplayNames([lang], { type: 'region' }).of(c.country) : '';
+  const place = [c.postcode, c.city].filter(Boolean).join(' ');
+  return [c.name, c.vatStatus === 'valid' || c.vatStatus === 'unchecked' ? c.vat : '', c.street, [place, place && country].filter(Boolean).join(', ')].filter(Boolean);
+}
+
+/** Every fact of a version on its own line, in Dutch: OPS compares two versions with it. */
+export function quoteFacts(input: QuoteInput, amounts: { once: string; monthly: string }): string[] {
+  const content = quoteContent({ ...input, lang: 'nl' });
+  const hosting = { essential: 'SLA Essential', premium: 'SLA Premium', self: 'Klant host zelf' }[input.choices.hosting];
+  return [
+    `Taal: ${input.lang}`, `Klant: ${input.customer.company}`, `Email: ${input.customer.email}`,
+    ...customerLines(input.customer).map((l, i) => (i ? `Adres of btw: ${l}` : `Contact: ${l}`)),
+    ...content.groups.flatMap((g) => g.rows.map((r) => `${r.name}: ${r.text}${r.inConf ? ` (${r.inConf})` : ''}`)),
+    ...content.onRequest.map((r) => `Op maat: ${r.name}`),
+    `Hosting: ${hosting}`, `Eenmalig: ${amounts.once}${input.once === null ? '' : ' (zelf ingesteld)'}`, `Per maand: ${amounts.monthly}${input.monthly === null ? '' : ' (zelf ingesteld)'}`,
+  ];
+}
