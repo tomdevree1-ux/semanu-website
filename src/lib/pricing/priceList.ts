@@ -13,15 +13,15 @@ const FREE_FACTOR = 3;
 const BASE = 1000;
 const PRICE_LOGIC = 1000; // scaled
 const EXTRA_FAMILY = 2500;
-const LANGUAGE = 460;
+const LANGUAGE = 499;
 const INTEGRATION = 1500;
 
 type Rate = { price: number; scaled?: boolean; monthly: [fixed: number, free: number] };
 const PARTS: Record<ConfPart, Rate> = {
   quote: { price: 499, scaled: true, monthly: [25, 50] },
-  bom: { price: 950, scaled: true, monthly: [25, 50] },
-  cutlist: { price: 950, scaled: true, monthly: [25, 50] },
-  drawing: { price: 950, scaled: true, monthly: [25, 50] },
+  bom: { price: 999, scaled: true, monthly: [25, 50] },
+  cutlist: { price: 999, scaled: true, monthly: [25, 50] },
+  drawing: { price: 999, scaled: true, monthly: [25, 50] },
   cad: { price: 2500, monthly: [25, 50] },
   foundation: { price: 2500, monthly: [25, 50] },
   siteplan: { price: 2500, monthly: [25, 50] },

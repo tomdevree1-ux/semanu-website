@@ -36,8 +36,8 @@ describe('configurator price', () => {
   });
 
   it('scales the quote and the lists, not the plans', () => {
-    expect(confPrice(conf({ parts: ['quote', 'bom', 'foundation'] }))).toBe(2000 + 499 + 950 + 2500);
-    expect(confPrice(conf({ size: 'free', parts: ['quote', 'bom', 'foundation'] }))).toBe(4000 + 1497 + 2850 + 2500);
+    expect(confPrice(conf({ parts: ['quote', 'bom', 'foundation'] }))).toBe(2000 + 499 + 999 + 2500);
+    expect(confPrice(conf({ size: 'free', parts: ['quote', 'bom', 'foundation'] }))).toBe(4000 + 1497 + 2997 + 2500);
   });
 
   it('adds 2,500 per extra family', () => {
@@ -46,15 +46,15 @@ describe('configurator price', () => {
 
   it('matches the full list with one model and one integration', () => {
     const all = { parts: CONF_PART_IDS, integrations: 1 };
-    expect(confPrice(conf(all))).toBe(28669);
-    expect(confPrice(conf({ size: 'free', ...all }))).toBe(37367);
+    expect(confPrice(conf(all))).toBe(28816);
+    expect(confPrice(conf({ size: 'free', ...all }))).toBe(37808);
     expect(confMonthly(conf(all))).toBe(439);
     expect(confMonthly(conf({ size: 'free', ...all }))).toBe(664);
   });
 
   it('counts dealers above five, languages and integrations', () => {
     expect(confMonthly(conf({ parts: ['dealers'], dealers: 8 }))).toBe(124 + 50 + 30);
-    expect(confPrice(conf({ languages: 2, integrations: 2 }))).toBe(2000 + 920 + 3000);
+    expect(confPrice(conf({ languages: 2, integrations: 2 }))).toBe(2000 + 998 + 3000);
     expect(confMonthly(conf({ languages: 2, integrations: 2 }))).toBe(124 + 30);
   });
 });
@@ -123,8 +123,8 @@ describe('ERP price', () => {
   it('does not charge twice what is in the configurator, and follows its sizes for the rest', () => {
     const c: ConfChoice = { ...CONF_START, size: 'free', parts: ['cutlist'] };
     expect(erp({ configurator: [], documents: ['Zaaglijst'], quotes: ['Prijslogica en marges'] }, c)).toEqual(erp({ configurator: [], documents: [], quotes: [] }, c));
-    expect(erp({ configurator: [], documents: ['Zaaglijst'] }, { ...c, parts: [] })!.once).toBe(erp({ configurator: [], documents: [] }, { ...c, parts: [] })!.once + 2850);
-    expect(erp({ documents: ['Zaaglijst'] })!.once).toBe(erp({ documents: [] })!.once + 950);
+    expect(erp({ configurator: [], documents: ['Zaaglijst'] }, { ...c, parts: [] })!.once).toBe(erp({ configurator: [], documents: [] }, { ...c, parts: [] })!.once + 2997);
+    expect(erp({ documents: ['Zaaglijst'] })!.once).toBe(erp({ documents: [] })!.once + 999);
   });
 
   it('leaves the configurator out until it is put together', () => {
