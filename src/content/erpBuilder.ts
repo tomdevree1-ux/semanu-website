@@ -109,7 +109,7 @@ export const SHARED_PARTS: Record<string, Record<number, SharedPart>> = {
   quotes: { 0: 'logic', 5: 'language' },
   webshop: { 0: 'integration', 1: 'shop' },
   documents: { 0: 'cutlist', 5: 'cad' },
-  drawings: { 2: 'siteplan', 3: 'foundation', 4: 'electrical', 5: 'plumbing' },
+  drawings: { 1: 'siteplan', 2: 'foundation', 3: 'electrical', 4: 'plumbing' },
 };
 
 /** Positions of the parts of a module that the chosen configurator already brings along. */
@@ -182,7 +182,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'crm',
           name: 'CRM',
           text: 'Elke klant en elke aanvraag op één plaats.',
-          parts: ['Leads en opvolging', 'Mails in het dossier', 'Aanvragen van uw website', 'Agenda en bezoekverslagen', 'Historiek per klant'],
+          parts: ['Leads en opvolging', 'Email automation', 'Aanvragen centraliseren', 'Status per lead', 'Agenda', 'Historiek per klant'],
         },
         {
           id: 'configurator',
@@ -207,7 +207,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'dealers',
           name: 'Dealers',
           text: 'Uw dealers bestellen rechtstreeks in uw systeem.',
-          parts: ['Commissies', 'Bestellingen via EDI', 'Dealers maken zelf offertes', 'Huisstijl per dealer', 'Voorraad en levertijd tonen'],
+          parts: ['Prijzen per dealer', 'Bestellingen via EDI', 'Dealers maken zelf offertes', 'Huisstijl per dealer', 'Voorraad en levertijd tonen'],
         },
       ],
     },
@@ -230,13 +230,13 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'drawings',
           name: 'Tekeningen',
           text: 'Technische tekeningen en de voorbereiding van uw plannen, uit dezelfde gegevens.',
-          parts: ['Stuklijst overnemen uit uw tekenprogramma', 'Gevelaanzichten', 'Inplantingsplan', 'Funderingsplan', 'Elektriciteitsplan', 'Sanitair plan', 'Voorbereiding vergunningsdossier', 'Goedkeuring door de klant', 'STEP en 3D-bestanden'],
+          parts: ['Gevelaanzichten', 'Inplantingsplan', 'Funderingsplan', 'Elektriciteitsplan', 'Sanitair plan', 'Voorbereiding vergunningsdossier'],
         },
         {
           id: 'purchasing',
           name: 'Aankoop',
           text: 'U bestelt wat de stuklijst vraagt.',
-          parts: ['Bestelvoorstel uit de stuklijst', 'Materiaalbehoefte (MRP)', 'Uitbesteed werk', 'Prijsaanvragen', 'Controle van aankoopfacturen', 'Goedkeuring van bestellingen', 'Raamcontracten'],
+          parts: ['Bestelvoorstel uit de stuklijst', 'Uitbesteed werk', 'Prijsaanvragen', 'Controle van aankoopfacturen', 'Goedkeuring van bestellingen', 'Raamcontracten'],
         },
         {
           id: 'stock',
