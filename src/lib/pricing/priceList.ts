@@ -67,8 +67,6 @@ export function confMonthly(c: ConfEstimate): number {
 // (SHARED_PARTS in erpBuilder.ts) and takes its price from there.
 type Amount = [once: number, monthly: number];
 const SHARED = null;
-/** Business analysis before every ERP, per day. Not in the total: its price follows after the first talk. */
-export const ANALYSIS_DAY = 750;
 /** SLA Premium: this many times the monthly amount of Essential. */
 const PREMIUM = 1.2;
 export const premiumMonthly = (monthly: number) => Math.round(monthly * PREMIUM);

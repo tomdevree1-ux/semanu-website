@@ -2,7 +2,7 @@ import 'server-only';
 import { env } from '@/lib/env';
 import { clientIp } from '@/lib/security/client-ip';
 import { currencyOf, localAmount, marketOf, MARKET_CODES, type Market } from './markets';
-import { ANALYSIS_DAY, confMonthly, confPrice, erpPrice, premiumMonthly } from './priceList';
+import { confMonthly, confPrice, erpPrice, premiumMonthly } from './priceList';
 import type { Estimate, EstimateRequest } from './request';
 
 function euros(r: EstimateRequest): { once: number; monthly: number } | null {
@@ -28,11 +28,7 @@ export async function estimate(r: EstimateRequest, market: Market | null, locale
     monthly: await localAmount(a.monthly, currency, 1, locale),
   });
   if (r.kind !== 'erp') return show(e);
-  const total = {
-    ...(await show(e)),
-    premium: await localAmount(premiumMonthly(e.monthly), currency, 1, locale),
-    analysis: await localAmount(ANALYSIS_DAY, currency, 10, locale),
-  };
+  const total = { ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly), currency, 1, locale) };
   return r.modules.configurator ? { ...total, conf: await show({ once: confPrice(r.conf), monthly: confMonthly(r.conf) }) } : total;
 }
 

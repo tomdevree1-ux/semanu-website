@@ -292,7 +292,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
               {price && (hosting === 'essential' || hosting === 'premium') && (
                 <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', (hosting === 'premium' && price.premium) || price.monthly)}</p>
               )}
-              {price?.analysis && <p className="mt-4 text-[16px] leading-relaxed text-paper/85" data-erp-analysis>{copy.priceAnalysis.replace('{price}', price.analysis)}</p>}
+              {price && <p className="mt-4 text-[16px] leading-relaxed text-paper/85" data-erp-analysis>{copy.priceAnalysis}</p>}
             </div>
           ) : (
             <p className="mt-4 text-[16px] leading-relaxed text-paper/85">{copy.priceNote}</p>

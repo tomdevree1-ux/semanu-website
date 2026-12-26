@@ -33,7 +33,7 @@ export type ErpBuilderCopy = {
   priceLabel: string;
   priceOnce: string;
   priceHosting: string;
-  /** Not in the total; "{price}" is per day. */
+  /** Part of the price: the first step after the introduction. */
   priceAnalysis: string;
   /** Accessible name of the bin on a card or slot, with {module}. */
   removeLabel: string;
@@ -364,7 +364,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   priceLabel: 'Richtprijs',
   priceOnce: 'eenmalig, exclusief btw',
   priceHosting: 'plus {price} per maand voor hosting en SLA',
-  priceAnalysis: 'Vooraf maken we een business analyse: gemiddeld 2 tot 6 werkdagen aan {price} per dag.',
+  priceAnalysis: 'Inclusief business analyse, de eerste stap na de kennismaking.',
   removeLabel: '{module} weglaten',
   added: 'Toegevoegd',
   ownPart: 'Zelf iets toevoegen',
@@ -378,7 +378,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   base: ['Rechten per gebruiker', 'Koppeling met uw bestaande software', 'Volledige audit trail: wie deed wat en wanneer', 'Op maat van uw processen', 'AI die aanvragen analyseert', 'Automatische meldingen'],
   openForm: 'Offerte aanvragen',
   formTitle: 'Offerte aanvragen',
-  formText: 'Uw keuze gaat automatisch mee. Wij bellen u om kennis te maken. Daarna kent u de prijs van de business analyse. Met die analyse maken we uw definitieve offerte.',
+  formText: 'Uw keuze gaat automatisch mee. Wij bellen u om kennis te maken. Daarna volgt de business analyse, die in de prijs inbegrepen is. Op basis daarvan maken we uw definitieve offerte.',
   users: 'Met hoeveel mensen zult u ermee werken?',
   userOptions: ['1 tot 5', '6 tot 20', '21 tot 50', 'Meer dan 50'],
   software: 'Welke software gebruikt u vandaag? (optioneel)',

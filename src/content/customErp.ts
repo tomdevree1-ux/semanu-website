@@ -108,8 +108,8 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       'Een eigen ERP was lang iets voor grote bedrijven. Wij gebruiken AI bij het hele ontwikkelwerk, waardoor er minder uren in de bouw kruipen. Een ontwikkelaar kijkt alles na voor het bij u in gebruik gaat. AI kan ook in het systeem zelf werk overnemen, zoals een aanvraag lezen of een conceptofferte klaarzetten.',
     stepsTitle: 'Zo gaan we te werk',
     steps: [
-      { title: 'Kennismaking', text: 'U toont hoe een bestelling vandaag door uw bedrijf loopt. Daarna kent u de prijs van de analyse.' },
-      { title: 'Business analyse', text: 'Samen leggen we vast wat u nodig hebt en wat eerst komt. Gemiddeld 2 tot 6 werkdagen, aan € 750 per dag.' },
+      { title: 'Kennismaking', text: 'U toont hoe een bestelling vandaag door uw bedrijf loopt.' },
+      { title: 'Business analyse', text: 'Samen leggen we vast wat u nodig hebt en wat eerst komt. Gemiddeld 2 tot 6 werkdagen, inbegrepen in de prijs.' },
       { title: 'Bouw', text: 'U test elk onderdeel in uw eigen testomgeving.' },
       { title: 'Ingebruikname', text: 'We zetten uw gegevens over en begeleiden uw team.' },
       { title: 'Daarna', text: 'We blijven uw softwarepartner, zolang u dat wilt.' },
@@ -127,8 +127,8 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     priceLink: 'Bereken het hier',
     faqTitle: 'Veelgestelde vragen over een ERP op maat',
     faq: [
-      { q: 'Wat kost een ERP op maat?', a: 'Dat hangt af van de modules en onderdelen die u kiest. Bereken de prijs op deze pagina en u ziet meteen een richtprijs: een eenmalig bedrag en een maandbedrag als SEMANU de hosting en het onderhoud doet. Typt u zelf een optie in, dan bekijken we die eerst en zit ze nog niet in de richtprijs. Vooraf maken we een business analyse, die niet in de richtprijs zit. Daarna krijgt u een definitieve offerte, zodat u de prijs kent voor we beginnen te bouwen.' },
-      { q: 'Waarom beginnen jullie met een business analyse?', a: 'Zo weten we allebei precies wat er gebouwd wordt. We brengen uw manier van werken, uw huidige software en uw uitzonderingen in kaart en leggen vast wat eerst komt. Een analyse kost € 750 per dag, exclusief btw, en duurt gemiddeld 2 tot 6 werkdagen. Na het kennismakingsgesprek kent u het totaalbedrag en beslist u of we eraan beginnen.' },
+      { q: 'Wat kost een ERP op maat?', a: 'Dat hangt af van de modules en onderdelen die u kiest. Bereken de prijs op deze pagina en u ziet meteen een richtprijs: een eenmalig bedrag en een maandbedrag als SEMANU de hosting en het onderhoud doet. Typt u zelf een optie in, dan bekijken we die eerst en zit ze nog niet in de richtprijs. De business analyse zit in de prijs en is onze eerste stap. Daarna krijgt u een definitieve offerte, zodat u de prijs kent voor we beginnen te bouwen.' },
+      { q: 'Waarom beginnen jullie met een business analyse?', a: 'Zo weten we allebei precies wat er gebouwd wordt. We brengen uw manier van werken, uw huidige software en uw uitzonderingen in kaart en leggen vast wat eerst komt. Een analyse duurt gemiddeld 2 tot 6 werkdagen en is inbegrepen in de prijs.' },
       { q: 'Kan het samenwerken met mijn boekhoudpakket?', a: 'Ja, als het pakket een koppeling toelaat. Dat gaan we na voor u iets tekent.' },
       { q: 'Hoe lang duurt het voor we ermee kunnen werken?', a: 'Dat hangt af van de modules die u kiest. Eén module is sneller klaar dan een volledig ERP. We leveren module per module op, dus u hoeft niet te wachten tot alles af is. Na de analyse krijgt u een realistische planning.' },
       { q: 'Waar staan onze gegevens?', a: 'Dat kiest u zelf. Host SEMANU uw ERP, dan staan uw gegevens in de EU, op servers van Hetzner in Duitsland of Finland. U kunt het systeem ook in uw eigen omgeving hosten. Uw gegevens blijven in beide gevallen van u.' },
