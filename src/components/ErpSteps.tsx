@@ -215,12 +215,13 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
   // Typing the name of an existing part picks that part; what is on already stays on.
   function addOwn(m: ErpModule, text: string) {
     const same = (p: string) => p.toLowerCase() === text.toLowerCase();
-    if (selection[m.id]?.some(same) || m.included.some(same)) return;
+    if (selection[m.id]?.some(same)) return;
     onToggle(m.id, m.parts.find(same) ?? text);
   }
   return (
     <>
-      <div className="mt-6 space-y-4">
+      {/* On a computer the whole builder stays in view: a longer list scrolls by itself */}
+      <div data-erp-parts className={`mt-5 space-y-4 ${modules.length > 2 ? 'lg:scroll-bar lg:h-0 lg:min-h-[max(440px,calc(100dvh-400px))] lg:grow lg:overflow-y-auto lg:pr-3' : ''}`}>
         {modules.map((m) => (
           <div key={m.id} hidden={!selection[m.id]} data-erp-missing={missing.includes(m.id) ? '' : undefined} role="group" aria-label={m.name} className={`scroll-mt-28 rounded-[20px] border bg-white p-[clamp(18px,1.9vw,28px)] ${missing.includes(m.id) ? 'border-danger' : 'border-[var(--line)]'}`}>
             <h4 className="flex items-center gap-3 font-display text-[clamp(20px,1.5vw,24px)] font-semibold tracking-[-0.02em] text-navy">
@@ -228,19 +229,11 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
               {m.name}
             </h4>
             <p className="mt-1.5 text-[17px] leading-relaxed text-ink-soft">{m.text}</p>
-            <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[16px] text-navy">
-              <span className="font-semibold">{copy.included}:</span>
-              {m.included.map((x) => (
-                <span key={x} className="flex items-center gap-2">
-                  <Check on /> {x}
-                </span>
-              ))}
-            </p>
             {missing.includes(m.id) && <p className="mt-4 text-[16px] font-semibold text-danger">{copy.needPartHere}</p>}
             {m.id === CONFIGURATOR && (
               <ErpConfigurator copy={copy} confCopy={confCopy} value={conf} price={confPrice} onDone={onConf} />
             )}
-            <div className="mt-4 flex flex-wrap gap-2.5">
+            <div className="mt-4 flex flex-wrap gap-2.5 empty:hidden">
               {[...m.parts, ...ownParts(m, selection)].map((part, i) => {
                 // Chosen and paid for in the configurator: nothing left to pick here.
                 if (partsInConfigurator(m.id, inConf).includes(i)) {
@@ -262,7 +255,7 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
                   </button>
                 );
               })}
-              {room && <OwnPart copy={copy} module={m.name} onAdd={(text) => addOwn(m, text)} />}
+              {room && m.id !== CONFIGURATOR && <OwnPart copy={copy} module={m.name} onAdd={(text) => addOwn(m, text)} />}
             </div>
           </div>
         ))}

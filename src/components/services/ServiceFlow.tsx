@@ -13,7 +13,7 @@ import { FaqAccordion } from '@/components/FaqAccordion';
 import { ConfiguratorBuilder } from '@/components/ConfiguratorBuilder';
 import { getConfCopy } from '@/content/configuratorCopy';
 import { DemoFrame } from '@/components/configurator/DemoFrame';
-import { TryMeEmbed } from '@/components/configurator/TryMeEmbed';
+import { TryMeSection } from '@/components/configurator/TryMeSection';
 import { FinalCTA } from './blocks';
 import type { Service, ServicesContent } from '@/content/services';
 import type { ServiceDetail } from '@/content/serviceDetail';
@@ -134,7 +134,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
           Other services: a quiet editorial accent block. No top border under
           the configurator hero: it fades into paper, so a rule there would
           look stray. */}
-      <section className={`bg-paper text-ink${isConfigurator ? ' pt-[clamp(4px,1.5vw,24px)] pb-[clamp(72px,11vw,150px)]' : ' border-t border-[var(--line)] py-[clamp(72px,11vw,150px)]'}`}>
+      <section className={`bg-paper text-ink${isConfigurator ? ' pt-[clamp(4px,1.5vw,24px)] pb-[clamp(72px,11vw,150px)]' : ' py-[clamp(72px,11vw,150px)]'}`}>
         <div className="container-site">
           {isConfigurator ? (
             <div
@@ -151,10 +151,10 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
                   style={{ background: 'linear-gradient(180deg, var(--color-mint) 0%, var(--color-mint-deep) 100%)' }}
                 />
                 <div>
-                  <h2 className="font-display font-semibold tracking-[-0.03em] text-white text-[clamp(28px,3.4vw,48px)] lg:whitespace-nowrap">
+                  <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-white text-[clamp(28px,3.4vw,48px)] lg:whitespace-nowrap">
                     <BrandText>{service.explainerTitle}</BrandText>
                   </h2>
-                  <div className="mt-6 max-w-[70ch] space-y-4 text-[clamp(18px,1.4vw,23px)] leading-[1.58] text-paper/85">
+                  <div className="mt-6 max-w-[70ch] space-y-[1.6em] text-[clamp(18px,1.4vw,23px)] leading-[1.58] text-paper/85">
                     {service.explainerText.split('\n\n').map((para, i) => (
                       <p key={i}>
                         <BrandText>{para}</BrandText>
@@ -166,7 +166,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
             </div>
           ) : (
             <div className="max-w-[60ch] border-l-2 border-mint pl-[clamp(20px,2vw,32px)]">
-              <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(26px,3vw,42px)]">
+              <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(26px,3vw,42px)]">
                 <BrandText>{service.explainerTitle}</BrandText>
               </h2>
               <div className="mt-6 space-y-4 text-[clamp(18px,1.4vw,23px)] leading-[1.58] text-ink-soft">
@@ -181,32 +181,29 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
         </div>
       </section>
 
-      {/* ── FLOW TILES — big rounded cards side by side ─────────────
-          Used by the configurator ("Van productkeuze tot concrete aanvraag",
-          4 tiles). Same card size, spacing, radius; the column count follows the
-          number of tiles. On mobile the cards stack. */}
+      {/* ── FLOW TILES — columns in one rounded frame ───────────────
+          Used by the configurator ("Van productkeuze tot concrete aanvraag").
+          The column count follows the number of tiles. */}
       {detail.flow && (
-        <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+        <section className="bg-paper pb-[clamp(72px,11vw,150px)] text-ink">
           <div className="container-site">
             <div className="max-w-[60ch]">
-              <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] lg:whitespace-nowrap">
+              <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] lg:whitespace-nowrap">
                 <BrandText>{detail.flow.title}</BrandText>
               </h2>
             </div>
+            {/* One rounded frame, a line between the columns (between the rows on a phone) */}
             <div
-              className={`mt-[clamp(32px,4vw,56px)] grid gap-6 sm:grid-cols-2 ${
+              className={`mt-[clamp(32px,4vw,56px)] grid divide-y divide-navy overflow-hidden rounded-[24px] border border-navy lg:divide-x lg:divide-y-0 ${
                 detail.flow.tiles.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
               }`}
             >
               {detail.flow.tiles.map((tile) => (
-                <div
-                  key={tile.label}
-                  className="flex flex-col rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2vw,32px)]"
-                >
-                  <h3 className="font-display text-[clamp(19px,1.5vw,23px)] font-semibold leading-tight tracking-[-0.02em] text-navy">
+                <div key={tile.label} className="p-[clamp(24px,3.2vw,52px)]">
+                  <h3 className="font-display text-[clamp(20px,1.6vw,25px)] font-semibold leading-tight tracking-[-0.02em] text-navy">
                     {tile.label}
                   </h3>
-                  <p className={`${isConfigurator ? 'mt-6' : 'mt-3'} text-[clamp(17px,1.6vw,20px)] leading-relaxed text-ink-soft`}>
+                  <p className="mt-6 text-pretty text-[clamp(17px,1.35vw,20px)] leading-relaxed text-ink-soft">
                     <BrandText>{tile.text}</BrandText>
                   </p>
                 </div>
@@ -216,19 +213,12 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
         </section>
       )}
 
-      {/* ── 3D CONFIGURATOR DEMO VIDEO — drop the clip at /public/configurator-demo.mp4
-          (optional poster at /public/configurator-demo-poster.jpg). ── */}
-      {isConfigurator && (
-        <section id="live-demo" className="scroll-mt-24 bg-paper py-[clamp(72px,11vw,150px)] text-ink">
-          <div className="container-site">
-            <TryMeEmbed locale={locale} />
-          </div>
-        </section>
-      )}
+      {/* ── LIVE DEMO, the same block as on the homepage ── */}
+      {isConfigurator && <TryMeSection locale={locale} id="live-demo" />}
 
       {/* ── PRICE BUILDER: the visitor answers, sees an indicative price and asks for a quote ── */}
       {isConfigurator && (
-        <section id="builder" className="scroll-mt-24 bg-paper pb-[clamp(72px,11vw,150px)] text-ink">
+        <section id="builder" className="scroll-mt-24 bg-paper py-[clamp(72px,11vw,150px)] text-ink">
           <div className="container-site">
             <ConfiguratorBuilder copy={confCopy}>
               <h2 className="h2 text-balance text-white">{confCopy.title}</h2>
@@ -240,9 +230,9 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       {/* ── EXPORT DOCUMENTS — showcase under the flow tiles (configurator):
           intro + three document cards (quote / drawing / parts list). ── */}
       {detail.exports && (
-        <section className="border-t border-[var(--line)] bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+        <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
           <div className="container-site">
-            <h2 className="whitespace-pre-line font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
+            <h2 className="whitespace-pre-line font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               <BrandText>{detail.exports.title}</BrandText>
             </h2>
             <p className="mt-6 max-w-[68ch] text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft">
@@ -284,7 +274,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
         <section className="border-t border-white/10 bg-navy py-[clamp(72px,11vw,150px)] text-white">
           <div className="container-site grid gap-x-16 gap-y-[clamp(32px,4vw,56px)] lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="whitespace-pre-line font-display font-semibold tracking-[-0.03em] text-white text-[clamp(30px,3.4vw,52px)]">
+              <h2 className="whitespace-pre-line font-display font-semibold leading-[1.12] tracking-[-0.03em] text-white text-[clamp(30px,3.4vw,52px)]">
                 <BrandText>{detail.integrations.title}</BrandText>
               </h2>
               <p className="mt-6 max-w-[46ch] text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-paper/80">
@@ -340,9 +330,9 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
 
       {/* ── TAKEAWAYS — compact rows, question bold + answer after (no cards) ── */}
       {detail.takeaways && (
-        <section className="border-t border-[var(--line)] bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+        <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
           <div className="container-site">
-            <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
+            <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               <BrandText>{detail.takeaways.title}</BrandText>
             </h2>
             <div className="mt-[clamp(28px,3vw,44px)] max-w-[72ch] divide-y divide-[var(--line)]">
@@ -359,9 +349,9 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       {/* ── STATEMENT — editorial split (heading left, body right). Skipped for
           the configurator, whose flow tiles take its place. */}
       {!isConfigurator && (
-        <section className="border-t border-[var(--line)] bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+        <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
           <div className="container-site grid gap-x-16 gap-y-8 lg:grid-cols-12">
-            <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] max-w-[15ch] whitespace-pre-line lg:col-span-6">
+            <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] max-w-[15ch] whitespace-pre-line lg:col-span-6">
               <BrandText>{detail.engineTitle}</BrandText>
             </h2>
             <div className="lg:col-span-6 lg:pt-2">
@@ -377,19 +367,19 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       )}
 
       {/* ── Q&A — title on top, big equal-size cards below (mirror FAQPage) ── */}
-      <section className="border-t border-[var(--line)] bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper pb-[clamp(72px,11vw,150px)] text-ink">
         <div className="container-site">
-          <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,52px)] max-w-[22ch]">
-            <BrandText>{detail.faqTitle}</BrandText>
+          <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,52px)] max-w-[22ch]">
+            <BrandText>{detail.faqTitle.replace(/3D-/g, '3D\u2011')}</BrandText>
           </h2>
           <FaqAccordion items={detail.faq} />
         </div>
       </section>
 
       {/* ── USE CASES — editorial numbered rows (no cards). ── */}
-      <section className="border-t border-[var(--line)] bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper pb-[clamp(72px,11vw,150px)] text-ink">
         <div className="container-site">
-          <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] max-w-[20ch]">
+          <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] max-w-[20ch]">
             <BrandText>{detail.useCasesTitle}</BrandText>
           </h2>
           <div className="mt-[clamp(44px,5vw,72px)] grid gap-x-16 gap-y-[clamp(40px,4vw,56px)] md:grid-cols-3">

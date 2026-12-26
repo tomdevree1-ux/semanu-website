@@ -127,7 +127,7 @@ export default async function CustomErpPage({ params }: Props) {
       <section className={SECTION}>
         <div className="container-site">
           <h2 className={H2}>{c.painTitle}</h2>
-          <p className={LEAD}>{c.painText}</p>
+          <p className={`${LEAD} whitespace-pre-line`}>{c.painText}</p>
           <RetypeTrace copy={c.trace} />
         </div>
       </section>

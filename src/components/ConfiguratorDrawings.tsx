@@ -25,7 +25,7 @@ const DRAWINGS: Record<ConfPart | 'other', React.ReactNode> = {
 
 export function PartDrawing({ id }: { id: ConfPart | 'other' }) {
   return (
-    <svg viewBox="0 0 56 44" fill="none" stroke="var(--color-navy)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-11 w-14 shrink-0">
+    <svg viewBox="0 0 56 44" fill="none" stroke="var(--color-navy)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-[37px] w-12 shrink-0">
       {DRAWINGS[id]}
     </svg>
   );

@@ -23,7 +23,6 @@ describe('configurator builder', () => {
     const keys = (o: object): string[] => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? keys(v).map((x) => `${k}.${x}`) : [k])).sort();
     for (const c of Object.values(CONFIGURATOR_COPY)) {
       expect(keys(c)).toEqual(keys(CONFIGURATOR_COPY.nl));
-      expect(c.includedItems).toHaveLength(5);
       for (const k of ['perMonth', 'priceHosting'] as const) expect(c[k]).toContain('{price}');
     }
   });

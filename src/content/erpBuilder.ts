@@ -8,8 +8,6 @@ export type ErpModule = {
   id: string;
   name: string;
   text: string;
-  /** Core of the module, always in the base price. */
-  included: string[];
   /** Optional parts; each one adds to the price. */
   parts: string[];
 };
@@ -19,7 +17,6 @@ export type ErpBuilderCopy = {
   title: string;
   phases: ErpPhase[];
   partsTitle: string;
-  included: string;
   hostingTitle: string;
   hostingText: string;
   hostingOptions: { id: ErpHosting; name: string; text: string }[];
@@ -79,6 +76,7 @@ export type ErpBuilderCopy = {
   /** The configurator module opens the builder of the configurator page. */
   confOpen: string;
   confChange: string;
+  confRemove: string;
   confDone: string;
   confClose: string;
   confFirst: string;
@@ -184,7 +182,6 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'crm',
           name: 'CRM',
           text: 'Elke klant en elke aanvraag op één plaats.',
-          included: ['Klanten en contacten', 'Taken en herinneringen'],
           parts: ['Leads en opvolging', 'Mails in het dossier', 'Aanvragen van uw website', 'Agenda en bezoekverslagen', 'Historiek per klant'],
         },
         {
@@ -192,28 +189,24 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           name: 'Configurator',
           text: 'Uw klant of verkoper stelt het product zelf samen (CPQ).',
           // Its questions, parts and prices are in configuratorBuilder.ts.
-          included: ['3D-weergave', 'Prijs tijdens het samenstellen', 'Productieregels', 'Offerteaanvraag per mail', 'Twee talen'],
           parts: [],
         },
         {
           id: 'quotes',
           name: 'Offerte',
           text: 'Uw verkoper maakt een offerte en de prijs klopt meteen.',
-          included: ['Voorcalculatie', 'Versies en historiek'],
           parts: ['Prijslogica en marges', 'Kortingen en goedkeuring', 'Online ondertekenen', 'Automatische opvolging', 'Orderbevestiging', 'Meerdere talen'],
         },
         {
           id: 'webshop',
           name: 'Webshop',
           text: 'Uw klanten bestellen online en de order staat meteen in uw systeem.',
-          included: ['Artikelen en prijzen online', 'Orders in uw systeem'],
           parts: ['Koppeling met uw bestaande webshop', 'Online betalen', 'Voorraad en levertijd tonen', 'Prijzen per klant', 'Kortingscodes', 'Verzending volgen'],
         },
         {
           id: 'dealers',
           name: 'Dealers',
           text: 'Uw dealers bestellen rechtstreeks in uw systeem.',
-          included: ['Prijzen per dealer', 'Zelf bestellen'],
           parts: ['Commissies', 'Bestellingen via EDI', 'Dealers maken zelf offertes', 'Huisstijl per dealer', 'Voorraad en levertijd tonen'],
         },
       ],
@@ -225,35 +218,30 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'articles',
           name: 'Artikelen',
           text: 'Al uw producten, materialen en prijzen op één plaats.',
-          included: ['Artikelen en varianten', 'Prijslijsten'],
           parts: ['Artikelcatalogus op maat', 'Prijslijsten van leveranciers inlezen', 'Prijzen in bulk aanpassen', "Technische fiches en foto's", 'Vertalingen'],
         },
         {
           id: 'documents',
           name: 'Documenten',
           text: 'De goedgekeurde offerte wordt vanzelf een stuklijst en een zaaglijst.',
-          included: ['Stuklijst', 'Leverbon'],
           parts: ['Zaaglijst', 'Nesting', 'Picklijst', 'Bestelbon', 'Laadlijst', 'CAD en DXF bestanden', 'Handleidingen', 'Etiketten en barcodes'],
         },
         {
           id: 'drawings',
           name: 'Tekeningen',
           text: 'Technische tekeningen en de voorbereiding van uw plannen, uit dezelfde gegevens.',
-          included: ['Technische tekening', 'Revisiebeheer'],
           parts: ['Stuklijst overnemen uit uw tekenprogramma', 'Gevelaanzichten', 'Inplantingsplan', 'Funderingsplan', 'Elektriciteitsplan', 'Sanitair plan', 'Voorbereiding vergunningsdossier', 'Goedkeuring door de klant', 'STEP en 3D-bestanden'],
         },
         {
           id: 'purchasing',
           name: 'Aankoop',
           text: 'U bestelt wat de stuklijst vraagt.',
-          included: ['Leveranciers en prijzen', 'Levertermijnen'],
           parts: ['Bestelvoorstel uit de stuklijst', 'Materiaalbehoefte (MRP)', 'Uitbesteed werk', 'Prijsaanvragen', 'Controle van aankoopfacturen', 'Goedkeuring van bestellingen', 'Raamcontracten'],
         },
         {
           id: 'stock',
           name: 'Voorraad',
           text: 'U weet wat er ligt en voor welk project het bedoeld is.',
-          included: ['Voorraad per locatie', 'Inventaris'],
           parts: ['Minimumvoorraad', 'Reservatie per project', 'Ontvangst en deelleveringen', 'Scannen', 'Interne verplaatsingen', 'Voorraadwaarde', 'Consignatie'],
         },
       ],
@@ -265,35 +253,30 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'production',
           name: 'Productie',
           text: 'Iedereen ziet wat er vandaag op de vloer ligt en wat er morgen komt.',
-          included: ['Werkorders', 'Voortgang per order'],
           parts: ['Status per werkpost', 'Scannen op de vloer', 'Koppeling met CNC-machines', 'Onderhoud van machines', 'Restmateriaal', 'Werkinstructies op scherm', 'Uren per bewerking', 'Uitval en herwerk'],
         },
         {
           id: 'planning',
           name: 'Planning',
           text: 'Productie, levering en ploegen in één kalender.',
-          included: ['Productieplanning', 'Leverdatum voor de klant'],
           parts: ['Plaatsingsplanning', 'Ploegen en voertuigen', 'Capaciteit', 'Afwezigheden', 'Mijlpalen per project', 'Waarschuwing bij vertraging'],
         },
         {
           id: 'delivery',
           name: 'Levering',
           text: 'De juiste stukken op de juiste vrachtwagen.',
-          included: ['Leveringen per dag', 'Bewijs van levering'],
           parts: ['Transport en ritten', 'Scannen bij het laden', 'Colli en verpakking', 'Leverafspraak met de klant', 'Koppeling met uw vervoerder', 'Deelleveringen', 'Retouren'],
         },
         {
           id: 'installation',
           name: 'Plaatsing',
           text: 'Uw plaatsers hebben alles bij zich op hun telefoon.',
-          included: ['Werfapp', "Foto's"],
           parts: ['Opmeting ter plaatse', 'Tekeningen op de werf', 'Meerwerk noteren', 'Opleverbon met handtekening', 'Restpunten', 'Werken zonder internet', 'Gereedschap en materieel'],
         },
         {
           id: 'service',
           name: 'Service',
           text: 'Na de oplevering blijft het dossier gewoon doorlopen.',
-          included: ['Meldingen van klanten', 'Herstellingen'],
           parts: ['Onderhoudscontracten', 'Garantie', 'Wisselstukken', 'Planning van techniekers', 'Werkbon op de telefoon', 'Historiek per toestel'],
         },
       ],
@@ -305,42 +288,36 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'portal',
           name: 'Klantenportaal',
           text: 'Uw klant volgt zelf zijn bestelling.',
-          included: ['Status van de bestelling', 'Documenten'],
           parts: ['Goedkeuringen', 'Meldingen', 'Facturen en betalingen', 'Nabestellen', 'Service aanvragen', 'Berichten'],
         },
         {
           id: 'quality',
           name: 'Kwaliteit',
           text: 'U toont voor elk stuk waar het vandaan komt en dat het gekeurd is.',
-          included: ['Keuringen', 'Afwijkingen en klachten'],
           parts: ['Lot- en serienummers', 'Materiaalcertificaten', 'CE en prestatieverklaring', 'Digitaal productpaspoort', 'Checklists per stap', 'IJking van meetmiddelen', 'ISO-documenten en audits'],
         },
         {
           id: 'time',
           name: 'Tijdregistratie',
           text: 'Uren per project, naast het budget dat u voorzag.',
-          included: ['Uren per project', 'Verlof en ziekte'],
           parts: ['Budget per project', 'Onderaannemers', 'Export naar loonverwerking', 'In- en uitklokken', 'Uren goedkeuren', 'Overuren', 'Aanwezigheid op de werf (Checkinatwork)'],
         },
         {
           id: 'invoicing',
           name: 'Facturatie',
           text: 'De factuur vertrekt vanuit hetzelfde dossier.',
-          included: ['Voorschotten en schijven', 'Herinneringen'],
           parts: ['Meerwerk', 'Peppol', 'Online betalen', 'Abonnementen', 'Koppeling met uw boekhouding', 'Vorderingsstaten', "Creditnota's", 'Meerdere munten en btw-regels'],
         },
         {
           id: 'reporting',
           name: 'Rapportage',
           text: 'U ziet per project en per maand waar u geld verdient.',
-          included: ['Marge per project', 'Nacalculatie'],
           parts: ['Slaagkans van offertes', 'Op tijd geleverd (OTIF)', 'Benutting van machines (OEE)', 'Betaaltermijn van klanten (DSO)', 'Cashflowprognose', 'Orderportefeuille', 'Doorlooptijd', 'Export naar Excel'],
         },
       ],
     },
   ],
   partsTitle: 'Wat moet elke module kunnen?',
-  included: 'Inbegrepen',
   hostingTitle: 'Wenst u een SLA, onderhoud en serverhosting via SEMANU?',
   hostingText: 'U wordt in beide gevallen eigenaar van uw software. Later wisselen kan ook.',
   hostingOptions: [
@@ -395,6 +372,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   noteInConf: 'zie ook de configurator',
   confOpen: 'Stel uw configurator samen',
   confChange: 'Aanpassen',
+  confRemove: 'Configurator wissen en opnieuw beginnen',
   confDone: 'Klaar',
   confClose: 'Sluiten',
   confFirst: 'Stel eerst uw configurator samen. Daarna ziet u uw richtprijs.',

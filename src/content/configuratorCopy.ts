@@ -11,10 +11,7 @@ export type ConfCopy = {
   modelsYes: Option;
   modelsNo: Option;
   familiesLabel: string;
-  familiesHint: string;
   partsTitle: string;
-  included: string;
-  includedItems: string[];
   groups: Record<ConfGroup, string>;
   parts: Record<ConfPart, string>;
   /** Tile to type an option that is not in the list. */
@@ -67,10 +64,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Ja, wij hebben 3D-modellen', text: 'U bezorgt ons de bestanden, bijvoorbeeld STEP, OBJ of GLB.' },
     modelsNo: { name: 'Nee, nog niet', text: 'Wij maken de 3D-modellen voor u. Dit is een prijs op aanvraag.' },
     familiesLabel: 'Hoeveel productfamilies hebt u?',
-    familiesHint: 'Een familie is een productgroep met een eigen opbouw, zoals tuinkamers of carports.',
     partsTitle: 'Wat moet uw configurator kunnen?',
-    included: 'Inbegrepen',
-    includedItems: ['3D-weergave', 'Prijs tijdens het samenstellen', 'Productieregels', 'Offerteaanvraag per mail', 'Twee talen'],
     groups: { documents: 'Documenten', plans: 'Plannen', sales: 'Verkoop en beheer' },
     parts: {
       quote: 'Prijsofferte als pdf', bom: 'Stuklijst', cutlist: 'Zaaglijst', drawing: 'Technische tekening', cad: 'CAD- of CNC-bestand',
@@ -115,10 +109,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Yes, we have 3D models', text: 'You send us the files, for example STEP, OBJ or GLB.' },
     modelsNo: { name: 'No, not yet', text: 'We make the 3D models for you. This price is on request.' },
     familiesLabel: 'How many product families do you have?',
-    familiesHint: 'A family is a product group with its own structure, such as garden rooms or carports.',
     partsTitle: 'What should your configurator do?',
-    included: 'Included',
-    includedItems: ['3D view', 'Price while configuring', 'Production rules', 'Quote request by email', 'Two languages'],
     groups: { documents: 'Documents', plans: 'Plans', sales: 'Sales and management' },
     parts: {
       quote: 'Quote as PDF', bom: 'Bill of materials', cutlist: 'Cutting list', drawing: 'Technical drawing', cad: 'CAD or CNC file',
@@ -163,10 +154,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Ja, wir haben 3D-Modelle', text: 'Sie senden uns die Dateien, zum Beispiel STEP, OBJ oder GLB.' },
     modelsNo: { name: 'Nein, noch nicht', text: 'Wir erstellen die 3D-Modelle für Sie. Den Preis dafür erhalten Sie auf Anfrage.' },
     familiesLabel: 'Wie viele Produktfamilien haben Sie?',
-    familiesHint: 'Eine Familie ist eine Produktgruppe mit eigenem Aufbau, zum Beispiel Gartenzimmer oder Carports.',
     partsTitle: 'Was soll Ihr Konfigurator können?',
-    included: 'Inbegriffen',
-    includedItems: ['3D-Ansicht', 'Preis beim Zusammenstellen', 'Produktionsregeln', 'Angebotsanfrage per E-Mail', 'Zwei Sprachen'],
     groups: { documents: 'Dokumente', plans: 'Pläne', sales: 'Verkauf und Verwaltung' },
     parts: {
       quote: 'Angebot als PDF', bom: 'Stückliste', cutlist: 'Zuschnittliste', drawing: 'Technische Zeichnung', cad: 'CAD- oder CNC-Datei',
@@ -211,10 +199,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Oui, nous avons des modèles 3D', text: 'Vous nous envoyez les fichiers, par exemple STEP, OBJ ou GLB.' },
     modelsNo: { name: 'Non, pas encore', text: 'Nous créons les modèles 3D pour vous. Ce prix est sur demande.' },
     familiesLabel: 'Combien de familles de produits avez-vous ?',
-    familiesHint: 'Une famille est un groupe de produits avec sa propre structure, comme les pièces de jardin ou les carports.',
     partsTitle: 'Que doit faire votre configurateur ?',
-    included: 'Inclus',
-    includedItems: ['Vue 3D', 'Prix pendant la configuration', 'Règles de production', 'Demande de devis par e-mail', 'Deux langues'],
     groups: { documents: 'Documents', plans: 'Plans', sales: 'Vente et gestion' },
     parts: {
       quote: 'Devis en PDF', bom: 'Nomenclature', cutlist: 'Liste de découpe', drawing: 'Dessin technique', cad: 'Fichier CAO ou CNC',
@@ -259,10 +244,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Sí, tenemos modelos 3D', text: 'Usted nos envía los archivos, por ejemplo STEP, OBJ o GLB.' },
     modelsNo: { name: 'No, todavía no', text: 'Creamos los modelos 3D para usted. Este precio es a consultar.' },
     familiesLabel: '¿Cuántas familias de productos tiene?',
-    familiesHint: 'Una familia es un grupo de productos con su propia estructura, como cuartos de jardín o carports.',
     partsTitle: '¿Qué debe hacer su configurador?',
-    included: 'Incluido',
-    includedItems: ['Vista 3D', 'Precio al configurar', 'Reglas de producción', 'Solicitud de presupuesto por correo', 'Dos idiomas'],
     groups: { documents: 'Documentos', plans: 'Planos', sales: 'Venta y gestión' },
     parts: {
       quote: 'Presupuesto en PDF', bom: 'Lista de materiales', cutlist: 'Lista de corte', drawing: 'Plano técnico', cad: 'Archivo CAD o CNC',

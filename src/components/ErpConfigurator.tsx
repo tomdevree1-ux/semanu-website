@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { TrashIcon } from '@/components/ErpSystem';
 import { ConfiguratorWizard } from '@/components/ConfiguratorWizard';
-import { confLines, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_START, confLines, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import type { ErpBuilderCopy } from '@/content/erpBuilder';
 
@@ -48,7 +49,10 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
   return (
     <div className="mt-5">
       {value.size && (
-        <div data-erp-conf className="mb-4 rounded-[16px] bg-hero-wash p-[clamp(16px,1.5vw,22px)]">
+        <div data-erp-conf className="relative mb-4 rounded-[16px] bg-hero-wash p-[clamp(16px,1.5vw,22px)] pr-14">
+          <button type="button" aria-label={copy.confRemove} title={copy.confRemove} onClick={() => onDone(CONF_START)} className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-white hover:text-danger">
+            <TrashIcon className="h-[22px] w-[22px]" />
+          </button>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[16px] text-navy">
             {confLines(value, confCopy).map((l) => (
               <li key={l} className="flex items-center gap-2">

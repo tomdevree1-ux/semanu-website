@@ -507,3 +507,11 @@ select {
   45% { transform: translate(-3px, -3px) scale(0.88); }
   60% { transform: translate(0, 0) scale(1); }
 }
+
+/* A list that scrolls inside a card: the bar is always visible, also on a Mac. */
+@utility scroll-bar {
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-track { background: var(--line); border-radius: 999px; }
+  &::-webkit-scrollbar-thumb { background: var(--color-mint-deep); border-radius: 999px; }
+  @supports not selector(::-webkit-scrollbar) { scrollbar-width: thin; scrollbar-color: var(--color-mint-deep) var(--line); }
+}

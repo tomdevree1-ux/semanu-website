@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
-import { IncludedLine, OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import { OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
 import { PartQuestions } from '@/components/ConfiguratorParts';
 import { StepButtons } from '@/components/StepButtons';
 import { confLines, type ConfChoice } from '@/content/configuratorBuilder';
@@ -62,8 +62,7 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
           </div>
           <div data-conf-step={2} hidden={step !== 2}>
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
-            <div className="mb-7 mt-4"><IncludedLine copy={copy} /></div>
-            <PartQuestions copy={copy} choice={choice} set={set} inErp={inErp} />
+            <div className="mt-6"><PartQuestions copy={copy} choice={choice} set={set} inErp={inErp} /></div>
           </div>
           {onHosting && <div data-conf-step={3} hidden={step !== 3}>
             <h3 tabIndex={-1} className={title}>{copy.hostingTitle}</h3>
@@ -73,6 +72,11 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
               <OptionCard on={hosting === 'no'} name={copy.hostNo.name} text={copy.hostNo.text} foot={copy.noMonthly} onClick={() => onHosting('no')} />
             </div>
           </div>}
+          {/* Below the answers: the visitor ends up here after the last question */}
+          {problem && <p role="alert" className="mt-6 text-right text-[16px] font-semibold text-danger">{problem}</p>}
+          {choice.size && !finished && (
+            <StepButtons onLight back={step > 1 ? () => goTo(step - 1) : undefined} backLabel={copy.back} next={step < last ? () => goTo(step + 1) : () => onFinish(step)} nextLabel={step < last ? copy.next : finishLabel} />
+          )}
         </div>
 
         <div className={`rounded-[20px] bg-navy-soft p-[clamp(18px,1.7vw,24px)] text-white lg:sticky lg:self-start ${inErp ? 'lg:top-5' : 'lg:top-24'}`}>
@@ -95,10 +99,6 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
                 </p>
                 {price && hosting === 'yes' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', price.monthly)}</p>}
               </div>
-              {problem && <p role="alert" className="mt-4 text-[16px] font-semibold text-[#ffb4ab]">{problem}</p>}
-              {!finished && (
-                <StepButtons back={step > 1 ? () => goTo(step - 1) : undefined} backLabel={copy.back} next={step < last ? () => goTo(step + 1) : () => onFinish(step)} nextLabel={step < last ? copy.next : finishLabel} />
-              )}
             </>
           ) : (
             <p className="mt-4 text-[17px] leading-relaxed text-paper/85">{copy.start}</p>

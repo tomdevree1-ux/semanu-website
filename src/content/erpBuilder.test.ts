@@ -33,13 +33,11 @@ describe('ERP builder', () => {
     expect(note).toBe('Offerteaanvraag ERP op maat, gekozen modules (1)\n- CRM\n\nHosting en SLA: Wij regelen het zelf');
   });
 
-  it('gives every module two included parts and at most eleven in all, without doubles', () => {
+  it('gives every module at most nine parts, without doubles', () => {
     // The configurator has its own questions (configuratorBuilder.test.ts).
     for (const m of modules.filter((x) => x.id !== CONFIGURATOR)) {
-      const all = [...m.included, ...m.parts];
-      expect(m.included).toHaveLength(2);
-      expect(all.length).toBeLessThanOrEqual(11);
-      expect(new Set(all).size).toBe(all.length);
+      expect(m.parts.length).toBeLessThanOrEqual(9);
+      expect(new Set(m.parts).size).toBe(m.parts.length);
     }
   });
 

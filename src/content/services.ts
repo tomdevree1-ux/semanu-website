@@ -160,7 +160,7 @@ const enServices: Service[] = [
       'Configurators with real-time 3D, rules and pricing logic, connected to your webshop, CRM or ERP.',
     explainerTitle: 'What is a 3D product configurator?',
     explainerText:
-      'An interactive tool that lets customers put products together themselves, view them directly in 3D and see the price straight away. Built-in production rules ensure that only technically feasible combinations are possible. From there the tool immediately generates complete quotes, bills of materials, technical drawings, cutting lists, foundation plans and more. Orders go into production error-free and fully prepared with the right dimensions, materials and options.',
+      'An interactive tool that lets customers put products together themselves in 3D. Built-in production rules ensure that only technically feasible combinations are possible.\n\nFrom there the tool immediately generates complete quotes, bills of materials, technical drawings, cutting lists, foundation plans and more. Orders go into production error-free and fully prepared with the right dimensions, materials and options.',
     audience: ['manufacturers', 'custom builders', 'webshops', 'sales teams'],
     builds: ['Real time 3D', 'Product options and variants', 'Configuration rules', 'Pricing logic', 'Quote and order requests', 'Integrations'],
     benefits: ['Less quoting work', 'More concrete requests', 'Customers configure themselves', 'An instant indicative price'],
@@ -215,7 +215,7 @@ const deServices: Service[] = [
       'Konfiguratoren mit Echtzeit 3D, Regeln und Preislogik, verbunden mit Ihrem Webshop, CRM oder ERP.',
     explainerTitle: 'Was ist ein 3D-Produktkonfigurator?',
     explainerText:
-      'Ein interaktives Tool, mit dem Kunden Produkte selbst zusammenstellen, direkt in 3D ansehen und sofort den Preis sehen. Eingebaute Produktionsregeln stellen sicher, dass nur technisch machbare Kombinationen möglich sind. Daraus erstellt das Tool direkt vollständige Angebote, Stücklisten, technische Zeichnungen, Zuschnittlisten, Fundamentpläne und mehr. So gehen Bestellungen fehlerfrei und vollständig vorbereitet in die Produktion, mit den richtigen Maßen, Materialien und Optionen.',
+      'Ein interaktives Tool, mit dem Kunden Produkte selbst in 3D zusammenstellen. Eingebaute Produktionsregeln stellen sicher, dass nur technisch machbare Kombinationen möglich sind.\n\nDaraus erstellt das Tool direkt vollständige Angebote, Stücklisten, technische Zeichnungen, Zuschnittlisten, Fundamentpläne und mehr. So gehen Bestellungen fehlerfrei und vollständig vorbereitet in die Produktion, mit den richtigen Maßen, Materialien und Optionen.',
     audience: ['Hersteller', 'Maßanfertiger', 'Webshops', 'Sales Teams'],
     builds: ['Echtzeit 3D', 'Produktoptionen und Varianten', 'Konfigurationsregeln', 'Preislogik', 'Angebots- und Bestellanfragen', 'Integrationen'],
     benefits: ['Weniger Offertenarbeit', 'Konkretere Anfragen', 'Kunden konfigurieren selbst', 'Sofort ein Richtpreis'],
@@ -270,7 +270,7 @@ const frServices: Service[] = [
       'Des configurateurs avec de la 3D en temps réel, des règles et une logique de prix, reliés à votre boutique, CRM ou ERP.',
     explainerTitle: 'Un configurateur de produit 3D, c’est quoi ?',
     explainerText:
-      'Un outil interactif avec lequel les clients composent eux-mêmes leurs produits, les voient directement en 3D et connaissent aussitôt le prix. Des règles de production intégrées garantissent que seules des combinaisons techniquement réalisables sont possibles. À partir de là, l’outil génère directement des offres de prix complètes, des nomenclatures, des dessins techniques, des listes de découpe, des plans de fondation et plus encore. Les commandes passent ainsi en production sans erreur et entièrement préparées, avec les bonnes dimensions, les bons matériaux et les bonnes options.',
+      'Un outil interactif avec lequel les clients composent eux-mêmes leurs produits en 3D. Des règles de production intégrées garantissent que seules des combinaisons techniquement réalisables sont possibles.\n\nÀ partir de là, l’outil génère directement des offres de prix complètes, des nomenclatures, des dessins techniques, des listes de découpe, des plans de fondation et plus encore. Les commandes passent ainsi en production sans erreur et entièrement préparées, avec les bonnes dimensions, les bons matériaux et les bonnes options.',
     audience: ['fabricants', 'entreprises sur mesure', 'boutiques en ligne', 'équipes commerciales'],
     builds: ['3D en temps réel', 'Options et variantes de produit', 'Règles de configuration', 'Logique de prix', 'Demandes de devis et de commande', 'Intégrations'],
     benefits: ['Moins de travail de devis', 'Des demandes plus concrètes', 'Les clients configurent en autonomie', 'Un prix indicatif immédiat'],
@@ -325,7 +325,7 @@ const esServices: Service[] = [
       'Configuradores con 3D en tiempo real, reglas y lógica de precios, conectados a su tienda, CRM o ERP.',
     explainerTitle: '¿Qué es un configurador de producto 3D?',
     explainerText:
-      'Una herramienta interactiva con la que los clientes componen productos por su cuenta, los ven directamente en 3D y conocen el precio al instante. Las reglas de producción integradas garantizan que solo sean posibles combinaciones técnicamente viables. A partir de ahí la herramienta genera directamente presupuestos completos, listas de materiales, planos técnicos, listas de corte, planos de cimentación y más. Así los pedidos entran en producción sin errores y totalmente preparados, con las medidas, los materiales y las opciones correctos.',
+      'Una herramienta interactiva con la que los clientes componen productos por su cuenta en 3D. Las reglas de producción integradas garantizan que solo sean posibles combinaciones técnicamente viables.\n\nA partir de ahí la herramienta genera directamente presupuestos completos, listas de materiales, planos técnicos, listas de corte, planos de cimentación y más. Así los pedidos entran en producción sin errores y totalmente preparados, con las medidas, los materiales y las opciones correctos.',
     audience: ['fabricantes', 'empresas a medida', 'tiendas en línea', 'equipos comerciales'],
     builds: ['3D en tiempo real', 'Opciones y variantes de producto', 'Reglas de configuración', 'Lógica de precios', 'Solicitudes de presupuesto y pedido', 'Integraciones'],
     benefits: ['Menos trabajo de presupuestos', 'Solicitudes más concretas', 'Los clientes configuran por su cuenta', 'Un precio orientativo inmediato'],
@@ -380,7 +380,7 @@ const nlServices: Service[] = [
       'Configuratoren met realtime 3D, regels en prijslogica, gekoppeld aan uw webshop, CRM of ERP.',
     explainerTitle: 'Wat is een 3D-productconfigurator?',
     explainerText:
-      'Een interactieve tool waarmee klanten zelf producten samenstellen, direct in 3D bekijken en meteen de prijs zien. Ingebouwde productieregels garanderen dat alleen technisch haalbare combinaties mogelijk zijn. Van daaruit genereert de tool direct complete prijsoffertes, stuklijsten, technische tekeningen, zaaglijsten, funderingsplannen en meer. Bestellingen gaan zo foutloos en volledig voorbereid in productie met de juiste afmetingen, materialen en opties.',
+      'Een interactieve tool waarmee klanten zelf producten samenstellen in 3D. Ingebouwde productieregels garanderen dat alleen technisch haalbare combinaties mogelijk zijn.\n\nVan daaruit genereert de tool direct complete prijsoffertes, stuklijsten, technische tekeningen, zaaglijsten, funderingsplannen en meer. Bestellingen gaan zo foutloos en volledig voorbereid in productie met de juiste afmetingen, materialen en opties.',
     audience: ['fabrikanten', 'maatwerkbedrijven', 'webshops', 'sales teams'],
     builds: ['Realtime 3D', 'Productopties en varianten', 'Configuratieregels', 'Prijslogica', 'Offerte- en orderaanvragen', 'Integraties'],
     benefits: ['Minder offertewerk', 'Concretere aanvragen', 'Klanten configureren zelf', 'Meteen een richtprijs'],

@@ -224,7 +224,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
       <div className="rounded-[24px] bg-navy p-[clamp(12px,1.75vw,28px)] pt-[clamp(20px,2.2vw,34px)]">
       <div className="px-2">{children}</div>
       <div className="mt-[clamp(18px,2vw,30px)] grid gap-5 lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]">
-        <div className="min-w-0 rounded-[20px] bg-paper p-[clamp(14px,1.3vw,18px)]">
+        <div className="flex min-w-0 flex-col rounded-[20px] bg-paper p-[clamp(14px,1.3vw,18px)]">
           {/* Step 1. Modules, in the order an order runs through the company */}
           <div data-erp-step={1} className="scroll-mt-28" hidden={step !== 1}>
             <div data-erp-list tabIndex={-1} className="grid gap-x-3 gap-y-8 outline-none max-lg:gap-x-6 sm:grid-cols-2 min-[85rem]:grid-cols-4 min-[85rem]:gap-x-2">
@@ -253,7 +253,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           </div>
 
           {/* Step 2. Parts per chosen module */}
-          <div data-erp-step={2} className="scroll-mt-28" hidden={step !== 2}>
+          <div data-erp-step={2} className={`scroll-mt-28 grow flex-col ${step === 2 ? 'flex' : ''}`} hidden={step !== 2}>
             <h3 tabIndex={-1} className={title}>{copy.partsTitle}</h3>
             <PartsStep copy={copy} modules={modules} selection={selection} missing={tried ? withoutPart : []} onToggle={togglePart} conf={conf} confCopy={confCopy} confPrice={price?.conf?.once} onConf={setConf} />
           </div>

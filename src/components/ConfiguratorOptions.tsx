@@ -76,19 +76,7 @@ export function ProductQuestions({ copy, choice, set, first = true }: { copy: Co
           <h4 className={HEAD}>{copy.familiesLabel}</h4>
           <Stepper copy={copy} label={copy.familiesLabel} value={choice.families} min={1} max={CONF_MAX.families} onChange={(families) => set({ families })} />
         </div>
-        <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.familiesHint}</p>
       </div>
     </div>
-  );
-}
-
-export function IncludedLine({ copy }: { copy: ConfCopy }) {
-  return (
-    <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[16px] text-navy">
-      <span className="font-semibold">{copy.included}:</span>
-      {copy.includedItems.map((x) => (
-        <span key={x} className="flex items-center gap-2"><Check on /> {x}</span>
-      ))}
-    </p>
   );
 }

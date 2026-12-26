@@ -13,7 +13,7 @@ import type { ConfCopy } from '@/content/configuratorCopy';
 const TILE = 'flex min-h-[76px] w-full items-center gap-3 rounded-[16px] border p-3 text-left transition-[scale,border-color,background-color] duration-150';
 const TILE_ON = 'border-mint-deep bg-hero-wash';
 const TILE_OFF = 'border-dashed border-[#aeb8ca] bg-white hover:border-mint-deep';
-const NAME = 'min-w-0 flex-1 text-[16px] font-semibold leading-tight text-navy hyphens-auto';
+const NAME = 'min-w-0 flex-1 text-[16px] font-semibold leading-tight text-navy break-words';
 
 function OtherTile({ copy, group, onAdd }: { copy: ConfCopy; group: string; onAdd: (text: string) => void }) {
   const [open, setOpen] = useState(false);
