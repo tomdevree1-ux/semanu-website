@@ -17,9 +17,6 @@ const BLOG_TITLE: Record<string, string> = {
   es: 'Blog sobre configuradores, software empresarial y AI',
 };
 
-/** Articles in the list beside the newest one. */
-const RECENT = 4;
-
 export async function generateMetadata({
   params,
 }: {
@@ -53,10 +50,6 @@ export default async function BlogIndexPage({
   setRequestLocale(locale);
   const t = await getTranslations('blog');
   const posts = getAllPosts(locale);
-  // The front page: the newest article large, the next four beside it, the rest below.
-  const [latest, ...others] = posts;
-  const recent = others.slice(0, RECENT);
-  const rest = others.slice(RECENT);
   // The blog is small; the two service pages below give readers a next step and
   // give the index real substance next to the post list.
   const services = serviceLinks(
@@ -97,7 +90,7 @@ export default async function BlogIndexPage({
   return (
     <SiteShell>
       <JsonLd data={[blogLd, itemListLd]} />
-      {/* Front page: a large title, the newest article on navy and the next ones as a list. No photo. */}
+      {/* A large title without a photo, then every article with its cover. */}
       <section className="bg-paper pb-[clamp(64px,7vw,104px)] pt-[clamp(32px,3.8vw,56px)] text-ink">
         <div className="container-site">
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
@@ -106,76 +99,33 @@ export default async function BlogIndexPage({
             </h1>
             <p className="max-w-[44ch] text-[clamp(17px,1.35vw,20px)] leading-[1.55] text-ink-soft">{t('intro')}</p>
           </div>
-          {!latest ? (
+          {posts.length === 0 ? (
             <p className="mt-14 text-ink-soft">{t('empty')}</p>
           ) : (
-            <>
-              <div className="mt-[clamp(40px,4vw,56px)] grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-                <Link
-                  href={`/blog/${latest.slug}`}
-                  className="group flex flex-col rounded-[24px] bg-navy p-[clamp(26px,3.1vw,46px)] text-white lg:min-h-[452px]"
-                >
-                  <p className="text-[16px] font-semibold text-mint">{t('latest')}</p>
-                  <h2 className="mt-5 text-balance break-words font-display text-[clamp(28px,3.7vw,53px)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
-                    {latest.title}
-                  </h2>
-                  <p className="mb-8 mt-5 max-w-[54ch] text-[clamp(16px,1.25vw,18px)] leading-relaxed text-paper/80">{latest.description}</p>
-                  <span className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <span className="btn btn-spark">
-                      {t('readMore')} <span aria-hidden className="btn-arrow" />
-                    </span>
-                    <span className="text-[16px] text-paper/80">
-                      <time dateTime={latest.date}>{formatDate(latest.date, locale)}</time>, {t('minutes', { count: latest.minutes })}
-                    </span>
-                  </span>
-                </Link>
-                {recent.length > 0 && (
-                  <div className="flex flex-col rounded-[24px] border border-[var(--line)] bg-white px-[clamp(24px,2.5vw,36px)] pb-5 pt-[clamp(26px,2.5vw,36px)]">
-                    <h2 className="font-display text-[24px] font-semibold leading-tight tracking-[-0.025em] text-navy">{t('alsoRecent')}</h2>
-                    <ul className="mt-1.5 flex grow flex-col justify-between">
-                      {recent.map((post) => (
-                        <li key={post.slug} className="border-t border-[var(--line)] first:border-t-0">
-                          <Link href={`/blog/${post.slug}`} className="group block py-4">
-                            <h3 className="font-display text-[clamp(18px,1.4vw,20px)] font-semibold leading-tight tracking-[-0.02em] text-navy group-hover:text-mint-deep">
-                              {post.title}
-                            </h3>
-                            <p className="mt-1.5 text-[15px] text-ink-soft">
-                              <time dateTime={post.date}>{formatDate(post.date, locale)}</time>, {t('minutes', { count: post.minutes })}
-                            </p>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+            <div className="mt-[clamp(40px,4vw,56px)] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((post, i) => (
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] border border-[var(--line)] bg-paper-2">
+                    {post.cover ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={post.cover}
+                        alt={post.coverAlt || post.title}
+                        loading={i < 3 ? 'eager' : 'lazy'}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500"
+                      />
+                    ) : null}
                   </div>
-                )}
-              </div>
-
-              {/* The rest: three columns with cover thumbnails. */}
-              <div className="mt-[clamp(36px,3.6vw,52px)] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-                {rest.map((post) => (
-                  <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col">
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] border border-[var(--line)] bg-paper-2">
-                      {post.cover ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={post.cover}
-                          alt={post.coverAlt || post.title}
-                          loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500"
-                        />
-                      ) : null}
-                    </div>
-                    <time className="mt-5 text-sm text-ink-soft">
-                      {formatDate(post.date, locale)}
-                    </time>
-                    <h2 className="mt-2 font-display text-[clamp(20px,1.6vw,24px)] font-semibold leading-[1.15] tracking-[-0.02em] text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                      {post.title}
-                    </h2>
-                    <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-ink-soft">{post.description}</p>
-                  </Link>
-                ))}
-              </div>
-            </>
+                  <p className="mt-5 text-[15px] text-ink-soft">
+                    <time dateTime={post.date}>{formatDate(post.date, locale)}</time>, {t('minutes', { count: post.minutes })}
+                  </p>
+                  <h2 className="mt-2 font-display text-[clamp(20px,1.6vw,24px)] font-semibold leading-[1.15] tracking-[-0.02em] text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                    {post.title}
+                  </h2>
+                  <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-ink-soft">{post.description}</p>
+                </Link>
+              ))}
+            </div>
           )}
         </div>
       </section>

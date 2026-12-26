@@ -117,8 +117,6 @@
     "readMore": "Weiterlesen",
     "back": "Zurück zum Blog",
     "toc": "In diesem Artikel",
-    "latest": "Neuester Beitrag",
-    "alsoRecent": "Weitere aktuelle Beiträge",
     "minutes": "{count, plural, one {# Minute} other {# Minuten}} Lesezeit",
     "empty": "Noch keine Beiträge.",
     "by": "von",
