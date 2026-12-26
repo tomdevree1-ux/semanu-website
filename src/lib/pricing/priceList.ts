@@ -88,8 +88,10 @@ export const ERP_MODULES: Record<string, { base: Amount; parts: (Amount | typeof
   portal: { base: [3000, 0], parts: [[456, 0], [456, 0], [456, 0], [456, 0], [456, 0], [456, 0]] },
   quality: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
   time: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0], [1368, 0]] },
-  invoicing: { base: [3000, 0], parts: [[456, 0], [1368, 0], [1368, 0], [456, 0], [1368, 0], [1368, 0], [456, 0], [456, 0]] },
-  reporting: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
+  // One fixed price: runs on an existing invoicing package.
+  invoicing: { base: [4500, 0], parts: [] },
+  // Quoted separately (onRequest in erpBuilder.ts).
+  reporting: { base: [0, 0], parts: [] },
 };
 
 /** The price of a part that the configurator has too: the same with fixed and with free sizes. */

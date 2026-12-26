@@ -86,6 +86,7 @@ describe('ERP price', () => {
     expect(erpRequest(modules, {}, CONF_START)).toBeNull();
     expect(erp({ crm: [] })).toEqual({ once: 1000 + 1500, monthly: 99 + 10 });
     expect(erp({ crm: ['Leads en opvolging', 'Email automation'] })).toEqual({ once: 2500 + 750 + 955, monthly: 109 + 5 + 4 });
+    expect(erp({ crm: [], invoicing: [], reporting: [] })!.once).toBe(2500 + 4500);
     // Typed by the visitor: analysed first, price on request.
     expect(erp({ crm: ['Zelf getypt'] })).toEqual(erp({ crm: [] }));
   });

@@ -285,6 +285,9 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
               <p className="font-display text-[clamp(24px,1.9vw,29px)] font-semibold leading-tight tracking-[-0.02em] text-white">{priceText}</p>
               <p className="mt-1 text-[16px] text-paper/85">{copy.priceOnce}</p>
               {own > 0 && <p className="mt-1 text-[16px] text-paper/85">{own === 1 ? copy.ownPriceOne : copy.ownPriceMany.replace('{count}', String(own))}</p>}
+              {chosen.filter((m) => m.onRequest).map((m) => (
+                <p key={m.id} className="mt-1 text-[16px] text-paper/85">{copy.modulePrice.replace('{module}', m.name)}</p>
+              ))}
               {selection.configurator && needsModels(conf) && <p className="mt-1 text-[16px] text-paper/85">{confCopy.priceModels}</p>}
               {price && hosting === 'semanu' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', price.monthly)}</p>}
             </div>

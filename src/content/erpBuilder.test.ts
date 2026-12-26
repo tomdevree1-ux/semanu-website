@@ -66,6 +66,13 @@ describe('ERP builder', () => {
     expect(erpOnRequest(modules, { crm: ['Leads en opvolging'] }, conf)).toEqual([]);
   });
 
+  it('asks no part of a module with one price, and quotes reporting separately', () => {
+    const chosen = { invoicing: [], reporting: [] };
+    expect(modulesWithoutPart(modules, chosen, CONF_START)).toEqual([]);
+    expect(erpOnRequest(modules, chosen, CONF_START)).toEqual(['Rapportage']);
+    expect(erpNote(copy, chosen, { users: '', software: '', extra: '' })).toContain('- Facturatie\n- Rapportage (prijs op aanvraag)');
+  });
+
   it('counts and lists what was typed in the configurator', () => {
     const conf: ConfChoice = { ...CONF_START, size: 'fixed', own: [{ group: 'plans', text: 'Brandplan' }] };
     expect(modulesWithoutPart(modules, { configurator: [] }, conf)).toEqual([]);

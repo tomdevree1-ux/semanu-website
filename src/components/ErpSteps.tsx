@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { ErpIcon, TrashIcon } from '@/components/ErpSystem';
 import { ErpConfigurator } from '@/components/ErpConfigurator';
 import type { ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
-import { CONFIGURATOR, ERP_OWN_LENGTH, ERP_OWN_MAX, chosenConf, ownParts, partsInConfigurator, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
+import { CONFIGURATOR, ERP_OWN_LENGTH, ERP_OWN_MAX, chosenConf, hasChoices, ownParts, partsInConfigurator, type ErpBuilderCopy, type ErpHosting, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
 // The three steps of the ERP builder: modules, their parts, hosting.
 
@@ -197,6 +197,36 @@ function OwnPart({ copy, module, onAdd }: { copy: ErpBuilderCopy; module: string
   );
 }
 
+/** Two systems side by side that exchange everything: what happens where. */
+function Engine({ via, sides }: NonNullable<ErpModule['engine']>) {
+  return (
+    <div className="mt-5 grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+      {sides.map((s, i) => (
+        <Fragment key={s.title}>
+          {i > 0 && (
+            <span className="flex items-center justify-center gap-2 text-[15px] font-semibold text-mint-deep sm:flex-col sm:gap-1">
+              {via}
+              <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-8 max-sm:rotate-90">
+                <path d="M7 3L2 8l5 5M25 3l5 5-5 5M2 8h28" />
+              </svg>
+            </span>
+          )}
+          <div className={`h-full rounded-[16px] p-[clamp(16px,1.5vw,22px)] ${i ? 'bg-[#f4f6fa]' : 'bg-hero-wash'}`}>
+            <p className="text-[17px] font-semibold text-navy">{s.title}</p>
+            <ul className="mt-3 space-y-2 text-[16px] leading-snug text-ink-soft">
+              {s.items.map((t) => (
+                <li key={t} className="flex items-start gap-2.5">
+                  <Check on /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
 /** Step 2: the parts per chosen module. The others stay in the HTML, hidden, for search engines. */
 export function PartsStep({ copy, modules, selection, missing, onToggle, conf, confCopy, confPrice, onConf }: {
   copy: ErpBuilderCopy;
@@ -227,12 +257,14 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
             <h4 className="flex items-center gap-3 font-display text-[clamp(20px,1.5vw,24px)] font-semibold tracking-[-0.02em] text-navy">
               <ErpIcon id={m.id} className="h-7 w-7 shrink-0 text-mint-deep" />
               {m.name}
+              {m.onRequest && <span className="rounded-full bg-mint px-3 py-1 font-sans text-[14px] font-semibold tracking-normal text-navy">{copy.ownPrice}</span>}
             </h4>
             <p className="mt-1.5 text-[17px] leading-relaxed text-ink-soft">{m.text}</p>
             {missing.includes(m.id) && <p className="mt-4 text-[16px] font-semibold text-danger">{copy.needPartHere}</p>}
             {m.id === CONFIGURATOR && (
               <ErpConfigurator copy={copy} confCopy={confCopy} value={conf} price={confPrice} onDone={onConf} />
             )}
+            {m.engine && <Engine {...m.engine} />}
             <div className="mt-4 flex flex-wrap gap-2.5 empty:hidden">
               {[...m.parts, ...ownParts(m, selection)].map((part, i) => {
                 // Chosen and paid for in the configurator: nothing left to pick here.
@@ -255,7 +287,7 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
                   </button>
                 );
               })}
-              {room && m.id !== CONFIGURATOR && <OwnPart copy={copy} module={m.name} onAdd={(text) => addOwn(m, text)} />}
+              {room && m.id !== CONFIGURATOR && hasChoices(m) && <OwnPart copy={copy} module={m.name} onAdd={(text) => addOwn(m, text)} />}
             </div>
           </div>
         ))}

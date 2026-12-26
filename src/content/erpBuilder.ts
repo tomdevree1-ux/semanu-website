@@ -8,8 +8,12 @@ export type ErpModule = {
   id: string;
   name: string;
   text: string;
-  /** Optional parts; each one adds to the price. */
+  /** Optional parts; each one adds to the price. Empty: one fixed price, nothing to pick. */
   parts: string[];
+  /** Runs on an existing package: what happens where, side by side. */
+  engine?: { via: string; sides: { title: string; items: string[] }[] };
+  /** No price in the calculation: quoted separately after a talk. */
+  onRequest?: boolean;
 };
 export type ErpPhase = { title: string; modules: ErpModule[] };
 
@@ -72,6 +76,8 @@ export type ErpBuilderCopy = {
   ownPrice: string;
   ownPriceOne: string;
   ownPriceMany: string;
+  /** Under the price, for a module without one; with {module}. */
+  modulePrice: string;
   noteInConf: string;
   /** The configurator module opens the builder of the configurator page. */
   confOpen: string;
@@ -95,6 +101,9 @@ export const CONFIGURATOR = 'configurator';
 export const ERP_OWN_MAX = 12;
 export const ERP_OWN_LENGTH = 50;
 export const ERP_EXTRA_LENGTH = 600;
+
+/** Is there anything to pick in this module? */
+export const hasChoices = (m: ErpModule) => m.id === CONFIGURATOR || m.parts.length > 0;
 
 /** What the visitor typed for a module, i.e. everything that is not one of its own parts. */
 export const ownParts = (m: ErpModule, selection: ErpSelection) => (selection[m.id] ?? []).filter((p) => !m.parts.includes(p));
@@ -127,16 +136,16 @@ export const chosenConf = (selection: ErpSelection, conf: ConfChoice) => (select
 export const modulesWithoutPart = (modules: ErpModule[], selection: ErpSelection, conf: ConfChoice) =>
   modules
     .filter((m) => {
-      if (!selection[m.id]) return false;
+      if (!selection[m.id] || !hasChoices(m)) return false;
       if (m.id === CONFIGURATOR) return !conf.size || (!selection[m.id].length && !conf.own.length && conf.parts.every((p) => CONF_NOT_IN_ERP.includes(p)));
       return !selection[m.id].length && !partsInConfigurator(m.id, chosenConf(selection, conf)).length;
     })
     .map((m) => m.id);
 
-/** Everything without a price yet: what the visitor typed and 3D models that still have to be made. */
+/** Everything without a price yet: modules quoted separately, what the visitor typed and 3D models that still have to be made. */
 export function erpOnRequest(modules: ErpModule[], selection: ErpSelection, conf: ConfChoice): string[] {
   const chosen = chosenConf(selection, conf);
-  return [...modules.flatMap((m) => ownParts(m, selection).map((p) => `${m.name}: ${p}`)), ...(chosen ? confOnRequest(chosen) : [])];
+  return [...modules.flatMap((m) => [...(m.onRequest && selection[m.id] ? [m.name] : []), ...ownParts(m, selection).map((p) => `${m.name}: ${p}`)]), ...(chosen ? confOnRequest(chosen) : [])];
 }
 
 /** The selection as readable text for the lead card in OPS. */
@@ -157,6 +166,7 @@ export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: 
     `${copy.noteTitle} (${modules.length})`,
     ...modules.map((m) => {
       if (m.id === CONFIGURATOR) return `- ${m.name}: ${[...confFacts(conf), ...(selection[m.id] ?? [])].join(', ')}`;
+      if (!hasChoices(m)) return `- ${m.name}${m.onRequest ? ` (${copy.ownPrice})` : ''}`;
       const inConf = partsInConfigurator(m.id, chosenConf(selection, conf)).map((i) => m.parts[i]);
       const parts = m.parts.filter((p) => selection[m.id].includes(p) && !inConf.includes(p));
       const rest = m.parts.filter((p) => !parts.includes(p) && !inConf.includes(p));
@@ -305,14 +315,22 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
         {
           id: 'invoicing',
           name: 'Facturatie',
-          text: 'De factuur vertrekt vanuit hetzelfde dossier.',
-          parts: ['Meerwerk', 'Peppol', 'Online betalen', 'Abonnementen', 'Koppeling met uw boekhouding', 'Vorderingsstaten', "Creditnota's", 'Meerdere munten en btw-regels'],
+          text: 'U beheert al uw facturen in uw ERP. Een bestaand facturatiepakket is de motor erachter, want de wet is hier streng en verandert vaak. Beide wisselen alles automatisch uit.',
+          parts: [],
+          engine: {
+            via: 'API',
+            sides: [
+              { title: 'In uw ERP', items: ["Facturen en creditnota's", 'Vorderingsstaten en meerwerk', 'Abonnementen', 'Betalingen opvolgen'] },
+              { title: 'In het facturatiepakket', items: ['Wettelijke nummering', 'Btw-regels', 'E-facturen via Peppol', 'Doorgeven aan uw boekhouder'] },
+            ],
+          },
         },
         {
           id: 'reporting',
           name: 'Rapportage',
-          text: 'U ziet per project en per maand waar u geld verdient.',
-          parts: ['Slaagkans van offertes', 'Op tijd geleverd (OTIF)', 'Benutting van machines (OEE)', 'Betaaltermijn van klanten (DSO)', 'Cashflowprognose', 'Orderportefeuille', 'Doorlooptijd', 'Export naar Excel'],
+          text: 'U ziet per project en per maand waar u geld verdient. Welke cijfers u wilt volgen, bekijken we samen. Daarna krijgt u hiervoor een aparte offerte.',
+          parts: [],
+          onRequest: true,
         },
       ],
     },
@@ -369,6 +387,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   ownPrice: 'prijs op aanvraag',
   ownPriceOne: 'plus 1 eigen optie, prijs op aanvraag',
   ownPriceMany: 'plus {count} eigen opties, prijs op aanvraag',
+  modulePrice: 'plus {module}, prijs op aanvraag',
   noteInConf: 'zie ook de configurator',
   confOpen: 'Stel uw configurator samen',
   confChange: 'Aanpassen',
