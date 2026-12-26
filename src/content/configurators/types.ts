@@ -1,0 +1,77 @@
+// Content model of the configurator landing pages (/services/3d-configurators/<slug>):
+// one page per product type, nine sections, one content file per product.
+//
+// Rule for every author: only facts we can prove. `facts` and `caseStudy` are
+// optional for that reason. Leave them out rather than invent a result, a
+// percentage or a client quote; note the source in a comment next to the copy.
+
+/** What goes wrong today and what the configurator does about it. */
+export type Pain = { title: string; today: string; solution: string };
+
+/** With an image the card takes two of the three columns. */
+export type Feature = { title: string; text: string; image?: { src: string; alt: string } };
+
+export type ProductPageCopy = {
+  metaTitle: string;
+  metaDescription: string;
+  /** Name in the breadcrumb and in the structured data. */
+  serviceName: string;
+  /** 1. Hero */
+  h1: string;
+  heroSub: string;
+  heroCta: string;
+  heroDemoCta: string;
+  heroImageAlt: string;
+  /** 2. Figures, only when they can be proven */
+  facts?: { title: string; items: { value: string; label: string }[]; note: string };
+  /** 3. Live demo: the text says what can be changed, since a crawler cannot read the 3D */
+  demo: { title: string; text: string; button: string; frameTitle: string; openLink: string };
+  /** 4. Pain points of this trade */
+  painTitle: string;
+  pains: Pain[];
+  /** 5. Features */
+  featuresTitle: string;
+  featuresText: string;
+  features: Feature[];
+  /** 6. Integrations and ownership */
+  integrationTitle: string;
+  integrationText: string;
+  integrationSystems: string[];
+  ownerTitle: string;
+  ownerText: string;
+  /** 7. Case, only a real one */
+  caseStudy?: { title: string; text: string; quote?: { text: string; author: string; role: string }; link: string; href: string };
+  /** 8. Questions about this product only */
+  faqTitle: string;
+  faq: { q: string; a: string }[];
+  /** 9. Closing card */
+  finalTitle: string;
+  finalText: string;
+  finalCta: string;
+  finalSecondary: string;
+  /** Tile in the product grid of the general configurator page. */
+  tile: { title: string; text: string };
+  /** The group tile this product leaves: its present title and the text without this product. */
+  leavesGroup?: { title: string; text: string };
+  /** Name in the footer column. */
+  footerName: string;
+};
+
+export type ProductPage = {
+  slug: string;
+  /**
+   * Set to true once Tom has approved the copy. Until then the page exists on
+   * staging only: on production it answers 404 and stays out of every list.
+   */
+  approved: boolean;
+  media: { video: string; poster: string };
+  /**
+   * Live configurator, `marker` is an element that proves it loaded. Demos live in
+   * semanu-ops/www/<folder> (built there with a domain lock and shared files with
+   * a hash) and the web server passes them through on acc and live. Never put a
+   * local build without a lock here. Without a demo the section and its button stay away.
+   */
+  demo?: { src: string; marker: string; posters: { wide: string; phone: string } };
+  /** A language is published once its copy is here. */
+  copy: Partial<Record<string, ProductPageCopy>>;
+};
