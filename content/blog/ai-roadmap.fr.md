@@ -73,7 +73,7 @@ Ces sept dimensions vous aident à distinguer les vraies priorités des idées i
 
 Pour chaque opportunité, décrivez ce que la solution doit faire fonctionnellement, indépendamment de tout modèle, plateforme ou fournisseur. Par exemple : extraire l'information d'un certain type de document, formuler une proposition à partir de dossiers comparables, montrer les sources qui appuient cette proposition, indiquer le degré de confiance du modèle, laisser la décision finale à un collaborateur, enregistrer le résultat validé dans votre ERP et journaliser chaque modification pour les audits.
 
-Cette description fonctionnelle vous garde neutre vis-à-vis des fournisseurs. Vous comparez les candidats sur ce qu'ils résolvent réellement, non sur la démo la plus séduisante. Elle aide aussi à [prévoir ce qui se passe si votre fournisseur d'IA disparaît](/fr/blog/ai-vendor-exit).
+Cette description fonctionnelle vous garde neutre vis-à-vis des fournisseurs. Vous comparez les candidats sur ce qu'ils résolvent réellement, non sur la démo la plus séduisante. Prévoyez aussi à l’avance ce qui se passe si votre fournisseur d’IA disparaît : à qui appartiennent vos données et vos prompts, dans quel format vous les exportez, ce que coûte la sortie et comment votre équipe travaille un temps sans l’outil.
 
 Vous hésitez entre créer cette solution vous-même et la faire créer ? Nous avons comparé [21 sources sur le développement avec l'IA ou l'externalisation](/fr/blog/build-or-outsource-software-ai).
 

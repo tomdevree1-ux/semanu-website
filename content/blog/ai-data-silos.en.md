@@ -75,7 +75,7 @@ A data silo becomes even more problematic when your data lives only inside a ven
 - which documentation is available;
 - how another vendor could take the solution over.
 
-How to prepare for that is covered in [what if your AI vendor disappears tomorrow](/en/blog/ai-vendor-exit).
+Put those agreements in [your AI roadmap](/en/blog/ai-roadmap) before you choose a tool.
 
 ## Check the architecture before you scale
 

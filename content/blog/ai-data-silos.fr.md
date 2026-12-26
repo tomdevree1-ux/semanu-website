@@ -75,7 +75,7 @@ Un silo de données est encore plus problématique lorsque vos données ne viven
 - quelle documentation est disponible ;
 - comment un autre fournisseur pourrait reprendre la solution.
 
-Pour vous y préparer, lisez [et si votre fournisseur d'IA disparaissait](/fr/blog/ai-vendor-exit).
+Inscrivez ces accords dans [votre feuille de route IA](/fr/blog/ai-roadmap) avant de choisir un outil.
 
 ## Vérifiez l'architecture avant de passer à l'échelle
 

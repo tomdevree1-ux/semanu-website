@@ -73,7 +73,7 @@ Estas siete dimensiones le ayudan a separar las prioridades reales de las ideas 
 
 Para cada oportunidad, describa qué debe hacer la solución desde el punto de vista funcional, al margen del modelo, la plataforma o el proveedor. Por ejemplo: extraer información de un tipo concreto de documento, formular una propuesta basada en expedientes similares, mostrar las fuentes que la respaldan, indicar el grado de seguridad del modelo, dejar la decisión final a una persona del equipo, guardar el resultado aprobado en su ERP y registrar cada cambio para las auditorías.
 
-Esta descripción funcional le mantiene neutral frente a los proveedores. Compara candidatos por lo que realmente resuelven y no por quién ofrece la demostración más vistosa. También le ayuda a [prever qué pasa si su proveedor de IA desaparece](/es/blog/ai-vendor-exit).
+Esta descripción funcional le mantiene neutral frente a los proveedores. Compara candidatos por lo que realmente resuelven y no por quién ofrece la demostración más vistosa. Acuerde también de antemano qué pasa si su proveedor de IA desaparece: de quién son sus datos y prompts, en qué formato los exporta, cuánto cuesta salir y cómo trabaja su equipo un tiempo sin la herramienta.
 
 ¿Duda entre crear esa solución usted mismo o encargarla? Comparamos [21 fuentes sobre desarrollar con IA o externalizar](/es/blog/build-or-outsource-software-ai).
 

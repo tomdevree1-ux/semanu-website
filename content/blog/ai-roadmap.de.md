@@ -73,7 +73,7 @@ Diese sieben Dimensionen helfen Ihnen, echte Prioritäten von interessanten Idee
 
 Für jede Chance beschreiben Sie, was die Lösung funktional leisten muss, unabhängig von Modell, Plattform oder Anbieter. Zum Beispiel: Informationen aus einer bestimmten Dokumentenart extrahieren, einen Vorschlag auf Basis vergleichbarer Fälle formulieren, die Quellen des Vorschlags anzeigen, angeben, wie sicher das Modell ist, die Endentscheidung einer Mitarbeiterin oder einem Mitarbeiter überlassen, das freigegebene Ergebnis in Ihrem ERP speichern und jede Änderung für Prüfzwecke protokollieren.
 
-Diese funktionale Beschreibung hält Sie später anbieterneutral. Sie vergleichen Kandidaten danach, was sie tatsächlich lösen, nicht danach, wer die schönste Demo zeigt. Sie hilft auch, [vorab zu regeln, was passiert, wenn Ihr KI-Anbieter verschwindet](/de/blog/ai-vendor-exit).
+Diese funktionale Beschreibung hält Sie später anbieterneutral. Sie vergleichen Kandidaten danach, was sie tatsächlich lösen, nicht danach, wer die schönste Demo zeigt. Regeln Sie auch vorab, was passiert, wenn Ihr KI-Anbieter verschwindet: wem Ihre Daten und Prompts gehören, in welchem Format Sie sie exportieren, was der Ausstieg kostet und wie Ihr Team vorübergehend ohne das Tool arbeitet.
 
 Sind Sie unsicher, ob Sie diese Lösung selbst bauen oder bauen lassen? Wir haben [21 Quellen zum Selberbauen mit KI oder Auslagern](/de/blog/build-or-outsource-software-ai) verglichen.
 

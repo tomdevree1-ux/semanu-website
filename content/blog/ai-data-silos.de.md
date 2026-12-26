@@ -75,7 +75,7 @@ Ein Datensilo ist besonders problematisch, wenn Ihre Daten nur auf der Plattform
 - welche Dokumentation zur Verfügung steht;
 - wie ein anderer Anbieter die Lösung übernehmen kann.
 
-Wie Sie sich darauf vorbereiten, lesen Sie in [Was, wenn Ihr KI-Anbieter morgen verschwindet?](/de/blog/ai-vendor-exit).
+Halten Sie das in [Ihrer KI-Roadmap](/de/blog/ai-roadmap) fest, bevor Sie ein Tool wählen.
 
 ## Prüfen Sie die Architektur vor der Skalierung
 

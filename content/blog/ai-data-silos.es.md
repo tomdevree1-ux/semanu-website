@@ -75,7 +75,7 @@ Un silo de datos es todavía más problemático cuando sus datos solo viven en l
 - qué documentación está disponible;
 - cómo podría otro proveedor hacerse cargo de la solución.
 
-Cómo prepararse para ello lo explicamos en [¿y si su proveedor de IA desaparece mañana?](/es/blog/ai-vendor-exit).
+Incluya esos acuerdos en [su hoja de ruta de IA](/es/blog/ai-roadmap) antes de elegir una herramienta.
 
 ## Revise la arquitectura antes de escalar
 

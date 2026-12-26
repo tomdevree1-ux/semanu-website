@@ -73,7 +73,7 @@ Deze zeven dimensies helpen om echte prioriteiten te scheiden van interessante i
 
 Voor elke opportuniteit beschrijf je wat de oplossing functioneel moet doen, los van model, platform of leverancier. Bijvoorbeeld: informatie ophalen uit een bepaald type document, een voorstel formuleren op basis van vergelijkbare dossiers, de bronnen tonen waarop dat voorstel steunt, aangeven hoe zeker het model is, de eindbeslissing bij een medewerker leggen, het goedgekeurde resultaat opslaan in je ERP en elke wijziging registreren voor audits.
 
-Deze functionele beschrijving houdt je later leveranciersneutraal. Je vergelijkt kandidaten op wat ze effectief oplossen, niet op wie de mooiste demo geeft. Het helpt ook om [vast te leggen wat er gebeurt als je AI-leverancier wegvalt](/nl/blog/ai-vendor-exit).
+Deze functionele beschrijving houdt je later leveranciersneutraal. Je vergelijkt kandidaten op wat ze effectief oplossen, niet op wie de mooiste demo geeft. Leg ook vooraf vast wat er gebeurt als je AI-leverancier wegvalt: wie eigenaar is van je data en prompts, in welk formaat je ze exporteert, wat stoppen kost en hoe je team tijdelijk zonder de tool werkt.
 
 Twijfel je of je die oplossing zelf bouwt of laat bouwen? We zetten [21 bronnen over zelf bouwen met AI of uitbesteden](/nl/blog/build-or-outsource-software-ai) naast elkaar.
 

@@ -75,7 +75,7 @@ Een datasilo is extra problematisch als je data alleen binnen het platform van d
 - welke documentatie beschikbaar is;
 - hoe een andere leverancier de oplossing kan overnemen.
 
-Hoe je je daarop voorbereidt, lees je in [wat als je AI-leverancier morgen verdwijnt](/nl/blog/ai-vendor-exit).
+Neem die afspraken op in [je AI-roadmap](/nl/blog/ai-roadmap), nog voor je een tool kiest.
 
 ## Controleer de architectuur voor je opschaalt
 
