@@ -70,10 +70,10 @@ const SHARED = null;
 /** Every ERP: set-up, hosting, back-ups, maintenance and SLA. */
 const ERP_BASE: Amount = [1000, 99];
 export const ERP_MODULES: Record<string, { base: Amount; parts: (Amount | typeof SHARED)[] }> = {
-  crm: { base: [1500, 10], parts: [[750, 5], [955, 4], [655, 4], [650, 3], [1200, 4], [650, 3]] },
+  crm: { base: [1500, 10], parts: [[750, 5], [955, 4], [655, 4], [850, 4], [1200, 4], [650, 3]] },
   quotes: { base: [2500, 10], parts: [SHARED, [655, 4], [1000, 5], [650, 5], [455, 4], SHARED] },
   webshop: { base: [3500, 10], parts: [SHARED, SHARED, [485, 3], [755, 4], [655, 4], [450, 3]] },
-  dealers: { base: [4500, 10], parts: [[456, 2], [1000, 5], [1250, 5], [650, 5], [955, 5]] },
+  dealers: { base: [4500, 10], parts: [[755, 4], [1000, 5], [1250, 5], [650, 5], [955, 5]] },
   articles: { base: [2500, 10], parts: [[1220, 5], [750, 5], [455, 5], [455, 5], [550, 5]] },
   documents: { base: [2500, 10], parts: [SHARED, [1355, 6], [975, 6], [955, 6], [955, 6], SHARED, [655, 5], [855, 4]] },
   // From here on Tom still has to fill in the sheet: the earlier one-off prices, no monthly amount yet.
