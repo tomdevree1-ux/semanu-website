@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
-import { QuoteForm } from '@/components/ErpQuoteForm';
+import { QuoteForm, QuoteSent } from '@/components/ErpQuoteForm';
 import { ConfiguratorWizard, type ConfHosting } from '@/components/ConfiguratorWizard';
 import { CONF_START, confNote, confOnRequest, type ConfChoice } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY, type ConfCopy } from '@/content/configuratorCopy';
@@ -51,10 +51,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
 
       <div ref={formRef} className="scroll-mt-24">
         {sent ? (
-          <div role="status" className="mt-6 rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2.4vw,36px)]">
-            <h3 className="h3 text-ok">{copy.okTitle}</h3>
-            <p className="mt-2 text-[17px] text-ink-soft">{copy.okText}</p>
-          </div>
+          <QuoteSent title={copy.okTitle} text={copy.okText} />
         ) : formOpen ? (
           <QuoteForm
             copy={{ formTitle: copy.formTitle, formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}

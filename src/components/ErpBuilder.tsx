@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
-import { QuoteForm } from '@/components/ErpQuoteForm';
+import { QuoteForm, QuoteSent } from '@/components/ErpQuoteForm';
 import { BaseList, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
 import { ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
@@ -311,10 +311,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
       {/* Quote request */}
       <div ref={formRef} className="scroll-mt-24">
         {sent ? (
-          <div role="status" className="mt-6 rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2.4vw,36px)]">
-            <h3 className="h3 text-ok">{copy.okTitle}</h3>
-            <p className="mt-2 text-[17px] text-ink-soft">{copy.okText}</p>
-          </div>
+          <QuoteSent title={copy.okTitle} text={copy.okText} />
         ) : formOpen ? (
           <QuoteForm
             copy={copy}
