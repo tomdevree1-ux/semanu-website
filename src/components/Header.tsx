@@ -91,7 +91,7 @@ export function Header() {
   };
 
   const navLink =
-    'rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:text-navy hover:bg-navy/5';
+    'whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:text-navy hover:bg-navy/5';
 
   return (
     <header
@@ -106,7 +106,7 @@ export function Header() {
           <BrandLogo className="text-[28px]" chevronColor="var(--color-mint-deep)" />
         </Link>
 
-        <nav className="ml-2 hidden flex-1 items-center gap-1 md:flex">
+        <nav className="ml-2 hidden flex-1 items-center gap-1 min-[1100px]:flex">
           {/* Highlighted service pills (replace the old Diensten dropdown). */}
           <div className="mr-1 flex items-center gap-2">
             {SERVICE_PILLS.map((p) => (
@@ -114,7 +114,7 @@ export function Header() {
                 key={p.id}
                 href={p.href}
                 aria-current={isActive(p.href) ? 'page' : undefined}
-                className={`group/pill inline-flex items-center gap-1.5 rounded-[10px] px-3 py-1.5 text-sm font-semibold text-navy transition-colors duration-150 ${
+                className={`group/pill inline-flex items-center whitespace-nowrap gap-1.5 rounded-[10px] px-3 py-1.5 text-sm font-semibold text-navy transition-colors duration-150 ${
                   isActive(p.href) ? 'bg-mint-soft' : 'bg-mint-wash hover:bg-mint-hover'
                 }`}
               >
@@ -176,7 +176,7 @@ export function Header() {
         </nav>
 
         {/* Desktop right: collapsed language pill (opens on hover) + the primary CTA. */}
-        <div className="ml-auto hidden items-center gap-4 md:flex">
+        <div className="ml-auto hidden items-center gap-4 min-[1100px]:flex">
           <Link href="/contact" className="btn btn-primary !px-5 !py-2.5 !text-sm">
             {t('start')} <span aria-hidden className="btn-arrow" />
           </Link>
@@ -190,7 +190,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label="Menu"
-          className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-navy/5 md:hidden"
+          className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-navy/5 min-[1100px]:hidden"
         >
           <svg
             aria-hidden
@@ -209,7 +209,7 @@ export function Header() {
 
       {/* Mobile dropdown menu. */}
       {open && (
-        <div id="mobile-menu" className="border-t border-[var(--line)] bg-white md:hidden">
+        <div id="mobile-menu" className="border-t border-[var(--line)] bg-white min-[1100px]:hidden">
           <nav className="container-site flex flex-col gap-1 py-4">
             {/* Highlighted service pills at the top of the mobile menu. */}
             <div className="mb-2 flex flex-col gap-2">

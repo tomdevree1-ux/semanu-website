@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // @vitest-environment node
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,32 +30,44 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('configurator price', () => {
   it('starts at the configurator and the price logic; free sizes triple only the logic', () => {
-    expect(confPrice(conf({}))).toBe(1500);
-    expect(confPrice(conf({ size: 'free' }))).toBe(3000);
+    expect(confPrice(conf({}))).toBe(2000);
+    expect(confPrice(conf({ size: 'free' }))).toBe(4000);
     expect(confMonthly(conf({}))).toBe(124);
   });
 
   it('scales the quote and the lists, not the plans', () => {
-    expect(confPrice(conf({ parts: ['quote', 'bom', 'foundation'] }))).toBe(1500 + 460 + 950 + 2500);
-    expect(confPrice(conf({ size: 'free', parts: ['quote', 'bom', 'foundation'] }))).toBe(3000 + 1380 + 2850 + 2500);
+    expect(confPrice(conf({ parts: ['quote', 'bom', 'foundation'] }))).toBe(2000 + 499 + 950 + 2500);
+    expect(confPrice(conf({ size: 'free', parts: ['quote', 'bom', 'foundation'] }))).toBe(4000 + 1497 + 2850 + 2500);
   });
 
   it('adds 2,500 per extra family', () => {
-    expect(confPrice(conf({ families: 2 }))).toBe(1500 + 2500);
+    expect(confPrice(conf({ families: 2 }))).toBe(2000 + 2500);
   });
 
   it('matches the full list with one model and one integration', () => {
     const all = { parts: CONF_PART_IDS, integrations: 1 };
-    expect(confPrice(conf(all))).toBe(28130);
-    expect(confPrice(conf({ size: 'free', ...all }))).toBe(36250);
+    expect(confPrice(conf(all))).toBe(28669);
+    expect(confPrice(conf({ size: 'free', ...all }))).toBe(37367);
     expect(confMonthly(conf(all))).toBe(439);
     expect(confMonthly(conf({ size: 'free', ...all }))).toBe(664);
   });
 
   it('counts dealers above five, languages and integrations', () => {
     expect(confMonthly(conf({ parts: ['dealers'], dealers: 8 }))).toBe(124 + 50 + 30);
-    expect(confPrice(conf({ languages: 2, integrations: 2 }))).toBe(1500 + 920 + 3000);
+    expect(confPrice(conf({ languages: 2, integrations: 2 }))).toBe(2000 + 920 + 3000);
     expect(confMonthly(conf({ languages: 2, integrations: 2 }))).toBe(124 + 30);
+  });
+});
+
+describe('price in the blog', () => {
+  it('names the same amount as the calculator, in every language', () => {
+    const eur = confPrice(conf({ parts: ['quote'] }));
+    const written: Record<string, string> = { nl: 'nl-BE', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' };
+    for (const [locale, format] of Object.entries(written)) {
+      const text = readFileSync(`content/blog/3d-configurator-cost.${locale}.md`, 'utf8').replace(/\s/g, ' ');
+      expect(text, locale).toContain(`**€${eur.toLocaleString(format, { useGrouping: 'always' } as Intl.NumberFormatOptions).replace(/\s/g, ' ')}**`);
+      expect(text, locale).toContain(`/${locale}/services/3d-configurators#builder`);
+    }
   });
 });
 
@@ -157,9 +170,9 @@ describe('currencies', () => {
 
   it('shows one market price and tells OPS the price in euro too', async () => {
     const r = confRequest({ ...CONF_START, size: 'fixed' })!;
-    expect(await estimate(r, 'CH', 'nl')).toEqual({ once: 'CHF\u00a01.520', monthly: 'CHF\u00a0126' });
-    expect(await estimateNote({ ...r, hosted: true }, 'CH')).toBe('Getoonde richtprijs: CHF\u00a01.520 (€1.500) exclusief btw\nHosting en SLA via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
-    expect(await estimateNote({ ...r, hosted: false }, null)).toBe('Getoonde richtprijs: €1.500 exclusief btw');
+    expect(await estimate(r, 'CH', 'nl')).toEqual({ once: 'CHF\u00a02.030', monthly: 'CHF\u00a0126' });
+    expect(await estimateNote({ ...r, hosted: true }, 'CH')).toBe('Getoonde richtprijs: CHF\u00a02.030 (€2.000) exclusief btw\nHosting en SLA via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
+    expect(await estimateNote({ ...r, hosted: false }, null)).toBe('Getoonde richtprijs: €2.000 exclusief btw');
   });
 });
 
@@ -170,7 +183,7 @@ describe('/api/estimate', () => {
 
   it('answers with finished amounts and nothing else', async () => {
     const res = await ask({ locale: 'en', choices });
-    expect(await res.json()).toEqual({ once: 'CHF\u00a01,520', monthly: 'CHF\u00a0126' });
+    expect(await res.json()).toEqual({ once: 'CHF\u00a02,030', monthly: 'CHF\u00a0126' });
     expect((await ask({ locale: 'en', choices: { kind: 'configurator', conf: { size: 'huge' } } })).status).toBe(422);
   });
 

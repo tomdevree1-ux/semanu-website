@@ -10,15 +10,15 @@ import type { ConfEstimate, ErpEstimate } from './request';
 // ── 3D configurator ─────────────────────────────────────────────────────────
 /** Free sizes make the work behind a price, a list or a drawing three times as big. */
 const FREE_FACTOR = 3;
-const BASE = 750;
-const PRICE_LOGIC = 750; // scaled
+const BASE = 1000;
+const PRICE_LOGIC = 1000; // scaled
 const EXTRA_FAMILY = 2500;
 const LANGUAGE = 460;
 const INTEGRATION = 1500;
 
 type Rate = { price: number; scaled?: boolean; monthly: [fixed: number, free: number] };
 const PARTS: Record<ConfPart, Rate> = {
-  quote: { price: 460, scaled: true, monthly: [25, 50] },
+  quote: { price: 499, scaled: true, monthly: [25, 50] },
   bom: { price: 950, scaled: true, monthly: [25, 50] },
   cutlist: { price: 950, scaled: true, monthly: [25, 50] },
   drawing: { price: 950, scaled: true, monthly: [25, 50] },

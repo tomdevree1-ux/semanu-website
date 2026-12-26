@@ -2,7 +2,7 @@
 title: "Configurateur 3D : coût, technique et choix"
 description: "Combien coûte un configurateur 3D et comment fonctionne la technique ? La chaîne (WebGL, CPQ, ERP), SaaS ou sur mesure et la maturité du produit."
 date: "2026-07-30"
-updated: "2026-10-23"
+updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover.jpg"
@@ -111,6 +111,24 @@ Ce sont des fourchettes indicatives telles qu'on les rencontre sur le marché, p
 
 Ne comparez jamais le seul prix de développement. Le coût d'un projet mal spécifié (reconstruction, avenants, un configurateur que personne n'utilise) dépasse presque toujours l'écart entre deux offres.
 
+### Combien coûte un configurateur 3D chez semanu ?
+
+<span class="brand-mark">semanu</span> développe avec l’IA et ne facture que ce dont vous avez vraiment besoin. Un configurateur pour une famille de produits aux dimensions fixes coûte **€2 499** en une fois, hors TVA. Ce prix comprend :
+
+- une vue 3D qui suit vos règles de production ;
+- un prix qui se calcule pendant la configuration ;
+- un devis en PDF et une demande de devis par e-mail ;
+- deux langues ;
+- le code, car vous devenez propriétaire de votre configurateur.
+
+Dimensions libres, nomenclatures, listes de découpe, dessins, familles de produits supplémentaires et intégrations s’ajoutent selon vos besoins. Si vous n’avez pas encore de modèles 3D, nous les réalisons à un prix sur demande. Vous gérez vous-même l’hébergement et la maintenance ou vous nous les confiez pour un montant mensuel fixe.
+
+<div style="margin:2rem 0 2.5rem;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Combien coûterait votre configurateur ?</strong>
+  <p style="margin:0 0 1.1rem;color:#5B667C">Sélectionnez ce dont vous avez besoin et votre prix indicatif s’affiche aussitôt.</p>
+  <a href="/fr/services/3d-configurators#builder" style="display:inline-block;background:#16233D;color:#FFFFFF;text-decoration:none;border-radius:8px;padding:0.8rem 1.3rem;font-weight:600">Calculer votre prix</a>
+</div>
+
 ## Du projet à la livraison : cinq étapes
 
 1. **Analyse et readiness check :** le produit est-il configurable et le business case tient-il ?
@@ -122,7 +140,7 @@ Ne comparez jamais le seul prix de développement. Le coût d'un projet mal spé
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Vous doutez que votre produit soit configurable ?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> développe des configurateurs 3D sur mesure. Nous partons de vos règles produit et relions le configurateur à votre processus de devis et de commande.</p>
-  <a href="/fr/services/3d-configurators"><strong>En savoir plus sur les configurateurs 3D →</strong></a>
+  <a href="/fr/services/3d-configurators#builder"><strong>Calculer votre prix →</strong></a>
 </div>
 
 ## Quand un configurateur 3D est-il une mauvaise idée ?

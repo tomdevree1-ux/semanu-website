@@ -2,7 +2,7 @@
 title: "Wat kost een 3D-configurator en hoe werkt hij?"
 description: "Wat kost een 3D-productconfigurator en hoe zit de techniek in elkaar? De keten (WebGL, CPQ, ERP), SaaS of maatwerk en wanneer je product er klaar voor is."
 date: "2026-07-30"
-updated: "2026-10-23"
+updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover.jpg"
@@ -111,6 +111,24 @@ Dit zijn indicatieve bandbreedtes zoals ze in de markt voorkomen, geen prijslijs
 
 Vergelijk nooit op de bouwprijs alleen. De kost van een verkeerd gespecificeerd traject (herbouw, meerwerk, een configurator die niemand gebruikt) is vrijwel altijd groter dan het verschil tussen twee offertes.
 
+### Wat kost een 3D-configurator bij semanu?
+
+<span class="brand-mark">semanu</span> bouwt met AI en rekent alleen aan wat je echt nodig hebt. Een configurator voor één productfamilie met vaste afmetingen kost eenmalig **€2.499**, exclusief btw. Daarin zit:
+
+- een 3D-weergave die je productieregels volgt;
+- een prijs die meerekent tijdens het samenstellen;
+- een prijsofferte als pdf en een offerteaanvraag per mail;
+- twee talen;
+- de code, want je wordt eigenaar van je configurator.
+
+Vrije afmetingen, stuklijsten, zaaglijsten, tekeningen, extra productfamilies en koppelingen kies je erbij. Heb je nog geen 3D-modellen, dan maken we die tegen een prijs op aanvraag. Hosting en onderhoud regel je zelf of laat je aan ons over voor een vast bedrag per maand.
+
+<div style="margin:2rem 0 2.5rem;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Wat kost jouw configurator?</strong>
+  <p style="margin:0 0 1.1rem;color:#5B667C">Duid aan wat je nodig hebt en je ziet meteen je richtprijs.</p>
+  <a href="/nl/services/3d-configurators#builder" style="display:inline-block;background:#16233D;color:#FFFFFF;text-decoration:none;border-radius:8px;padding:0.8rem 1.3rem;font-weight:600">Bereken je richtprijs</a>
+</div>
+
 ## Van traject tot oplevering: vijf stappen
 
 1. **Analyse en readiness check:** is het product configureerbaar en is de businesscase er?
@@ -122,7 +140,7 @@ Vergelijk nooit op de bouwprijs alleen. De kost van een verkeerd gespecificeerd 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Twijfel je of jouw product configureerbaar is?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> bouwt 3D-configuratoren op maat. We beginnen bij je productregels en koppelen de configurator aan je offerte- en orderproces.</p>
-  <a href="/nl/services/3d-configurators"><strong>Lees meer over 3D-configuratoren →</strong></a>
+  <a href="/nl/services/3d-configurators#builder"><strong>Bereken je richtprijs →</strong></a>
 </div>
 
 ## Wanneer is een 3D-configurator geen goed idee?

@@ -2,7 +2,7 @@
 title: "Was kostet ein 3D-Konfigurator? Technik erklärt"
 description: "Was kostet ein 3D-Produktkonfigurator und wie funktioniert die Technik? Die Kette (WebGL, CPQ, ERP), SaaS oder Individualbau und die Reife Ihres Produkts."
 date: "2026-07-30"
-updated: "2026-10-23"
+updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover.jpg"
@@ -111,6 +111,24 @@ Das sind indikative Bandbreiten, wie sie im Markt vorkommen, keine Preisliste. D
 
 Vergleichen Sie nie allein den Baupreis. Die Kosten eines falsch spezifizierten Projekts (Neubau, Nachträge, ein Konfigurator, den niemand nutzt) übersteigen fast immer die Differenz zwischen zwei Angeboten.
 
+### Was kostet ein 3D-Konfigurator bei semanu?
+
+<span class="brand-mark">semanu</span> baut mit KI und berechnet nur, was Sie wirklich brauchen. Ein Konfigurator für eine Produktfamilie mit festen Maßen kostet einmalig **€2.499**, zuzüglich MwSt. Darin enthalten sind:
+
+- eine 3D-Ansicht, die Ihren Produktionsregeln folgt;
+- ein Preis, der beim Zusammenstellen mitrechnet;
+- ein Angebot als PDF und eine Angebotsanfrage per E-Mail;
+- zwei Sprachen;
+- der Code, denn Sie werden Eigentümer Ihres Konfigurators.
+
+Freie Maße, Stücklisten, Zuschnittlisten, Zeichnungen, weitere Produktfamilien und Schnittstellen wählen Sie dazu. Haben Sie noch keine 3D-Modelle, erstellen wir sie zu einem Preis auf Anfrage. Hosting und Wartung übernehmen Sie selbst oder überlassen Sie uns für einen festen Monatsbetrag.
+
+<div style="margin:2rem 0 2.5rem;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Was kostet Ihr Konfigurator?</strong>
+  <p style="margin:0 0 1.1rem;color:#5B667C">Wählen Sie aus, was Sie brauchen, und Sie sehen sofort Ihren Richtpreis.</p>
+  <a href="/de/services/3d-configurators#builder" style="display:inline-block;background:#16233D;color:#FFFFFF;text-decoration:none;border-radius:8px;padding:0.8rem 1.3rem;font-weight:600">Richtpreis berechnen</a>
+</div>
+
 ## Vom Projekt zur Lieferung: fünf Schritte
 
 1. **Analyse und Readiness Check:** Ist das Produkt konfigurierbar und trägt der Business Case?
@@ -122,7 +140,7 @@ Vergleichen Sie nie allein den Baupreis. Die Kosten eines falsch spezifizierten 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Unsicher, ob Ihr Produkt konfigurierbar ist?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> baut 3D-Konfiguratoren nach Maß. Wir beginnen bei Ihren Produktregeln und verbinden den Konfigurator mit Ihrem Angebots- und Bestellprozess.</p>
-  <a href="/de/services/3d-configurators"><strong>Mehr über 3D-Konfiguratoren →</strong></a>
+  <a href="/de/services/3d-configurators#builder"><strong>Richtpreis berechnen →</strong></a>
 </div>
 
 ## Wann ist ein 3D-Konfigurator keine gute Idee?
