@@ -2,6 +2,7 @@
 
 import { useBooking } from '@/components/BookingPanel';
 import { Check } from '@/components/ErpSteps';
+import { InfoTip } from '@/components/InfoTip';
 import { Reveal } from '@/components/Reveal';
 import { CONF_MAX, productAnswered, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
@@ -56,6 +57,26 @@ export function Stepper({ copy, label, value, min, max, onChange }: { copy: Conf
   );
 }
 
+/** Short answer with the explanation behind an i. The name is the button and covers the whole card, so the i can be a button of its own. */
+function InfoCard({ on, name, text, info, onClick }: { on: boolean; name: string; text: string; info: string; onClick: () => void }) {
+  return (
+    <div className={`relative flex items-center justify-between gap-3 rounded-[20px] border px-[clamp(18px,1.7vw,26px)] py-[clamp(18px,1.5vw,22px)] transition-[border-color,background-color] duration-150 ${on ? 'border-mint-deep bg-hero-wash' : 'border-dashed border-[#aeb8ca] bg-white hover:border-mint-deep'}`}>
+      <span className="flex items-center gap-2">
+        <button
+          type="button"
+          aria-pressed={on}
+          onClick={onClick}
+          className="text-left font-display text-[clamp(19px,1.5vw,23px)] font-semibold leading-tight tracking-[-0.02em] text-navy outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-2 focus-visible:after:outline-mint"
+        >
+          {name}
+        </button>
+        <InfoTip label={`${name}: ${info}`} text={text} />
+      </span>
+      <Check on={on} />
+    </div>
+  );
+}
+
 /** Dimensions, 3D models and the number of product families: each question opens after the one before. */
 export function ProductQuestions({ copy, choice, set, first = true }: { copy: ConfCopy; choice: ConfChoice; set: SetChoice; first?: boolean }) {
   const booking = useBooking('configurator_families');
@@ -64,14 +85,14 @@ export function ProductQuestions({ copy, choice, set, first = true }: { copy: Co
       {first && <h4 className={HEAD}>{copy.sizeTitle}</h4>}
       <div className={`grid gap-4 sm:grid-cols-2 ${first ? 'mt-4' : ''}`}>
         {(['fixed', 'free'] as const).map((s) => (
-          <OptionCard key={s} on={choice.size === s} name={copy.sizes[s].name} text={copy.sizes[s].text} onClick={() => set({ size: s })} />
+          <InfoCard info={copy.info} key={s} on={choice.size === s} name={copy.sizes[s].name} text={copy.sizes[s].text} onClick={() => set({ size: s })} />
         ))}
       </div>
       <Reveal open={choice.size === 'fixed'}>
         <h4 className={`mt-8 ${HEAD}`}>{copy.modelsTitle}</h4>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <OptionCard on={choice.models === 'yes'} name={copy.modelsYes.name} text={copy.modelsYes.text} onClick={() => set({ models: 'yes' })} />
-          <OptionCard on={choice.models === 'no'} name={copy.modelsNo.name} text={copy.modelsNo.text} onClick={() => set({ models: 'no' })} />
+          <InfoCard info={copy.info} on={choice.models === 'yes'} name={copy.modelsYes.name} text={copy.modelsYes.text} onClick={() => set({ models: 'yes' })} />
+          <InfoCard info={copy.info} on={choice.models === 'no'} name={copy.modelsNo.name} text={copy.modelsNo.text} onClick={() => set({ models: 'no' })} />
         </div>
       </Reveal>
       <Reveal open={productAnswered(choice)}>

@@ -10,6 +10,8 @@ export type ConfCopy = {
   modelsTitle: string;
   modelsYes: Option;
   modelsNo: Option;
+  /** Name of the i behind an answer, for screen readers. */
+  info: string;
   familiesLabel: string;
   /** Under the counter; familiesCall opens the booking calendar. */
   familiesHelp: string;
@@ -66,6 +68,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsTitle: 'Hebt u al 3D-modellen van uw producten?',
     modelsYes: { name: 'Ja, wij hebben 3D-modellen', text: 'U bezorgt ons de bestanden, bijvoorbeeld STEP, OBJ of GLB.' },
     modelsNo: { name: 'Nee, nog niet', text: 'Wij maken de 3D-modellen voor u. Dit is een prijs op aanvraag.' },
+    info: 'uitleg',
     familiesLabel: 'Hoeveel productfamilies hebt u?',
     familiesHelp: 'Niet zeker hoeveel productfamilies u hebt?', familiesCall: 'Boek een call met een van onze experten',
     partsTitle: 'Wat moet uw configurator kunnen?',
@@ -112,6 +115,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsTitle: 'Do you already have 3D models of your products?',
     modelsYes: { name: 'Yes, we have 3D models', text: 'You send us the files, for example STEP, OBJ or GLB.' },
     modelsNo: { name: 'No, not yet', text: 'We make the 3D models for you. This price is on request.' },
+    info: 'explanation',
     familiesLabel: 'How many product families do you have?',
     familiesHelp: 'Not sure how many product families you have?', familiesCall: 'Book a call with one of our experts',
     partsTitle: 'What should your configurator do?',
@@ -158,6 +162,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsTitle: 'Haben Sie bereits 3D-Modelle Ihrer Produkte?',
     modelsYes: { name: 'Ja, wir haben 3D-Modelle', text: 'Sie senden uns die Dateien, zum Beispiel STEP, OBJ oder GLB.' },
     modelsNo: { name: 'Nein, noch nicht', text: 'Wir erstellen die 3D-Modelle für Sie. Den Preis dafür erhalten Sie auf Anfrage.' },
+    info: 'Erklärung',
     familiesLabel: 'Wie viele Produktfamilien haben Sie?',
     familiesHelp: 'Nicht sicher, wie viele Produktfamilien Sie haben?', familiesCall: 'Buchen Sie ein Gespräch mit einem unserer Experten',
     partsTitle: 'Was soll Ihr Konfigurator können?',
@@ -204,6 +209,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsTitle: 'Avez-vous déjà des modèles 3D de vos produits ?',
     modelsYes: { name: 'Oui, nous avons des modèles 3D', text: 'Vous nous envoyez les fichiers, par exemple STEP, OBJ ou GLB.' },
     modelsNo: { name: 'Non, pas encore', text: 'Nous créons les modèles 3D pour vous. Ce prix est sur demande.' },
+    info: 'explication',
     familiesLabel: 'Combien de familles de produits avez-vous ?',
     familiesHelp: 'Vous ne savez pas combien de familles de produits vous avez ?', familiesCall: 'Réservez un appel avec l’un de nos experts',
     partsTitle: 'Que doit faire votre configurateur ?',
@@ -250,6 +256,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsTitle: '¿Ya tiene modelos 3D de sus productos?',
     modelsYes: { name: 'Sí, tenemos modelos 3D', text: 'Usted nos envía los archivos, por ejemplo STEP, OBJ o GLB.' },
     modelsNo: { name: 'No, todavía no', text: 'Creamos los modelos 3D para usted. Este precio es a consultar.' },
+    info: 'explicación',
     familiesLabel: '¿Cuántas familias de productos tiene?',
     familiesHelp: '¿No sabe cuántas familias de productos tiene?', familiesCall: 'Reserve una llamada con uno de nuestros expertos',
     partsTitle: '¿Qué debe hacer su configurador?',
