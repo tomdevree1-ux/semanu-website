@@ -1,7 +1,8 @@
 'use client';
 
+import { useBooking } from '@/components/BookingPanel';
 import { Check } from '@/components/ErpSteps';
-import { CONF_MAX, manyFamilies, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_MAX, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 
 // The questions of the configurator price: used on the configurator page and on
@@ -56,6 +57,7 @@ export function Stepper({ copy, label, value, min, max, onChange }: { copy: Conf
 
 /** Dimensions, 3D models and the number of product families. */
 export function ProductQuestions({ copy, choice, set, first = true }: { copy: ConfCopy; choice: ConfChoice; set: SetChoice; first?: boolean }) {
+  const booking = useBooking('configurator_families');
   return (
     <div>
       {first && <h4 className={HEAD}>{copy.sizeTitle}</h4>}
@@ -76,7 +78,11 @@ export function ProductQuestions({ copy, choice, set, first = true }: { copy: Co
           <h4 className={HEAD}>{copy.familiesLabel}</h4>
           <Stepper copy={copy} label={copy.familiesLabel} value={choice.families} min={1} max={CONF_MAX.families} onChange={(families) => set({ families })} />
         </div>
-        {manyFamilies(choice) && <p className="mt-3 text-[17px] text-ink-soft">{copy.priceFamilies}</p>}
+        <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
+          {copy.familiesHelp}{' '}
+          <button type="button" onClick={booking.open} className="text-left font-semibold text-mint-deep underline underline-offset-4 hover:text-navy">{copy.familiesCall}</button>
+        </p>
+        {booking.dialog}
       </div>
     </div>
   );

@@ -16,10 +16,10 @@ function hasConsent(): boolean {
   }
 }
 
-/** Mail and booking buttons under the founder card. Calendly only loads after a click. */
-export function BookingPanel() {
+/** The booking calendar in a dialog. Calendly only loads after a click. */
+export function useBooking(page: string): { open: () => void; dialog: React.ReactNode } {
   const t = useTranslations('about.booking');
-  const dialog = useRef<HTMLDialogElement>(null);
+  const ref = useRef<HTMLDialogElement>(null);
   const [src, setSrc] = useState('');
   const [height, setHeight] = useState(DEFAULT_HEIGHT);
 
@@ -39,15 +39,55 @@ export function BookingPanel() {
 
   const open = () => {
     setSrc(bookingEmbedUrl(window.location.hostname, hasConsent()));
-    dialog.current?.showModal();
+    ref.current?.showModal();
     document.documentElement.style.overflow = 'hidden';
-    track('booking_opened', { page: 'about' });
+    track('booking_opened', { page });
   };
   const onClose = () => {
     document.documentElement.style.overflow = '';
     setSrc('');
     setHeight(DEFAULT_HEIGHT);
   };
+
+  const dialog = (
+    /* A click on the backdrop lands on the dialog element itself. */
+    <dialog
+      ref={ref}
+      aria-label={t('iframeTitle')}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] overflow-hidden rounded-2xl bg-white p-0 text-ink backdrop:bg-ink/60"
+    >
+      <div className="flex items-center justify-between gap-4 bg-navy px-6 py-4 text-white">
+        <p className="font-semibold">{t('button')}</p>
+        <button
+          type="button"
+          aria-label={t('close')}
+          onClick={() => ref.current?.close()}
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg hover:bg-white/15"
+        >
+          <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M3 3l10 10M13 3L3 13" />
+          </svg>
+        </button>
+      </div>
+      {src && (
+        <iframe
+          src={src}
+          title={t('iframeTitle')}
+          style={{ height }}
+          className="block max-h-[calc(100dvh-2rem-68px)] w-full border-0 bg-white"
+        />
+      )}
+    </dialog>
+  );
+  return { open, dialog };
+}
+
+/** Mail and booking buttons under the founder card. */
+export function BookingPanel() {
+  const t = useTranslations('about.booking');
+  const { open, dialog } = useBooking('about');
 
   return (
     <div className="p-6 text-ink sm:p-7">
@@ -66,36 +106,7 @@ export function BookingPanel() {
         </a>
       </div>
 
-      {/* A click on the backdrop lands on the dialog element itself. */}
-      <dialog
-        ref={dialog}
-        aria-label={t('iframeTitle')}
-        onClose={onClose}
-        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] overflow-hidden rounded-2xl bg-white p-0 text-ink backdrop:bg-ink/60"
-      >
-        <div className="flex items-center justify-between gap-4 bg-navy px-6 py-4 text-white">
-          <p className="font-semibold">{t('button')}</p>
-          <button
-            type="button"
-            aria-label={t('close')}
-            onClick={() => dialog.current?.close()}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg hover:bg-white/15"
-          >
-            <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M3 3l10 10M13 3L3 13" />
-            </svg>
-          </button>
-        </div>
-        {src && (
-          <iframe
-            src={src}
-            title={t('iframeTitle')}
-            style={{ height }}
-            className="block max-h-[calc(100dvh-2rem-68px)] w-full border-0 bg-white"
-          />
-        )}
-      </dialog>
+      {dialog}
     </div>
   );
 }

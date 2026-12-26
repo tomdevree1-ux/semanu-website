@@ -11,6 +11,9 @@ export type ConfCopy = {
   modelsYes: Option;
   modelsNo: Option;
   familiesLabel: string;
+  /** Under the counter; familiesCall opens the booking calendar. */
+  familiesHelp: string;
+  familiesCall: string;
   partsTitle: string;
   groups: Record<ConfGroup, string>;
   parts: Record<ConfPart, string>;
@@ -41,8 +44,6 @@ export type ConfCopy = {
   priceVat: string;
   priceHosting: string;
   priceModels: string;
-  /** More families than the price counts. */
-  priceFamilies: string;
   formTitle: string;
   formText: string;
   productField: string;
@@ -66,6 +67,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Ja, wij hebben 3D-modellen', text: 'U bezorgt ons de bestanden, bijvoorbeeld STEP, OBJ of GLB.' },
     modelsNo: { name: 'Nee, nog niet', text: 'Wij maken de 3D-modellen voor u. Dit is een prijs op aanvraag.' },
     familiesLabel: 'Hoeveel productfamilies hebt u?',
+    familiesHelp: 'Niet zeker hoeveel productfamilies u hebt?', familiesCall: 'Boek een call met een van onze experten',
     partsTitle: 'Wat moet uw configurator kunnen?',
     groups: { documents: 'Documenten', plans: 'Plannen', sales: 'Verkoop en beheer' },
     parts: {
@@ -90,7 +92,6 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Richtprijs', priceVat: 'exclusief btw',
     priceHosting: 'plus {price} per maand voor hosting en SLA',
     priceModels: 'exclusief het maken van 3D-modellen, prijs op aanvraag',
-    priceFamilies: 'Richtprijs voor 5 productfamilies. De andere zijn prijs op aanvraag.',
     formTitle: 'Offerte aanvragen',
     formText: 'Uw keuze gaat automatisch mee. Wij bekijken uw product en maken daarna een offerte op maat.',
     productField: 'Welk product wilt u laten configureren?',
@@ -112,6 +113,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Yes, we have 3D models', text: 'You send us the files, for example STEP, OBJ or GLB.' },
     modelsNo: { name: 'No, not yet', text: 'We make the 3D models for you. This price is on request.' },
     familiesLabel: 'How many product families do you have?',
+    familiesHelp: 'Not sure how many product families you have?', familiesCall: 'Book a call with one of our experts',
     partsTitle: 'What should your configurator do?',
     groups: { documents: 'Documents', plans: 'Plans', sales: 'Sales and management' },
     parts: {
@@ -136,7 +138,6 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Indicative price', priceVat: 'excluding VAT',
     priceHosting: 'plus {price} per month for hosting and SLA',
     priceModels: 'excluding the making of 3D models, price on request',
-    priceFamilies: 'Indicative price for 5 product families. The others are priced on request.',
     formTitle: 'Request a quote',
     formText: 'Your choices are sent along automatically. We look at your product and then prepare a tailored quote.',
     productField: 'Which product should customers configure?',
@@ -158,6 +159,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Ja, wir haben 3D-Modelle', text: 'Sie senden uns die Dateien, zum Beispiel STEP, OBJ oder GLB.' },
     modelsNo: { name: 'Nein, noch nicht', text: 'Wir erstellen die 3D-Modelle für Sie. Den Preis dafür erhalten Sie auf Anfrage.' },
     familiesLabel: 'Wie viele Produktfamilien haben Sie?',
+    familiesHelp: 'Nicht sicher, wie viele Produktfamilien Sie haben?', familiesCall: 'Buchen Sie ein Gespräch mit einem unserer Experten',
     partsTitle: 'Was soll Ihr Konfigurator können?',
     groups: { documents: 'Dokumente', plans: 'Pläne', sales: 'Verkauf und Verwaltung' },
     parts: {
@@ -182,7 +184,6 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Richtpreis', priceVat: 'zuzüglich MwSt.',
     priceHosting: 'plus {price} pro Monat für Hosting und SLA',
     priceModels: 'ohne die Erstellung von 3D-Modellen, Preis auf Anfrage',
-    priceFamilies: 'Richtpreis für 5 Produktfamilien. Die weiteren gibt es auf Anfrage.',
     formTitle: 'Angebot anfragen',
     formText: 'Ihre Auswahl wird automatisch mitgesendet. Wir sehen uns Ihr Produkt an und erstellen danach ein passendes Angebot.',
     productField: 'Welches Produkt soll konfigurierbar sein?',
@@ -204,6 +205,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Oui, nous avons des modèles 3D', text: 'Vous nous envoyez les fichiers, par exemple STEP, OBJ ou GLB.' },
     modelsNo: { name: 'Non, pas encore', text: 'Nous créons les modèles 3D pour vous. Ce prix est sur demande.' },
     familiesLabel: 'Combien de familles de produits avez-vous ?',
+    familiesHelp: 'Vous ne savez pas combien de familles de produits vous avez ?', familiesCall: 'Réservez un appel avec l’un de nos experts',
     partsTitle: 'Que doit faire votre configurateur ?',
     groups: { documents: 'Documents', plans: 'Plans', sales: 'Vente et gestion' },
     parts: {
@@ -228,7 +230,6 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Prix indicatif', priceVat: 'hors TVA',
     priceHosting: 'plus {price} par mois pour l’hébergement et le SLA',
     priceModels: 'hors création des modèles 3D, prix sur demande',
-    priceFamilies: 'Prix indicatif pour 5 familles de produits. Les autres sont sur demande.',
     formTitle: 'Demander un devis',
     formText: 'Vos choix sont envoyés automatiquement. Nous étudions votre produit et préparons ensuite un devis adapté.',
     productField: 'Quel produit voulez-vous rendre configurable ?',
@@ -250,6 +251,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     modelsYes: { name: 'Sí, tenemos modelos 3D', text: 'Usted nos envía los archivos, por ejemplo STEP, OBJ o GLB.' },
     modelsNo: { name: 'No, todavía no', text: 'Creamos los modelos 3D para usted. Este precio es a consultar.' },
     familiesLabel: '¿Cuántas familias de productos tiene?',
+    familiesHelp: '¿No sabe cuántas familias de productos tiene?', familiesCall: 'Reserve una llamada con uno de nuestros expertos',
     partsTitle: '¿Qué debe hacer su configurador?',
     groups: { documents: 'Documentos', plans: 'Planos', sales: 'Venta y gestión' },
     parts: {
@@ -274,7 +276,6 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Precio orientativo', priceVat: 'sin IVA',
     priceHosting: 'más {price} al mes por alojamiento y SLA',
     priceModels: 'sin incluir la creación de modelos 3D, precio a consultar',
-    priceFamilies: 'Precio orientativo para 5 familias de productos. Las demás, a consultar.',
     formTitle: 'Solicitar presupuesto',
     formText: 'Sus elecciones se envían automáticamente. Estudiamos su producto y preparamos después un presupuesto a medida.',
     productField: '¿Qué producto quiere hacer configurable?',

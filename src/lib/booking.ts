@@ -1,5 +1,5 @@
 /**
- * Online booking calendar on the about page (Calendly). It sets third-party cookies, so it
+ * Online booking calendar on the about page and in the configurator price (Calendly). It sets third-party cookies, so it
  * only loads after a click on the booking button. Visitors who accepted all cookies in a
  * banner that names it skip Calendly's own cookie question; everyone else gets that question.
  */

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CONF_FAMILIES_PRICED, CONF_MAX, CONF_PART_IDS, type ConfChoice, type ConfPart } from '@/content/configuratorBuilder';
+import { CONF_MAX, CONF_PART_IDS, type ConfChoice, type ConfPart } from '@/content/configuratorBuilder';
 import { CONFIGURATOR, type ErpModule, type ErpSelection } from '@/content/erpBuilder';
 
 // What the browser sends to /api/estimate: the choices, no amounts.
@@ -7,7 +7,7 @@ import { CONFIGURATOR, type ErpModule, type ErpSelection } from '@/content/erpBu
 const count = (min: number, max: number) => z.number().int().min(min).max(max);
 const confSchema = z.object({
   size: z.enum(['fixed', 'free']),
-  families: count(1, CONF_FAMILIES_PRICED),
+  families: count(1, CONF_MAX.families),
   parts: z.array(z.enum(CONF_PART_IDS as [ConfPart, ...ConfPart[]])).max(CONF_PART_IDS.length).transform((p) => [...new Set(p)]),
   dealers: count(1, CONF_MAX.dealers),
   languages: count(0, CONF_MAX.languages),
@@ -33,7 +33,7 @@ export type ErpEstimate = z.infer<typeof erpSchema>;
 export type Estimate = { once: string; monthly: string; /** ERP: per month with SLA Premium. */ premium?: string; /** Within an ERP: the configurator by itself. */ conf?: { once: string; monthly: string } };
 
 const confBody = (c: ConfChoice): ConfEstimate => ({
-  size: c.size || 'fixed', families: Math.min(c.families, CONF_FAMILIES_PRICED), parts: c.parts,
+  size: c.size || 'fixed', families: c.families, parts: c.parts,
   dealers: c.dealers, languages: c.languages, integrations: c.integrations,
 });
 export const confRequest = (c: ConfChoice): EstimateRequest | null => (c.size ? { kind: 'configurator', conf: confBody(c) } : null);
