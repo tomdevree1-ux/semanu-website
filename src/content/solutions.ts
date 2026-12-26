@@ -1,4 +1,5 @@
 import { CUSTOM_ERP_PATH, customErpLocales } from './customErp';
+import { PRODUCT_PAGES, productLocales, productPath } from './configurators';
 
 // Footer column "Solutions": landing pages that are not in the main menu. A new
 // landing page (verandas, stables, ...) gets one entry here once it is online;
@@ -16,6 +17,12 @@ const SOLUTIONS: Solution[] = [
     href: '/services/3d-configurators#builder',
     names: { nl: 'Prijs van een 3D-configurator', en: '3D configurator pricing', de: 'Preis eines 3D-Konfigurators', fr: 'Prix d’un configurateur 3D', es: 'Precio de un configurador 3D' },
   },
+  // Configurator landing pages come from their own registry.
+  ...PRODUCT_PAGES.map((p) => ({
+    href: productPath(p.slug),
+    names: Object.fromEntries(Object.entries(p.copy).map(([l, c]) => [l, c!.footerName])),
+    locales: () => productLocales(p),
+  })),
 ];
 
 export const SOLUTIONS_TITLE: Record<string, string> = { nl: 'Oplossingen', en: 'Solutions', de: 'Lösungen', fr: 'Solutions', es: 'Soluciones' };

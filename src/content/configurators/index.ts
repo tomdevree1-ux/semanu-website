@@ -1,0 +1,34 @@
+import { env } from '@/lib/env';
+import { SOFA } from './sofa';
+import type { ProductPage, ProductPageCopy } from './types';
+
+// Registry of the configurator landing pages. New product: add its content file
+// here; the route, sitemap, footer and product grid follow from this list.
+export const PRODUCT_PAGES: ProductPage[] = [SOFA];
+
+export const CONFIGURATORS_PATH = '/services/3d-configurators';
+export const productPath = (slug: string) => `${CONFIGURATORS_PATH}/${slug}`;
+
+/** Languages a page can be shown in right now; none on production until approved. */
+export const productLocales = (page: ProductPage): string[] => (page.approved || !env.isProduction ? Object.keys(page.copy) : []);
+
+export function getProductPage(slug: string, locale: string): { page: ProductPage; copy: ProductPageCopy } | null {
+  const page = PRODUCT_PAGES.find((p) => p.slug === slug);
+  const copy = page?.copy[locale];
+  return page && copy && productLocales(page).includes(locale) ? { page, copy } : null;
+}
+
+export type ProductTile = { title: string; text: string; href?: string };
+
+/**
+ * Product grid of the general configurator page. A product with its own page gets
+ * its own linked tile in front and leaves its group; without a page nothing changes.
+ */
+export function productTiles(locale: string, groups: ProductTile[]): ProductTile[] {
+  const live = PRODUCT_PAGES.flatMap((p) => getProductPage(p.slug, locale) ?? []);
+  const rest = groups.map((g) => {
+    const left = live.find((l) => l.copy.leavesGroup?.title === g.title)?.copy.leavesGroup;
+    return left ? { ...g, text: left.text } : g;
+  });
+  return [...live.map(({ page, copy }) => ({ ...copy.tile, href: productPath(page.slug) })), ...rest];
+}
