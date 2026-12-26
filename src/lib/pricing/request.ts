@@ -24,13 +24,13 @@ const erpSchema = z.object({
 const hosted = z.boolean().optional();
 export const estimateSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('configurator'), conf: confSchema, hosted }),
-  erpSchema.extend({ kind: z.literal('erp'), hosted }),
+  erpSchema.extend({ kind: z.literal('erp'), hosted, /** SLA Premium instead of Essential. */ premium: z.boolean().optional() }),
 ]);
 export type EstimateRequest = z.infer<typeof estimateSchema>;
 export type ConfEstimate = z.infer<typeof confSchema>;
 export type ErpEstimate = z.infer<typeof erpSchema>;
 /** Finished amounts, ready to show. */
-export type Estimate = { once: string; monthly: string; /** Within an ERP: the configurator by itself. */ conf?: { once: string; monthly: string } };
+export type Estimate = { once: string; monthly: string; /** ERP: per month with SLA Premium. */ premium?: string; /** Within an ERP: the configurator by itself. */ conf?: { once: string; monthly: string } };
 
 const confBody = (c: ConfChoice): ConfEstimate => ({
   size: c.size || 'fixed', families: c.families, parts: c.parts,

@@ -2,7 +2,7 @@ import 'server-only';
 import { env } from '@/lib/env';
 import { clientIp } from '@/lib/security/client-ip';
 import { currencyOf, localAmount, marketOf, MARKET_CODES, type Market } from './markets';
-import { confMonthly, confPrice, erpPrice } from './priceList';
+import { confMonthly, confPrice, erpPrice, premiumMonthly } from './priceList';
 import type { Estimate, EstimateRequest } from './request';
 
 function euros(r: EstimateRequest): { once: number; monthly: number } | null {
@@ -27,14 +27,17 @@ export async function estimate(r: EstimateRequest, market: Market | null, locale
     once: await localAmount(a.once, currency, 10, locale),
     monthly: await localAmount(a.monthly, currency, 1, locale),
   });
-  const total = await show(e);
-  return r.kind === 'erp' && r.modules.configurator ? { ...total, conf: await show({ once: confPrice(r.conf), monthly: confMonthly(r.conf) }) } : total;
+  if (r.kind !== 'erp') return show(e);
+  const total = { ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly), currency, 1, locale) };
+  return r.modules.configurator ? { ...total, conf: await show({ once: confPrice(r.conf), monthly: confMonthly(r.conf) }) } : total;
 }
 
 /** Lines for the lead card in OPS: what the visitor saw and the price in euro. */
 export async function estimateNote(r: EstimateRequest, market: Market | null): Promise<string> {
   const [shown, base] = await Promise.all([estimate(r, market, 'nl'), estimate(r, null, 'nl')]);
   if (!shown || !base) return '';
-  const both = (k: 'once' | 'monthly') => (market ? `${shown[k]} (${base[k]})` : base[k]);
-  return [`Getoonde richtprijs: ${both('once')} exclusief btw`, r.hosted && `Hosting en SLA via SEMANU: ${both('monthly')} per maand`, market && `Land van de bezoeker: ${market}`].filter(Boolean).join('\n');
+  const both = (k: 'once' | 'monthly' | 'premium') => (market ? `${shown[k]} (${base[k]})` : base[k]);
+  const premium = r.kind === 'erp' && !!r.premium;
+  const level = r.kind !== 'erp' ? '' : premium ? ' Premium' : ' Essential';
+  return [`Getoonde richtprijs: ${both('once')} exclusief btw`, r.hosted && `Hosting en SLA${level} via SEMANU: ${both(premium ? 'premium' : 'monthly')} per maand`, market && `Land van de bezoeker: ${market}`].filter(Boolean).join('\n');
 }

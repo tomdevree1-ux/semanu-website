@@ -263,7 +263,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             <h3 tabIndex={-1} className={title}>{copy.hostingTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.hostingText}</p>
             {tried && !hosting && <p className="mt-3 text-[16px] font-semibold text-danger">{copy.needHosting}</p>}
-            <HostingStep copy={copy} value={hosting} missing={tried && !hosting} monthly={price?.monthly} onChange={setHosting} />
+            <HostingStep copy={copy} value={hosting} missing={tried && !hosting} monthly={{ essential: price?.monthly, premium: price?.premium }} onChange={setHosting} />
           </div>
         </div>
 
@@ -289,7 +289,9 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
                 <p key={m.id} className="mt-1 text-[16px] text-paper/85">{copy.modulePrice.replace('{module}', m.name)}</p>
               ))}
               {selection.configurator && needsModels(conf) && <p className="mt-1 text-[16px] text-paper/85">{confCopy.priceModels}</p>}
-              {price && hosting === 'semanu' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', price.monthly)}</p>}
+              {price && (hosting === 'essential' || hosting === 'premium') && (
+                <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', (hosting === 'premium' && price.premium) || price.monthly)}</p>
+              )}
             </div>
           ) : (
             <p className="mt-4 text-[16px] leading-relaxed text-paper/85">{copy.priceNote}</p>
@@ -315,7 +317,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           <QuoteForm
             copy={copy}
             interest="custom-erp"
-            estimate={request && { ...request, hosted: hosting === 'semanu' }}
+            estimate={request?.kind === 'erp' ? { ...request, hosted: !!hosting && hosting !== 'self', premium: hosting === 'premium' } : null}
             ready={chosen.length > 0}
             blocked={() => blocked(4)}
             onRequest={erpOnRequest(modules, selection, conf)}

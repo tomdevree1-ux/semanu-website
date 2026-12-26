@@ -301,29 +301,40 @@ export function HostingStep({ copy, value, missing, monthly, onChange }: {
   copy: ErpBuilderCopy;
   value: ErpHosting | '';
   missing: boolean;
-  /** Formatted amount, once the server answered. */
-  monthly?: string;
+  /** Formatted amounts per SLA level, once the server answered. */
+  monthly: { essential?: string; premium?: string };
   onChange: (v: ErpHosting) => void;
 }) {
   return (
     <div className="mt-6 grid gap-4 sm:grid-cols-2">
       {copy.hostingOptions.map((o) => {
         const on = value === o.id;
+        const amount = o.id === 'self' ? undefined : monthly[o.id];
         return (
           <button
             key={o.id}
             type="button"
             aria-pressed={on}
             onClick={() => onChange(o.id)}
-            className={`flex flex-col rounded-[20px] border p-[clamp(20px,2vw,30px)] text-left transition-[scale,border-color,background-color] duration-150 active:scale-[0.98] ${on ? 'border-mint-deep bg-hero-wash' : missing ? 'border-danger bg-white hover:border-mint-deep' : 'border-dashed border-[#aeb8ca] bg-white hover:border-mint-deep'}`}
+            className={`flex flex-col rounded-[20px] border p-[clamp(20px,2vw,30px)] text-left transition-[scale,border-color,background-color] duration-150 active:scale-[0.98] ${o.id === 'self' ? 'sm:col-span-2' : ''} ${on ? 'border-mint-deep bg-hero-wash' : missing ? 'border-danger bg-white hover:border-mint-deep' : 'border-dashed border-[#aeb8ca] bg-white hover:border-mint-deep'}`}
           >
             <span className="flex items-start justify-between gap-3">
               <span className="font-display text-[clamp(20px,1.6vw,25px)] font-semibold leading-tight tracking-[-0.02em] text-navy">{o.name}</span>
               <Check on={on} />
             </span>
-            <span className="mb-5 mt-3 text-[17px] leading-relaxed text-ink-soft">{o.text}</span>
+            <span className="mb-5 mt-3 text-[17px] leading-relaxed text-ink-soft">
+              {o.text}
+              {o.points?.map((p) => (
+                <span key={p} className="mt-2 flex items-start gap-2.5 text-[16px] leading-snug first:mt-4">
+                  <svg viewBox="0 0 8 11" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="mt-1.5 h-[11px] w-2 shrink-0 text-mint-deep">
+                    <path d="M1.5 1.5l4.5 4-4.5 4" />
+                  </svg>
+                  {p}
+                </span>
+              ))}
+            </span>
             <span className="mt-auto text-[18px] font-semibold text-mint-deep">
-              {o.id !== 'semanu' ? copy.noMonthly : monthly ? copy.perMonth.replace('{price}', monthly) : '\u00a0'}
+              {o.id === 'self' ? copy.noMonthly : amount ? copy.perMonth.replace('{price}', amount) : '\u00a0'}
             </span>
           </button>
         );

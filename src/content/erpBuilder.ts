@@ -23,7 +23,8 @@ export type ErpBuilderCopy = {
   partsTitle: string;
   hostingTitle: string;
   hostingText: string;
-  hostingOptions: { id: ErpHosting; name: string; text: string }[];
+  /** `points`: what the SLA promises. */
+  hostingOptions: { id: ErpHosting; name: string; text: string; points?: string[] }[];
   /** "{price}" is the monthly amount. */
   perMonth: string;
   noMonthly: string;
@@ -91,7 +92,8 @@ export type ErpBuilderCopy = {
 };
 
 export type ErpSelection = Record<string, string[]>;
-export type ErpHosting = 'semanu' | 'self';
+/** The two SLA levels of SEMANU, or the client takes care of it. */
+export type ErpHosting = 'essential' | 'premium' | 'self';
 export type ErpAnswers = { users: string; software: string; extra: string; hosting?: string };
 
 /** The module that asks its own questions. */
@@ -337,9 +339,20 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   ],
   partsTitle: 'Wat moet elke module kunnen?',
   hostingTitle: 'Wenst u een SLA, onderhoud en serverhosting via SEMANU?',
-  hostingText: 'U wordt in beide gevallen eigenaar van uw software. Later wisselen kan ook.',
+  hostingText: 'U wordt altijd eigenaar van uw software. Later wisselen kan ook.',
   hostingOptions: [
-    { id: 'semanu', name: 'Ja, SEMANU regelt het', text: 'Hosting in de EU, back-ups, beveiligingsupdates, onderhoud en een SLA.' },
+    {
+      id: 'essential',
+      name: 'Ja, met SLA Essential',
+      text: 'Hosting in de EU, back-ups, beveiligingsupdates en onderhoud.',
+      points: ['Bereikbaar op werkdagen van 9:00 tot 16:00', 'Reactie binnen 48 uur', 'Oplossing binnen 5 werkdagen'],
+    },
+    {
+      id: 'premium',
+      name: 'Ja, met SLA Premium',
+      text: 'Alles van Essential, met snellere hulp en ook in het weekend.',
+      points: ['Bereikbaar 7 op 7 van 9:00 tot 18:00', 'Reactie binnen 4 uur', 'Oplossing binnen 24 uur'],
+    },
     { id: 'self', name: 'Nee, wij regelen het zelf', text: 'U host het systeem in uw eigen omgeving en zorgt zelf voor het onderhoud.' },
   ],
   perMonth: '{price} per maand',

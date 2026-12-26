@@ -67,6 +67,9 @@ export function confMonthly(c: ConfEstimate): number {
 // (SHARED_PARTS in erpBuilder.ts) and takes its price from there.
 type Amount = [once: number, monthly: number];
 const SHARED = null;
+/** SLA Premium: this many times the monthly amount of Essential. */
+const PREMIUM = 1.2;
+export const premiumMonthly = (monthly: number) => Math.round(monthly * PREMIUM);
 /** Every ERP: set-up, hosting, back-ups, maintenance and SLA. */
 const ERP_BASE: Amount = [1000, 99];
 export const ERP_MODULES: Record<string, { base: Amount; parts: (Amount | typeof SHARED)[] }> = {
