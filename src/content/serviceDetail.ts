@@ -270,7 +270,7 @@ const nl: DetailMap = {
         {
           label: 'OUTPUT',
           title: '',
-          text: 'De 3D-productconfigurator zet geldige configuraties automatisch om in prijzen, offertes, specificaties, stuklijsten en productiedocumenten.',
+          text: 'De 3D-productconfigurator zet geldige input automatisch om in prijzen, offertes, stuklijsten, productiedocumenten, enz.',
         },
         {
           label: 'INTEGRATIE',
@@ -280,7 +280,7 @@ const nl: DetailMap = {
       ],
     },
     exports: {
-      title: 'Offerte, stuklijst of productiefile?\nGeen probleem!',
+      title: 'Offerte, stuklijst of productiefile?\nGeen probleem.',
       intro:
         'Geen vrijblijvend speeltje: elke configuratie levert meteen de documenten die uw proces nodig heeft. Een prijsofferte voor de klant, een technische tekening voor de werkvoorbereiding en een stuklijst voor inkoop of ERP. Andere exports zijn ook mogelijk, zoals snijbestanden voor CNC-machines of aansturingsdata voor productieapparatuur. Dit is de brug van verkoop naar productie.',
       docs: [
@@ -506,7 +506,7 @@ const en: DetailMap = {
         {
           label: 'OUTPUT',
           title: '',
-          text: 'The 3D product configurator automatically turns valid configurations into prices, quotes, specifications, parts lists and production documents.',
+          text: 'The 3D product configurator automatically turns valid input into prices, quotes, parts lists, production documents, etc.',
         },
         {
           label: 'INTEGRATION',
@@ -712,7 +712,7 @@ const de: DetailMap = {
         {
           label: 'OUTPUT',
           title: '',
-          text: 'Der 3D-Produktkonfigurator wandelt gültige Konfigurationen automatisch in Preise, Angebote, Spezifikationen, Stücklisten und Produktionsdokumente um.',
+          text: 'Der 3D-Produktkonfigurator wandelt gültige Eingaben automatisch in Preise, Angebote, Stücklisten, Produktionsdokumente usw. um.',
         },
         {
           label: 'INTEGRATION',
@@ -918,7 +918,7 @@ const fr: DetailMap = {
         {
           label: 'OUTPUT',
           title: '',
-          text: 'Le configurateur de produit 3D transforme automatiquement les configurations valides en prix, devis, spécifications, nomenclatures et documents de production.',
+          text: 'Le configurateur de produit 3D transforme automatiquement les données valides en prix, devis, nomenclatures, documents de production, etc.',
         },
         {
           label: 'INTÉGRATION',
@@ -1124,7 +1124,7 @@ const es: DetailMap = {
         {
           label: 'OUTPUT',
           title: '',
-          text: 'El configurador de producto 3D convierte automáticamente las configuraciones válidas en precios, presupuestos, especificaciones, listas de piezas y documentos de producción.',
+          text: 'El configurador de producto 3D convierte automáticamente los datos válidos en precios, presupuestos, listas de piezas, documentos de producción, etc.',
         },
         {
           label: 'INTEGRACIÓN',
