@@ -2,10 +2,10 @@
 
 import { useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
-import { OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import { OptionCard, ProductQuestions, Reveal, type SetChoice } from '@/components/ConfiguratorOptions';
 import { PartQuestions } from '@/components/ConfiguratorParts';
 import { StepButtons } from '@/components/StepButtons';
-import { confLines, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
+import { confLines, needsModels, productAnswered, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import { useEstimate } from '@/components/useEstimate';
 import { confRequest } from '@/lib/pricing/request';
@@ -74,9 +74,9 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
           </div>}
           {/* Below the answers: the visitor ends up here after the last question */}
           {problem && <p role="alert" className="mt-6 text-right text-[16px] font-semibold text-danger">{problem}</p>}
-          {choice.size && !finished && (
+          <Reveal open={productAnswered(choice) && !finished}>
             <StepButtons onLight back={step > 1 ? () => goTo(step - 1) : undefined} backLabel={copy.back} next={step < last ? () => goTo(step + 1) : () => onFinish(step)} nextLabel={step < last ? copy.next : finishLabel} />
-          )}
+          </Reveal>
         </div>
 
         <div className={`rounded-[20px] bg-navy-soft p-[clamp(18px,1.7vw,24px)] text-white lg:sticky lg:self-start ${inErp ? 'lg:top-5' : 'lg:top-24'}`}>

@@ -2,7 +2,7 @@
 
 import { useBooking } from '@/components/BookingPanel';
 import { Check } from '@/components/ErpSteps';
-import { CONF_MAX, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_MAX, productAnswered, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 
 // The questions of the configurator price: used on the configurator page and on
@@ -55,7 +55,17 @@ export function Stepper({ copy, label, value, min, max, onChange }: { copy: Conf
   );
 }
 
-/** Dimensions, 3D models and the number of product families. */
+/** Slides open from top to bottom. The content stays in the HTML, for search engines. */
+export function Reveal({ open, children }: { open: boolean; children: React.ReactNode }) {
+  return (
+    <div inert={!open} className={`-mx-2 grid transition-[grid-template-rows,opacity] duration-500 ease-out motion-reduce:transition-none ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+      {/* The padding leaves room for the focus ring */}
+      <div className="min-h-0 overflow-hidden"><div className="px-2 pb-2">{children}</div></div>
+    </div>
+  );
+}
+
+/** Dimensions, 3D models and the number of product families: each question opens after the one before. */
 export function ProductQuestions({ copy, choice, set, first = true }: { copy: ConfCopy; choice: ConfChoice; set: SetChoice; first?: boolean }) {
   const booking = useBooking('configurator_families');
   return (
@@ -66,14 +76,14 @@ export function ProductQuestions({ copy, choice, set, first = true }: { copy: Co
           <OptionCard key={s} on={choice.size === s} name={copy.sizes[s].name} text={copy.sizes[s].text} onClick={() => set({ size: s })} />
         ))}
       </div>
-      <div hidden={choice.size !== 'fixed'}>
+      <Reveal open={choice.size === 'fixed'}>
         <h4 className={`mt-8 ${HEAD}`}>{copy.modelsTitle}</h4>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <OptionCard on={choice.models === 'yes'} name={copy.modelsYes.name} text={copy.modelsYes.text} onClick={() => set({ models: 'yes' })} />
           <OptionCard on={choice.models === 'no'} name={copy.modelsNo.name} text={copy.modelsNo.text} onClick={() => set({ models: 'no' })} />
         </div>
-      </div>
-      <div hidden={!choice.size}>
+      </Reveal>
+      <Reveal open={productAnswered(choice)}>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <h4 className={HEAD}>{copy.familiesLabel}</h4>
           <Stepper copy={copy} label={copy.familiesLabel} value={choice.families} min={1} max={CONF_MAX.families} onChange={(families) => set({ families })} />
@@ -82,8 +92,8 @@ export function ProductQuestions({ copy, choice, set, first = true }: { copy: Co
           {copy.familiesHelp}{' '}
           <button type="button" onClick={booking.open} className="text-left font-semibold text-mint-deep underline underline-offset-4 hover:text-navy">{copy.familiesCall}</button>
         </p>
-        {booking.dialog}
-      </div>
+      </Reveal>
+      {booking.dialog}
     </div>
   );
 }

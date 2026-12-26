@@ -45,6 +45,9 @@ export const CONF_NOT_IN_ERP: ConfPart[] = ['admin', 'dealers'];
 /** 3D models still have to be made: price on request, on top of the amount shown. */
 export const needsModels = (c: ConfChoice) => c.size !== 'free' && c.models === 'no';
 
+/** The questions before the number of families are answered; 3D models only count with fixed sizes. */
+export const productAnswered = (c: ConfChoice) => c.size === 'free' || (c.size === 'fixed' && c.models !== '');
+
 /** The choices as short lines in the language of the page. */
 export function confLines(c: ConfChoice, copy: ConfCopy): string[] {
   if (!c.size) return [];
