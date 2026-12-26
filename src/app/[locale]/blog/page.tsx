@@ -93,12 +93,11 @@ export default async function BlogIndexPage({
       {/* A large title without a photo, then every article with its cover. */}
       <section className="bg-paper pb-[clamp(64px,7vw,104px)] pt-[clamp(32px,3.8vw,56px)] text-ink">
         <div className="container-site">
-          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
-            <h1 className="font-display text-[clamp(72px,11vw,152px)] font-semibold leading-[0.86] tracking-[-0.055em] text-navy">
-              {t('title')}
-            </h1>
-            <p className="max-w-[44ch] text-[clamp(17px,1.35vw,20px)] leading-[1.55] text-ink-soft">{t('intro')}</p>
-          </div>
+          {/* The large B has air on its left side: pull it back onto the edge of the covers. */}
+          <h1 className="-ml-[0.045em] font-display text-[clamp(72px,11vw,152px)] font-semibold leading-[0.86] tracking-[-0.055em] text-navy">
+            {t('title')}
+          </h1>
+          <p className="mt-[clamp(28px,2.8vw,42px)] max-w-[54ch] text-[clamp(17px,1.35vw,20px)] leading-[1.55] text-ink-soft">{t('intro')}</p>
           {posts.length === 0 ? (
             <p className="mt-14 text-ink-soft">{t('empty')}</p>
           ) : (
