@@ -80,7 +80,7 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
         </div>
 
         <div className={`rounded-[20px] bg-navy-soft p-[clamp(18px,1.7vw,24px)] text-white lg:sticky lg:self-start ${inErp ? 'lg:top-5' : 'lg:top-24'}`}>
-          <h3 className="font-display text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
+          <h3 className="font-display leading-tight text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
           {choice.size ? (
             <>
               <ul className="mt-4 space-y-2 text-[16px] text-paper/90">

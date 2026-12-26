@@ -134,7 +134,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
           Other services: a quiet editorial accent block. No top border under
           the configurator hero: it fades into paper, so a rule there would
           look stray. */}
-      <section className={`bg-paper text-ink${isConfigurator ? ' pt-[clamp(4px,1.5vw,24px)] pb-[clamp(72px,11vw,150px)]' : ' py-[clamp(72px,11vw,150px)]'}`}>
+      <section className={`bg-paper text-ink${isConfigurator ? ' pt-[clamp(4px,1.5vw,24px)] pb-[clamp(64px,7vw,104px)]' : ' py-[clamp(36px,4.6vw,68px)]'}`}>
         <div className="container-site">
           {isConfigurator ? (
             <div
@@ -185,7 +185,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
           Used by the configurator ("Van productkeuze tot concrete aanvraag").
           The column count follows the number of tiles. */}
       {detail.flow && (
-        <section className="bg-paper pb-[clamp(72px,11vw,150px)] text-ink">
+        <section className="bg-paper pb-[clamp(64px,7vw,104px)] text-ink">
           <div className="container-site">
             <div className="max-w-[60ch]">
               <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] lg:whitespace-nowrap">
@@ -218,7 +218,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
 
       {/* ── PRICE BUILDER: the visitor answers, sees an indicative price and asks for a quote ── */}
       {isConfigurator && (
-        <section id="builder" className="scroll-mt-24 bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+        <section id="builder" className="scroll-mt-24 bg-paper py-[clamp(64px,7vw,104px)] text-ink">
           <div className="container-site">
             <ConfiguratorBuilder copy={confCopy}>
               <h2 className="h2 text-balance text-white">{confCopy.title}</h2>
@@ -230,7 +230,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       {/* ── EXPORT DOCUMENTS — showcase under the flow tiles (configurator):
           intro + three document cards (quote / drawing / parts list). ── */}
       {detail.exports && (
-        <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+        <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
           <div className="container-site">
             <h2 className="whitespace-pre-line font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               <BrandText>{detail.exports.title}</BrandText>
@@ -238,7 +238,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
             <p className="mt-6 max-w-[68ch] text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft">
               <BrandText>{detail.exports.intro}</BrandText>
             </p>
-            <div className="mt-[clamp(40px,5vw,72px)] grid gap-6 md:grid-cols-3">
+            <div className="mt-[clamp(28px,3vw,44px)] grid gap-6 md:grid-cols-3">
               {detail.exports.docs.map((doc) => {
                 // Label is "Type | Format": the type goes in the navy header, the format stays below.
                 const [docType, docFormat] = doc.label.split(' | ');
@@ -271,7 +271,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
 
       {/* ── INTEGRATIONS — band listing the systems a configurator connects to ── */}
       {detail.integrations && (
-        <section className="border-t border-white/10 bg-navy py-[clamp(72px,11vw,150px)] text-white">
+        <section className="border-t border-white/10 bg-navy py-[clamp(64px,7vw,104px)] text-white">
           <div className="container-site grid gap-x-16 gap-y-[clamp(32px,4vw,56px)] lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 className="whitespace-pre-line font-display font-semibold leading-[1.12] tracking-[-0.03em] text-white text-[clamp(30px,3.4vw,52px)]">
@@ -330,7 +330,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
 
       {/* ── TAKEAWAYS — compact rows, question bold + answer after (no cards) ── */}
       {detail.takeaways && (
-        <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+        <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
           <div className="container-site">
             <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               <BrandText>{detail.takeaways.title}</BrandText>
@@ -349,7 +349,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       {/* ── STATEMENT — editorial split (heading left, body right). Skipped for
           the configurator, whose flow tiles take its place. */}
       {!isConfigurator && (
-        <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+        <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
           <div className="container-site grid gap-x-16 gap-y-8 lg:grid-cols-12">
             <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] max-w-[15ch] whitespace-pre-line lg:col-span-6">
               <BrandText>{detail.engineTitle}</BrandText>
@@ -367,7 +367,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       )}
 
       {/* ── Q&A — title on top, big equal-size cards below (mirror FAQPage) ── */}
-      <section className="bg-paper pb-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
           <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,52px)] max-w-[22ch]">
             <BrandText>{detail.faqTitle.replace(/3D-/g, '3D\u2011')}</BrandText>
@@ -377,7 +377,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       </section>
 
       {/* ── USE CASES — editorial numbered rows (no cards). ── */}
-      <section className="bg-paper pb-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
           <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] max-w-[20ch]">
             <BrandText>{detail.useCasesTitle}</BrandText>
@@ -388,7 +388,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
                 <span className="text-sm text-mint-deep">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-5 font-display text-[clamp(20px,1.6vw,24px)] font-semibold tracking-[-0.02em] text-navy">
+                <h3 className="mt-5 font-display leading-tight text-[clamp(20px,1.6vw,24px)] font-semibold tracking-[-0.02em] text-navy">
                   <BrandText>{c.title}</BrandText>
                 </h3>
                 <p className="mt-3 max-w-[40ch] text-[15.5px] leading-relaxed text-ink-soft">

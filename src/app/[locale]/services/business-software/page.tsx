@@ -171,7 +171,7 @@ export default async function AiNativePage({
       </section>
 
       {/* ── INTRO — two-column card (text left, image right) ───── */}
-      <section className="bg-paper pt-[clamp(4px,1.5vw,24px)] pb-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper pt-[clamp(4px,1.5vw,24px)] pb-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
           <div className="grid overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-white lg:grid-cols-2">
             <div className="order-2 flex flex-col justify-center p-[clamp(28px,4vw,56px)] lg:order-1">
@@ -207,12 +207,12 @@ export default async function AiNativePage({
       </section>
 
       {/* ── WHAT MAKES THE DIFFERENCE (3 tall cards) ─────────── */}
-      <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
-          <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
+          <h2 className="font-display leading-[1.12] font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
             {AI.diffTitle}
           </h2>
-          <div className="mt-[clamp(40px,5vw,72px)] grid gap-6 lg:grid-cols-3">
+          <div className="mt-[clamp(28px,3vw,44px)] grid gap-6 lg:grid-cols-3">
             {AI.diffCards.map((c) => (
               <div
                 key={c.n}
@@ -223,7 +223,7 @@ export default async function AiNativePage({
                   {Number(c.n)}
                 </span>
                 <div className="mt-[clamp(24px,2.6vw,40px)]">
-                  <h3 className="font-display font-semibold tracking-[-0.02em] text-navy text-[clamp(22px,2vw,30px)]">
+                  <h3 className="font-display leading-tight font-semibold tracking-[-0.02em] text-navy text-[clamp(22px,2vw,30px)]">
                     {c.title}
                   </h3>
                   <p className="mt-3 max-w-[34ch] text-[clamp(15px,1.2vw,17px)] leading-relaxed text-ink-soft">
@@ -237,15 +237,15 @@ export default async function AiNativePage({
       </section>
 
       {/* ── AI-FIRST (comparison) ────────────────────────────── */}
-      <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
           <div className="max-w-[60ch]">
-            <h2 className="whitespace-pre-line font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
+            <h2 className="whitespace-pre-line font-display leading-[1.12] font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               {AI.aiTitle}
             </h2>
             <p className="mt-6 text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft">{AI.aiText}</p>
           </div>
-          <div className="mt-[clamp(40px,5vw,72px)] grid gap-6 lg:grid-cols-2">
+          <div className="mt-[clamp(28px,3vw,44px)] grid gap-6 lg:grid-cols-2">
             <div className="rounded-[28px] border border-[var(--line)] bg-white p-[clamp(28px,3vw,48px)]">
               <span className="text-[15px] font-semibold text-ink-soft">{AI.aiOldLabel}</span>
               <ul className="mt-6 space-y-4">
@@ -275,15 +275,15 @@ export default async function AiNativePage({
       </section>
 
       {/* ── MODULAR (4 steps + dark configurator block) ──────── */}
-      <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
           <div className="max-w-[60ch]">
-            <h2 className="whitespace-pre-line font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
+            <h2 className="whitespace-pre-line font-display leading-[1.12] font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               {AI.modTitle}
             </h2>
             <p className="mt-6 text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft">{AI.modText}</p>
           </div>
-          <div className="mt-[clamp(40px,5vw,72px)] grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-[clamp(28px,3vw,44px)] grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {AI.modSteps.map((s, i) => (
               <div key={s.n} className="relative rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2vw,32px)]">
                 <span className="text-sm text-mint-deep">{s.n}</span>
@@ -305,7 +305,7 @@ export default async function AiNativePage({
             style={{ backgroundImage: DARK_GRADIENT }}
           >
             <div className="relative max-w-[70ch]">
-              <h3 className="font-display font-semibold tracking-[-0.03em] text-white text-[clamp(20px,2.8vw,40px)]">
+              <h3 className="font-display leading-tight font-semibold tracking-[-0.03em] text-white text-[clamp(20px,2.8vw,40px)]">
                 <BrandText>{AI.confTitle}</BrandText>
               </h3>
               <p className="mt-5 text-[clamp(17px,1.3vw,20px)] leading-[1.6] text-paper/85">{AI.confText}</p>
@@ -331,10 +331,10 @@ export default async function AiNativePage({
       </section>
 
       {/* ── IT TO OT (office systems connected to the shop floor) ── */}
-      <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
           <div className="max-w-[60ch]">
-            <h2 className="whitespace-pre-line font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
+            <h2 className="whitespace-pre-line font-display leading-[1.12] font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               {AI.otTitle}
             </h2>
             {AI.otText.split('\n\n').map((para) => (
@@ -343,7 +343,7 @@ export default async function AiNativePage({
               </p>
             ))}
           </div>
-          <div className="mt-[clamp(40px,5vw,72px)] grid gap-6 lg:grid-cols-3">
+          <div className="mt-[clamp(28px,3vw,44px)] grid gap-6 lg:grid-cols-3">
             {AI.otCards.map((c) => (
               <div key={c.title} className="rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2.4vw,36px)]">
                 <span className="text-sm text-mint-deep">{c.label}</span>
@@ -358,9 +358,9 @@ export default async function AiNativePage({
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────── */}
-      <section className="bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
-          <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,52px)] max-w-[22ch]">
+          <h2 className="font-display leading-[1.12] font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,52px)] max-w-[22ch]">
             {faq.title}
           </h2>
           <FaqAccordion items={faq.items} />

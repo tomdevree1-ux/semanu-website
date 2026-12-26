@@ -4,19 +4,23 @@ import { useEffect, useRef, useState } from 'react';
 
 type Step = { title: string; text: string };
 
-/** Time the dot takes from one step to the next. */
-const PACE = 1100;
+/** Time the dot takes from one step to the next, and how long it rests on the last one. */
+const PACE = 1600;
+const REST = 3500;
 
 /**
  * Steps on one continuous line. Once in view, a dot travels along it and each
  * number lights up as the dot arrives; after the last step the line goes on
- * dashed. Pointing at a step sends the dot there. Vertical on small screens.
+ * dashed and the dot starts over, for as long as the steps are in view.
+ * Moving the mouse over a step sends the dot there; it moves on after a rest.
+ * Vertical on small screens.
  * Without motion (or script) every step simply is lit.
  */
 export function StepLine({ steps }: { steps: Step[] }) {
   const last = steps.length - 1;
   const [at, setAt] = useState(last);
   const [playing, setPlaying] = useState(false);
+  const [held, setHeld] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -24,35 +28,37 @@ export function StepLine({ steps }: { steps: Step[] }) {
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const seen = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        seen.disconnect();
-        setAt(0);
-        setPlaying(true);
+        if (entry.isIntersecting) setAt((cur) => (cur === last ? 0 : cur));
+        setPlaying(entry.isIntersecting);
       },
       { threshold: 0.35 },
     );
     seen.observe(el);
     return () => seen.disconnect();
-  }, []);
+  }, [last]);
 
   useEffect(() => {
-    if (!playing) return;
-    if (at >= last) {
-      setPlaying(false);
-      return;
-    }
-    const next = setTimeout(() => setAt(at + 1), PACE);
+    if (!playing || held) return;
+    const next = setTimeout(() => setAt(at >= last ? 0 : at + 1), at >= last ? REST : PACE);
     return () => clearTimeout(next);
-  }, [playing, at, last]);
+  }, [playing, held, at, last]);
+
+  // A mouse that just lies on the line never stops the dot for good.
+  useEffect(() => {
+    if (!held) return;
+    const release = setTimeout(() => setHeld(0), REST);
+    return () => clearTimeout(release);
+  }, [held]);
 
   function pointAt(i: number) {
-    setPlaying(false);
+    if (held && i === at) return;
+    setHeld(Date.now());
     setAt(i);
   }
 
   const share = 100 / steps.length;
   return (
-    <ol ref={list} className="relative mt-[clamp(28px,3vw,48px)] lg:grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+    <ol ref={list} onPointerLeave={() => setHeld(0)} className="relative mt-[clamp(28px,3vw,48px)] lg:grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
       {/* The line, from the first number to the last, and the dot on it. */}
       <li aria-hidden role="presentation" className="pointer-events-none absolute inset-x-0 top-0 hidden h-12 lg:block">
         <span className="absolute left-6 top-[23px] h-[3px] rounded-full bg-[var(--line-strong)]" style={{ width: `${share * last}%` }} />
@@ -63,7 +69,7 @@ export function StepLine({ steps }: { steps: Step[] }) {
       {steps.map((s, i) => {
         const lit = i <= at;
         return (
-          <li key={s.title} onPointerEnter={(e) => e.pointerType === 'mouse' && pointAt(i)} className="relative flex gap-5 pb-9 last:pb-0 lg:block lg:pb-0 lg:pr-6">
+          <li key={s.title} onPointerMove={(e) => e.pointerType === 'mouse' && pointAt(i)} className="relative flex gap-5 pb-9 last:pb-0 lg:block lg:pb-0 lg:pr-6">
             {i < last && (
               <span aria-hidden className="absolute bottom-0 left-[22.5px] top-12 w-[3px] bg-[var(--line-strong)] lg:hidden">
                 <span className={`absolute inset-0 origin-top bg-mint-deep transition-transform duration-700 ease-in-out motion-reduce:transition-none ${i < at ? 'scale-y-100' : 'scale-y-0'}`} />

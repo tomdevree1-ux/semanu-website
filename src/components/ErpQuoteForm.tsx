@@ -146,7 +146,7 @@ export function QuoteForm({ copy, interest, estimate, ready = true, blocked, onR
 
   return (
     <form noValidate onSubmit={onSubmit} className="mt-6 rounded-[24px] border border-[var(--line)] bg-white p-[clamp(20px,2.4vw,36px)]">
-      <h3 className="font-display text-[clamp(22px,2vw,30px)] font-semibold tracking-[-0.02em] text-navy">{copy.formTitle}</h3>
+      <h3 className="font-display leading-tight text-[clamp(22px,2vw,30px)] font-semibold tracking-[-0.02em] text-navy">{copy.formTitle}</h3>
       <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-ink-soft">{copy.formText}</p>
       <div className="mt-6 grid gap-x-4 gap-y-4 sm:grid-cols-6">
         <Field label={t('firstname')} name="firstname" required error={errors.firstname} className="sm:col-span-3" />

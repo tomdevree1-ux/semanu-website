@@ -91,7 +91,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       'Een ERP-pakket op maat hoeft niet duur te zijn. U koopt alleen de functionaliteiten die u echt gaat gebruiken en dit op maat van uw huidige bedrijfsprocessen. Nieuwsgierig wat een ERP-pakket op maat kost? Vul dan zeker onze calculator hieronder in!',
     builder: ERP_BUILDER_NL,
     compareTitle: 'Bestaand ERP-pakket of een ERP op maat?',
-    compareText: 'Niet elk bedrijf heeft maatwerk nodig. Zo kiest u.',
+    compareText: 'Niet elk bedrijf heeft maatwerk nodig, zo kiest u wat het best aansluit bij uw bedrijf.',
     compareHead: { topic: 'Vergelijking', existing: 'Bestaand pakket', custom: 'ERP op maat bij SEMANU' },
     compareRows: [
       { topic: 'Een offerte voor maatwerk', existing: 'Vaak rekent u toch in Excel, want uw prijsregels passen niet in het pakket', custom: 'Uw prijsregels zitten in het systeem. Offerte en stuklijst volgen vanzelf' },

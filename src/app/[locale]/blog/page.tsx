@@ -113,7 +113,7 @@ export default async function BlogIndexPage({
         </div>
       </section>
 
-      <section className="bg-paper pb-[clamp(72px,11vw,150px)] pt-[clamp(40px,5vw,72px)] text-ink">
+      <section className="bg-paper pb-[clamp(64px,7vw,104px)] pt-[clamp(40px,5vw,72px)] text-ink">
         <div className="container-site">
           {posts.length === 0 ? (
             <p className="text-ink-soft">{t('empty')}</p>
@@ -153,7 +153,7 @@ export default async function BlogIndexPage({
               </Link>
 
               {/* The rest: three columns with cover thumbnails. */}
-              <div className="mt-[clamp(40px,5vw,72px)] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-[clamp(28px,3vw,44px)] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((post) => (
                   <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col">
                     <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] border border-[var(--line)] bg-paper-2">
@@ -183,9 +183,9 @@ export default async function BlogIndexPage({
       </section>
 
       {/* Next step: title left (4/12), the two service cards right (8/12). */}
-      <section className="border-t border-[var(--line)] bg-paper py-[clamp(72px,11vw,150px)] text-ink">
+      <section className="border-t border-[var(--line)] bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <h2 className="font-display font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] lg:col-span-4">
+          <h2 className="font-display leading-[1.12] font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] lg:col-span-4">
             {t('servicesTitle')}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-8">

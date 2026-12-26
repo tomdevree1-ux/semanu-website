@@ -270,7 +270,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
         {/* Summary: the system, the indicative price and the way forward */}
         <div className="rounded-[20px] bg-navy-soft p-[clamp(18px,1.7vw,24px)] text-white lg:sticky lg:top-24 lg:self-start">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="font-display text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
+            <h3 className="font-display leading-tight text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
             <p className="text-[17px] text-mint" aria-live="polite" aria-atomic="true">{countText}</p>
           </div>
           <div className="mt-4">
