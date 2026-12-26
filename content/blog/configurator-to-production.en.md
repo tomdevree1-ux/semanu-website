@@ -6,8 +6,8 @@ date: "2026-11-24"
 updated: "2026-12-25"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/configurator-to-production-cover-2.jpg"
-coverAlt: "Diagram from configuration to production: product data from the configurator, an automatic bill of materials and a CNC machine making the product"
+cover: "/blog/configurator-to-production-cover-3.jpg"
+coverAlt: "On the left a laptop showing an oak cabinet in a 3D configurator, on the right a CNC machine milling an oak panel"
 ---
 
 In most manufacturing companies we keep seeing business flows trapped in silos. Every phase starts by redoing the work of the previous one. The customer signs and then the real work begins: someone copies the order into a spreadsheet, calculates the dimensions, makes a cutting list and redraws the product for the workshop. That is not only double work but also very error prone. In this article we explain how our configurators make those steps unnecessary: what the customer chooses goes to production in one go and without errors.
