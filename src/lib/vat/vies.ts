@@ -59,27 +59,54 @@ const clean = (v: unknown) => {
   return /^-*$/.test(s) ? '' : s;
 };
 
-async function ask(country: string, number: string, timeout: number): Promise<Record<string, unknown> | null> {
+type Answer = Record<string, unknown>;
+
+async function ask(country: string, number: string, timeout: number): Promise<Answer | null> {
   try {
     const res = await fetch(`https://ec.europa.eu/taxation_customs/vies/rest-api/ms/${country}/vat/${encodeURIComponent(number)}`, {
       headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(timeout), cache: 'no-store',
     });
-    const data = res.ok ? ((await res.json()) as Record<string, unknown>) : null;
-    // A member state that is down answers 200 with userError MS_UNAVAILABLE and isValid false.
+    const data = res.ok ? ((await res.json()) as Answer) : null;
+    // A member state that is down or busy answers 200 with a userError and isValid false.
     return data && (data.isValid === true || data.userError === 'INVALID') ? data : null;
   } catch {
     return null;
   }
 }
 
-export async function lookupVat(input: string, timeout = 4000): Promise<VatResult> {
+// Belgium turns away about half of the questions (MS_MAX_CONCURRENT_REQ) and takes up to
+// six seconds for the others, so keep asking for a while.
+const TRIES = 6;
+const PAUSE = 600;
+
+async function askUntil(country: string, number: string, budget: number): Promise<Answer | null> {
+  const end = Date.now() + budget;
+  for (let i = 0; i < TRIES; i++) {
+    if (i) await new Promise((r) => setTimeout(r, PAUSE));
+    const left = end - Date.now();
+    if (left < 500) return null;
+    const data = await ask(country, number, left);
+    if (data) return data;
+  }
+  return null;
+}
+
+/** The form asks once and the server checks again on sending: the same answer serves both. */
+const known = new Map<string, { until: number; data: Answer }>();
+export const resetVat = () => known.clear();
+
+export async function lookupVat(input: string, budget = 14_000): Promise<VatResult> {
   const empty = { name: '', street: '', postcode: '', city: '' };
   const p = parseVat(input);
   if (!p) return { status: 'malformed', vat: input.trim().slice(0, 20), country: '', ...empty };
   const base = { vat: formatVat(p.country, p.number), country: p.country === 'EL' ? 'GR' : p.country === 'XI' ? 'GB' : p.country, ...empty };
   if (!p.eu) return { status: 'outside_eu', ...base };
-  const data = (await ask(p.country, p.number, timeout)) ?? (await ask(p.country, p.number, timeout));
+  const key = p.country + p.number;
+  const hit = known.get(key);
+  const data = hit && hit.until > Date.now() ? hit.data : await askUntil(p.country, p.number, budget);
   if (!data) return { status: 'unavailable', ...base };
+  if (known.size > 500) known.clear();
+  known.set(key, { until: Date.now() + 3_600_000, data });
   if (data.isValid !== true) return { status: 'not_found', ...base };
   return { status: 'valid', ...base, name: clean(data.name), ...parseViesAddress(clean(data.address)) };
 }

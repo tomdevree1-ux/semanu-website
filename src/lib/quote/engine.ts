@@ -1,5 +1,5 @@
 import 'server-only';
-import { CONF_GROUPS, CONF_MAX, CONF_PART_IDS } from '@/content/configuratorBuilder';
+import { CONF_GROUPS, CONF_MAX, CONF_NOT_IN_ERP, CONF_PART_IDS } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY } from '@/content/configuratorCopy';
 import { ERP_BUILDER_NL, SHARED_PARTS } from '@/content/erpBuilder';
 import { amountsIn } from '@/lib/pricing/estimate';
@@ -48,7 +48,7 @@ export function quoteCatalog() {
       sizes: nl.sizes,
       models: { yes: nl.modelsYes.name, no: nl.modelsNo.name },
       groups: nl.groups,
-      parts: CONF_PART_IDS.map((id) => ({ id, name: nl.parts[id], group: CONF_GROUPS[id] })),
+      parts: CONF_PART_IDS.map((id) => ({ id, name: nl.parts[id], group: CONF_GROUPS[id], inErp: !CONF_NOT_IN_ERP.includes(id) })),
     },
     erp: ERP_BUILDER_NL.phases.map((p) => ({ title: p.title, modules: p.modules.map((m) => ({ id: m.id, name: m.name, text: m.text, parts: m.parts, onRequest: !!m.onRequest, shared: SHARED_PARTS[m.id] ?? {} })) })),
   };

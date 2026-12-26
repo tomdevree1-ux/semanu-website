@@ -1,9 +1,13 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { formatVat, lookupVat, parseVat, parseViesAddress } from './vies';
+import { formatVat, lookupVat, parseVat, parseViesAddress, resetVat } from './vies';
 
 const answer = (body: unknown, status = 200) => vi.fn(async () => new Response(JSON.stringify(body), { status }));
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+  resetVat();
+});
 
 describe('VAT number', () => {
   it('reads the ways people write it', () => {
@@ -44,16 +48,32 @@ describe('every outcome has a way on', () => {
     vi.stubGlobal('fetch', answer({ isValid: false, userError: 'INVALID' }));
     expect(await lookupVat('BE0123456789')).toMatchObject({ status: 'not_found' });
   });
-  it('a member state that is down is not "not found", after two tries', async () => {
+  it('a member state that is down is not "not found", after six tries', async () => {
+    vi.useFakeTimers();
     const down = answer({ isValid: false, userError: 'MS_UNAVAILABLE' });
     vi.stubGlobal('fetch', down);
-    expect(await lookupVat('BE0828291116')).toMatchObject({ status: 'unavailable', vat: 'BE 0828.291.116' });
-    expect(down).toHaveBeenCalledTimes(2);
+    const result = lookupVat('BE0828291116');
+    await vi.runAllTimersAsync();
+    expect(await result).toMatchObject({ status: 'unavailable', vat: 'BE 0828.291.116' });
+    expect(down).toHaveBeenCalledTimes(6);
   });
-  it('second try answers', async () => {
+  it('gives up when the time is over', async () => {
+    const down = answer({ isValid: false, userError: 'MS_MAX_CONCURRENT_REQ' });
+    vi.stubGlobal('fetch', down);
+    expect(await lookupVat('BE0828291116', 700)).toMatchObject({ status: 'unavailable' });
+    expect(down).toHaveBeenCalledTimes(1);
+  });
+  it('busy or down at first, a later try answers and is remembered', async () => {
+    vi.useFakeTimers();
+    const replies = [() => { throw new Error('timeout'); }, () => ({ isValid: false, userError: 'MS_MAX_CONCURRENT_REQ' }), () => ({ isValid: true, name: 'X', address: 'A 1\n2000 Antwerpen' })];
     let n = 0;
-    vi.stubGlobal('fetch', vi.fn(async () => { if (!n++) throw new Error('timeout'); return new Response(JSON.stringify({ isValid: true, name: 'X', address: 'A 1\n2000 Antwerpen' })); }));
-    expect(await lookupVat('BE0828291116')).toMatchObject({ status: 'valid', city: 'Antwerpen' });
+    const f = vi.fn(async () => new Response(JSON.stringify(replies[n++]())));
+    vi.stubGlobal('fetch', f);
+    const result = lookupVat('BE0828291116');
+    await vi.runAllTimersAsync();
+    expect(await result).toMatchObject({ status: 'valid', city: 'Antwerpen' });
+    expect(await lookupVat('0828.291.116')).toMatchObject({ status: 'valid', city: 'Antwerpen' });
+    expect(f).toHaveBeenCalledTimes(3);
   });
   it('outside the EU and nonsense ask nobody', async () => {
     const f = answer({});

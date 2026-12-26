@@ -136,6 +136,10 @@ describe('/api/quote-engine', () => {
     expect(text).toContain('Stuklijst');
     for (const price of ['2500', '4500', '1368', '750', '999']) expect(text).not.toContain(price);
   });
+  it('looks up a VAT number for OPS', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ isValid: true, name: 'V', address: 'Straat 1\n9000 Gent' }))));
+    expect(await (await ask({ action: 'vat', vat: 'BE0403170701' }, SECRET)).json()).toMatchObject({ status: 'valid', city: 'Gent' });
+  });
   it('makes a quote and refuses a wrong one', async () => {
     const ok = await ask({ action: 'make', input: input(), meta }, SECRET);
     expect(ok.status).toBe(200);
