@@ -63,7 +63,6 @@ export type QuoteCopy = {
   mailText: string[];
   once: string;
   hosting: string;
-  exVat: string;
   mailNotIncluded: string;
   mailNext: string;
   mailPlan: string;
@@ -144,7 +143,6 @@ const nl: QuoteCopy = {
   mailText: ['Bedankt voor uw aanvraag en interesse in SEMANU.', 'In bijlage vindt u alvast onze offerte met richtprijs, zodat u meteen een goed idee hebt van de prijs. Alles is nog aanpasbaar naar uw wensen.'],
   once: 'Eenmalig',
   hosting: 'Hosting en SLA',
-  exVat: 'Bedragen exclusief btw',
   mailNotIncluded: 'Deze onderdelen zitten nog niet in het bedrag. We hebben er eerst wat meer info voor nodig:',
   mailNext: 'Ik bel u binnenkort om rustig kennis te maken en uw keuzes te overlopen. Daarna krijgt u een definitieve offerte met vaste prijzen en een planning.',
   mailPlan: 'Kiest u liever zelf een moment voor ons gesprek? Dat kan ook.',
@@ -253,7 +251,6 @@ const en: QuoteCopy = {
   mailText: ['Thank you for your request and your interest in SEMANU.', 'Attached you will find our quote with an indicative price, so you have a good idea of the cost right away. Everything can still be adapted to your wishes.'],
   once: 'One-off',
   hosting: 'Hosting and SLA',
-  exVat: 'Amounts excluding VAT',
   mailNotIncluded: 'These items are not in the amount yet. We need a bit more information first:',
   mailNext: 'I will call you soon to get acquainted and to go through your choices. After that you receive a final quote with fixed prices and a schedule.',
   mailPlan: 'Would you rather pick a time for our call yourself? That is possible too.',
@@ -334,7 +331,6 @@ const de: QuoteCopy = {
   mailText: ['vielen Dank für Ihre Anfrage und Ihr Interesse an SEMANU.', 'Im Anhang finden Sie unser Angebot mit einem Richtpreis, damit Sie sofort eine gute Vorstellung vom Preis haben. Alles lässt sich noch an Ihre Wünsche anpassen.'],
   once: 'Einmalig',
   hosting: 'Hosting und SLA',
-  exVat: 'Beträge zzgl. MwSt.',
   mailNotIncluded: 'Diese Teile sind noch nicht im Betrag enthalten. Dafür brauchen wir zuerst noch einige Informationen:',
   mailNext: 'Ich rufe Sie in Kürze an, damit wir uns kennenlernen und Ihre Auswahl besprechen. Danach erhalten Sie ein endgültiges Angebot mit Festpreisen und Zeitplan.',
   mailPlan: 'Möchten Sie den Zeitpunkt für unser Gespräch lieber selbst wählen? Auch das geht.',
@@ -415,7 +411,6 @@ const fr: QuoteCopy = {
   mailText: ['Merci pour votre demande et votre intérêt pour SEMANU.', 'Vous trouverez en annexe notre offre avec un prix indicatif, pour que vous ayez tout de suite une bonne idée du prix. Tout peut encore être adapté à vos souhaits.'],
   once: 'Montant unique',
   hosting: 'Hébergement et SLA',
-  exVat: 'Montants hors TVA',
   mailNotIncluded: 'Ces éléments ne sont pas encore compris dans le montant. Il nous faut d’abord quelques informations :',
   mailNext: 'Je vous appellerai bientôt pour faire connaissance et parcourir vos choix. Vous recevrez ensuite une offre définitive avec des prix fixes et un planning.',
   mailPlan: 'Vous préférez choisir vous-même le moment de notre entretien ? C’est possible aussi.',
@@ -496,7 +491,6 @@ const es: QuoteCopy = {
   mailText: ['Gracias por su solicitud y su interés en SEMANU.', 'Adjunta encontrará nuestra oferta con un precio orientativo, para que tenga enseguida una buena idea del precio. Todo se puede adaptar todavía a sus deseos.'],
   once: 'Importe único',
   hosting: 'Alojamiento y SLA',
-  exVat: 'Importes sin IVA',
   mailNotIncluded: 'Estos elementos todavía no están en el importe. Primero necesitamos un poco más de información:',
   mailNext: 'Le llamaré pronto para conocernos y repasar sus opciones. Después recibirá una oferta definitiva con precios fijos y una planificación.',
   mailPlan: '¿Prefiere elegir usted mismo el momento de nuestra conversación? También es posible.',
