@@ -9,6 +9,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { env } from '@/lib/env';
 
+// Page title (Tom, December 2026): "About SEMANU" instead of the bare nav label.
+const ABOUT_TITLE: Record<string, string> = { nl: 'Over SEMANU', en: 'About SEMANU', de: 'Über SEMANU', fr: 'À propos de SEMANU', es: 'Sobre SEMANU' };
+
 export async function generateMetadata({
   params,
 }: {
@@ -17,8 +20,6 @@ export async function generateMetadata({
   const { locale } = await params;
   const tn = await getTranslations({ locale, namespace: 'nav' });
   const ta = await getTranslations({ locale, namespace: 'about' });
-  // Page title (Tom, December 2026): "About SEMANU" instead of the bare nav label.
-  const ABOUT_TITLE: Record<string, string> = { nl: 'Over SEMANU', en: 'About SEMANU', de: 'Über SEMANU', fr: 'À propos de SEMANU', es: 'Sobre SEMANU' };
   return pageMetadata({ title: ABOUT_TITLE[locale] ?? tn('about'), description: ta('metaDescription'), path: '/about', locale });
 }
 
@@ -49,7 +50,7 @@ export default async function AboutPage({
   const aboutPageLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: t('title'),
+    name: ABOUT_TITLE[locale] ?? t('title'),
     description: t('intro'),
     url: `${env.siteUrl}/${locale}/about`,
     inLanguage: locale,
@@ -76,7 +77,7 @@ export default async function AboutPage({
           <div className="grid items-start gap-x-12 gap-y-16 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="max-w-2xl">
               <span className="eyebrow eyebrow-spark text-red">{t('eyebrow')}</span>
-              <h1 className="h1-svc mt-4">{t('title')}</h1>
+              <h1 className="h1-svc mt-4"><BrandText>{t('title')}</BrandText></h1>
               <p className="lead mt-5 text-ink-soft"><BrandText>{t('intro')}</BrandText></p>
 
               <div className="mt-14">
