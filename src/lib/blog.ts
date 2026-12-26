@@ -32,6 +32,8 @@ export type PostMeta = {
   seoTitle: string;
   /** Optional list of cited source URLs (frontmatter `citations`), for schema.org `citation`. */
   citations: string[];
+  /** Reading time in whole minutes, at 200 words a minute. */
+  minutes: number;
 };
 
 /**
@@ -53,7 +55,7 @@ function parseFilename(file: string): { slug: string; locale: string } | null {
   return m ? { slug: m[1], locale: m[2] } : null;
 }
 
-function toMeta(slug: string, locale: string, data: Record<string, unknown>): PostMeta {
+function toMeta(slug: string, locale: string, data: Record<string, unknown>, content: string): PostMeta {
   return {
     slug,
     locale,
@@ -68,6 +70,7 @@ function toMeta(slug: string, locale: string, data: Record<string, unknown>): Po
     articleType: String(data.articleType ?? ''),
     seoTitle: String(data.seoTitle ?? ''),
     citations: Array.isArray(data.citations) ? data.citations.map(String) : [],
+    minutes: Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 200)),
   };
 }
 
@@ -81,8 +84,8 @@ export function getAllPosts(locale: string): PostMeta[] {
     )
     .map(({ file, parsed }) => {
       const raw = fs.readFileSync(path.join(BLOG_DIR, file), 'utf8');
-      const { data } = matter(raw);
-      return toMeta(parsed.slug, locale, data);
+      const { data, content } = matter(raw);
+      return toMeta(parsed.slug, locale, data, content);
     })
     .filter((p) => isPublishedDate(p.date))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -96,7 +99,7 @@ export async function getPost(
   if (!fs.existsSync(file)) return null;
   const raw = fs.readFileSync(file, 'utf8');
   const { data, content } = matter(raw);
-  const meta = toMeta(slug, locale, data);
+  const meta = toMeta(slug, locale, data, content);
   if (!isPublishedDate(meta.date)) return null;
   const { html, headings } = addHeadingIds(unlinkUnpublished(await marked.parse(content), locale));
   return { meta, html, headings };

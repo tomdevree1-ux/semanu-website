@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { SiteShell } from '@/components/SiteShell';
 import { JsonLd } from '@/components/JsonLd';
@@ -17,6 +16,9 @@ const BLOG_TITLE: Record<string, string> = {
   fr: 'Blog sur les configurateurs, les logiciels d’entreprise et l’AI',
   es: 'Blog sobre configuradores, software empresarial y AI',
 };
+
+/** Articles in the list beside the newest one. */
+const RECENT = 4;
 
 export async function generateMetadata({
   params,
@@ -51,7 +53,10 @@ export default async function BlogIndexPage({
   setRequestLocale(locale);
   const t = await getTranslations('blog');
   const posts = getAllPosts(locale);
-  const [featured, ...rest] = posts;
+  // The front page: the newest article large, the next four beside it, the rest below.
+  const [latest, ...others] = posts;
+  const recent = others.slice(0, RECENT);
+  const rest = others.slice(RECENT);
   // The blog is small; the two service pages below give readers a next step and
   // give the index real substance next to the post list.
   const services = serviceLinks(
@@ -92,68 +97,61 @@ export default async function BlogIndexPage({
   return (
     <SiteShell>
       <JsonLd data={[blogLd, itemListLd]} />
-      {/* Hero: full-bleed photo (laptop on the right) like the references page.
-          Navy title and intro on the light left side, with a soft wash for legibility. */}
-      <section className="relative -mt-[72px] flex min-h-[520px] items-end overflow-hidden text-ink md:min-h-0 md:aspect-[2/1]">
-        <Image src="/blog-hero.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[70%_center]" />
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(244,246,250,0.95) 0%, rgba(244,246,250,0.82) 36%, rgba(244,246,250,0.2) 58%, rgba(244,246,250,0) 72%)',
-          }}
-        />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
-        <div className="container-site relative pb-14 pt-[calc(72px+3rem)]">
-          <h1 className="font-display font-semibold leading-[1.0] tracking-[-0.04em] text-navy text-[clamp(44px,6vw,104px)]">
-            {t('title')}
-          </h1>
-          <p className="mt-6 max-w-[40ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft">{t('intro')}</p>
-        </div>
-      </section>
-
-      <section className="bg-paper pb-[clamp(64px,7vw,104px)] pt-[clamp(40px,5vw,72px)] text-ink">
+      {/* Front page: a large title, the newest article on navy and the next ones as a list. No photo. */}
+      <section className="bg-paper pb-[clamp(64px,7vw,104px)] pt-[clamp(32px,3.8vw,56px)] text-ink">
         <div className="container-site">
-          {posts.length === 0 ? (
-            <p className="text-ink-soft">{t('empty')}</p>
+          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+            <h1 className="font-display text-[clamp(72px,11vw,152px)] font-semibold leading-[0.86] tracking-[-0.055em] text-navy">
+              {t('title')}
+            </h1>
+            <p className="max-w-[44ch] text-[clamp(17px,1.35vw,20px)] leading-[1.55] text-ink-soft">{t('intro')}</p>
+          </div>
+          {!latest ? (
+            <p className="mt-14 text-ink-soft">{t('empty')}</p>
           ) : (
             <>
-              {/* Featured: the newest article, cover left (7/12) and text right (5/12). */}
-              <Link
-                href={`/blog/${featured.slug}`}
-                className="group grid overflow-hidden rounded-[28px] border border-[var(--line)] bg-white transition-shadow hover:shadow-[var(--shadow-pop)] lg:grid-cols-12"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-paper-2 lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
-                  {featured.cover ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={featured.cover}
-                      alt={featured.title}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500"
-                    />
-                  ) : null}
-                </div>
-                <div
-                  className="flex flex-col justify-end p-[clamp(28px,3vw,48px)] lg:col-span-5"
-                  style={{ backgroundImage: 'linear-gradient(180deg, var(--color-line-blue) 0%, var(--color-white) 60%)' }}
+              <div className="mt-[clamp(40px,4vw,56px)] grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+                <Link
+                  href={`/blog/${latest.slug}`}
+                  className="group flex flex-col rounded-[24px] bg-navy p-[clamp(26px,3.1vw,46px)] text-white lg:min-h-[452px]"
                 >
-                  <time className="text-sm text-ink-soft">
-                    {formatDate(featured.date, locale)}
-                  </time>
-                  <h2 className="mt-3 font-display font-semibold leading-[1.08] tracking-[-0.025em] text-navy text-[clamp(26px,2.6vw,42px)]">
-                    {featured.title}
+                  <p className="text-[16px] font-semibold text-mint">{t('latest')}</p>
+                  <h2 className="mt-5 text-balance break-words font-display text-[clamp(28px,3.7vw,53px)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
+                    {latest.title}
                   </h2>
-                  <p className="mt-4 text-[clamp(15px,1.15vw,17px)] leading-relaxed text-ink-soft">{featured.description}</p>
-                  <span className="mt-6 text-sm text-red">
-                    {t('readMore')}{' '}
-                    <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                  <p className="mb-8 mt-5 max-w-[54ch] text-[clamp(16px,1.25vw,18px)] leading-relaxed text-paper/80">{latest.description}</p>
+                  <span className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <span className="btn btn-spark">
+                      {t('readMore')} <span aria-hidden className="btn-arrow" />
+                    </span>
+                    <span className="text-[16px] text-paper/80">
+                      <time dateTime={latest.date}>{formatDate(latest.date, locale)}</time>, {t('minutes', { count: latest.minutes })}
+                    </span>
                   </span>
-                </div>
-              </Link>
+                </Link>
+                {recent.length > 0 && (
+                  <div className="flex flex-col rounded-[24px] border border-[var(--line)] bg-white px-[clamp(24px,2.5vw,36px)] pb-5 pt-[clamp(26px,2.5vw,36px)]">
+                    <h2 className="font-display text-[24px] font-semibold leading-tight tracking-[-0.025em] text-navy">{t('alsoRecent')}</h2>
+                    <ul className="mt-1.5 flex grow flex-col justify-between">
+                      {recent.map((post) => (
+                        <li key={post.slug} className="border-t border-[var(--line)] first:border-t-0">
+                          <Link href={`/blog/${post.slug}`} className="group block py-4">
+                            <h3 className="font-display text-[clamp(18px,1.4vw,20px)] font-semibold leading-tight tracking-[-0.02em] text-navy group-hover:text-mint-deep">
+                              {post.title}
+                            </h3>
+                            <p className="mt-1.5 text-[15px] text-ink-soft">
+                              <time dateTime={post.date}>{formatDate(post.date, locale)}</time>, {t('minutes', { count: post.minutes })}
+                            </p>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
 
               {/* The rest: three columns with cover thumbnails. */}
-              <div className="mt-[clamp(28px,3vw,44px)] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-[clamp(36px,3.6vw,52px)] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((post) => (
                   <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col">
                     <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] border border-[var(--line)] bg-paper-2">
@@ -183,7 +181,7 @@ export default async function BlogIndexPage({
       </section>
 
       {/* Next step: title left (4/12), the two service cards right (8/12). */}
-      <section className="border-t border-[var(--line)] bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site grid gap-x-16 gap-y-10 lg:grid-cols-12">
           <h2 className="font-display leading-[1.12] font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)] lg:col-span-4">
             {t('servicesTitle')}
