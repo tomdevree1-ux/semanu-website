@@ -300,7 +300,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
           id: 'time',
           name: 'Tijdregistratie',
           text: 'Uren per project, naast het budget dat u voorzag.',
-          parts: ['Budget per project', 'Onderaannemers', 'Export naar loonverwerking', 'In- en uitklokken', 'Uren goedkeuren', 'Overuren', 'Aanwezigheid op de werf (Checkinatwork)'],
+          parts: ['Budget per project', 'Onderaannemers', 'Export naar loonverwerking', 'In- en uitklokken', 'Uren goedkeuren', 'Overuren', 'Aanwezigheid (ziekte/vakantie)'],
         },
         {
           id: 'invoicing',
