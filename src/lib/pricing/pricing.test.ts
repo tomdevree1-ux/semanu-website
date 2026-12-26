@@ -1,11 +1,10 @@
-import { readFileSync } from 'node:fs';
 // @vitest-environment node
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/estimate/route';
-import { CONF_NOT_IN_ERP, CONF_PART_IDS, CONF_START, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_NOT_IN_ERP, CONF_PART_IDS, CONF_START, type ConfChoice, type ConfPart } from '@/content/configuratorBuilder';
 import { ERP_BUILDER_NL as copy, SHARED_PARTS, type ErpSelection } from '@/content/erpBuilder';
 import { resetRateLimits } from '@/lib/security/memory-ratelimit';
 import { estimate, estimateNote } from './estimate';
@@ -44,6 +43,15 @@ describe('configurator price', () => {
     expect(confPrice(conf({ families: 2 }))).toBe(2000 + 2500);
   });
 
+  it('adds 350 per extra family for every export file, not for the sales options', () => {
+    const files = { parts: ['quote', 'bom', 'siteplan', 'ar'] as ConfPart[] };
+    expect(confPrice(conf({ ...files, families: 4 })) - confPrice(conf(files))).toBe(3 * 2500 + 3 * 3 * 350);
+    expect(confPrice(conf({ ...files, size: 'free', families: 2 })) - confPrice(conf({ ...files, size: 'free' }))).toBe(2500 + 3 * 350);
+    // The same file picked in an ERP module instead of in the configurator costs the same.
+    const c: ConfChoice = { ...CONF_START, size: 'fixed', families: 3, parts: ['quote'] };
+    expect(erp({ configurator: [], documents: ['Zaaglijst'] }, c)).toEqual(erp({ configurator: [], documents: [] }, { ...c, parts: ['quote', 'cutlist'] }));
+  });
+
   it('matches the full list with one model and one integration', () => {
     const all = { parts: CONF_PART_IDS, integrations: 1 };
     expect(confPrice(conf(all))).toBe(28816);
@@ -64,7 +72,7 @@ describe('price in the blog', () => {
     const eur = confPrice(conf({ parts: ['quote'] }));
     const written: Record<string, string> = { nl: 'nl-BE', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' };
     for (const [locale, format] of Object.entries(written)) {
-      const text = readFileSync(`content/blog/3d-configurator-cost.${locale}.md`, 'utf8').replace(/\s/g, ' ');
+      const text = fs.readFileSync(`content/blog/3d-configurator-cost.${locale}.md`, 'utf8').replace(/\s/g, ' ');
       expect(text, locale).toContain(`**€${eur.toLocaleString(format, { useGrouping: 'always' } as Intl.NumberFormatOptions).replace(/\s/g, ' ')}**`);
       expect(text, locale).toContain(`/${locale}/services/3d-configurators#builder`);
     }
