@@ -5,8 +5,8 @@ date: "2026-07-30"
 updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/3d-configurator-cost-cover.jpg"
-coverAlt: "Bouwwerf met een gebouw in aanbouw en digitale lagen voor 3D-visualisatie, BIM en afmetingen"
+cover: "/blog/3d-configurator-cost-cover-2.jpg"
+coverAlt: "Tablet met de 3D-configurator van Outdoor World: de klant stelt zelf zijn terrasoverkapping samen en vraagt een offerte aan"
 ---
 
 Wie zoekt naar een 3D-configurator heeft meestal al een beeld voor ogen. De klant stelt op je website zelf zijn overkapping, tuinhuis, zetel of machine samen. Hij ziet het 3D-beeld en de prijs live veranderen en bestelt zonder dagenlang offerteverkeer. Dit artikel legt uit hoe je daar komt: wat een 3D-configurator precies is, wanneer je product er geschikt voor is, wat het kost en of je beter software koopt of laat bouwen.

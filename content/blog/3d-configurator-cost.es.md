@@ -5,8 +5,8 @@ date: "2026-07-30"
 updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/3d-configurator-cost-cover.jpg"
-coverAlt: "Obra con un edificio en construcción y capas digitales de visualización 3D, BIM y dimensiones"
+cover: "/blog/3d-configurator-cost-cover-2.jpg"
+coverAlt: "Tableta con el configurador 3D de Outdoor World: el cliente diseña su propia cubierta de terraza y solicita un presupuesto"
 ---
 
 Si está pensando en un configurador 3D, probablemente ya tiene una imagen en mente. Su cliente compone en su web su propia pérgola, caseta de jardín, sofá o máquina. Ve cómo la vista 3D y el precio cambian en directo y hace el pedido sin días de idas y venidas con presupuestos. Esta guía explica cómo llegar ahí: qué es exactamente un configurador 3D, si su producto es adecuado, cuánto cuesta y si conviene comprar software o encargar su desarrollo.
