@@ -254,10 +254,10 @@ export function PartsStep({ copy, modules, selection, missing, onToggle, conf, c
       <div data-erp-parts className={`mt-5 space-y-4 ${modules.length > 2 ? 'lg:scroll-bar lg:h-0 lg:min-h-[max(440px,calc(100dvh-400px))] lg:grow lg:overflow-y-auto lg:pr-3' : ''}`}>
         {modules.map((m) => (
           <div key={m.id} hidden={!selection[m.id]} data-erp-missing={missing.includes(m.id) ? '' : undefined} role="group" aria-label={m.name} className={`scroll-mt-28 rounded-[20px] border bg-white p-[clamp(18px,1.9vw,28px)] ${missing.includes(m.id) ? 'border-danger' : 'border-[var(--line)]'}`}>
-            <h4 className="flex items-center gap-3 font-display text-[clamp(20px,1.5vw,24px)] font-semibold tracking-[-0.02em] text-navy">
+            <h4 className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-display text-[clamp(20px,1.5vw,24px)] font-semibold tracking-[-0.02em] text-navy">
               <ErpIcon id={m.id} className="h-7 w-7 shrink-0 text-mint-deep" />
               {m.name}
-              {m.onRequest && <span className="rounded-full bg-mint px-3 py-1 font-sans text-[14px] font-semibold tracking-normal text-navy">{copy.ownPrice}</span>}
+              {m.onRequest && <span className="whitespace-nowrap rounded-full bg-mint px-3 py-1 font-sans text-[14px] font-semibold tracking-normal text-navy">{copy.ownPrice}</span>}
             </h4>
             <p className="mt-1.5 text-[17px] leading-relaxed text-ink-soft">{m.text}</p>
             {missing.includes(m.id) && <p className="mt-4 text-[16px] font-semibold text-danger">{copy.needPartHere}</p>}
