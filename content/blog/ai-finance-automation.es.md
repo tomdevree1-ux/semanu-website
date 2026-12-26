@@ -5,8 +5,8 @@ date: "2026-07-17"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/ai-finance-automation-cover.svg"
-coverAlt: "Esquema: documentos que pasan por un paso de IA y salen como asiento aprobado y tabla"
+cover: "/blog/ai-finance-automation-cover-2.jpg"
+coverAlt: "Antigua máquina de calcular cuya larga tira de papel termina en una pluma y una línea de firma vacía: la IA calcula, la persona firma"
 ---
 
 El departamento financiero funciona gracias a un flujo constante de información estructurada: facturas con los mismos campos, movimientos bancarios con importes y conceptos, informes periódicos con columnas fijas. A primera vista es el terreno ideal para la automatización. Sin embargo, no todas las tareas financieras se pueden dejar sin más en manos de un sistema de IA. Una clasificación errónea o un asiento en la cuenta contable equivocada puede distorsionar sus cifras mensuales de forma dolorosa. El verdadero reto no es «¿qué puede hacer la tecnología?», sino «¿cómo se reparte bien el trabajo entre sistemas y personas?».

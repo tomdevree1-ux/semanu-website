@@ -5,8 +5,8 @@ date: "2026-07-17"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/ai-finance-automation-cover.svg"
-coverAlt: "Diagram: documents pass through an AI step and come out as an approved entry and a table"
+cover: "/blog/ai-finance-automation-cover-2.jpg"
+coverAlt: "Old adding machine with a long paper strip ending at a fountain pen and an empty signature line: AI calculates, a human signs"
 ---
 
 A finance department runs on a steady stream of structured information: invoices with the same fields, bank transactions with amounts and references, recurring reports with fixed columns. At first glance that looks like ideal territory for automation. Yet not every finance task is safe to hand over to an AI system. A wrong classification or a booking on the wrong general ledger account can distort your monthly figures painfully. So the real challenge is not "what can the technology do" but "how do you split the work correctly between systems and people".

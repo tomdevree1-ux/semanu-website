@@ -5,8 +5,8 @@ date: "2026-07-17"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/ai-finance-automation-cover.svg"
-coverAlt: "Schema: Dokumente durchlaufen einen KI-Schritt und werden zu einer freigegebenen Buchung und einer Tabelle"
+cover: "/blog/ai-finance-automation-cover-2.jpg"
+coverAlt: "Alte Rechenmaschine mit langem Papierstreifen, der bei einem Füller und einer leeren Unterschriftslinie endet: KI rechnet, der Mensch unterschreibt"
 ---
 
 Die Finanzabteilung lebt von einem stetigen Strom strukturierter Informationen: Rechnungen mit denselben Feldern, Bankbewegungen mit Beträgen und Verwendungszwecken, wiederkehrende Berichte mit festen Spalten. Auf den ersten Blick ist das ideales Terrain für Automatisierung. Dennoch eignet sich nicht jede Finanzaufgabe dafür, sie einfach einem KI-System zu überlassen. Eine falsche Klassifizierung oder eine Buchung auf dem falschen Sachkonto kann Ihre Monatszahlen empfindlich verzerren. Die eigentliche Herausforderung ist also nicht "Was kann die Technologie?", sondern "Wie teilen Sie die Arbeit richtig zwischen Systemen und Menschen auf?".
