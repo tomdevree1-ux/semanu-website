@@ -47,9 +47,9 @@ describe('configurator price', () => {
     const files = { parts: ['quote', 'bom', 'siteplan', 'ar'] as ConfPart[] };
     expect(confPrice(conf({ ...files, families: 4 })) - confPrice(conf(files))).toBe(3 * 2500 + 3 * 3 * 350);
     expect(confPrice(conf({ ...files, size: 'free', families: 2 })) - confPrice(conf({ ...files, size: 'free' }))).toBe(2500 + 3 * 350);
-    // The same file picked in an ERP module instead of in the configurator costs the same.
+    // Only in the configurator: a file picked in an ERP module keeps its own price.
     const c: ConfChoice = { ...CONF_START, size: 'fixed', families: 3, parts: ['quote'] };
-    expect(erp({ configurator: [], documents: ['Zaaglijst'] }, c)).toEqual(erp({ configurator: [], documents: [] }, { ...c, parts: ['quote', 'cutlist'] }));
+    expect(erp({ configurator: [], documents: ['Zaaglijst'] }, c)!.once - erp({ configurator: [], documents: [] }, c)!.once).toBe(999);
   });
 
   it('matches the full list with one model and one integration', () => {

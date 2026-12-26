@@ -124,7 +124,7 @@ Never compare on build price alone. The cost of a wrongly specified project (a r
 Free dimensions, bills of materials, cutting lists, drawings, extra product families and integrations are options you add. If you have no 3D models yet, we make them at a price on request. You handle hosting and maintenance yourself or leave them to us for a fixed monthly fee.
 
 <div style="margin:2rem 0 2.5rem;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">What would your configurator cost?</strong>
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Want to know what a configurator costs at <span class="brand-mark">semanu</span>?</strong>
   <p style="margin:0 0 1.1rem;color:#5B667C">Select what you need and you see your indicative price straight away.</p>
   <a href="/en/services/3d-configurators#builder" style="display:inline-block;background:#16233D;color:#FFFFFF;text-decoration:none;border-radius:8px;padding:0.8rem 1.3rem;font-weight:600">Calculate your price</a>
 </div>
@@ -136,12 +136,6 @@ Free dimensions, bills of materials, cutting lists, drawings, extra product fami
 3. **Architecture and choice of build partner:** compare quotes against the same document.
 4. **Build:** iterative sprints with demos and acceptance tests against the specification.
 5. **Integration, aftercare and optimisation:** go live, measure and keep managing the rules yourself.
-
-<div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Wondering whether your product is configurable?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> builds custom 3D configurators. We start from your product rules and connect the configurator to your quoting and order process.</p>
-  <a href="/en/services/3d-configurators#builder"><strong>Calculate your price →</strong></a>
-</div>
 
 ## When is a 3D configurator a bad idea?
 

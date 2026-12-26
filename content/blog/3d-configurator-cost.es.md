@@ -124,7 +124,7 @@ No compare nunca solo el precio de desarrollo. El coste de un proyecto mal espec
 Las medidas libres, las listas de materiales, las listas de corte, los planos, más familias de productos y las integraciones se añaden según lo que necesite. Si aún no tiene modelos 3D, los creamos a un precio a consultar. El alojamiento y el mantenimiento los lleva usted mismo o nos los deja a nosotros por una cuota mensual fija.
 
 <div style="margin:2rem 0 2.5rem;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">¿Cuánto costaría su configurador?</strong>
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">¿Quiere saber cuánto cuesta un configurador en <span class="brand-mark">semanu</span>?</strong>
   <p style="margin:0 0 1.1rem;color:#5B667C">Seleccione lo que necesita y verá su precio orientativo al instante.</p>
   <a href="/es/services/3d-configurators#builder" style="display:inline-block;background:#16233D;color:#FFFFFF;text-decoration:none;border-radius:8px;padding:0.8rem 1.3rem;font-weight:600">Calcular su precio</a>
 </div>
@@ -136,12 +136,6 @@ Las medidas libres, las listas de materiales, las listas de corte, los planos, m
 3. **Arquitectura y elección del socio de desarrollo:** compare los presupuestos sobre la base del mismo documento.
 4. **Desarrollo:** sprints iterativos con demostraciones y pruebas de aceptación frente a la especificación.
 5. **Integración, soporte y optimización:** puesta en marcha, medición y gestión propia de las reglas.
-
-<div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">¿Duda si su producto es configurable?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> desarrolla configuradores 3D a medida. Partimos de sus reglas de producto y conectamos el configurador a su proceso de presupuestos y pedidos.</p>
-  <a href="/es/services/3d-configurators#builder"><strong>Calcular su precio →</strong></a>
-</div>
 
 ## ¿Cuándo no es buena idea un configurador 3D?
 

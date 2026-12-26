@@ -13,7 +13,8 @@ const FREE_FACTOR = 3;
 const BASE = 1000;
 const PRICE_LOGIC = 1000; // scaled
 const EXTRA_FAMILY = 2500;
-/** Per extra family and per export file: every document or plan also has to be made for that product. */
+/** Per extra family and per export file: every document or plan also has to be made for that product.
+ * Only for what is chosen in the configurator, not for the parts of an ERP module. */
 const EXTRA_FAMILY_FILE = 350;
 const LANGUAGE = 499;
 const INTEGRATION = 1500;
@@ -91,13 +92,13 @@ export const ERP_MODULES: Record<string, { base: Amount; parts: (Amount | typeof
   reporting: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
 };
 
-/** The price of a part that the configurator has too: the same with its sizes and product families. */
-export function sharedAmount(key: SharedPart, size: 'fixed' | 'free', families = 1): Amount {
+/** The price of a part that the configurator has too: the same with fixed and with free sizes. */
+export function sharedAmount(key: SharedPart, size: 'fixed' | 'free'): Amount {
   const free = size === 'free';
   if (key === 'logic') return [PRICE_LOGIC * (free ? FREE_FACTOR : 1), MONTHLY_PRICE_LOGIC];
   if (key === 'language') return [LANGUAGE, 0];
   if (key === 'integration') return [INTEGRATION, MONTHLY_INTEGRATION];
-  return [PARTS[key].price * (free && PARTS[key].scaled ? FREE_FACTOR : 1) + familyFiles(key, families), PARTS[key].monthly[free ? 1 : 0]];
+  return [PARTS[key].price * (free && PARTS[key].scaled ? FREE_FACTOR : 1), PARTS[key].monthly[free ? 1 : 0]];
 }
 
 /** Everything chosen; the configurator in it is priced exactly as on its own page. Parts the
@@ -113,7 +114,7 @@ export function erpPrice(e: ErpEstimate): { once: number; monthly: number } | nu
     for (const i of new Set(m.parts)) {
       if (inConf.includes(i)) continue;
       const shared = SHARED_PARTS[id]?.[i];
-      const amount = shared ? sharedAmount(shared, conf?.size ?? 'fixed', conf?.families) : ERP_MODULES[id]?.parts[i];
+      const amount = shared ? sharedAmount(shared, conf?.size ?? 'fixed') : ERP_MODULES[id]?.parts[i];
       if (amount) amounts.push(amount);
     }
   }

@@ -124,7 +124,7 @@ Vergleichen Sie nie allein den Baupreis. Die Kosten eines falsch spezifizierten 
 Freie Maße, Stücklisten, Zuschnittlisten, Zeichnungen, weitere Produktfamilien und Schnittstellen wählen Sie dazu. Haben Sie noch keine 3D-Modelle, erstellen wir sie zu einem Preis auf Anfrage. Hosting und Wartung übernehmen Sie selbst oder überlassen Sie uns für einen festen Monatsbetrag.
 
 <div style="margin:2rem 0 2.5rem;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Was kostet Ihr Konfigurator?</strong>
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Möchten Sie wissen, was ein Konfigurator bei <span class="brand-mark">semanu</span> kostet?</strong>
   <p style="margin:0 0 1.1rem;color:#5B667C">Wählen Sie aus, was Sie brauchen, und Sie sehen sofort Ihren Richtpreis.</p>
   <a href="/de/services/3d-configurators#builder" style="display:inline-block;background:#16233D;color:#FFFFFF;text-decoration:none;border-radius:8px;padding:0.8rem 1.3rem;font-weight:600">Richtpreis berechnen</a>
 </div>
@@ -136,12 +136,6 @@ Freie Maße, Stücklisten, Zuschnittlisten, Zeichnungen, weitere Produktfamilien
 3. **Architektur und Wahl des Umsetzungspartners:** Angebote vergleichen Sie auf Basis desselben Dokuments.
 4. **Bau:** iterativ in Sprints mit Demos und Abnahmetests gegen die Spezifikation.
 5. **Kopplung, Nachsorge und Optimierung:** live gehen, messen und Regeln selbst weiterpflegen.
-
-<div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Unsicher, ob Ihr Produkt konfigurierbar ist?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> baut 3D-Konfiguratoren nach Maß. Wir beginnen bei Ihren Produktregeln und verbinden den Konfigurator mit Ihrem Angebots- und Bestellprozess.</p>
-  <a href="/de/services/3d-configurators#builder"><strong>Richtpreis berechnen →</strong></a>
-</div>
 
 ## Wann ist ein 3D-Konfigurator keine gute Idee?
 

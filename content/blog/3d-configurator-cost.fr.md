@@ -124,7 +124,7 @@ Ne comparez jamais le seul prix de développement. Le coût d'un projet mal spé
 Dimensions libres, nomenclatures, listes de découpe, dessins, familles de produits supplémentaires et intégrations s’ajoutent selon vos besoins. Si vous n’avez pas encore de modèles 3D, nous les réalisons à un prix sur demande. Vous gérez vous-même l’hébergement et la maintenance ou vous nous les confiez pour un montant mensuel fixe.
 
 <div style="margin:2rem 0 2.5rem;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Combien coûterait votre configurateur ?</strong>
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Vous voulez savoir combien coûte un configurateur chez <span class="brand-mark">semanu</span> ?</strong>
   <p style="margin:0 0 1.1rem;color:#5B667C">Sélectionnez ce dont vous avez besoin et votre prix indicatif s’affiche aussitôt.</p>
   <a href="/fr/services/3d-configurators#builder" style="display:inline-block;background:#16233D;color:#FFFFFF;text-decoration:none;border-radius:8px;padding:0.8rem 1.3rem;font-weight:600">Calculer votre prix</a>
 </div>
@@ -136,12 +136,6 @@ Dimensions libres, nomenclatures, listes de découpe, dessins, familles de produ
 3. **Architecture et choix du partenaire de développement :** comparez les offres sur la base du même document.
 4. **Développement :** sprints itératifs avec démos et tests d'acceptation par rapport à la spécification.
 5. **Couplage, suivi et optimisation :** mise en ligne, mesure et gestion autonome des règles.
-
-<div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Vous doutez que votre produit soit configurable ?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> développe des configurateurs 3D sur mesure. Nous partons de vos règles produit et relions le configurateur à votre processus de devis et de commande.</p>
-  <a href="/fr/services/3d-configurators#builder"><strong>Calculer votre prix →</strong></a>
-</div>
 
 ## Quand un configurateur 3D est-il une mauvaise idée ?
 
