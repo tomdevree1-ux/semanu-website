@@ -88,7 +88,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
       wrongNote: 'De poort is 90 cm te kort.',
     },
     builderText:
-      'Een ERP-pakket op maat hoeft niet duur te zijn. U koopt alleen de functionaliteiten die u echt gaat gebruiken en dit op maat van uw huidige bedrijfsprocessen. Nieuwsgierig wat een ERP-pakket op maat kost? Vul dan zeker onze calculator hieronder in!',
+      'Een ERP-pakket op maat hoeft niet duur te zijn. U koopt alleen de functionaliteiten die u echt gaat gebruiken en dit op maat van uw huidige bedrijfsprocessen. Kies hieronder uw modules en bereken wat uw ERP op maat kost.',
     builder: ERP_BUILDER_NL,
     compareTitle: 'Bestaand ERP-pakket of een ERP op maat?',
     compareText: 'Niet elk bedrijf heeft maatwerk nodig, zo kiest u wat het best aansluit bij uw bedrijf.',
