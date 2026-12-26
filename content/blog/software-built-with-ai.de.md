@@ -5,8 +5,8 @@ date: "2026-08-24"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/software-built-with-ai-cover.jpg"
-coverAlt: "Schreibtisch mit Laptop, Code auf einem zweiten Bildschirm und Notizen zu Backups, Hosting und Rechtsberatung"
+cover: "/blog/software-built-with-ai-cover-2.jpg"
+coverAlt: "Alter Zinkeimer voller Wasser mit fünf Löchern, aus denen fünf Strahlen laufen: die fünf Risiken von mit KI gebauter Software"
 ---
 
 Ein Angebotsformular, ein Kundenportal, ein Planungstool: Mit KI-Codetools steht so etwas in Tagen statt Monaten. Das ist echter Fortschritt. Wir raten niemandem zur Umkehr. Doch wir schauen beruflich unter die Haube solcher Anwendungen und dabei entsteht immer dasselbe Bild. Die Software tut, was die Demo verspricht. Die Probleme stecken in allem, was die Demo nicht zeigt.

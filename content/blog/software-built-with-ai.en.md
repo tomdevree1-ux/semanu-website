@@ -5,8 +5,8 @@ date: "2026-08-24"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/software-built-with-ai-cover.jpg"
-coverAlt: "Desk with a laptop, code on a second screen and notes on backups, hosting and legal advice"
+cover: "/blog/software-built-with-ai-cover-2.jpg"
+coverAlt: "Old zinc bucket full of water with five holes and five jets running out: the five risks of software built with AI"
 ---
 
 A quote form, a client portal, a planning tool: with AI coding tools it is up and running in days instead of months. That is real progress. We advise nobody to go back. Still, we look under the hood of these applications for a living and the same picture comes out every time. The software does what the demo promises. The problems sit in everything the demo does not show.

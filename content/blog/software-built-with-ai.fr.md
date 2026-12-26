@@ -5,8 +5,8 @@ date: "2026-08-24"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/software-built-with-ai-cover.jpg"
-coverAlt: "Bureau avec un portable, du code sur un deuxième écran et des notes sur les sauvegardes, l’hébergement et le conseil juridique"
+cover: "/blog/software-built-with-ai-cover-2.jpg"
+coverAlt: "Vieux seau en zinc rempli d’eau, percé de cinq trous d’où sortent cinq jets : les cinq risques d’un logiciel construit avec l’IA"
 ---
 
 Un formulaire de devis, un portail client, un outil de planning : avec les outils de code IA, c'est opérationnel en quelques jours au lieu de plusieurs mois. C'est un vrai progrès. Nous ne conseillons à personne de revenir en arrière. Pourtant, nous regardons sous le capot de ces applications par métier et le même tableau ressort à chaque fois. Le logiciel fait ce que la démo promet. Les problèmes se trouvent dans tout ce que la démo ne montre pas.

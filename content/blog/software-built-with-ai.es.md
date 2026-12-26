@@ -5,8 +5,8 @@ date: "2026-08-24"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/software-built-with-ai-cover.jpg"
-coverAlt: "Escritorio con portátil, código en una segunda pantalla y notas sobre copias de seguridad, hosting y asesoría legal"
+cover: "/blog/software-built-with-ai-cover-2.jpg"
+coverAlt: "Viejo cubo de zinc lleno de agua con cinco agujeros y cinco chorros: los cinco riesgos del software creado con IA"
 ---
 
 Un formulario de presupuestos, un portal de clientes, una herramienta de planificación: con las herramientas de código con IA está en marcha en días en lugar de meses. Es un avance real. No aconsejamos a nadie volver atrás. Sin embargo, nuestro trabajo consiste en mirar bajo el capó de este tipo de aplicaciones y siempre aparece la misma imagen. El software hace lo que promete la demo. Los problemas están en todo lo que la demo no muestra.
