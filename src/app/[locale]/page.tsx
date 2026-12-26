@@ -307,14 +307,14 @@ const HOME: Record<ServicesLocale, HomeContent> = { en, de, fr, es, nl };
 
 /** A reusable iO-style section header: a large title, an optional ghost pill link
  *  on the right. */
-function SectionHead({ title, link, href, onDark = false, wide = false }: { title: string; link?: string; href?: string; onDark?: boolean; wide?: boolean }) {
+function SectionHead({ title, link, href, wide = false }: { title: string; link?: string; href?: string; wide?: boolean }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-5">
-      <h2 className={`h2 ${wide ? 'text-balance' : 'max-w-[18ch]'} ${onDark ? 'text-white' : 'text-ink'}`}><BrandText>{title}</BrandText></h2>
+      <h2 className={`h2 ${wide ? 'text-balance' : 'max-w-[18ch]'} text-ink`}><BrandText>{title}</BrandText></h2>
       {link && href ? (
         <Link
           href={href}
-          className={`btn ${onDark ? 'btn-ghost' : 'btn-ghost-ink'}`}
+          className="btn btn-ghost-ink"
         >
           {link} <span aria-hidden className="btn-arrow" />
         </Link>
@@ -478,23 +478,23 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* ── FACTS & FIGURES (navy) ───────────────────────────── */}
+      {/* ── FACTS & FIGURES: a table on the page background ──── */}
       <section className="bg-paper pb-[clamp(64px,10vh,120px)] text-ink">
         <div className="container-site">
-          <div className="rounded-[var(--radius-card)] bg-navy p-[clamp(32px,5vw,64px)] text-paper">
-            <SectionHead title={h.factsHead.title} link={h.factsHead.link} href="/about" onDark />
-            <HomeFacts facts={h.facts} />
-          </div>
+          <SectionHead title={h.factsHead.title} link={h.factsHead.link} href="/about" />
+          <HomeFacts facts={h.facts} />
         </div>
       </section>
 
       {/* ── FINAL CTA ────────────────────────────────────────── */}
-      <section className="bg-ink py-[clamp(56px,8vh,100px)] text-paper">
-        <div className="container-site flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-          <h2 className="h2 max-w-[20ch] text-white"><BrandText>{h.final.title}</BrandText></h2>
-          <Link href="/contact" className="btn btn-spark shrink-0">
-            {h.final.cta} <span aria-hidden className="btn-arrow" />
-          </Link>
+      <section className="bg-paper pb-[clamp(64px,10vh,120px)]">
+        <div className="container-site">
+          <div className="flex flex-col items-start gap-8 rounded-[32px] bg-navy p-[clamp(32px,5vw,72px)] text-paper sm:rounded-[40px] md:flex-row md:items-center md:justify-between">
+            <h2 className="h2 max-w-[20ch] text-white"><BrandText>{h.final.title}</BrandText></h2>
+            <Link href="/contact" className="btn btn-spark shrink-0">
+              {h.final.cta} <span aria-hidden className="btn-arrow" />
+            </Link>
+          </div>
         </div>
       </section>
     </SiteShell>
