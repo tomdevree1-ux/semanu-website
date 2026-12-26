@@ -16,7 +16,7 @@ import {
   type ErpHosting,
   type ErpSelection,
 } from '@/content/erpBuilder';
-import { CONF_START, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_START, manyFamilies, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
 import { getConfCopy } from '@/content/configuratorCopy';
 import { StepButtons } from '@/components/StepButtons';
 import { useEstimate } from '@/components/useEstimate';
@@ -289,6 +289,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
                 <p key={m.id} className="mt-1 text-[16px] text-paper/85">{copy.modulePrice.replace('{module}', m.name)}</p>
               ))}
               {selection.configurator && needsModels(conf) && <p className="mt-1 text-[16px] text-paper/85">{confCopy.priceModels}</p>}
+              {selection.configurator && manyFamilies(conf) && <p className="mt-1 text-[16px] text-paper/85">{confCopy.priceFamilies}</p>}
               {price && (hosting === 'essential' || hosting === 'premium') && (
                 <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', (hosting === 'premium' && price.premium) || price.monthly)}</p>
               )}

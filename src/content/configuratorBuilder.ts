@@ -29,6 +29,10 @@ export type ConfChoice = {
 export const CONF_START: ConfChoice = { size: '', models: '', families: 1, parts: [], own: [], dealers: 5, languages: 0, integrations: 0 };
 export const CONF_MAX = { families: 20, dealers: 200, languages: 20, integrations: 10 };
 
+/** From here on families often look alike, so we quote those ourselves: the price counts this many. */
+export const CONF_FAMILIES_PRICED = 5;
+export const manyFamilies = (c: ConfChoice) => c.families > CONF_FAMILIES_PRICED;
+
 export const CONF_OWN_MAX = 4;
 export const CONF_OWN_LENGTH = 36;
 
@@ -62,6 +66,7 @@ export function confLines(c: ConfChoice, copy: ConfCopy): string[] {
 export const confOnRequest = (c: ConfChoice) => [
   ...c.own.map((o) => `Configurator, ${CONFIGURATOR_COPY.nl.groups[o.group].toLowerCase()}: ${o.text}`),
   ...(needsModels(c) ? ['3D-modellen maken voor de configurator'] : []),
+  ...(manyFamilies(c) ? [`Configurator: ${c.families} productfamilies, de richtprijs rekent met ${CONF_FAMILIES_PRICED}`] : []),
 ];
 
 /** The choices as short facts, always in Dutch: they end up on the lead card in OPS. */

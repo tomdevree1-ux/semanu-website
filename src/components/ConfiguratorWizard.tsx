@@ -5,7 +5,7 @@ import { track } from '@/lib/analytics';
 import { OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
 import { PartQuestions } from '@/components/ConfiguratorParts';
 import { StepButtons } from '@/components/StepButtons';
-import { confLines, type ConfChoice } from '@/content/configuratorBuilder';
+import { confLines, manyFamilies, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import { useEstimate } from '@/components/useEstimate';
 import { confRequest } from '@/lib/pricing/request';
@@ -97,6 +97,8 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
                   <span className="font-display text-[clamp(26px,2.1vw,33px)] font-semibold leading-tight tracking-[-0.02em] text-white">{price?.once ?? '...'}</span>
                   {price && <span className="text-[16px] text-paper/85">{copy.priceVat}</span>}
                 </p>
+                {needsModels(choice) && <p className="mt-1 text-[16px] text-paper/85">{copy.priceModels}</p>}
+                {manyFamilies(choice) && <p className="mt-1 text-[16px] text-paper/85">{copy.priceFamilies}</p>}
                 {price && hosting === 'yes' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', price.monthly)}</p>}
               </div>
             </>

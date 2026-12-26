@@ -1,7 +1,7 @@
 'use client';
 
 import { Check } from '@/components/ErpSteps';
-import { CONF_MAX, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_MAX, manyFamilies, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 
 // The questions of the configurator price: used on the configurator page and on
@@ -76,6 +76,7 @@ export function ProductQuestions({ copy, choice, set, first = true }: { copy: Co
           <h4 className={HEAD}>{copy.familiesLabel}</h4>
           <Stepper copy={copy} label={copy.familiesLabel} value={choice.families} min={1} max={CONF_MAX.families} onChange={(families) => set({ families })} />
         </div>
+        {manyFamilies(choice) && <p className="mt-3 text-[17px] text-ink-soft">{copy.priceFamilies}</p>}
       </div>
     </div>
   );

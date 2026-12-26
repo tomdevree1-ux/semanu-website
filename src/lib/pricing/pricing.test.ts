@@ -4,13 +4,13 @@ import path from 'node:path';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/estimate/route';
-import { CONF_NOT_IN_ERP, CONF_PART_IDS, CONF_START, type ConfChoice, type ConfPart } from '@/content/configuratorBuilder';
+import { CONF_NOT_IN_ERP, CONF_PART_IDS, CONF_START, confOnRequest, type ConfChoice, type ConfPart } from '@/content/configuratorBuilder';
 import { ERP_BUILDER_NL as copy, SHARED_PARTS, type ErpSelection } from '@/content/erpBuilder';
 import { resetRateLimits } from '@/lib/security/memory-ratelimit';
 import { estimate, estimateNote } from './estimate';
 import { convert, formatAmount, marketOf, ratesOfMonth, resetRates } from './markets';
 import { confMonthly, confPrice, ERP_MODULES, erpPrice, sharedAmount } from './priceList';
-import { confRequest, erpRequest, type ErpEstimate } from './request';
+import { confRequest, erpRequest, estimateSchema, type ErpEstimate } from './request';
 
 const modules = copy.phases.flatMap((p) => p.modules);
 const conf = (c: Partial<ConfChoice>) => {
@@ -41,6 +41,15 @@ describe('configurator price', () => {
 
   it('adds 2,500 per extra family', () => {
     expect(confPrice(conf({ families: 2 }))).toBe(2000 + 2500);
+  });
+
+  it('counts at most 5 families, more is on request', () => {
+    const at = (families: number) => confRequest({ ...CONF_START, size: 'fixed', families });
+    expect(at(12)).toEqual(at(5));
+    expect(estimateSchema.safeParse(at(12)).success).toBe(true);
+    expect(at(4)).not.toEqual(at(5));
+    expect(confOnRequest({ ...CONF_START, size: 'free', families: 12 })).toEqual(['Configurator: 12 productfamilies, de richtprijs rekent met 5']);
+    expect(confOnRequest({ ...CONF_START, size: 'free', families: 5 })).toEqual([]);
   });
 
   it('adds 350 per extra family for every export file, not for the sales options', () => {

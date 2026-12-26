@@ -41,6 +41,8 @@ export type ConfCopy = {
   priceVat: string;
   priceHosting: string;
   priceModels: string;
+  /** More families than the price counts. */
+  priceFamilies: string;
   formTitle: string;
   formText: string;
   productField: string;
@@ -88,6 +90,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Richtprijs', priceVat: 'exclusief btw',
     priceHosting: 'plus {price} per maand voor hosting en SLA',
     priceModels: 'exclusief het maken van 3D-modellen, prijs op aanvraag',
+    priceFamilies: 'Richtprijs voor 5 productfamilies. De andere zijn prijs op aanvraag.',
     formTitle: 'Offerte aanvragen',
     formText: 'Uw keuze gaat automatisch mee. Wij bekijken uw product en maken daarna een offerte op maat.',
     productField: 'Welk product wilt u laten configureren?',
@@ -133,6 +136,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Indicative price', priceVat: 'excluding VAT',
     priceHosting: 'plus {price} per month for hosting and SLA',
     priceModels: 'excluding the making of 3D models, price on request',
+    priceFamilies: 'Indicative price for 5 product families. The others are priced on request.',
     formTitle: 'Request a quote',
     formText: 'Your choices are sent along automatically. We look at your product and then prepare a tailored quote.',
     productField: 'Which product should customers configure?',
@@ -178,6 +182,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Richtpreis', priceVat: 'zuzüglich MwSt.',
     priceHosting: 'plus {price} pro Monat für Hosting und SLA',
     priceModels: 'ohne die Erstellung von 3D-Modellen, Preis auf Anfrage',
+    priceFamilies: 'Richtpreis für 5 Produktfamilien. Die weiteren gibt es auf Anfrage.',
     formTitle: 'Angebot anfragen',
     formText: 'Ihre Auswahl wird automatisch mitgesendet. Wir sehen uns Ihr Produkt an und erstellen danach ein passendes Angebot.',
     productField: 'Welches Produkt soll konfigurierbar sein?',
@@ -223,6 +228,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Prix indicatif', priceVat: 'hors TVA',
     priceHosting: 'plus {price} par mois pour l’hébergement et le SLA',
     priceModels: 'hors création des modèles 3D, prix sur demande',
+    priceFamilies: 'Prix indicatif pour 5 familles de produits. Les autres sont sur demande.',
     formTitle: 'Demander un devis',
     formText: 'Vos choix sont envoyés automatiquement. Nous étudions votre produit et préparons ensuite un devis adapté.',
     productField: 'Quel produit voulez-vous rendre configurable ?',
@@ -268,6 +274,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     priceLabel: 'Precio orientativo', priceVat: 'sin IVA',
     priceHosting: 'más {price} al mes por alojamiento y SLA',
     priceModels: 'sin incluir la creación de modelos 3D, precio a consultar',
+    priceFamilies: 'Precio orientativo para 5 familias de productos. Las demás, a consultar.',
     formTitle: 'Solicitar presupuesto',
     formText: 'Sus elecciones se envían automáticamente. Estudiamos su producto y preparamos después un presupuesto a medida.',
     productField: '¿Qué producto quiere hacer configurable?',
