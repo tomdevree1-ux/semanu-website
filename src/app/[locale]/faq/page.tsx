@@ -2,31 +2,26 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { SiteShell } from '@/components/SiteShell';
 import { JsonLd } from '@/components/JsonLd';
-import { FaqSearch } from '@/components/faq/FaqSearch';
-import { FAQ_SERVICES, FAQ_UI, type FaqLocale } from '@/content/faqServices';
-import { AI_NATIVE_FAQ } from '@/content/aiNativeFaq';
-import { getServiceDetail } from '@/content/serviceDetail';
+import { Chevron } from '@/components/Chevron';
+import { FAQ_UI, getFaq, type FaqLocale } from '@/content/faqServices';
+import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/seo/metadata';
 
-// SEO description per locale. The faq namespace only holds eyebrow/h2/items, so a
-// dedicated, concise meta sentence lives here (house copy rules: no dashes, no
-// comma before und/oder, standard German ß, AI stays "AI" in every language).
+// General questions only; the questions about a service rank with the page of that service.
 const FAQ_DESC: Record<string, string> = {
-  nl: 'semanu beantwoordt veelgestelde vragen over 3D-configuratoren en bedrijfssoftware op maat voor kmo’s in Europa: aanpak, prijzen, hosting in de EU en onderhoud.',
-  de: 'semanu beantwortet häufige Fragen zu 3D-Konfiguratoren und Unternehmenssoftware nach Maß für KMU in Europa: Ablauf, Preise, Hosting in der EU und Wartung.',
-  fr: 'Questions fréquentes sur les configurateurs 3D et les logiciels d’entreprise sur mesure pour PME en Europe : déroulement, prix, hébergement UE et maintenance.',
-  en: 'semanu answers common questions about 3D configurators and custom business software for SMEs in Europe: process, pricing, hosting in the EU and maintenance.',
-  es: 'Preguntas frecuentes sobre configuradores 3D y software empresarial a medida para pymes en Europa: proceso, precios, hosting en la UE y mantenimiento.',
+  nl: 'Hoe start een project met semanu, wat kost het en wie wordt eigenaar van de code? Antwoorden over samenwerken, eigendom, hosting in de EU en onderhoud.',
+  de: 'Wie beginnt ein Projekt mit semanu, was kostet es und wem gehört der Code? Antworten zu Zusammenarbeit, Eigentum, Hosting in der EU und Wartung.',
+  fr: 'Comment démarre un projet avec semanu, combien coûte-t-il et à qui appartient le code ? Réponses sur la collaboration, l’hébergement UE et la maintenance.',
+  en: 'How does a project with semanu start, what does it cost and who owns the code? Answers about working together, ownership, EU hosting and maintenance.',
+  es: '¿Cómo empieza un proyecto con semanu, cuánto cuesta y de quién es el código? Respuestas sobre colaboración, propiedad, alojamiento en la UE y mantenimiento.',
 };
 
-// Query-bearing titles (decoupled from the nav label "FAQ" so the <title> can
-// carry the topics people actually search for).
 const FAQ_TITLE: Record<string, string> = {
-  nl: 'FAQ: prijs, doorlooptijd en eigendom van je software',
-  de: 'FAQ: Preis, Lieferzeit und Eigentum Ihrer Software',
-  fr: 'FAQ : prix, délais et propriété de votre logiciel',
-  en: 'FAQ: price, lead time and ownership of your software',
-  es: 'FAQ: precio, plazos y propiedad de su software',
+  nl: 'FAQ: samenwerken, eigendom en hosting',
+  de: 'FAQ: Zusammenarbeit, Eigentum und Hosting',
+  fr: 'FAQ : collaboration, propriété et hébergement',
+  en: 'FAQ: working together, ownership and hosting',
+  es: 'FAQ: colaboración, propiedad y alojamiento',
 };
 
 export async function generateMetadata({
@@ -51,37 +46,22 @@ export default async function FaqPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // The FAQ content is its own typed source (src/content/faqServices.ts), one
-  // block per locale. Fall back to DE for any unexpected locale.
-  const loc: FaqLocale = (['de', 'fr', 'en', 'es', 'nl'] as const).includes(
-    locale as FaqLocale,
-  )
+  const loc: FaqLocale = (['de', 'fr', 'en', 'es', 'nl'] as const).includes(locale as FaqLocale)
     ? (locale as FaqLocale)
     : 'de';
-  const services = FAQ_SERVICES[loc];
-
-  // FAQPage structured data. The page shows every question, but the questions
-  // reused from the two service pages are canonical there (each service page
-  // emits its own FAQPage). Only the questions that live solely on /faq go into
-  // this schema, so search engines see no duplicate FAQ markup.
-  const onServicePages = new Set(
-    [...(getServiceDetail(loc, '3d-configurators')?.faq ?? []), ...AI_NATIVE_FAQ[loc].items].map((f) => f.q),
-  );
+  const ui = FAQ_UI[loc];
+  const groups = getFaq(loc);
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: services.flatMap((s) =>
-      s.faqs
-        .filter((f) => !onServicePages.has(f.q))
-        .map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
+    mainEntity: groups.flatMap((g) =>
+      g.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     ),
   };
-
-  const ui = FAQ_UI[loc];
 
   return (
     <SiteShell>
@@ -89,17 +69,50 @@ export default async function FaqPage({
       <section className="flow-herowash-paper py-16 text-ink sm:py-20">
         <div className="container-site grid gap-12 lg:grid-cols-[0.82fr_1.18fr]">
           <div className="max-w-md lg:sticky lg:top-28 lg:self-start">
-            <span className="eyebrow text-navy">{ui.brandTag}</span>
-            <h1 className="h1-svc mt-5">
+            <h1 className="h1-svc">
               {ui.heroH1a}
               <br />
               {ui.heroH1b}
             </h1>
             <p className="lead mt-5 text-ink-soft">{ui.heroSub}</p>
+            <Link href="/contact" className="btn btn-spark mt-8">
+              {ui.askMore} <span aria-hidden className="btn-arrow" />
+            </Link>
           </div>
 
-          <div>
-            <FaqSearch ui={ui} services={services} contactHref="/contact" />
+          <div className="space-y-10">
+            {groups.map((g) => (
+              <section key={g.name}>
+                <h2 className="font-display text-xl text-ink">{g.name}</h2>
+                <div className="mt-4 divide-y divide-[var(--line)] border-b border-[var(--line)]">
+                  {g.faqs.map((f) => (
+                    <details key={f.q} className="group">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                        <h3 className="font-display text-lg text-ink">{f.q}</h3>
+                        <span className="shrink-0 text-mint-deep transition-transform group-open:rotate-180">
+                          <Chevron open={false} className="h-5 w-5" />
+                        </span>
+                      </summary>
+                      <p className="max-w-[68ch] pb-5 leading-relaxed text-ink-soft">{f.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))}
+
+            <section>
+              <h2 className="font-display text-xl text-ink">{ui.servicesTitle}</h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {[
+                  { href: '/services/3d-configurators#faq', label: ui.configurators },
+                  { href: '/services/business-software#faq', label: ui.software },
+                ].map((l) => (
+                  <Link key={l.href} href={l.href} className="flex items-center justify-between gap-4 rounded-card border border-[var(--line)] bg-white px-6 py-5 font-semibold text-navy transition-colors hover:border-navy">
+                    {l.label} <span aria-hidden className="btn-arrow shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </section>
           </div>
         </div>
       </section>

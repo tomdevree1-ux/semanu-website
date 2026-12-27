@@ -1,111 +1,80 @@
-// FAQ page content (/faq), one block per locale, grouped by topic:
-//   1. 3D configurators    -> reuses the FAQ of /services/3d-configurators (serviceDetail.ts)
-//   2. Business software   -> reuses the FAQ of /services/business-software (aiNativeFaq.ts)
-//                             plus two workflow automation questions (serviceDetail.ts)
-//   3. Working with semanu -> general questions, only with facts already stated on the site
-//                             (contact page, about page, llms.txt, service FAQs)
-// Reusing the service FAQs keeps the answers in one place; edit them there.
+// FAQ page content (/faq): only general questions about working with semanu.
+// Questions about a service live on the page of that service and nowhere else, so two
+// pages never compete for the same search query (Tom, 27 December 2026). The page links
+// to both service FAQs.
 //
 // House style in every language: no em/en dashes, no comma before a coordinating
 // conjunction, standard German spelling (ß), no amounts (the calculators show those).
-// All five locales keep the same groups in the same order with the same counts.
-
-import { AI_NATIVE_FAQ } from './aiNativeFaq';
-import { getServiceDetail } from './serviceDetail';
+// All five locales keep the same questions in the same order.
 
 export type FaqLocale = 'de' | 'fr' | 'en' | 'es' | 'nl';
 
 export type FaqQA = { q: string; a: string };
 
-export type FaqService = {
-  id: string;
-  /** oklch accent string used for the dot next to the group heading. */
-  accent: string;
-  name: string;
-  faqs: FaqQA[];
-};
+export type FaqGroup = { name: string; faqs: FaqQA[] };
 
 export type FaqUi = {
-  brandTag: string;
   heroH1a: string;
   heroH1b: string;
   heroSub: string;
   askMore: string;
-  ctaStart: string;
-  searchPlaceholder: string;
-  searchEmpty: string;
-  searchClear: string;
+  servicesTitle: string;
+  configurators: string;
+  software: string;
+  groups: [string, string, string];
 };
 
 export const FAQ_UI: Record<FaqLocale, FaqUi> = {
   nl: {
-    brandTag: 'FAQ',
-    heroH1a: 'Twee diensten.',
-    heroH1b: 'Alle antwoorden.',
-    heroSub:
-      'Vragen over 3D-configuratoren, bedrijfssoftware op maat en samenwerken met semanu, op één pagina. Zoek meteen of blader per thema.',
+    heroH1a: 'Samenwerken',
+    heroH1b: 'met semanu.',
+    heroSub: 'Hoe een project start, wat van u wordt en wie de software daarna draaiende houdt.',
     askMore: 'Nog een vraag? Schrijf ons',
-    ctaStart: 'Nu starten',
-    searchPlaceholder: 'Zoek in de vragen…',
-    searchEmpty: 'Geen resultaten voor',
-    searchClear: 'Zoekopdracht wissen',
+    servicesTitle: 'Vragen over een dienst',
+    configurators: '3D-configuratoren',
+    software: 'Bedrijfssoftware op maat',
+    groups: ['Samenwerken', 'Prijs en eigendom', 'Hosting en onderhoud'],
   },
   en: {
-    brandTag: 'FAQ',
-    heroH1a: 'Two services.',
-    heroH1b: 'Every answer.',
-    heroSub:
-      'Questions about 3D configurators, custom business software and working with semanu, on one page. Search right away or browse by topic.',
+    heroH1a: 'Working',
+    heroH1b: 'with semanu.',
+    heroSub: 'How a project starts, what you own and who keeps the software running afterwards.',
     askMore: 'Another question? Get in touch',
-    ctaStart: 'Get started',
-    searchPlaceholder: 'Search the questions…',
-    searchEmpty: 'No results for',
-    searchClear: 'Clear search',
+    servicesTitle: 'Questions about a service',
+    configurators: '3D configurators',
+    software: 'Custom business software',
+    groups: ['Working together', 'Price and ownership', 'Hosting and maintenance'],
   },
   de: {
-    brandTag: 'FAQ',
-    heroH1a: 'Zwei Leistungen.',
-    heroH1b: 'Alle Antworten.',
-    heroSub:
-      'Fragen zu 3D-Konfiguratoren, maßgeschneiderter Unternehmenssoftware und zur Zusammenarbeit mit semanu auf einer Seite. Suchen Sie direkt oder blättern Sie nach Thema.',
+    heroH1a: 'Zusammenarbeit',
+    heroH1b: 'mit semanu.',
+    heroSub: 'Wie ein Projekt beginnt, was Ihnen gehört und wer die Software danach am Laufen hält.',
     askMore: 'Noch eine Frage? Schreiben Sie uns',
-    ctaStart: 'Jetzt starten',
-    searchPlaceholder: 'Fragen durchsuchen…',
-    searchEmpty: 'Keine Treffer für',
-    searchClear: 'Suche zurücksetzen',
+    servicesTitle: 'Fragen zu einer Leistung',
+    configurators: '3D-Konfiguratoren',
+    software: 'Unternehmenssoftware nach Maß',
+    groups: ['Zusammenarbeit', 'Preis und Eigentum', 'Hosting und Wartung'],
   },
   fr: {
-    brandTag: 'FAQ',
-    heroH1a: 'Deux services.',
-    heroH1b: 'Toutes les réponses.',
-    heroSub:
-      'Les questions sur les configurateurs 3D, les logiciels d’entreprise sur mesure et la collaboration avec semanu, sur une seule page. Cherchez directement ou parcourez par thème.',
+    heroH1a: 'Travailler',
+    heroH1b: 'avec semanu.',
+    heroSub: 'Comment démarre un projet, ce qui vous appartient et qui fait tourner le logiciel ensuite.',
     askMore: 'Une autre question ? On vous répond',
-    ctaStart: 'Commencer',
-    searchPlaceholder: 'Rechercher dans les questions…',
-    searchEmpty: 'Aucun résultat pour',
-    searchClear: 'Réinitialiser la recherche',
+    servicesTitle: 'Questions sur un service',
+    configurators: 'Configurateurs 3D',
+    software: 'Logiciel d’entreprise sur mesure',
+    groups: ['Collaboration', 'Prix et propriété', 'Hébergement et maintenance'],
   },
   es: {
-    brandTag: 'FAQ',
-    heroH1a: 'Dos servicios.',
-    heroH1b: 'Todas las respuestas.',
-    heroSub:
-      'Preguntas sobre configuradores 3D, software empresarial a medida y cómo es trabajar con semanu, en una sola página. Busque directamente o explore por tema.',
+    heroH1a: 'Trabajar',
+    heroH1b: 'con semanu.',
+    heroSub: 'Cómo empieza un proyecto, qué pasa a ser suyo y quién mantiene el software en marcha después.',
     askMore: '¿Otra pregunta? Escríbanos',
-    ctaStart: 'Empezar ahora',
-    searchPlaceholder: 'Buscar en las preguntas…',
-    searchEmpty: 'Sin resultados para',
-    searchClear: 'Borrar búsqueda',
+    servicesTitle: 'Preguntas sobre un servicio',
+    configurators: 'Configuradores 3D',
+    software: 'Software empresarial a medida',
+    groups: ['Colaboración', 'Precio y propiedad', 'Alojamiento y mantenimiento'],
   },
-};
-
-const GROUP_NAMES: Record<FaqLocale, { configurators: string; software: string; working: string }> = {
-  nl: { configurators: '3D-configuratoren', software: 'Bedrijfssoftware', working: 'Samenwerken met semanu' },
-  en: { configurators: '3D configurators', software: 'Business software', working: 'Working with semanu' },
-  de: { configurators: '3D-Konfiguratoren', software: 'Unternehmenssoftware', working: 'Zusammenarbeit mit semanu' },
-  fr: { configurators: 'Configurateurs 3D', software: 'Logiciel d’entreprise', working: 'Travailler avec semanu' },
-  es: { configurators: 'Configuradores 3D', software: 'Software empresarial', working: 'Trabajar con semanu' },
 };
 
 // General questions about working with semanu. Every fact here is already stated
@@ -115,7 +84,7 @@ const GROUP_NAMES: Record<FaqLocale, { configurators: string; software: string; 
 // with only the engine staying at semanu (business software FAQ), one-off implementation, then self-hosting or a monthly
 // fee for SLA, hosting and maintenance (3D configurator and business software FAQ), EU hosting at Hetzner in Germany or Finland,
 // five languages and ongoing support (llms.txt, contact page, service process steps).
-const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
+const QUESTIONS: Record<FaqLocale, FaqQA[]> = {
   nl: [
     {
       q: 'Hoe start een project met semanu?',
@@ -268,43 +237,10 @@ const WORKING_WITH_US: Record<FaqLocale, FaqQA[]> = {
   ],
 };
 
-// Workflow automation is part of business software; two of its questions add to the
-// business software FAQ without repeating it (0: what is it, 3: when is AI needed).
-const WORKFLOW_QUESTIONS = [0, 3];
+// Which questions belong to which group: start, people, languages / cost, source code /
+// hosting, maintenance.
+const GROUPS = [[0, 2, 6], [1, 3], [4, 5]];
 
-function buildFaq(loc: FaqLocale): FaqService[] {
-  const names = GROUP_NAMES[loc];
-  const configurator = getServiceDetail(loc, '3d-configurators');
-  const workflow = getServiceDetail(loc, 'marketing-automation');
-  return [
-    {
-      id: '3d-configurators',
-      accent: 'oklch(0.85 0.10 178)',
-      name: names.configurators,
-      faqs: configurator?.faq ?? [],
-    },
-    {
-      id: 'business-software',
-      accent: 'oklch(0.84 0.10 212)',
-      name: names.software,
-      faqs: [
-        ...AI_NATIVE_FAQ[loc].items,
-        ...WORKFLOW_QUESTIONS.map((i) => workflow?.faq[i]).filter((f): f is FaqQA => Boolean(f)),
-      ],
-    },
-    {
-      id: 'working-with-semanu',
-      accent: 'oklch(0.84 0.09 258)',
-      name: names.working,
-      faqs: WORKING_WITH_US[loc],
-    },
-  ];
+export function getFaq(loc: FaqLocale): FaqGroup[] {
+  return GROUPS.map((indexes, g) => ({ name: FAQ_UI[loc].groups[g], faqs: indexes.map((i) => QUESTIONS[loc][i]) }));
 }
-
-export const FAQ_SERVICES: Record<FaqLocale, FaqService[]> = {
-  nl: buildFaq('nl'),
-  en: buildFaq('en'),
-  de: buildFaq('de'),
-  fr: buildFaq('fr'),
-  es: buildFaq('es'),
-};

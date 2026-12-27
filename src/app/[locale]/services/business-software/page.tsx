@@ -370,7 +370,7 @@ export default async function AiNativePage({
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────── */}
-      <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
+      <section id="faq" className="scroll-mt-20 bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
           <h2 className="font-display leading-[1.12] font-semibold tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,52px)] max-w-[22ch]">
             {faq.title}
