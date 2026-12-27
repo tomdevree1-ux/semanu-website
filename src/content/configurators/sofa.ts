@@ -38,13 +38,13 @@ export const SOFA: ProductPage = {
       facts: {
         title: 'Een nieuw verkoopkanaal op al uw platformen',
         items: [
-          { value: '62%', label: 'van de bezoeken aan een doorsnee webshop voor wonen en meubelen komt van een smartphone' },
-          { value: '1', label: 'configurator voor smartphone, tablet en het scherm in uw winkel, zonder app' },
-          { value: '+40%', label: 'wilden deelnemers in een experiment betalen voor een product dat ze zelf hadden ontworpen' },
+          { value: '62%', label: 'van de bezoeken aan webshops voor wonen en meubelen komt van een smartphone' },
+          { value: '1', label: 'oplossing voor smartphone, tablet, computer en het scherm in uw winkel, zonder app' },
+          { value: '40%', label: 'meer zijn klanten bereid te betalen voor een product dat ze zelf hebben ontworpen' },
         ],
         notes: [
           { text: '62%: mediaan van 85 webshops, september tot december 2026.', label: 'Bron: Littledata', href: 'https://www.littledata.io/benchmarks/mobile-traffic-share' },
-          { text: '+40%: experiment met T-shirts, vergeleken met hetzelfde ontwerp kant-en-klaar.', label: 'Bron: Management Science, 2010', href: 'https://doi.org/10.1287/mnsc.1090.1077' },
+          { text: '40%: experiment met T-shirts, vergeleken met hetzelfde ontwerp kant-en-klaar.', label: 'Bron: Management Science, 2010', href: 'https://doi.org/10.1287/mnsc.1090.1077' },
         ],
       },
       demo: {
