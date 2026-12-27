@@ -1,15 +1,19 @@
 import 'server-only';
-import { CONF_PART_IDS, type ConfPart } from '@/content/configuratorBuilder';
+import { CONF_GROUPS, CONF_PART_IDS, type ConfGroup, type ConfPart } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY } from '@/content/configuratorCopy';
 import { CONFIGURATOR, ERP_BUILDER_NL, partsInConfigurator } from '@/content/erpBuilder';
 import { EXTRA_COPY, OFFER_COPY, type ExtraCopy } from '@/content/offerCopy';
+import { PART_TEXTS } from '@/content/quoteParts';
 import { ERP_QUOTE_NL, QUOTE_COPY, type QuoteCopy } from '@/content/quoteCopy';
 import type { QuoteChoices, QuoteConf as Conf, QuoteFamily, QuoteInput, QuoteLang, QuoteLine } from './input';
 
 // Turns the choices into what the quote says. The pdf, the mail and the audit trail in
 // OPS all read this, so they can never disagree.
 
-export type Row = { name: string; text: string; inConf?: string; onRequest?: boolean };
+/** `text`: what it does. `parts`: what is chosen within it. */
+export type Row = { name: string; text: string; parts?: string; inConf?: string; onRequest?: boolean };
+/** Everything a row says, in one line. */
+export const rowText = (r: Row) => [r.text, r.parts, r.inConf].filter(Boolean).map((t, i, all) => (i < all.length - 1 ? t!.replace(/([^.])$/, '$1.') : t)).join(' ');
 export type Group = { title: string; rows: Row[] };
 /** `family`: where it belongs. `key` or `wish` tells SEMANU OPS what to replace when Tom gives it a price. */
 export type OnRequest = { name: string; text: string; family: string; key?: QuoteLine['settles']; wish?: string };
@@ -23,6 +27,8 @@ export const sentence = (parts: string[], lang: QuoteLang) =>
 
 type Lines = (family: string) => QuoteLine[];
 const withText = (l: { name: string; text: string }) => (l.text ? `${l.name} (${l.text})` : l.name);
+/** Never an empty description for what was on request and got a price. */
+const lineText = (l: QuoteLine, lang: QuoteLang) => l.text || (l.settles ? PART_TEXTS[lang].settles[l.settles] : '');
 /** What Tom gave a price to is no longer on request. */
 const open = (items: OnRequest[], families: QuoteFamily[]): OnRequest[] => {
   const settled = families.flatMap((f) => f.lines.map((l) => l.settles));
@@ -46,30 +52,28 @@ function confOnRequest(conf: Conf, copy: QuoteCopy): OnRequest[] {
 
 function configurator(conf: Conf, lang: QuoteLang, copy: QuoteCopy, extra: ExtraCopy, lines: Lines): Pick<QuoteContent, 'groups' | 'onRequest'> {
   const site = CONFIGURATOR_COPY[lang];
+  const texts = PART_TEXTS[lang];
+  const size = site.sizes[conf.size];
   const first: Row[] = [
-    { name: copy.sizes, text: `${site.sizes[conf.size].name}. ${site.sizes[conf.size].text.replace(/\.$/, '')}` },
-    { name: copy.products, text: familiesText(conf.families, copy) },
-    { name: copy.logic, text: copy.logicText },
+    { name: size.name, text: size.text },
+    { name: familiesText(conf.families, copy), text: texts.families },
+    { name: copy.logic, text: texts.logic },
   ];
-  const part = (id: ConfPart) => (conf.parts.includes(id) ? [id === 'dealers' ? fill(copy.dealers, { n: conf.dealers }) : site.parts[id]] : []);
-  const row = (name: string, ...ids: ConfPart[]): Row[] => {
-    const parts = ids.flatMap(part);
-    return parts.length ? [{ name, text: sentence(parts, lang) }] : [];
-  };
-  const r = copy.rows;
+  const parts = (group: ConfGroup): Row[] =>
+    CONF_PART_IDS.filter((id) => CONF_GROUPS[id] === group && conf.parts.includes(id)).map((id) => ({ name: id === 'dealers' ? fill(copy.dealers, { n: conf.dealers }) : site.parts[id], text: texts.parts[id] }));
   const groups: Group[] = [
     { title: copy.yourConfigurator, rows: first },
-    { title: site.groups.documents, rows: [...row(r.customer, 'quote'), ...row(r.production, 'bom', 'cutlist', 'drawing', 'cad')] },
-    { title: site.groups.plans, rows: row(r.plans, 'foundation', 'siteplan', 'plumbing', 'electrical') },
+    { title: site.groups.documents, rows: parts('documents') },
+    { title: site.groups.plans, rows: parts('plans') },
     {
       title: site.groups.sales,
       rows: [
-        ...row(r.admin, 'admin'), ...row(r.dealers, 'dealers'), ...row(r.ar, 'ar'), ...row(r.shop, 'shop'),
-        ...(conf.languages ? [{ name: copy.languages, text: fill(copy.languagesText, { n: conf.languages + 2 }) }] : []),
-        ...(conf.integrations ? [{ name: copy.integrations, text: conf.integrations === 1 ? copy.integrationOne : fill(copy.integrationsText, { n: conf.integrations }) }] : []),
+        ...parts('sales'),
+        ...(conf.languages ? [{ name: fill(copy.languagesText, { n: conf.languages + 2 }), text: texts.languages }] : []),
+        ...(conf.integrations ? [{ name: conf.integrations === 1 ? copy.integrationOne : fill(copy.integrationsText, { n: conf.integrations }), text: texts.integrations }] : []),
       ],
     },
-    { title: extra.extraGroup, rows: lines(CONFIGURATOR).map(({ name, text }) => ({ name, text })) },
+    { title: extra.extraGroup, rows: lines(CONFIGURATOR).map((l) => ({ name: l.name, text: lineText(l, lang) })) },
   ];
   return { groups: groups.filter((g) => g.rows.length), onRequest: confOnRequest(conf, copy) };
 }
@@ -90,12 +94,13 @@ function erp(c: Extract<QuoteChoices, { kind: 'erp' }>, copy: QuoteCopy, lines: 
         const conf = c.conf;
         rows.push({
           name: m.name,
-          text: sentence([
+          text: m.text,
+          parts: `${e.has}: ${sentence([
             CONFIGURATOR_COPY.nl.sizes[conf.size].name, familiesText(conf.families, copy), ...confParts(conf, copy),
             ...(conf.languages ? [`${conf.languages + 2} talen`] : []),
             ...(conf.integrations ? [`${conf.integrations} ${conf.integrations === 1 ? 'koppeling' : 'koppelingen'}`] : []),
             ...lines(m.id).map(withText),
-          ], 'nl'),
+          ], 'nl')}`,
         });
         onRequest.push(...confOnRequest(conf, copy));
         continue;
@@ -104,7 +109,8 @@ function erp(c: Extract<QuoteChoices, { kind: 'erp' }>, copy: QuoteCopy, lines: 
       const parts = [...m.parts.filter((_, i) => chosen.parts.includes(i) && !inConf.includes(i)), ...lines(m.id).map(withText)];
       rows.push({
         name: m.name,
-        text: parts.length ? sentence(parts, 'nl') : m.text,
+        text: m.text,
+        ...(parts.length ? { parts: `${e.has}: ${sentence(parts, 'nl')}` } : {}),
         ...(inConf.length ? { inConf: fill(e.inConf, { parts: sentence(inConf.map((i) => m.parts[i]), 'nl') }) } : {}),
         ...(m.onRequest && reporting ? { onRequest: true } : {}),
       });
@@ -113,8 +119,8 @@ function erp(c: Extract<QuoteChoices, { kind: 'erp' }>, copy: QuoteCopy, lines: 
     }
     if (rows.length) groups.push({ title: phase.title, rows });
   }
-  groups.unshift({ title: '', rows: [{ name: e.base, text: e.baseText }] });
-  for (const l of lines('base')) groups[0].rows.push({ name: l.name, text: l.text });
+  groups.unshift({ title: '', rows: [{ name: e.base, text: e.baseText, parts: `${e.has}: ${e.baseParts}` }] });
+  for (const l of lines('base')) groups[0].rows.push({ name: l.name, text: lineText(l, 'nl') });
   onRequest.push({ family: 'base', key: 'migration', name: e.migration, text: e.migrationText });
   return { groups, onRequest, modules };
 }
@@ -172,7 +178,7 @@ export function quoteFacts(input: QuoteInput, amounts: { once: string; monthly: 
   return [
     `Taal: ${input.lang}`, `Klant: ${input.customer.company}`, `Email: ${input.customer.email}`,
     ...customerLines(input.customer).map((l, i) => (i ? `Adres of btw: ${l}` : `Contact: ${l}`)),
-    ...content.groups.flatMap((g) => g.rows.map((r) => `${r.name}: ${r.text}${r.inConf ? ` (${r.inConf})` : ''}`)),
+    ...content.groups.flatMap((g) => g.rows.map((r) => `${r.name}: ${rowText(r)}`)),
     ...content.onRequest.map((r) => `Op maat: ${r.name}`),
     ...input.families.flatMap((f) => [...(f.id.startsWith('own-') ? [f] : []), ...f.lines].map((l) => `Eigen prijs ${l.name}: ${l.once} eenmalig, ${l.monthly} per maand`)),
     ...(input.doc === 'offer' ? termFacts(input) : []),

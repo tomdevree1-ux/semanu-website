@@ -1,8 +1,9 @@
-import { EXTRA_COPY } from '@/content/offerCopy';
 import 'server-only';
+import { EXTRA_COPY } from '@/content/offerCopy';
 import { formatAmount, type Currency } from '@/lib/pricing/markets';
 import { customerLines, fill, quoteContent } from './content';
 import type { QuoteInput } from './input';
+import { builtGroups } from './pdfBuilt';
 import { offerTerms, priceTable, type PriceRow } from './pdfTerms';
 import { asset, BOTTOM, CW, DEEP, H, MINT, MM, NAVY, PAPER, pdfKit, TOP, W, WASH, X } from './pdfKit';
 
@@ -22,8 +23,8 @@ const LOCALE = { nl: 'nl-BE', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES'
 export const longDate = (iso: string, lang: QuoteInput['lang']) => new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
 
-/** `prices`: what the client may see per part, empty for totals only. */
-export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMeta, prices: PriceRow[] = []): Promise<Buffer> {
+/** `prices`: what the client may see per part, empty for totals only. `otherMonthly`: the service level that was not chosen. */
+export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMeta, prices: PriceRow[] = [], otherMonthly: number | null = null): Promise<Buffer> {
   const content = quoteContent(input);
   const { copy, product, groups, onRequest, erp, lang } = content;
   const offer = input.doc === 'offer';
@@ -37,9 +38,9 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
   const forText = `${product}\n${copy.for} `;
   const company = { size: 17, bold: true, color: '#fff', width: CW - oneLine(`${copy.for} `, { size: 17 }) };
   const companyHeight = heightOf(input.customer.company, company);
-  let cy = H - 52 * MM - companyHeight - 24 - 26 - 56 - (meta.version > 1 ? 18 : 0) - heightOf(copy.title, { size: 50, bold: true, spacing: -1.7, gap: 0 });
-  cy += put(copy.title, X, cy, { size: 50, bold: true, color: '#fff', spacing: -1.7, gap: 0 }) - 6;
-  cy += put(meta.number, X, cy, { size: 50, color: MINT, spacing: -1.7, gap: 0 });
+  let cy = H - 52 * MM - companyHeight - 24 - 26 - 30 - (meta.version > 1 ? 18 : 0) - heightOf(copy.title, { size: 50, bold: true, spacing: -1.7, gap: 0 });
+  cy += put(copy.title, X, cy, { size: 50, bold: true, color: '#fff', spacing: -1.7, gap: 0 }) + 4;
+  cy += put(meta.number, X + 2, cy, { size: 17, color: MINT });
   if (meta.version > 1) cy += put(fill(copy.version, { n: meta.version }), X + 2, cy, { size: 14, color: '#fff' });
   cy += 22;
   put(forText.split('\n')[0], X, cy, { size: 17, color: '#fff' });
@@ -73,27 +74,7 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
   );
 
   start(copy.chosen, 60);
-  const nameW = 42 * MM;
-  const textW = CW - nameW;
-  groups.forEach((g, gi) => {
-    g.rows.forEach((r, i) => {
-      const o = { width: textW };
-      const inConf = r.inConf ? heightOf(r.inConf, o) : 0;
-      const h = Math.max(heightOf(r.name, { size: 11, bold: true, width: nameW - 12 }), heightOf(r.text, o) + inConf + (r.onRequest ? 22 : 0)) + 12.5;
-      const title = i === 0 && g.title ? 25 + (gi ? 7 : 0) : 0;
-      need(h + title);
-      if (title) {
-        put(g.title, X, k.y + (gi && k.y > TOP ? 10 : 2), { size: 12.5, bold: true, color: DEEP });
-        k.y += k.y > TOP ? title : 22;
-      }
-      put(r.name, X, k.y + 6, { size: 11, bold: true, width: nameW - 12 });
-      let at = k.y + 6 + put(r.text, X + nameW, k.y + 6, o);
-      if (r.inConf) at += put(r.inConf, X + nameW, at, { ...o, color: DEEP });
-      if (r.onRequest) pill(copy.onRequest, X + nameW + oneLine(copy.onRequest, { size: 9.5, bold: true }) + 15, at + 2);
-      k.y += h;
-      dotted(X, k.y, CW);
-    });
-  });
+  builtGroups(k, groups, copy.onRequest);
   const totalText = erp && !offer ? erp.totalText : onRequest.length ? copy.onRequestTotal : copy.totalText;
   const price = quoteAmountText(amounts.once, input);
   const priceW = oneLine(price, { size: 14, bold: true }) + 12;
@@ -159,32 +140,39 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
     const conf = input.choices.kind === 'configurator' ? input.choices.conf : null;
     const text = erp ? erp.slaText : copy.slaText;
     const note = erp ? erp.slaNote : conf?.parts.includes('dealers') ? fill(copy.slaDealers, { n: conf.dealers }) : copy.slaNote;
-    const left = (CW - 34 - 24) * 0.53;
-    const right = CW - 34 - 24 - left;
-    const listH = list(copy.weDoList, 0, left, 0, 10, false);
-    const fastRows = copy.fast.map((f) => ({ k: f.k, v: f[hosting] }));
-    const kW = Math.max(...fastRows.map((f) => oneLine(f.k, { size: 10, bold: true }))) + 10;
-    const fastH = fastRows.map((f) => heightOf(f.v, { size: 10, width: right - kW, align: 'right' }) + 10);
-    const boxH = 13 + 26 + 19 + Math.max(listH, fastH.reduce((a, b) => a + b, 0)) + 10;
-    start(copy.sla, heightOf(text) + 10 + boxH + 10 + heightOf(note));
+    // Both levels next to each other, so the client sees what the other one would bring.
+    const gap = 14;
+    const cw = (CW - gap) / 2;
+    const inner = cw - 34;
+    const kW = Math.max(...copy.fast.map((f) => oneLine(f.k, { size: 10, bold: true }))) + 10;
+    const rowsH = copy.fast.map((f) => Math.max(...(['essential', 'premium'] as const).map((l) => heightOf(f[l], { size: 10, width: inner - kW, align: 'right' }))) + 10);
+    const cardH = 13 + 21 + 24 + rowsH.reduce((a, b) => a + b, 0) + 9;
+    const half = Math.ceil(copy.weDoList.length / 2);
+    const cols = [copy.weDoList.slice(0, half), copy.weDoList.slice(half)];
+    const bothH = 21 + Math.max(...cols.map((c) => list(c, 0, cw - 10, 0, 10, false)));
+    start(copy.sla, heightOf(text) + 10 + cardH + 14 + bothH + 8 + heightOf(note));
     k.y += put(text, X, k.y) + 9;
-    box(X, k.y, CW, boxH, WASH);
-    const amount = fill(copy.perMonth, { price: quoteAmountText(amounts.monthly, input) });
-    put(input.choices.kind !== 'configurator' ? `SLA ${hosting === 'premium' ? 'Premium' : 'Essential'}` : copy.slaName, X + 17, k.y + 12, { size: 14, bold: true, spacing: -0.2, width: CW - 34 - oneLine(amount, { size: 14, bold: true }) });
-    put(amount, X + 17, k.y + 12, { size: 14, bold: true, width: CW - 34, align: 'right' });
-    const at = k.y + 13 + 26;
-    put(copy.weDo, X + 17, at, { size: 11, bold: true, color: DEEP, width: left });
-    list(copy.weDoList, X + 17, left, at + 19, 10);
-    const rx = X + 17 + left + 24;
-    put(copy.howFast, rx, at, { size: 11, bold: true, color: DEEP, width: right });
-    let fy = at + 19;
-    fastRows.forEach((f, i) => {
-      if (i) dotted(rx, fy - 2, right, '#A3C4B6');
-      put(f.k, rx, fy + 2, { size: 10, bold: true, width: kW });
-      put(f.v, rx + kW, fy + 2, { size: 10, width: right - kW, align: 'right' });
-      fy += fastH[i];
+    (['essential', 'premium'] as const).forEach((level, i) => {
+      const x = X + i * (cw + gap);
+      const chosen = level === hosting;
+      const monthly = chosen ? amounts.monthly : otherMonthly;
+      box(x, k.y, cw, cardH, chosen ? WASH : PAPER);
+      if (chosen) doc.roundedRect(x + 0.75, k.y + 0.75, cw - 1.5, cardH - 1.5, 13.5).lineWidth(1.5).strokeColor(DEEP).stroke();
+      put(level === 'premium' ? 'SLA Premium' : 'SLA Essential', x + 17, k.y + 12, { size: 13, bold: true, width: inner });
+      if (chosen) pill(copy.slaChosen, x + cw - 14, k.y + 12);
+      put(monthly === null ? copy.slaAsk : fill(copy.perMonth, { price: quoteAmountText(monthly, input) }), x + 17, k.y + 33, { size: 11, bold: true, color: DEEP, width: inner });
+      let fy = k.y + 58;
+      copy.fast.forEach((f, r) => {
+        if (r) dotted(x + 17, fy - 2, inner, '#A3C4B6');
+        put(f.k, x + 17, fy + 2, { size: 10, bold: true, width: kW });
+        put(f[level], x + 17 + kW, fy + 2, { size: 10, width: inner - kW, align: 'right' });
+        fy += rowsH[r];
+      });
     });
-    k.y += boxH + 9;
+    k.y += cardH + 14;
+    put(copy.slaBoth, X, k.y, { size: 11, bold: true, color: DEEP });
+    cols.forEach((c, i) => list(c, X + i * (cw + gap), cw - 10, k.y + 19, 10));
+    k.y += bothH + 8;
     k.y += put(note, X, k.y);
   }
 

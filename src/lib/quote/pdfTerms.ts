@@ -37,10 +37,12 @@ export function table(k: Kit, columns: Column[], head: string[] | null, rows: st
     head.forEach((s, i) => cell(s, i, k.y, { size: 9.5, bold: true, color: DEEP }));
     k.y += 17;
   }
-  for (const row of rows) {
+  const totalH = total ? height(total, true) + 26 : 0;
+  for (const [i, row] of rows.entries()) {
     const h = height(row, false) + 11;
-    k.need(h);
-    row.forEach((s, i) => cell(s, i, k.y + 5, { bold: !i }));
+    // The total never stands alone on the next page.
+    k.need(h + (i === rows.length - 1 ? totalH : 0));
+    row.forEach((s, n) => cell(s, n, k.y + 5, { bold: !n }));
     k.y += h;
     k.dotted(X, k.y, CW);
   }
@@ -68,10 +70,10 @@ export function offerTerms(k: Kit, input: QuoteInput, content: QuoteContent, amo
   const t = input.terms;
   const money = (n: number) => quoteAmountText(n, input);
   if (prices.length) priceTable(k, input, content, amounts, prices);
-  if (t.planning.length) {
-    k.start(extra.planning, 40);
-    table(k, [{ width: CW * 0.55 }, { width: CW * 0.45 }], null, t.planning.map((p) => [p.name, p.when]));
-  }
+  // The working days to test are those of the general terms (article 5).
+  const plan = t.planning.length ? t.planning : extra.milestones.map((m) => ({ ...m, when: fill(m.when, { n: input.choices.kind === 'configurator' ? 10 : 15 }) }));
+  k.start(extra.planning, 90);
+  table(k, [{ width: CW * 0.4 }, { width: CW * 0.6 }], null, plan.map((p) => [p.name, p.when]));
   if (amounts.once > 0) {
     k.start(extra.payment, 50);
     table(k, [{ width: 48 }, { width: CW - 148 }, { width: 100, align: 'right' }], null, installments(amounts.once, t.schedule).map((s) => [

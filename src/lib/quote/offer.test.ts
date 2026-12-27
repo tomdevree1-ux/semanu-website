@@ -1,7 +1,7 @@
 // @vitest-environment node
 import fs from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CONF_START } from '@/content/configuratorBuilder';
+import { CONF_PART_IDS, CONF_START } from '@/content/configuratorBuilder';
 import { ERP_BUILDER_NL } from '@/content/erpBuilder';
 import { EXTRA_COPY, OFFER_COPY } from '@/content/offerCopy';
 import { orderTerms } from '@/content/order/orderTerms';
@@ -82,6 +82,19 @@ describe('offer', () => {
     const made = (await makeQuote(parse({ doc: 'offer', choices: erp('premium'), terms: { ...terms, showPrices: true } }), meta))!;
     keep('offer-erp', made.pdf);
     expect(made.html).not.toContain('Business analyse');
+  });
+  it('without a planning of its own still says what happens when', async () => {
+    const made = (await makeQuote(parse({ doc: 'offer', choices: { kind: 'configurator', conf: { ...conf, size: 'fixed', models: 'no', parts: ['quote', 'bom', 'cutlist', 'dealers'] }, hosting: 'essential' }, families: [{ id: 'configurator', lines: [{ name: '3D-modellen voor uw configurator', once: 900, settles: 'models' }] }] }), meta))!;
+    keep('offer-plan', made.pdf);
+    keep('estimate', (await makeQuote(parse(), { ...meta, number: 'PR-2026-001' }))!.pdf);
+    for (const lang of QUOTE_LANGS) expect(EXTRA_COPY[lang].milestones).toHaveLength(5);
+  });
+  it('no part without a description', () => {
+    for (const lang of QUOTE_LANGS) {
+      const all = parse({ lang, choices: { kind: 'configurator', conf: { ...conf, parts: CONF_PART_IDS }, hosting: 'essential' }, families: [{ id: 'configurator', lines: [{ name: 'Modellen', settles: 'models' }] }] });
+      for (const r of quoteContent(all).groups.flatMap((g) => g.rows)) expect(r.text.length, `${lang}: ${r.name}`).toBeGreaterThan(20);
+    }
+    for (const r of quoteContent(parse({ choices: erp() })).groups.flatMap((g) => g.rows)) expect(r.text.length, r.name).toBeGreaterThan(20);
   });
   it('splits the total in whole cents', () => {
     expect(installments(100.01, [{ pct: 33.33 }, { pct: 33.33 }, { pct: 33.34 }]).map((i) => i.amount)).toEqual([33.33, 33.33, 33.35]);

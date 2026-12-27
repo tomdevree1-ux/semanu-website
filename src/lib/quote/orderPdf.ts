@@ -2,7 +2,7 @@ import 'server-only';
 import { months } from '@/content/offerCopy';
 import { ORDER_COPY, type OrderCopy } from '@/content/order/orderCopy';
 import type { Article, OrderLang, OrderTerms } from '@/content/order/orderTerms';
-import { customerLines, fill, quoteContent } from './content';
+import { customerLines, fill, quoteContent, rowText } from './content';
 import type { QuoteInput } from './input';
 import { longDate, quoteAmountText, type QuoteAmounts } from './pdf';
 import { BOTTOM, CW, DEEP, H, MM, NAVY, pdfKit, WASH, X, type Kit } from './pdfKit';
@@ -188,7 +188,7 @@ export async function orderPdf(input: QuoteInput, amounts: QuoteAmounts, prices:
       k.y += 8;
       k.y += k.put(g.title, X, k.y, { size: 11.5, bold: true, color: DEEP }) + 2;
     }
-    table(k, [{ width: 42 * MM }, { width: CW - 42 * MM }], null, g.rows.filter((r) => !r.onRequest).map((r) => [r.name, [r.text, r.inConf].filter(Boolean).join('. ')]));
+    table(k, [{ width: 42 * MM }, { width: CW - 42 * MM }], null, g.rows.filter((r) => !r.onRequest).map((r) => [r.name, rowText(r)]));
   }
   k.start(c.notIncluded, 60);
   paragraph(content.onRequest.length ? c.notIncludedText : c.notIncludedText.split('. ')[0] + '.');

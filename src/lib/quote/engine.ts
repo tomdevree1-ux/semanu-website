@@ -63,11 +63,19 @@ export async function quoteAmounts(input: QuoteInput): Promise<Priced | null> {
   return { open: quoteContent(input).onRequest, lines, calculated, amounts: { once: input.once ?? calculated.once, monthly: self ? 0 : (input.monthly ?? calculated.monthly) } };
 }
 
+/** Monthly amount of the service level that was not chosen. Null: no price list for it, or an amount set by hand. */
+async function otherLevel(input: QuoteInput): Promise<number | null> {
+  const { choices } = input;
+  if (choices.kind !== 'erp' || choices.hosting === 'self' || input.monthly !== null) return null;
+  const other = await quoteAmounts({ ...input, choices: { ...choices, hosting: choices.hosting === 'premium' ? 'essential' : 'premium' } });
+  return other?.amounts.monthly ?? null;
+}
+
 export async function makeQuote(input: QuoteInput, meta: QuoteMeta) {
   const priced = await quoteAmounts(input);
   if (!priced) return null;
   const { amounts } = priced;
-  const pdf = await quotePdf(input, amounts, meta, input.terms.showPrices ? priced.lines : []);
+  const pdf = await quotePdf(input, amounts, meta, input.terms.showPrices ? priced.lines : [], await otherLevel(input));
   const text = { once: quoteAmountText(amounts.once, input), monthly: quoteAmountText(amounts.monthly, input) };
   const version = meta.version > 1 ? ` v${meta.version}` : '';
   return {

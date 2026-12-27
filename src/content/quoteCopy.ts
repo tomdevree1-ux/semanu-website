@@ -21,15 +21,12 @@ export type QuoteCopy = {
   family: string;
   families: string;
   logic: string;
-  logicText: string;
   dealers: string;
   languages: string;
   languagesText: string;
   integrations: string;
   integrationOne: string;
   integrationsText: string;
-  /** Row names per kind of part. */
-  rows: { customer: string; production: string; plans: string; admin: string; dealers: string; ar: string; shop: string };
   total: string;
   totalText: string;
   onRequestTotal: string;
@@ -41,11 +38,12 @@ export type QuoteCopy = {
   ownText: string;
   sla: string;
   slaText: string;
-  slaName: string;
+  /** Two service levels next to each other, the chosen one marked. */
+  slaBoth: string;
+  slaChosen: string;
+  slaAsk: string;
   perMonth: string;
-  weDo: string;
   weDoList: string[];
-  howFast: string;
   fast: { k: string; essential: string; premium: string }[];
   slaNote: string;
   slaDealers: string;
@@ -79,11 +77,11 @@ const nl: QuoteCopy = {
   page: 'Pagina {a} van {b}',
   thanks: 'Bedankt voor uw aanvraag en uw interesse in SEMANU',
   intro: [
-    'Ik ben Tom, de oprichter van SEMANU. Wij bouwen 3D configuratoren en bedrijfssoftware op maat. Ik doe dit omdat ik vind dat kleine en middelgrote bedrijven eigenaar horen te zijn van hun eigen software.',
-    'Veel bedrijven moeten vandaag kiezen tussen standaardsoftware die nooit helemaal past en maatwerk dat te duur is of te lang duurt. Die keuze is voor mij niet meer nodig. Ik wil dat geen enkel bedrijf nog achterblijft omdat software op maat niet haalbaar is.',
+    'Wij zijn SEMANU en wij bouwen 3D configuratoren en bedrijfssoftware op maat. Wij doen dit omdat wij vinden dat kleine en middelgrote bedrijven eigenaar horen te zijn van hun eigen software.',
+    'Veel bedrijven moeten vandaag kiezen tussen standaardsoftware die nooit helemaal past en maatwerk dat te duur is of te lang duurt. Die keuze is voor ons niet meer nodig. Wij willen dat geen enkel bedrijf nog achterblijft omdat software op maat niet haalbaar is.',
     'Elk bedrijf werkt op zijn eigen manier en dat is steeds ons startpunt. Daar bouwen we onze software rond zodat deze ten dienste staat van uw bedrijf en niet omgekeerd. Wat we voor u bouwen, wordt uw eigendom. Ook daarna kunt u op ons rekenen, als servicepartner die zowel uw processen als de technologie kent.',
     "Op de volgende pagina's vindt u een overzicht van uw keuzes, onze richtprijs en hoe het nu verder gaat. Alles is nog aanpasbaar naar uw wensen.",
-    'Wilt u iets wijzigen of hebt u een vraag? Bel of mail me gerust, ik help u graag verder.',
+    'Wilt u iets wijzigen of hebt u een vraag? Bel of mail ons gerust, wij helpen u graag verder.',
   ],
   regards: 'Met vriendelijke groet,',
   role: 'Founder',
@@ -95,14 +93,12 @@ const nl: QuoteCopy = {
   family: '1 productfamilie',
   families: '{n} productfamilies',
   logic: 'Prijslogica',
-  logicText: 'De prijs rekent mee met elke keuze van uw klant',
   dealers: 'Dealermodule voor {n} dealers',
   languages: 'Talen',
   languagesText: '{n} talen, waarvan 2 standaard inbegrepen',
   integrations: 'Koppelingen',
   integrationOne: '1 koppeling met uw webshop, CRM of ERP',
   integrationsText: '{n} koppelingen met uw webshop, CRM of ERP',
-  rows: { customer: 'Voor de klant', production: 'Voor productie', plans: 'Bouwplannen', admin: 'Beheer', dealers: 'Dealers', ar: 'Beleving', shop: 'Bestellen' },
   total: 'Totaal eenmalig',
   totalText: 'Exclusief btw',
   onRequestTotal: 'Exclusief btw, zonder de onderdelen met een prijs op maat',
@@ -114,11 +110,11 @@ const nl: QuoteCopy = {
   ownText: 'Dit voegde u zelf toe. We bekijken eerst samen wat u precies nodig hebt.',
   sla: 'Service level agreement, hosting en onderhoud',
   slaText: 'Uw configurator verkoopt ook als u niet aan het werk bent. Met onze service level agreement (SLA) houden wij hem veilig en up-to-date en weet u vooraf hoe snel u geholpen wordt als er iets misgaat.',
-  slaName: 'SLA, hosting en onderhoud',
+  slaBoth: 'Dit zit in elk niveau',
+  slaChosen: 'uw keuze',
+  slaAsk: 'prijs op aanvraag',
   perMonth: '{price} per maand',
-  weDo: 'Dit doen wij voor u',
   weDoList: ['Een eigen server in de EU, enkel voor uw bedrijf', 'Dagelijkse back-ups van uw gegevens', 'Beveiligingsupdates en technische updates', 'Bewaking of uw systeem bereikbaar is', 'Een testomgeving voor nieuwe versies', 'Fouten herstellen we zonder extra kosten'],
-  howFast: 'Zo snel helpen wij u',
   fast: [
     { k: 'Bereikbaar', essential: 'werkdagen, 9:00 tot 16:00', premium: '7 op 7, 9:00 tot 18:00' },
     { k: 'Eerste reactie', essential: 'binnen 48 uur', premium: 'binnen 4 uur' },
@@ -155,7 +151,9 @@ const nl: QuoteCopy = {
 export const ERP_QUOTE_NL = {
   title: 'ERP op maat',
   base: 'Basis',
-  baseText: 'Opzet, gebruikers en rechten, audit trail, automatische meldingen',
+  baseText: 'Het fundament van uw systeem. Iedereen heeft een eigen login met de juiste rechten en u ziet altijd wie wat gewijzigd heeft.',
+  has: 'Inbegrepen',
+  baseParts: 'opzet, gebruikers en rechten, audit trail, automatische meldingen',
   inConf: '{parts}: zit al in uw configurator',
   confText: 'Uw klant of verkoper stelt het product zelf samen',
   totalText: 'Exclusief btw, inclusief business analyse, zonder migratie en zonder de onderdelen met een prijs op maat',
@@ -187,11 +185,11 @@ const en: QuoteCopy = {
   page: 'Page {a} of {b}',
   thanks: 'Thank you for your request and your interest in SEMANU',
   intro: [
-    'I am Tom, the founder of SEMANU. We build custom 3D configurators and business software. I do this because I believe small and medium-sized companies should own their software.',
-    'Many companies still have to choose between standard software that never quite fits and custom work that costs too much or takes too long. To me that choice is no longer necessary. I do not want any company to fall behind because custom software is out of reach.',
+    'We are SEMANU and we build custom 3D configurators and business software. We do this because we believe small and medium-sized companies should own their software.',
+    'Many companies still have to choose between standard software that never quite fits and custom work that costs too much or takes too long. To us that choice is no longer necessary. We do not want any company to fall behind because custom software is out of reach.',
     'Every company works in its own way and that is always our starting point. We build our software around it, so that it serves your company and not the other way around. What we build for you becomes your property. After that you can still count on us, as a service partner who knows both your processes and the technology.',
     'On the following pages you will find an overview of your choices, our indicative price and what happens next. Everything can still be adapted to your wishes.',
-    'Would you like to change something or do you have a question? Feel free to call or email me, I am happy to help.',
+    'Would you like to change something or do you have a question? Feel free to call or email us, we are happy to help.',
   ],
   regards: 'Kind regards,',
   role: 'Founder',
@@ -203,14 +201,12 @@ const en: QuoteCopy = {
   family: '1 product family',
   families: '{n} product families',
   logic: 'Price logic',
-  logicText: 'The price follows every choice your customer makes',
   dealers: 'Dealer module for {n} dealers',
   languages: 'Languages',
   languagesText: '{n} languages, 2 of which are included as standard',
   integrations: 'Integrations',
   integrationOne: '1 integration with your webshop, CRM or ERP',
   integrationsText: '{n} integrations with your webshop, CRM or ERP',
-  rows: { customer: 'For the customer', production: 'For production', plans: 'Building plans', admin: 'Management', dealers: 'Dealers', ar: 'Experience', shop: 'Ordering' },
   total: 'Total one-off',
   totalText: 'Excluding VAT',
   onRequestTotal: 'Excluding VAT, without the items that are priced on request',
@@ -222,11 +218,11 @@ const en: QuoteCopy = {
   ownText: 'You added this yourself. We first look together at what you need exactly.',
   sla: 'Service level agreement, hosting and maintenance',
   slaText: 'Your configurator keeps selling when you are not at work. With our service level agreement (SLA) we keep it secure and up to date, and you know in advance how quickly you get help when something goes wrong.',
-  slaName: 'SLA, hosting and maintenance',
+  slaBoth: 'Included in both levels',
+  slaChosen: 'your choice',
+  slaAsk: 'price on request',
   perMonth: '{price} per month',
-  weDo: 'What we do for you',
   weDoList: ['Your own server in the EU, for your company only', 'Daily backups of your data', 'Security updates and technical updates', 'Monitoring of the availability', 'A test environment for new versions', 'We fix errors at no extra cost'],
-  howFast: 'How quickly we help you',
   fast: [
     { k: 'Available', essential: 'working days, 9:00 to 16:00', premium: '7 days a week, 9:00 to 18:00' },
     { k: 'First response', essential: 'within 48 hours', premium: 'within 4 hours' },
@@ -267,11 +263,11 @@ const de: QuoteCopy = {
   page: 'Seite {a} von {b}',
   thanks: 'Vielen Dank für Ihre Anfrage und Ihr Interesse an SEMANU',
   intro: [
-    'Ich bin Tom, der Gründer von SEMANU. Wir bauen 3D-Konfiguratoren und Unternehmenssoftware nach Maß. Ich mache das, weil ich finde, dass kleinen und mittleren Unternehmen ihre Software selbst gehören sollte.',
-    'Viele Unternehmen müssen heute wählen zwischen Standardsoftware, die nie ganz passt, und Maßarbeit, die zu teuer ist oder zu lange dauert. Diese Wahl ist für mich nicht mehr nötig. Ich möchte, dass kein Unternehmen zurückbleibt, weil Software nach Maß unerreichbar ist.',
+    'Wir sind SEMANU und wir bauen 3D-Konfiguratoren und Unternehmenssoftware nach Maß. Wir machen das, weil wir finden, dass kleinen und mittleren Unternehmen ihre Software selbst gehören sollte.',
+    'Viele Unternehmen müssen heute wählen zwischen Standardsoftware, die nie ganz passt, und Maßarbeit, die zu teuer ist oder zu lange dauert. Diese Wahl ist für uns nicht mehr nötig. Wir möchten, dass kein Unternehmen zurückbleibt, weil Software nach Maß unerreichbar ist.',
     'Jedes Unternehmen arbeitet auf seine eigene Weise und das ist immer unser Ausgangspunkt. Darum herum bauen wir unsere Software, damit sie Ihrem Unternehmen dient und nicht umgekehrt. Was wir für Sie bauen, wird Ihr Eigentum. Auch danach können Sie auf uns zählen, als Servicepartner, der Ihre Prozesse und die Technologie kennt.',
     'Auf den folgenden Seiten finden Sie eine Übersicht Ihrer Auswahl, unseren Richtpreis und die nächsten Schritte. Alles lässt sich noch an Ihre Wünsche anpassen.',
-    'Möchten Sie etwas ändern oder haben Sie eine Frage? Rufen Sie mich gerne an oder schreiben Sie mir, ich helfe Ihnen gerne weiter.',
+    'Möchten Sie etwas ändern oder haben Sie eine Frage? Rufen Sie uns gerne an oder schreiben Sie uns, wir helfen Ihnen gerne weiter.',
   ],
   regards: 'Mit freundlichen Grüßen',
   role: 'Gründer',
@@ -283,14 +279,12 @@ const de: QuoteCopy = {
   family: '1 Produktfamilie',
   families: '{n} Produktfamilien',
   logic: 'Preislogik',
-  logicText: 'Der Preis rechnet bei jeder Auswahl Ihres Kunden mit',
   dealers: 'Händlermodul für {n} Händler',
   languages: 'Sprachen',
   languagesText: '{n} Sprachen, davon 2 standardmäßig enthalten',
   integrations: 'Schnittstellen',
   integrationOne: '1 Schnittstelle zu Webshop, CRM oder ERP',
   integrationsText: '{n} Schnittstellen zu Webshop, CRM oder ERP',
-  rows: { customer: 'Für den Kunden', production: 'Für die Produktion', plans: 'Baupläne', admin: 'Verwaltung', dealers: 'Händler', ar: 'Erlebnis', shop: 'Bestellung' },
   total: 'Gesamt einmalig',
   totalText: 'Zzgl. MwSt.',
   onRequestTotal: 'Zzgl. MwSt., ohne die Teile mit Preis auf Anfrage',
@@ -302,11 +296,11 @@ const de: QuoteCopy = {
   ownText: 'Das haben Sie selbst hinzugefügt. Wir klären zuerst gemeinsam, was Sie genau brauchen.',
   sla: 'Service Level Agreement, Hosting und Wartung',
   slaText: 'Ihr Konfigurator verkauft auch, wenn Sie nicht arbeiten. Mit unserem Service Level Agreement (SLA) halten wir ihn sicher und aktuell und Sie wissen im Voraus, wie schnell Ihnen geholfen wird, wenn etwas nicht funktioniert.',
-  slaName: 'SLA, Hosting und Wartung',
+  slaBoth: 'In beiden Stufen enthalten',
+  slaChosen: 'Ihre Wahl',
+  slaAsk: 'Preis auf Anfrage',
   perMonth: '{price} pro Monat',
-  weDo: 'Das machen wir für Sie',
   weDoList: ['Ein eigener Server in der EU, nur für Sie', 'Tägliche Backups Ihrer Daten', 'Sicherheits- und technische Updates', 'Überwachung der Erreichbarkeit', 'Eine Testumgebung für neue Versionen', 'Fehler beheben wir ohne Mehrkosten'],
-  howFast: 'So schnell helfen wir Ihnen',
   fast: [
     { k: 'Erreichbar', essential: 'werktags, 9:00 bis 16:00', premium: '7 Tage, 9:00 bis 18:00' },
     { k: 'Erste Reaktion', essential: 'in 48 Stunden', premium: 'in 4 Stunden' },
@@ -347,11 +341,11 @@ const fr: QuoteCopy = {
   page: 'Page {a} sur {b}',
   thanks: 'Merci pour votre demande et votre intérêt pour SEMANU',
   intro: [
-    'Je suis Tom, le fondateur de SEMANU. Nous développons des configurateurs 3D et des logiciels d’entreprise sur mesure. Je le fais parce que je pense que les petites et moyennes entreprises doivent être propriétaires de leur logiciel.',
-    'Beaucoup d’entreprises doivent encore choisir entre un logiciel standard qui ne convient jamais tout à fait et du sur-mesure trop cher ou trop long. Pour moi, ce choix n’est plus nécessaire. Je ne veux pas qu’une entreprise prenne du retard parce que le sur-mesure est hors de portée.',
+    'Nous sommes SEMANU et nous développons des configurateurs 3D et des logiciels d’entreprise sur mesure. Nous le faisons parce que nous pensons que les petites et moyennes entreprises doivent être propriétaires de leur logiciel.',
+    'Beaucoup d’entreprises doivent encore choisir entre un logiciel standard qui ne convient jamais tout à fait et du sur-mesure trop cher ou trop long. Pour nous, ce choix n’est plus nécessaire. Nous ne voulons pas qu’une entreprise prenne du retard parce que le sur-mesure est hors de portée.',
     'Chaque entreprise travaille à sa façon et c’est toujours notre point de départ. Nous construisons notre logiciel autour de cela, pour qu’il soit au service de votre entreprise et non l’inverse. Ce que nous développons pour vous devient votre propriété. Ensuite, vous pouvez toujours compter sur nous, comme partenaire de service qui connaît vos processus et la technologie.',
     'Dans les pages suivantes, vous trouverez un aperçu de vos choix, notre prix indicatif et la suite des étapes. Tout peut encore être adapté à vos souhaits.',
-    'Vous souhaitez modifier quelque chose ou vous avez une question ? Appelez-moi ou écrivez-moi, je vous aiderai avec plaisir.',
+    'Vous souhaitez modifier quelque chose ou vous avez une question ? Appelez-nous ou écrivez-nous, nous vous aiderons avec plaisir.',
   ],
   regards: 'Bien cordialement,',
   role: 'Fondateur',
@@ -363,14 +357,12 @@ const fr: QuoteCopy = {
   family: '1 famille de produits',
   families: '{n} familles de produits',
   logic: 'Logique de prix',
-  logicText: 'Le prix suit chaque choix de votre client',
   dealers: 'Module revendeurs pour {n} revendeurs',
   languages: 'Langues',
   languagesText: '{n} langues, dont 2 incluses en standard',
   integrations: 'Connexions',
   integrationOne: '1 connexion avec votre webshop, CRM ou ERP',
   integrationsText: '{n} connexions avec votre webshop, CRM ou ERP',
-  rows: { customer: 'Pour le client', production: 'Pour la production', plans: 'Plans', admin: 'Gestion', dealers: 'Revendeurs', ar: 'Expérience', shop: 'Commande' },
   total: 'Total unique',
   totalText: 'Hors TVA',
   onRequestTotal: 'Hors TVA, sans les éléments dont le prix est sur demande',
@@ -382,11 +374,11 @@ const fr: QuoteCopy = {
   ownText: 'Vous avez ajouté cet élément vous-même. Nous regardons d’abord ensemble ce dont vous avez besoin.',
   sla: 'Service level agreement, hébergement et maintenance',
   slaText: 'Votre configurateur vend aussi quand vous ne travaillez pas. Avec notre service level agreement (SLA), nous le gardons sûr et à jour et vous savez à l’avance dans quel délai vous serez aidé en cas de problème.',
-  slaName: 'SLA, hébergement et maintenance',
+  slaBoth: 'Compris dans les deux niveaux',
+  slaChosen: 'votre choix',
+  slaAsk: 'prix sur demande',
   perMonth: '{price} par mois',
-  weDo: 'Ce que nous faisons pour vous',
   weDoList: ['Votre propre serveur dans l’UE, pour vous seul', 'Sauvegardes quotidiennes de vos données', 'Mises à jour techniques et de sécurité', 'Surveillance de la disponibilité', 'Un environnement de test', 'Correction des erreurs sans supplément'],
-  howFast: 'Nos délais',
   fast: [
     { k: 'Disponible', essential: 'jours ouvrables, 9h à 16h', premium: '7 jours sur 7, 9h à 18h' },
     { k: 'Première réponse', essential: 'sous 48 heures', premium: 'sous 4 heures' },
@@ -427,11 +419,11 @@ const es: QuoteCopy = {
   page: 'Página {a} de {b}',
   thanks: 'Gracias por su solicitud y su interés en SEMANU',
   intro: [
-    'Soy Tom, el fundador de SEMANU. Desarrollamos configuradores 3D y software empresarial a medida. Lo hago porque creo que las pequeñas y medianas empresas deben ser propietarias de su software.',
-    'Muchas empresas todavía tienen que elegir entre un software estándar que nunca encaja del todo y un desarrollo a medida demasiado caro o demasiado lento. Para mí, esa elección ya no es necesaria. No quiero que ninguna empresa se quede atrás porque el software a medida esté fuera de su alcance.',
+    'Somos SEMANU y desarrollamos configuradores 3D y software empresarial a medida. Lo hacemos porque creemos que las pequeñas y medianas empresas deben ser propietarias de su software.',
+    'Muchas empresas todavía tienen que elegir entre un software estándar que nunca encaja del todo y un desarrollo a medida demasiado caro o demasiado lento. Para nosotros, esa elección ya no es necesaria. No queremos que ninguna empresa se quede atrás porque el software a medida esté fuera de su alcance.',
     'Cada empresa trabaja a su manera y ese es siempre nuestro punto de partida. Construimos nuestro software alrededor de ello, para que esté al servicio de su empresa y no al revés. Lo que desarrollamos para usted pasa a ser de su propiedad. Después también puede contar con nosotros, como socio de servicio que conoce sus procesos y la tecnología.',
     'En las páginas siguientes encontrará un resumen de sus opciones, nuestro precio orientativo y los próximos pasos. Todo se puede adaptar todavía a sus deseos.',
-    '¿Desea cambiar algo o tiene alguna pregunta? Llámeme o escríbame, le ayudaré con mucho gusto.',
+    '¿Desea cambiar algo o tiene alguna pregunta? Llámenos o escríbanos, le ayudaremos con mucho gusto.',
   ],
   regards: 'Un cordial saludo,',
   role: 'Fundador',
@@ -443,14 +435,12 @@ const es: QuoteCopy = {
   family: '1 familia de productos',
   families: '{n} familias de productos',
   logic: 'Lógica de precios',
-  logicText: 'El precio se calcula con cada elección de su cliente',
   dealers: 'Módulo para {n} distribuidores',
   languages: 'Idiomas',
   languagesText: '{n} idiomas, 2 de ellos incluidos de serie',
   integrations: 'Conexiones',
   integrationOne: '1 conexión con su tienda, CRM o ERP',
   integrationsText: '{n} conexiones con su tienda, CRM o ERP',
-  rows: { customer: 'Para el cliente', production: 'Para producción', plans: 'Planos', admin: 'Gestión', dealers: 'Distribuidores', ar: 'Experiencia', shop: 'Pedidos' },
   total: 'Total único',
   totalText: 'IVA no incluido',
   onRequestTotal: 'IVA no incluido, sin los elementos con precio a consultar',
@@ -462,11 +452,11 @@ const es: QuoteCopy = {
   ownText: 'Lo añadió usted mismo. Primero vemos juntos qué necesita exactamente.',
   sla: 'Service level agreement, alojamiento y mantenimiento',
   slaText: 'Su configurador vende también cuando usted no trabaja. Con nuestro service level agreement (SLA) lo mantenemos seguro y actualizado, y usted sabe de antemano con qué rapidez recibirá ayuda si algo falla.',
-  slaName: 'SLA, alojamiento y mantenimiento',
+  slaBoth: 'Incluido en ambos niveles',
+  slaChosen: 'su elección',
+  slaAsk: 'precio a consultar',
   perMonth: '{price} al mes',
-  weDo: 'Lo que hacemos por usted',
   weDoList: ['Un servidor propio en la UE, solo para usted', 'Copias de seguridad diarias', 'Actualizaciones técnicas y de seguridad', 'Control de la disponibilidad', 'Un entorno de pruebas', 'Corregimos errores sin coste adicional'],
-  howFast: 'Con qué rapidez le ayudamos',
   fast: [
     { k: 'Disponible', essential: 'laborables, 9:00 a 16:00', premium: '7 días, 9:00 a 18:00' },
     { k: 'Respuesta', essential: 'en 48 horas', premium: 'en 4 horas' },
