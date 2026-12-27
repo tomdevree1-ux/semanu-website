@@ -192,7 +192,7 @@ export const SOFA: ProductPage = {
         title: 'Meubel en interieur',
         text: 'Configureer tafels, kasten en volledige interieurs op model, materiaal, kleur en afmetingen.',
       },
-      footerName: '3D-configurator voor sofa’s',
+      footerName: 'Sofaconfigurator',
     },
   },
 };

@@ -1,7 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Brand } from './Brand';
-import { LangSwitch } from './LangSwitch';
 import { CookieSettingsButton } from './CookieSettingsButton';
 import { serviceLinks, type ServicesLocale } from '@/content/services';
 import { SOLUTIONS_TITLE, solutionLinks } from '@/content/solutions';
@@ -23,7 +22,8 @@ const LEGAL_LINKS = [
 const headingCls = 'text-sm text-spark';
 const linkCls = 'text-paper/80 transition-colors hover:text-white';
 
-/** Footer: brand header, then four columns: Services, Company, Solutions, Contact.
+/** Footer: brand header, then four columns: Services, Company, Quick links, Contact.
+ *  The language switch is in the header and the mobile menu.
  *  Legal links + copyright sit in the bottom bar. */
 export function Footer() {
   const t = useTranslations('footer');
@@ -87,7 +87,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Solutions: landing pages outside the main menu */}
+          {/* Quick links: landing pages outside the main menu */}
           <div>
             <h5 className={headingCls}>{SOLUTIONS_TITLE[locale] ?? SOLUTIONS_TITLE.en}</h5>
             <ul className="mt-4 space-y-2 text-sm">
@@ -121,10 +121,6 @@ export function Footer() {
                 ))}
               </li>
             </ul>
-            <div className="mt-5">
-              <h5 className={`mb-2 ${headingCls}`}>{t('langLabel')}</h5>
-              <LangSwitch />
-            </div>
           </div>
         </div>
       </div>
