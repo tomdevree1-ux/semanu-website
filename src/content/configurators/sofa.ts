@@ -79,7 +79,7 @@ export const SOFA: ProductPage = {
         {
           title: 'Modulair samenstellen',
           text: 'Uw klant combineert zitelementen, hoeken en longchairs. Wat u niet maakt, kan hij ook niet kiezen.',
-          image: { src: '/configurators/sofa/layouts-wide.jpg', alt: 'Sofa met twee longchairs in linnen, 420 bij 190 cm' },
+          image: { src: '/configurators/sofa/layouts-full.jpg', alt: 'Sofa met twee longchairs in linnen, 420 bij 190 cm' },
         },
         { title: 'Offerte als pdf', text: 'Klant en verkoper krijgen dezelfde samenstelling op papier, met maten, stof en prijs.' },
         { title: 'Stuklijst voor het atelier', text: 'De gekozen elementen, poten en stof komen op een stuklijst voor aankoop en productie.' },
@@ -91,7 +91,7 @@ export const SOFA: ProductPage = {
         {
           title: 'Afmetingen in beeld',
           text: 'Breedte en diepte staan bij de sofa zelf. Uw klant weet dus of ze in zijn woonkamer past.',
-          image: { src: '/configurators/sofa/dimensions-wide.jpg', alt: 'Sofa in U-vorm in wol met de afmetingen 390 bij 305 cm' },
+          image: { src: '/configurators/sofa/dimensions-full.jpg', alt: 'Sofa in U-vorm in wol met de afmetingen 390 bij 305 cm' },
         },
         { title: 'Bekijken in de woonkamer', text: 'Met AR zet uw klant de sofa via zijn smartphone op ware grootte in de kamer.' },
       ],
