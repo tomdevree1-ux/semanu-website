@@ -1,6 +1,6 @@
 import 'server-only';
 import type { Group, Row } from './content';
-import { CW, DEEP, MM, TOP, X, type Kit } from './pdfKit';
+import { BOTTOM, CW, DEEP, TOP, WASH, X, type Kit } from './pdfKit';
 
 /** Description, then what is chosen in it. Answers the height. */
 function body(k: Kit, r: Row, x: number, at: number, w: number, onRequest: string, draw: boolean, size = 10) {
@@ -21,38 +21,72 @@ function body(k: Kit, r: Row, x: number, at: number, w: number, onRequest: strin
 
 /** The last rows stay with what comes under the table, so the total never stands alone on a page. */
 const WITH_TOTAL = 2;
+const TAB = 30;
+const GAP = 9;
+const TITLE = { size: 11.5, bold: true };
+
+/** Lines of a tab: one, or two when the part next to it is too short for one. */
+function tabLines(k: Kit, title: string, room: number): string[] {
+  const words = title.split(' ');
+  if (words.length < 2 || k.oneLine(title, TITLE) <= room) return [title];
+  const cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]);
+  const width = (c: string[]) => Math.max(...c.map((x) => k.oneLine(x, TITLE)));
+  return cuts.reduce((a, b) => (width(b) < width(a) ? b : a));
+}
+
+/** Tab of a card index: along the full height of its group, the title from bottom to top. */
+function tab(k: Kit, title: string, at: number, h: number) {
+  const r = 9;
+  k.doc.save().moveTo(X + TAB, at).lineTo(X + r, at).quadraticCurveTo(X, at, X, at + r).lineTo(X, at + h - r).quadraticCurveTo(X, at + h, X + r, at + h).lineTo(X + TAB, at + h).fill(WASH).restore();
+  k.doc.save().lineWidth(1.5).strokeColor(DEEP).moveTo(X + TAB, at).lineTo(X + TAB, at + h).stroke().restore();
+  const lines = tabLines(k, title, h - 14);
+  const step = 13;
+  k.doc.save().translate(X, at + h).rotate(-90);
+  lines.forEach((l, i) => k.put(l, 0, (TAB - lines.length * step) / 2 + i * step - 1, { ...TITLE, size: lines.length > 1 ? 10.5 : TITLE.size, color: DEEP, width: h, align: 'center' }));
+  k.doc.restore();
+}
 
 /**
- * What we build: the group on the left, its parts with a description on the right.
- * `tail` is the height of the total under it.
+ * What we build: a tab per group on the left, its parts with a description next to it. A
+ * group that goes on on the next page gets its tab again. `tail` is the height of the total under it.
  */
 export function builtGroups(k: Kit, groups: Group[], onRequest: string, tail = 0) {
-  const left = 40 * MM;
-  const w = CW - left;
+  const x = X + TAB + 16;
+  const w = CW - TAB - 16;
   const name = { size: 11.5, bold: true, width: w };
-  const rows = groups.flatMap((g, gi) => g.rows.map((r, i) => {
+  const rows = groups.flatMap((g) => g.rows.map((r, i) => {
     const nh = k.heightOf(r.name, name);
-    return { g, gi, i, r, nh, h: nh + body(k, r, 0, 0, w, onRequest, false) + 17, line: !i && gi ? 7 : 0 };
+    return { g, i, r, nh, h: nh + body(k, r, 0, 0, w, onRequest, false) + 17 };
   }));
-  const sum = (from: number, to: number) => rows.slice(from, to).reduce((n, x) => n + x.h + x.line, 0);
-  let shown = false;
-  rows.forEach(({ g, i, r, nh, h, line }, n) => {
-    if (!i) shown = false;
-    const before = k.y;
+  const least = (g: Group) => Math.max(...tabLines(k, g.title, 0).map((l) => k.oneLine(l, TITLE))) + 16;
+
+  // First which rows share a page, then the drawing: a tab is as high as its rows.
+  type Block = { g: Group; rows: typeof rows; at: number; h: number; page: boolean };
+  const blocks: Block[] = [];
+  const add = (list: Block[], row: (typeof rows)[number], page: boolean): Block[] => {
+    const last = list.at(-1);
+    if (last && row.i && !page) return [...list.slice(0, -1), { ...last, rows: [...last.rows, row], h: Math.max(least(row.g), last.rows.reduce((n, y) => n + y.h, row.h)) }];
+    return [...list, { g: row.g, rows: [row], at: page || !last ? (page ? TOP : k.y) : last.at + last.h + GAP, h: Math.max(least(row.g), row.h), page }];
+  };
+  rows.forEach((row, n) => {
     // A group never starts with its first row alone at the bottom.
-    const pair = !i && g.rows.length > 1 ? 2 : 1;
-    k.need(n >= rows.length - WITH_TOTAL ? sum(n, rows.length) + tail : sum(n, n + pair));
-    if (k.y < before) shown = false;
-    if (line && k.y > TOP) {
-      k.doc.save().lineWidth(1).strokeColor('#C9D3E0').moveTo(X, k.y + 3).lineTo(X + CW, k.y + 3).stroke().restore();
-      k.y += line;
-    }
-    if (!shown && g.title) {
-      k.put(g.title, X, k.y + 6, { size: 12.5, bold: true, color: DEEP, width: left - 14 });
-      shown = true;
-    } else if (i) k.dotted(X + left, k.y, w);
-    k.put(r.name, X + left, k.y + 7, name);
-    body(k, r, X + left, k.y + 9 + nh, w, onRequest, true);
-    k.y += h;
+    const until = n >= rows.length - WITH_TOTAL ? rows.length : n + (!row.i && row.g.rows.length > 1 ? 2 : 1);
+    const end = rows.slice(n, until).reduce((list, y) => add(list, y, false), blocks.slice(-1)).at(-1)!;
+    const over = end.at + end.h + (until === rows.length ? tail : 0) > BOTTOM;
+    const fresh = !blocks.length ? k.y <= TOP : false;
+    blocks.splice(-1, 1, ...add(blocks.slice(-1), row, over && !fresh));
   });
+
+  for (const b of blocks) {
+    if (b.page) k.page();
+    k.y = b.at;
+    tab(k, b.g.title, b.at, b.h);
+    b.rows.forEach(({ r, nh, h }, i) => {
+      if (i) k.dotted(x, k.y, w);
+      k.put(r.name, x, k.y + 7, name);
+      body(k, r, x, k.y + 9 + nh, w, onRequest, true);
+      k.y += h;
+    });
+    k.y = b.at + b.h;
+  }
 }
