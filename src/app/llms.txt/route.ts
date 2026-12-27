@@ -32,8 +32,9 @@ SEMANU (legal entity SEMANU BV, Kattendijkdok-Oostkaai 9 bus 201, 2000 Antwerpen
 
 ## Services
 - 3D product configurators: customers configure a product themselves, see it live in 3D and get an indicative price; output can feed production or ERP.
+- Custom ERP: a client picks only the modules it needs, from CRM and quotes to planning, production and service. An existing accounting package keeps doing the bookkeeping.
 - Custom business software: modular software that connects and automates processes (workflow automation, portals, CRM and dashboards, AI inside processes), scoped individually and agreed transparently up front.
-- Pricing: the 3D configurator page has a calculator that shows an indicative price; other software is quoted after a first conversation. A one-off amount, then either self-hosting without a monthly fee or hosting, SLA and maintenance by SEMANU. Software grows module by module. Clients own the custom software built for them and receive the source code. Every project gets a written quote; prices exclude VAT.
+- Pricing: the 3D configurator page and the custom ERP page each have a calculator that shows an indicative price; other software is quoted after a first conversation. A one-off amount, then either self-hosting without a monthly fee or hosting, SLA and maintenance by SEMANU. Software grows module by module. Clients own the custom software built for them and receive the source code. Every project gets a written quote; prices exclude VAT.
 - Ownership and source code: the client becomes the owner of the software built for it and receives the full source code. It may host, maintain and modify the software, also with another developer, so it can always continue without SEMANU. The core engine and the reusable components SEMANU uses across projects stay with SEMANU: the client may use and modify them within its own software without limit but may not sell or distribute them as a separate product. The client owns its data and its own content.
 
 ## Proven work (business cases, see ${base}/en/references)
@@ -42,7 +43,9 @@ ${caseLines}
 ## Key pages
 - Home: ${base}/en
 - 3D configurators: ${base}/en/services/3d-configurators
+- 3D sofa configurator, with a live demo: ${base}/en/services/3d-configurators/sofa
 - Business software: ${base}/en/services/business-software
+- Custom ERP, with a price calculator per module: ${base}/en/services/custom-erp
 - Client stories: ${base}/en/references
 - Case Poortland (custom ERP for a gate manufacturer): ${base}/en/references/poortland
 - FAQ: ${base}/en/faq

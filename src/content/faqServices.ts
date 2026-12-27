@@ -92,7 +92,7 @@ const QUESTIONS: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Wat kost een project?',
-      a: 'Voor een 3D-configurator berekent u de richtprijs zelf op onze website. Voor andere bedrijfssoftware krijgt u een prijs na een eerste gesprek. U betaalt een eenmalig bedrag. Daarna kiest u: zelf hosten zonder maandbedrag of ons laten zorgen voor hosting, SLA en onderhoud. Elk project krijgt een schriftelijke offerte op basis van de scope die we samen afbakenen. Alle bedragen zijn exclusief btw.',
+      a: 'Voor een 3D-configurator en een ERP op maat berekent u de richtprijs zelf op onze website. Voor andere bedrijfssoftware krijgt u een prijs na een eerste gesprek. U betaalt een eenmalig bedrag. Daarna kiest u: zelf hosten zonder maandbedrag of ons laten zorgen voor hosting, SLA en onderhoud. Elk project krijgt een schriftelijke offerte op basis van de scope die we samen afbakenen. Alle bedragen zijn exclusief btw.',
     },
     {
       q: 'Met wie werk ik samen?',
@@ -122,7 +122,7 @@ const QUESTIONS: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'What does a project cost?',
-      a: 'For a 3D configurator you calculate the indicative price yourself on our website. For other business software you get a price after a first conversation. You pay a one-off amount. Then you choose: host it yourself without a monthly fee or let us take care of hosting, SLA and maintenance. Every project gets a written quote based on the scope we define together. All amounts exclude VAT.',
+      a: 'For a 3D configurator and a custom ERP you calculate the indicative price yourself on our website. For other business software you get a price after a first conversation. You pay a one-off amount. Then you choose: host it yourself without a monthly fee or let us take care of hosting, SLA and maintenance. Every project gets a written quote based on the scope we define together. All amounts exclude VAT.',
     },
     {
       q: 'Who will I be working with?',
@@ -152,7 +152,7 @@ const QUESTIONS: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Was kostet ein Projekt?',
-      a: 'Für einen 3D-Konfigurator berechnen Sie den Richtpreis selbst auf unserer Website. Für andere Unternehmenssoftware erhalten Sie nach einem ersten Gespräch einen Preis. Sie zahlen einen einmaligen Betrag. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Jedes Projekt erhält ein schriftliches Angebot auf Basis des Umfangs, den wir gemeinsam festlegen. Alle Beträge verstehen sich exkl. MwSt.',
+      a: 'Für einen 3D-Konfigurator und ein individuelles ERP berechnen Sie den Richtpreis selbst auf unserer Website. Für andere Unternehmenssoftware erhalten Sie nach einem ersten Gespräch einen Preis. Sie zahlen einen einmaligen Betrag. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Jedes Projekt erhält ein schriftliches Angebot auf Basis des Umfangs, den wir gemeinsam festlegen. Alle Beträge verstehen sich exkl. MwSt.',
     },
     {
       q: 'Mit wem arbeite ich zusammen?',
@@ -182,7 +182,7 @@ const QUESTIONS: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Combien coûte un projet ?',
-      a: 'Pour un configurateur 3D, vous calculez vous-même le prix indicatif sur notre site. Pour les autres logiciels d’entreprise, vous recevez un prix après un premier entretien. Vous payez un montant unique. Ensuite, vous choisissez : héberger vous-même sans montant mensuel ou nous confier l’hébergement, le SLA et la maintenance. Chaque projet fait l’objet d’un devis écrit basé sur le périmètre que nous définissons ensemble. Tous les montants sont hors TVA.',
+      a: 'Pour un configurateur 3D et un ERP sur mesure, vous calculez vous-même le prix indicatif sur notre site. Pour les autres logiciels d’entreprise, vous recevez un prix après un premier entretien. Vous payez un montant unique. Ensuite, vous choisissez : héberger vous-même sans montant mensuel ou nous confier l’hébergement, le SLA et la maintenance. Chaque projet fait l’objet d’un devis écrit basé sur le périmètre que nous définissons ensemble. Tous les montants sont hors TVA.',
     },
     {
       q: 'Avec qui vais-je travailler ?',
@@ -212,7 +212,7 @@ const QUESTIONS: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: '¿Cuánto cuesta un proyecto?',
-      a: 'Para un configurador 3D usted mismo calcula el precio orientativo en nuestra web. Para otro software empresarial recibe un precio tras una primera conversación. Paga un importe único. Después elige: alojarlo usted mismo sin cuota mensual o dejar en nuestras manos el alojamiento, el SLA y el mantenimiento. Cada proyecto recibe un presupuesto por escrito según el alcance que definimos juntos. Todos los importes son sin IVA.',
+      a: 'Para un configurador 3D y un ERP a medida usted mismo calcula el precio orientativo en nuestra web. Para otro software empresarial recibe un precio tras una primera conversación. Paga un importe único. Después elige: alojarlo usted mismo sin cuota mensual o dejar en nuestras manos el alojamiento, el SLA y el mantenimiento. Cada proyecto recibe un presupuesto por escrito según el alcance que definimos juntos. Todos los importes son sin IVA.',
     },
     {
       q: '¿Con quién voy a trabajar?',

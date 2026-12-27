@@ -11,7 +11,7 @@ import type { ProductPage } from './types';
 // optional parts are the ones of the price calculator (configuratorCopy.ts).
 export const SOFA: ProductPage = {
   slug: 'sofa',
-  approved: false,
+  approved: true, // Tom, 27 December 2026
   media: { video: '/configurators/sofa/loop.mp4', poster: '/configurators/sofa/poster.jpg' },
   // Our own demo without a brand (semanu-ops/www/zetelconfigurator-765).
   demo: {

@@ -11,10 +11,10 @@ import { ERP_BUILDER_NL } from './erpBuilder';
 import { CUSTOM_ERP_TRANSLATIONS } from './customErpCopy';
 
 /**
- * Set to true once Tom has approved the copy. Until then the page exists on
+ * Approved by Tom on 27 December 2026. While false the page exists on
  * staging only: on production it answers 404 and stays out of the sitemap.
  */
-export const CUSTOM_ERP_APPROVED = false;
+export const CUSTOM_ERP_APPROVED: boolean = true;
 
 export const CUSTOM_ERP_PATH = '/services/custom-erp';
 

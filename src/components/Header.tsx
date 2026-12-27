@@ -67,13 +67,14 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
 
-  // The two highlighted services, shown as pills in place of the old "Diensten"
+  // The highlighted services, shown as pills in place of the old "Diensten"
   // dropdown. Hrefs come from the locale-aware services list so links stay correct.
   const svc = serviceLinks((['de', 'fr', 'en', 'es', 'nl'].includes(locale) ? locale : 'de') as ServicesLocale);
   const hrefFor = (id: string) => svc.find((s) => s.id === id)?.href ?? '/contact';
   const SERVICE_PILLS = [
     { id: '3d-configurators', label: t('pill3d'), href: hrefFor('3d-configurators') },
     { id: 'ai-native', label: t('pillAi'), href: hrefFor('ai-native') },
+    { id: 'custom-erp', label: t('pillErp'), href: '/services/custom-erp' },
   ];
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   // Transparent over the hero at the top; frosted white once scrolled so the
