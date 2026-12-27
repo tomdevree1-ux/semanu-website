@@ -91,7 +91,7 @@ Because they come into view too late. Every integration with a web shop, CRM, WM
 Make the hidden costs visible upfront. The quote shows on average one fifth of the real cost over five years. Budget integrations, data migration, training and internal time separately and keep a buffer. That way the business case does not run dry after delivery.
 
 **Do I have to replace my ERP if features are missing?**
-Not always. First write down which steps your team now does outside the ERP, for example in Excel. If it is one or two processes, a connected module next to your ERP is often enough. If there are many, compare the cost of all those additions with that of a new system.
+Not always. First write down which steps your team now does outside the ERP, for example in Excel. If it is one or two processes, a connected module next to your ERP is often enough. If there are many, compare the cost of all those additions with that of a new system. A [comparison of an existing package and a custom ERP](/en/services/custom-erp#compare) helps you with that.
 
 **Which data do you take to a new ERP?**
 Only what you need every day: active customers and suppliers, open orders, articles you still sell and your current stock. Old files are better kept in an archive you can consult. Ask your accountant how long the law requires you to keep which documents.

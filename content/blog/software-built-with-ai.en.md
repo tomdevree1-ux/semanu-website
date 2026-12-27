@@ -60,7 +60,7 @@ Four checks that need no technical background. Fail one and you know there is mo
 
 Building it yourself and testing it professionally do not exclude each other. They belong together. A good review covers six domains: security, personal data and GDPR, functional behaviour with test scenarios, architecture and logic, performance and mobile use, plus continuity. The result is a report that marks per finding what is critical and what can wait. Your team simply keeps building afterwards, now with the gaps closed.
 
-Does the app touch customers, money or personal data and do you want it on a solid foundation? Then you can also have [custom business software](/en/services/business-software) built that has validation, permissions and GDPR in place from the first line of code.
+Does the app touch customers, money or personal data and do you want it on a solid foundation? Then you can also have [custom business software](/en/services/business-software) built that has validation, permissions and GDPR in place from the first line of code. If your whole company has to run on it, look at a [custom ERP built with AI](/en/services/custom-erp).
 
 Not sure whether to build with AI yourself or outsource? Our [literature review on building or outsourcing](/en/blog/build-or-outsource-software-ai) brings together 21 sources.
 

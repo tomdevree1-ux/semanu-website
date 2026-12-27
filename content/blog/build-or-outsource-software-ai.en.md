@@ -186,7 +186,7 @@ The evidence does not point to one answer but to a choice per application. The m
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Torn between building yourself and outsourcing?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> builds <a href="/en/services/business-software">custom business software</a> with AI as the engine. You keep ownership of the code, we take care of architecture, security and maintenance. Tell us what you want to build. Together we decide what you do yourself and what belongs with a partner.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> builds <a href="/en/services/business-software">custom business software</a> with AI as the engine. You keep ownership of the code, we take care of architecture, security and maintenance. Tell us what you want to build. Together we decide what you do yourself and what belongs with a partner. Thinking of a <a href="/en/services/custom-erp">custom ERP</a>? You can work out its indicative price yourself right away.</p>
   <a href="/en/contact"><strong>Get in touch →</strong></a>
 </div>
 

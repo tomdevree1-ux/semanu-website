@@ -63,4 +63,10 @@ describe.each(['nl', 'en', 'de', 'fr', 'es'])('internal blog links (%s)', (local
       .filter((x) => x.has < x.needs);
     expect(short).toEqual([]);
   });
+
+  // Not in the menu (Tom, 27 December 2026): visitors and search engines reach it from the footer and the blogs.
+  it('leads to the custom ERP page from at least four posts', () => {
+    const from = fs.readdirSync(DIR).filter((f) => f.endsWith(`.${locale}.md`) && fs.readFileSync(path.join(DIR, f), 'utf8').includes(`/${locale}/services/custom-erp`));
+    expect(from.length).toBeGreaterThanOrEqual(4);
+  });
 });

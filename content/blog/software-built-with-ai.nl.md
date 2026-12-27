@@ -60,7 +60,7 @@ Vier controles die geen technische achtergrond vragen. Zak je op een ervan, dan 
 
 Zelf bouwen en professioneel toetsen sluiten elkaar niet uit. Ze horen juist samen. Een goede toets bekijkt zes domeinen: veiligheid, persoonsgegevens en GDPR, functionele werking met testscenario's, architectuur en logica, prestaties en mobiel gebruik en tot slot continuïteit. Het resultaat is een rapport dat per bevinding aangeeft wat kritiek is en wat kan wachten. Je team bouwt daarna gewoon verder, nu met de gaten dicht.
 
-Raakt de app klanten, geld of persoonsgegevens en wil je hem op een stevige basis? Dan kun je ook [bedrijfssoftware op maat](/nl/services/business-software) laten bouwen waarin validatie, rechten en GDPR vanaf de eerste regel code zitten.
+Raakt de app klanten, geld of persoonsgegevens en wil je hem op een stevige basis? Dan kun je ook [bedrijfssoftware op maat](/nl/services/business-software) laten bouwen waarin validatie, rechten en GDPR vanaf de eerste regel code zitten. Moet je hele bedrijf erop draaien, kijk dan naar een [ERP op maat dat met AI gebouwd is](/nl/services/custom-erp).
 
 Twijfel je of je zelf moet bouwen met AI of beter uitbesteedt? In onze [literatuurstudie over zelf bouwen of uitbesteden](/nl/blog/build-or-outsource-software-ai) zetten we 21 bronnen op een rij.
 

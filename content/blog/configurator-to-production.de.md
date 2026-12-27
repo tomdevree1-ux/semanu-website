@@ -106,7 +106,7 @@ Ja, nur fällt die repetitive Arbeit weg und es wird Zeit frei für Innovation u
 Meistens ja. Eine Business-Analyse zu Beginn schafft hier Klarheit. Zuschnittlisten und Stücklisten lassen sich als Excel oder CSV liefern, Schneiddateien als DXF. Welche Formate Ihre Maschinen lesen, bestimmt, was der Konfigurator erzeugt.
 
 **Brauche ich ein ERP?**
-Nein, unsere Konfiguratoren übernehmen bereits einen Teil der ERP-Arbeit. Haben Sie doch ein ERP-System? Dann binden wir den Konfigurator gern an Ihre bestehende Plattform an.
+Nein, unsere Konfiguratoren übernehmen bereits einen Teil der ERP-Arbeit. Haben Sie doch ein ERP-System? Dann binden wir den Konfigurator gern an Ihre bestehende Plattform an. Möchten Sie auch Planung, Einkauf und Rechnungen in einem System, können Sie ein [individuelles ERP entwickeln lassen](/de/services/custom-erp), das zu Ihrem Konfigurator passt.
 
 **Was, wenn ein Kunde etwas wünscht, das nicht in die Regeln passt?**
 Dann meldet der Konfigurator, dass es eine Sonderanfrage ist, und Ihr Team übernimmt. Der Standard läuft automatisch, die Ausnahme bekommt die Aufmerksamkeit eines Menschen.

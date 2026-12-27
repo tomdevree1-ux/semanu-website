@@ -60,7 +60,7 @@ Quatre contrôles qui ne demandent aucun bagage technique. Si vous échouez à l
 
 Construire soi-même et faire tester par des professionnels ne s'excluent pas. Les deux vont ensemble. Une bonne revue couvre six domaines : sécurité, données personnelles et RGPD, comportement fonctionnel avec scénarios de test, architecture et logique, performances et usage mobile, ainsi que la continuité. Le résultat est un rapport qui indique pour chaque constat ce qui est critique et ce qui peut attendre. Votre équipe continue ensuite à construire, désormais avec les failles refermées.
 
-L'application touche des clients, de l'argent ou des données personnelles et vous voulez une base solide ? Vous pouvez aussi faire développer un [logiciel d'entreprise sur mesure](/fr/services/business-software) qui intègre validation, droits d'accès et RGPD dès la première ligne de code.
+L'application touche des clients, de l'argent ou des données personnelles et vous voulez une base solide ? Vous pouvez aussi faire développer un [logiciel d'entreprise sur mesure](/fr/services/business-software) qui intègre validation, droits d'accès et RGPD dès la première ligne de code. Si toute votre entreprise doit tourner dessus, regardez du côté d'un [ERP sur mesure développé avec l'IA](/fr/services/custom-erp).
 
 Vous hésitez entre développer vous-même avec l'IA et externaliser ? Notre [revue de littérature sur le développement interne ou externalisé](/fr/blog/build-or-outsource-software-ai) rassemble 21 sources.
 

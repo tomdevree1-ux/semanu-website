@@ -106,7 +106,7 @@ Certainly, only the repetitive work disappears and time is freed up for innovati
 Usually it does. A business analysis at the start makes this clear. Cutting lists and bills of materials can be delivered as Excel or CSV, cutting files as DXF. The formats your machines read determine what the configurator produces.
 
 **Do I need an ERP?**
-No, our configurators already take over part of the ERP work. Do you have an ERP system after all? Then we will gladly connect the configurator to your existing platform.
+No, our configurators already take over part of the ERP work. Do you have an ERP system after all? Then we will gladly connect the configurator to your existing platform. If you also want planning, purchasing and invoicing in one system, you can [have a custom ERP built](/en/services/custom-erp) around your configurator.
 
 **What if a customer asks for something that does not fit the rules?**
 Then the configurator flags it as a special request and your team takes over. The standard runs automatically, the exception gets human attention.

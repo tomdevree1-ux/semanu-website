@@ -91,7 +91,7 @@ Omdat ze te laat in beeld komen. Elke koppeling met webshop, CRM, WMS of boekhou
 Maak de verborgen kosten vooraf zichtbaar. De offerte toont gemiddeld een vijfde van de werkelijke kost over vijf jaar. Begroot koppelingen, datamigratie, training en interne tijd apart en houd een buffer aan. Zo loopt de business case na de oplevering niet leeg.
 
 **Moet ik mijn ERP vervangen als er functies ontbreken?**
-Niet altijd. Schrijf eerst op welke stappen je team nu buiten het ERP doet, bijvoorbeeld in Excel. Gaat het om één of twee processen, dan volstaat vaak een gekoppelde module naast je ERP. Zijn het er veel, vergelijk dan de kost van al die toevoegingen met die van een nieuw systeem.
+Niet altijd. Schrijf eerst op welke stappen je team nu buiten het ERP doet, bijvoorbeeld in Excel. Gaat het om één of twee processen, dan volstaat vaak een gekoppelde module naast je ERP. Zijn het er veel, vergelijk dan de kost van al die toevoegingen met die van een nieuw systeem. Een [vergelijking tussen een bestaand pakket en een ERP op maat](/nl/services/custom-erp#compare) helpt je daarbij.
 
 **Welke data neem je mee naar een nieuw ERP?**
 Alleen wat je dagelijks nodig hebt: actieve klanten en leveranciers, lopende orders, artikelen die je nog verkoopt en je actuele voorraad. Oude dossiers bewaar je beter in een archief dat je kunt raadplegen. Vraag je boekhouder hoelang je welke documenten wettelijk moet bijhouden.

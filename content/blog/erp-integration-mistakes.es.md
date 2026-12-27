@@ -91,7 +91,7 @@ Porque aparecen demasiado tarde. Cada integración con la tienda online, el CRM,
 Haga visibles de antemano los costes ocultos. El presupuesto muestra de media una quinta parte del coste real a cinco años. Presupueste por separado las integraciones, la migración de datos, la formación y el tiempo interno. Mantenga además un margen. Así el caso de negocio no se queda vacío tras la entrega.
 
 **¿Tengo que sustituir mi ERP si faltan funciones?**
-No siempre. Anote primero qué pasos hace hoy su equipo fuera del ERP, por ejemplo en Excel. Si son uno o dos procesos, a menudo basta un módulo conectado junto a su ERP. Si son muchos, compare el coste de todos esos añadidos con el de un sistema nuevo.
+No siempre. Anote primero qué pasos hace hoy su equipo fuera del ERP, por ejemplo en Excel. Si son uno o dos procesos, a menudo basta un módulo conectado junto a su ERP. Si son muchos, compare el coste de todos esos añadidos con el de un sistema nuevo. Una [comparación entre un paquete existente y un ERP a medida](/es/services/custom-erp#compare) le ayuda a decidir.
 
 **¿Qué datos se llevan a un ERP nuevo?**
 Solo lo que necesita cada día: clientes y proveedores activos, pedidos en curso, artículos que todavía vende y sus existencias actuales. Los expedientes antiguos están mejor en un archivo consultable. Pregunte a su asesor contable cuánto tiempo debe conservar por ley cada documento.

@@ -186,7 +186,7 @@ Het bewijs wijst niet naar één antwoord maar naar een keuze per toepassing. Ho
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Twijfel je tussen zelf bouwen en uitbesteden?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> bouwt <a href="/nl/services/business-software">bedrijfssoftware op maat</a> met AI als motor. Jij blijft eigenaar van de code, wij zorgen voor architectuur, beveiliging en onderhoud. Vertel ons wat je wilt bouwen. Samen bepalen we wat je zelf doet en wat beter bij een partner ligt.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> bouwt <a href="/nl/services/business-software">bedrijfssoftware op maat</a> met AI als motor. Jij blijft eigenaar van de code, wij zorgen voor architectuur, beveiliging en onderhoud. Vertel ons wat je wilt bouwen. Samen bepalen we wat je zelf doet en wat beter bij een partner ligt. Denk je aan een <a href="/nl/services/custom-erp">ERP op maat</a>? Daarvan bereken je de richtprijs meteen zelf.</p>
   <a href="/nl/contact"><strong>Neem contact op →</strong></a>
 </div>
 

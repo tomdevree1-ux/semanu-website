@@ -60,7 +60,7 @@ Vier Prüfungen, die keinen technischen Hintergrund verlangen. Fallen Sie bei ei
 
 Selbst bauen und professionell prüfen schließen einander nicht aus. Sie gehören zusammen. Eine gute Prüfung umfasst sechs Bereiche: Sicherheit, personenbezogene Daten und DSGVO, funktionales Verhalten mit Testszenarien, Architektur und Logik, Leistung und mobile Nutzung sowie Kontinuität. Das Ergebnis ist ein Bericht, der pro Befund markiert, was kritisch ist und was warten kann. Ihr Team baut danach einfach weiter, jetzt mit geschlossenen Lücken.
 
-Berührt die App Kunden, Geld oder personenbezogene Daten und soll sie auf einem soliden Fundament stehen? Dann können Sie auch [maßgeschneiderte Unternehmenssoftware](/de/services/business-software) bauen lassen, in der Validierung, Rechte und DSGVO ab der ersten Codezeile stecken.
+Berührt die App Kunden, Geld oder personenbezogene Daten und soll sie auf einem soliden Fundament stehen? Dann können Sie auch [maßgeschneiderte Unternehmenssoftware](/de/services/business-software) bauen lassen, in der Validierung, Rechte und DSGVO ab der ersten Codezeile stecken. Soll Ihr ganzes Unternehmen damit arbeiten, sehen Sie sich ein [mit KI entwickeltes individuelles ERP](/de/services/custom-erp) an.
 
 Unsicher, ob Sie selbst mit KI bauen oder besser auslagern? Unsere [Literaturstudie zu Eigenbau oder Auslagern](/de/blog/build-or-outsource-software-ai) wertet 21 Quellen aus.
 

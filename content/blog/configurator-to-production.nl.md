@@ -106,7 +106,7 @@ Jazeker, alleen vervalt het repetitieve werk en komt er tijd vrij voor innovatie
 Meestal wel. Een businessanalyse in het voortraject brengt daar duidelijkheid in. Zaaglijsten en stuklijsten kunnen als Excel of CSV worden aangeleverd, snijbestanden als DXF. Welke formaten je machines lezen, bepaalt wat de configurator maakt.
 
 **Heb ik een ERP nodig?**
-Nee, onze configuratoren nemen al een deel van het ERP-werk over. Heb je toch een ERP-systeem? Dan koppelen we de configurator graag aan je bestaande platform.
+Nee, onze configuratoren nemen al een deel van het ERP-werk over. Heb je toch een ERP-systeem? Dan koppelen we de configurator graag aan je bestaande platform. Wil je ook planning, aankoop en facturatie in één systeem, dan kun je een [ERP op maat laten bouwen](/nl/services/custom-erp) rond je configurator.
 
 **Wat als een klant iets vraagt wat niet in de regels past?**
 Dan meldt de configurator dat het een speciale aanvraag is en neemt je team het over. De standaard loopt automatisch, de uitzondering krijgt aandacht van een mens.

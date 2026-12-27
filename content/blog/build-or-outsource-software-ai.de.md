@@ -186,7 +186,7 @@ Die Evidenz zeigt nicht auf eine einzige Antwort, sondern auf eine Wahl je Anwen
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Unsicher zwischen Eigenbau und Auslagern?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> baut <a href="/de/services/business-software">maßgeschneiderte Unternehmenssoftware</a> mit KI als Motor. Sie bleiben Eigentümer des Codes, wir kümmern uns um Architektur, Sicherheit und Wartung. Erzählen Sie uns, was Sie bauen möchten. Gemeinsam legen wir fest, was Sie selbst machen und was besser bei einem Partner liegt.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> baut <a href="/de/services/business-software">maßgeschneiderte Unternehmenssoftware</a> mit KI als Motor. Sie bleiben Eigentümer des Codes, wir kümmern uns um Architektur, Sicherheit und Wartung. Erzählen Sie uns, was Sie bauen möchten. Gemeinsam legen wir fest, was Sie selbst machen und was besser bei einem Partner liegt. Denken Sie an ein <a href="/de/services/custom-erp">individuelles ERP</a>? Den Richtpreis dafür berechnen Sie sofort selbst.</p>
   <a href="/de/contact"><strong>Kontakt aufnehmen →</strong></a>
 </div>
 

@@ -91,7 +91,7 @@ Parce qu'elles arrivent trop tard dans le champ de vision. Chaque intégration a
 Rendez les coûts cachés visibles à l'avance. Le devis montre en moyenne un cinquième du coût réel sur cinq ans. Budgétez séparément les intégrations, la migration des données, la formation et le temps interne. Gardez aussi une réserve. Le business case ne se vide ainsi pas après la livraison.
 
 **Dois-je remplacer mon ERP s'il manque des fonctions ?**
-Pas toujours. Notez d'abord les étapes que votre équipe réalise aujourd'hui hors de l'ERP, par exemple dans Excel. S'il s'agit d'un ou deux processus, un module relié à votre ERP suffit souvent. S'il y en a beaucoup, comparez le coût de tous ces ajouts à celui d'un nouveau système.
+Pas toujours. Notez d'abord les étapes que votre équipe réalise aujourd'hui hors de l'ERP, par exemple dans Excel. S'il s'agit d'un ou deux processus, un module relié à votre ERP suffit souvent. S'il y en a beaucoup, comparez le coût de tous ces ajouts à celui d'un nouveau système. Une [comparaison entre un progiciel existant et un ERP sur mesure](/fr/services/custom-erp#compare) vous y aide.
 
 **Quelles données reprendre dans un nouvel ERP ?**
 Seulement ce dont vous avez besoin chaque jour : clients et fournisseurs actifs, commandes en cours, articles encore vendus et stock actuel. Les anciens dossiers restent mieux dans une archive consultable. Demandez à votre comptable combien de temps la loi vous oblige à conserver chaque document.

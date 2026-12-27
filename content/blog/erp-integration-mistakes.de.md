@@ -91,7 +91,7 @@ Weil sie zu spät ins Bild kommen. Jede Anbindung an Webshop, CRM, WMS oder Buch
 Machen Sie die verborgenen Kosten vorab sichtbar. Das Angebot zeigt im Schnitt ein Fünftel der echten Kosten über fünf Jahre. Budgetieren Sie Schnittstellen, Datenmigration, Schulung und interne Zeit separat und halten Sie einen Puffer vor. So läuft der Business Case nach der Lieferung nicht leer.
 
 **Muss ich mein ERP ersetzen, wenn Funktionen fehlen?**
-Nicht immer. Schreiben Sie zuerst auf, welche Schritte Ihr Team heute außerhalb des ERP erledigt, etwa in Excel. Geht es um einen oder zwei Prozesse, reicht oft ein angebundenes Modul neben Ihrem ERP. Sind es viele, vergleichen Sie die Kosten all dieser Ergänzungen mit denen eines neuen Systems.
+Nicht immer. Schreiben Sie zuerst auf, welche Schritte Ihr Team heute außerhalb des ERP erledigt, etwa in Excel. Geht es um einen oder zwei Prozesse, reicht oft ein angebundenes Modul neben Ihrem ERP. Sind es viele, vergleichen Sie die Kosten all dieser Ergänzungen mit denen eines neuen Systems. Ein [Vergleich zwischen einem bestehenden Paket und einem individuellen ERP](/de/services/custom-erp#compare) hilft Ihnen dabei.
 
 **Welche Daten nehmen Sie in ein neues ERP mit?**
 Nur was Sie täglich brauchen: aktive Kunden und Lieferanten, laufende Aufträge, Artikel, die Sie noch verkaufen und Ihren aktuellen Lagerbestand. Alte Vorgänge bewahren Sie besser in einem Archiv auf, in dem Sie nachschlagen können. Fragen Sie Ihren Steuerberater, wie lange Sie welche Unterlagen gesetzlich aufbewahren müssen.

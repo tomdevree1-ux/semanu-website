@@ -60,7 +60,7 @@ Cuatro comprobaciones que no requieren formación técnica. Si falla en una, sab
 
 Crear uno mismo y hacer revisar por profesionales no se excluyen. Van juntos. Una buena revisión abarca seis ámbitos: seguridad, datos personales y RGPD, funcionamiento con escenarios de prueba, arquitectura y lógica, rendimiento y uso en móvil, además de la continuidad. El resultado es un informe que indica para cada hallazgo qué es crítico y qué puede esperar. Después, su equipo sigue construyendo, ahora con los huecos cerrados.
 
-¿La aplicación afecta a clientes, dinero o datos personales y quiere una base sólida? También puede encargar [software empresarial a medida](/es/services/business-software) que incluya validación, permisos y RGPD desde la primera línea de código.
+¿La aplicación afecta a clientes, dinero o datos personales y quiere una base sólida? También puede encargar [software empresarial a medida](/es/services/business-software) que incluya validación, permisos y RGPD desde la primera línea de código. Si toda su empresa tiene que funcionar con ella, eche un vistazo a un [ERP a medida desarrollado con IA](/es/services/custom-erp).
 
 ¿Dudas entre desarrollar por tu cuenta con IA o externalizar? Nuestra [revisión de literatura sobre desarrollar o externalizar](/es/blog/build-or-outsource-software-ai) reúne 21 fuentes.
 

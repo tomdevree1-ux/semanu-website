@@ -106,7 +106,7 @@ Por supuesto, solo desaparece el trabajo repetitivo y queda tiempo libre para la
 Normalmente sí. Un análisis de negocio al inicio lo aclara. Las listas de corte y de materiales pueden entregarse en Excel o CSV, los archivos de corte en DXF. Los formatos que leen sus máquinas determinan lo que genera el configurador.
 
 **¿Necesito un ERP?**
-No, nuestros configuradores ya asumen parte del trabajo de un ERP. ¿Tiene de todos modos un ERP? Entonces conectamos con gusto el configurador a su plataforma actual.
+No, nuestros configuradores ya asumen parte del trabajo de un ERP. ¿Tiene de todos modos un ERP? Entonces conectamos con gusto el configurador a su plataforma actual. Si además quiere planificación, compras y facturación en un solo sistema, puede [encargar un ERP a medida](/es/services/custom-erp) en torno a su configurador.
 
 **¿Y si un cliente pide algo que no encaja en las reglas?**
 Entonces el configurador indica que es una solicitud especial y su equipo se hace cargo. El estándar funciona de forma automática, la excepción recibe la atención de una persona.

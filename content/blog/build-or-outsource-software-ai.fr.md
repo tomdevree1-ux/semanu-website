@@ -186,7 +186,7 @@ Les preuves ne désignent pas une seule réponse mais un choix par application. 
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Vous hésitez entre développer en interne et externaliser ?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> développe des <a href="/fr/services/business-software">logiciels d'entreprise sur mesure</a> avec l'IA comme moteur. Vous restez propriétaire du code, nous nous occupons de l'architecture, de la sécurité et de la maintenance. Dites-nous ce que vous voulez construire. Ensemble, nous déterminons ce que vous faites vous-même et ce qui revient plutôt à un partenaire.</p>
+  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> développe des <a href="/fr/services/business-software">logiciels d'entreprise sur mesure</a> avec l'IA comme moteur. Vous restez propriétaire du code, nous nous occupons de l'architecture, de la sécurité et de la maintenance. Dites-nous ce que vous voulez construire. Ensemble, nous déterminons ce que vous faites vous-même et ce qui revient plutôt à un partenaire. Vous pensez à un <a href="/fr/services/custom-erp">ERP sur mesure</a> ? Vous en calculez vous-même le prix indicatif.</p>
   <a href="/fr/contact"><strong>Nous contacter →</strong></a>
 </div>
 

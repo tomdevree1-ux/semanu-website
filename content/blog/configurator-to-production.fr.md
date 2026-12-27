@@ -106,7 +106,7 @@ Bien sûr, seul le travail répétitif disparaît et du temps se libère pour l'
 Le plus souvent, oui. Une analyse métier en amont permet de le clarifier. Les listes de débit et les nomenclatures peuvent être livrées en Excel ou CSV, les fichiers de découpe en DXF. Les formats que lisent vos machines déterminent ce que produit le configurateur.
 
 **Ai-je besoin d'un ERP ?**
-Non, nos configurateurs prennent déjà en charge une partie du travail d'un ERP. Vous avez malgré tout un ERP ? Nous relions alors volontiers le configurateur à votre plateforme existante.
+Non, nos configurateurs prennent déjà en charge une partie du travail d'un ERP. Vous avez malgré tout un ERP ? Nous relions alors volontiers le configurateur à votre plateforme existante. Vous voulez aussi réunir le planning, les achats et la facturation dans un seul système ? Vous pouvez [faire développer un ERP sur mesure](/fr/services/custom-erp) autour de votre configurateur.
 
 **Et si un client demande quelque chose qui sort des règles ?**
 Le configurateur signale alors qu'il s'agit d'une demande spéciale et votre équipe prend le relais. Le standard tourne automatiquement, l'exception reçoit l'attention d'une personne.
