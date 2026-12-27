@@ -32,16 +32,20 @@ export const SOFA: ProductPage = {
       heroImageAlt: '3D-configurator voor sofa’s met vijf opstellingen, vijf stoffen, afmetingen en een richtprijs',
       // 62%: median share of phone sessions of 85 home and furniture shops, Littledata, 21 Sep to 19 Dec 2026.
       // Not our own clients' numbers: our terms (article 18) keep those for the client.
-      // 40: counted in the demo, five shapes of which three exist left and right (8), times five fabrics.
+      // 40%: "over 40%" more for a self-designed T-shirt than for the same design ready-made (6.85 against 4.75 euro,
+      // study 2, 114 students). Franke, Schreier and Kaiser, Management Science 56(1), 2010. Not about sofas: say so.
+      // Conversion figures for 3D (Shopify, Threekit, Cylindo) come from sellers of such software: not used.
       facts: {
-        title: 'Uw klant kiest zijn sofa op zijn smartphone',
+        title: 'Een nieuw verkoopkanaal op al uw platformen',
         items: [
           { value: '62%', label: 'van de bezoeken aan een doorsnee webshop voor wonen en meubelen komt van een smartphone' },
           { value: '1', label: 'configurator voor smartphone, tablet en het scherm in uw winkel, zonder app' },
-          { value: '40', label: 'uitvoeringen in onze demo, zonder fotoshoot per combinatie' },
+          { value: '+40%', label: 'wilden deelnemers in een experiment betalen voor een product dat ze zelf hadden ontworpen' },
         ],
-        note: 'Mediaan van 85 webshops, september tot december 2026.',
-        source: { label: 'Bron: Littledata', href: 'https://www.littledata.io/benchmarks/mobile-traffic-share' },
+        notes: [
+          { text: '62%: mediaan van 85 webshops, september tot december 2026.', label: 'Bron: Littledata', href: 'https://www.littledata.io/benchmarks/mobile-traffic-share' },
+          { text: '+40%: experiment met T-shirts, vergeleken met hetzelfde ontwerp kant-en-klaar.', label: 'Bron: Management Science, 2010', href: 'https://doi.org/10.1287/mnsc.1090.1077' },
+        ],
       },
       demo: {
         title: 'Stel zelf een sofa samen',

@@ -26,7 +26,7 @@ export type ProductPageCopy = {
   heroDemoCta: string;
   heroImageAlt: string;
   /** 2. Figures, only when they can be proven */
-  facts?: { title: string; items: { value: string; label: string }[]; note: string; source?: { label: string; href: string } };
+  facts?: { title: string; items: { value: string; label: string }[]; /** What each figure is based on, with a link to it. */ notes: { text: string; label: string; href: string }[] };
   /** 3. Live demo: the text says what can be changed, since a crawler cannot read the 3D */
   demo: { title: string; text: string; button: string; frameTitle: string; openLink: string };
   /** 4. Pain points of this trade */

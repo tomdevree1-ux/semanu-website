@@ -85,15 +85,13 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-[15px] text-ink-soft">
-              {c.facts.note}
-              {c.facts.source && (
-                <>
-                  {' '}
-                  <a href={c.facts.source.href} target="_blank" rel="noopener" className="text-mint-deep underline underline-offset-4">{c.facts.source.label}</a>
-                </>
-              )}
-            </p>
+            <div className="mt-5 space-y-1 text-[15px] text-ink-soft">
+              {c.facts.notes.map((n) => (
+                <p key={n.href}>
+                  {n.text} <a href={n.href} target="_blank" rel="noopener" className="text-mint-deep underline underline-offset-4">{n.label}</a>
+                </p>
+              ))}
+            </div>
           </div>
         </section>
       )}
