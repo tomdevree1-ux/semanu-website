@@ -191,7 +191,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     summaryTitle: 'Ihr Konfigurator',
     start: 'Wählen Sie, wie Ihr Kunde die Abmessungen bestimmt. Danach sehen Sie sofort Ihren Richtpreis.',
     families: 'Produktfamilien',
-    priceLabel: 'Richtpreis', priceVat: 'zuzüglich MwSt.',
+    priceLabel: 'Richtpreis', priceVat: 'exkl. MwSt.',
     priceHosting: 'plus {price} pro Monat für Hosting und SLA',
     priceModels: 'ohne die Erstellung von 3D-Modellen, Preis auf Anfrage',
     formTitle: 'Angebot anfragen',

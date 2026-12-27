@@ -4,12 +4,12 @@ import { useEffect, useRef } from 'react';
 import type { CabinetHandle } from './cabinet/engine';
 
 /** Currency of the visitor's country for the demo prices; euro when the server does not answer in time. */
-async function demoCurrency(): Promise<{ currency: string; fx: number }> {
+async function demoCurrency(): Promise<{ currency: string; fx: number; numbers: string | null }> {
   try {
     const res = await fetch('/api/demo-currency', { signal: AbortSignal.timeout(4000) });
     if (res.ok) return await res.json();
   } catch {}
-  return { currency: 'EUR', fx: 1 };
+  return { currency: 'EUR', fx: 1, numbers: null };
 }
 
 /**

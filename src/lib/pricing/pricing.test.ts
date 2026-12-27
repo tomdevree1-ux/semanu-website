@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
+import { GET as examples } from '@/app/api/price-examples/route';
 import { POST } from '@/app/api/estimate/route';
 import { CONF_NOT_IN_ERP, CONF_PART_IDS, CONF_START, type ConfChoice, type ConfPart } from '@/content/configuratorBuilder';
 import { ERP_BUILDER_NL as copy, SHARED_PARTS, type ErpSelection } from '@/content/erpBuilder';
@@ -152,9 +153,16 @@ describe('currencies', () => {
     expect(convert(124, 0.9193, 'CHF', 1)).toBe(126);
   });
 
-  it('formats in the language of the page', () => {
+  it('writes an amount the way its country does, the euro in the language of the page', () => {
     expect(formatAmount(1500, 'EUR', 'nl')).toBe('€1.500');
-    expect(formatAmount(1520, 'CHF', 'de')).toBe('CHF\u00a01.520');
+    for (const locale of ['nl', 'en', 'de', 'fr', 'es']) {
+      expect(formatAmount(12520, 'CHF', locale)).toBe('CHF\u00a012’520');
+      expect(formatAmount(1320, 'GBP', locale)).toBe('£1,320');
+      expect(formatAmount(1320, 'USD', locale)).toBe('USD\u00a01,320');
+      expect(formatAmount(1500, 'SEK', locale)).toBe('SEK\u00a01\u00a0500');
+      expect(formatAmount(1500, 'DKK', locale)).toBe('DKK\u00a01.500');
+    }
+    expect(formatAmount(1250.5, 'CHF', 'nl')).toBe('CHF\u00a01’250.50');
     expect(formatAmount(1320, 'GBP', 'en')).toBe('£1,320');
     expect(formatAmount(1500, 'EUR', 'es')).toBe('€1.500');
   });
@@ -179,8 +187,8 @@ describe('currencies', () => {
 
   it('shows one market price and tells OPS the price in euro too', async () => {
     const r = confRequest({ ...CONF_START, size: 'fixed' })!;
-    expect(await estimate(r, 'CH', 'nl')).toEqual({ once: 'CHF\u00a02.030', monthly: 'CHF\u00a0126' });
-    expect(await estimateNote({ ...r, hosted: true }, 'CH')).toBe('Getoonde richtprijs: CHF\u00a02.030 (€2.000) exclusief btw\nHosting en SLA via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
+    expect(await estimate(r, 'CH', 'nl')).toEqual({ once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126' });
+    expect(await estimateNote({ ...r, hosted: true }, 'CH')).toBe('Getoonde richtprijs: CHF\u00a02’030 (€2.000) exclusief btw\nHosting en SLA via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
     expect(await estimateNote({ ...r, hosted: false }, null)).toBe('Getoonde richtprijs: €2.000 exclusief btw');
   });
 });
@@ -201,13 +209,23 @@ describe('/api/estimate', () => {
 
   it('answers with finished amounts and nothing else', async () => {
     const res = await ask({ locale: 'en', choices });
-    expect(await res.json()).toEqual({ once: 'CHF\u00a02,030', monthly: 'CHF\u00a0126' });
+    expect(await res.json()).toEqual({ once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126' });
     expect((await ask({ locale: 'en', choices: { kind: 'configurator', conf: { size: 'huge' } } })).status).toBe(422);
   });
 
   it('stops a script that asks too much', async () => {
     for (let i = 0; i < 90; i++) await ask({ choices });
     expect((await ask({ choices })).status).toBe(429);
+  });
+});
+
+describe('/api/price-examples', () => {
+  const ask = async (ip: string) => (await (await examples(new NextRequest('http://localhost/api/price-examples?locale=de', { headers: { 'X-Real-IP': ip } }))).json()).prices;
+  it('gives a visitor outside the euro the currency of the calculator', async () => {
+    const swiss = await ask('130.59.31.80');
+    expect(swiss).toHaveLength(3);
+    for (const p of swiss) expect(p.once).toMatch(/^CHF\u00a0\d+’\d{3}$/);
+    expect(await ask('193.190.198.1')).toBeNull();
   });
 });
 

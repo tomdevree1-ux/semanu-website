@@ -133,7 +133,19 @@ const $ = s => root.querySelector(s);
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const money = new Intl.NumberFormat(CONFIG.locale,{style:'currency',currency:CONFIG.currency,minimumFractionDigits:0,maximumFractionDigits:0});
 const dec = new Intl.NumberFormat(CONFIG.locale,{minimumFractionDigits:1,maximumFractionDigits:1});
-const eur = v => money.format(Math.round(v*CONFIG.fx));
+// The number as the country of the currency writes it (CHF 1’000), the rest in the language of the page.
+const own = cash&&cash.numbers?new Intl.NumberFormat(cash.numbers,{maximumFractionDigits:0}):null;
+const eur = v => {
+  const n=Math.round(v*CONFIG.fx);
+  if(!own)return money.format(n);
+  let done=false;
+  return money.formatToParts(n).map(p=>{
+    if(!['integer','group','decimal','fraction'].includes(p.type))return p.value;
+    if(done)return '';
+    done=true;
+    return own.format(Math.abs(n)).replace(/'/g,'’');
+  }).join('');
+};
 
 const CHEV='<svg class="chev" viewBox="0 0 7 12" width="7" height="12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/></svg>';
 const TICK='<span class="tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5.2l2 2 4-4.4"/></svg></span>';

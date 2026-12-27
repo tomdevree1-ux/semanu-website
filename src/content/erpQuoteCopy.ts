@@ -42,7 +42,7 @@ export const ERP_QUOTE: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ErpQuoteCopy> =
     baseParts: 'Einrichtung, Benutzer und Rechte, Audit-Trail, automatische Benachrichtigungen',
     inConf: '{parts}: bereits in Ihrem Konfigurator enthalten',
     confText: 'Ihr Kunde oder Verkäufer stellt das Produkt selbst zusammen',
-    totalText: 'Zzgl. MwSt., inklusive Business-Analyse, ohne Migration und ohne die Teile mit Preis auf Anfrage',
+    totalText: 'Exkl. MwSt., inkl. Business-Analyse, ohne Migration und ohne die Teile mit Preis auf Anfrage',
     modules: 'Gewählte Module',
     reporting: 'Welche Zahlen Sie verfolgen möchten, ist in jedem Unternehmen anders. Wir sehen uns zuerst gemeinsam an, welche Daten Sie schon haben.',
     migration: 'Migration Ihres heutigen Systems',

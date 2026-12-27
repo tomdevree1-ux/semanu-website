@@ -113,7 +113,7 @@ Vergleichen Sie nie allein den Baupreis. Die Kosten eines falsch spezifizierten 
 
 ### Was kostet ein 3D-Konfigurator bei semanu?
 
-<span class="brand-mark">semanu</span> baut mit KI und berechnet nur, was Sie wirklich brauchen. Ein Konfigurator für eine Produktfamilie mit festen Maßen kostet einmalig **€2.499**, zuzüglich MwSt. Darin enthalten sind:
+<span class="brand-mark">semanu</span> baut mit KI und berechnet nur, was Sie wirklich brauchen. Ein Konfigurator für eine Produktfamilie mit festen Maßen kostet einmalig **€2.499**, exkl. MwSt. Darin enthalten sind:
 
 - eine 3D-Ansicht, die Ihren Produktionsregeln folgt;
 - ein Preis, der beim Zusammenstellen mitrechnet;

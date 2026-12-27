@@ -76,8 +76,22 @@ export function convert(eur: number, rate: number, currency: Currency, step: num
 
 const FORMAT: Record<string, string> = { nl: 'nl-BE', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' };
 
+/**
+ * An amount is written the way its own country writes it, whatever the language of the
+ * page: CHF 1’000, £1,000, SEK 1 000 (Tom, 27 December 2026). The euro is shared by
+ * countries that differ, so there the language decides. Not listed: 1,000 as in English.
+ */
+const NUMBER_FORMAT: Partial<Record<Currency, string>> = {
+  CHF: 'de-CH', SEK: 'sv-SE', NOK: 'nb-NO', DKK: 'da-DK', ISK: 'is-IS', PLN: 'pl-PL', CZK: 'cs-CZ', HUF: 'hu-HU', RON: 'ro-RO', TRY: 'tr-TR',
+  INR: 'en-IN', IDR: 'id-ID', ZAR: 'en-ZA', BRL: 'pt-BR',
+};
+
+/** Null for the euro: the language of the page decides. */
+export const numberLocale = (currency: Currency) => (currency === 'EUR' ? null : (NUMBER_FORMAT[currency] ?? 'en-GB'));
+
 export function formatAmount(amount: number, currency: Currency, locale: string): string {
-  const number = amount.toLocaleString(FORMAT[locale] ?? 'en-GB', { useGrouping: 'always', minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 } as Intl.NumberFormatOptions);
+  const number = amount.toLocaleString(numberLocale(currency) ?? FORMAT[locale] ?? 'en-GB', { useGrouping: 'always', minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 } as Intl.NumberFormatOptions)
+    .replace(/'/g, '’'); // Swiss: older ICU versions write a straight one.
   if (currency === 'EUR') return `€${number}`;
   if (currency === 'GBP') return `£${number}`;
   return `${currency}\u00a0${number}`;

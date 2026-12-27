@@ -1,9 +1,22 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import { confLines } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import { PRICE_EXAMPLES, PRICE_EXAMPLES_COPY } from '@/content/priceExamples';
 
-/** Three prices in text. The page works them out on the server, with the price list of the calculator. */
-export function PriceExamples({ locale, copy, prices }: { locale: string; copy: ConfCopy; prices: { once: string; monthly: string }[] }) {
+/**
+ * Three prices in text. The page works them out in euro on the server, with the price list
+ * of the calculator; a visitor from outside the euro gets his own currency, as in the calculator.
+ */
+export function PriceExamples({ locale, copy, prices: euro }: { locale: string; copy: ConfCopy; prices: { once: string; monthly: string }[] }) {
+  const [prices, setPrices] = useState(euro);
+  useEffect(() => {
+    fetch(`/api/price-examples?locale=${locale}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => r?.prices && setPrices(r.prices))
+      .catch(() => {});
+  }, [locale]);
   const c = PRICE_EXAMPLES_COPY[locale as keyof typeof PRICE_EXAMPLES_COPY] ?? PRICE_EXAMPLES_COPY.en;
   return (
     <div className="mt-[clamp(40px,4.6vw,72px)]">

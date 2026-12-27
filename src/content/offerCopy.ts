@@ -158,14 +158,14 @@ export const OFFER_COPY: Record<QuoteLang, OfferCopy> = {
   de: {
     title: 'Angebot', file: 'Angebot', chosen: 'Was wir für Sie bauen', thanks: 'Vielen Dank für Ihr Vertrauen in SEMANU',
     letter: 'Auf den folgenden Seiten finden Sie, was wir für Sie bauen, unseren Festpreis und die nächsten Schritte.',
-    onRequestTotal: 'Zzgl. MwSt., ohne die nicht enthaltenen Teile',
+    onRequestTotal: 'Exkl. MwSt., ohne die nicht enthaltenen Teile',
     notIncludedText: 'Diese Teile sind nicht in diesem Angebot enthalten. Möchten Sie sie doch? Dann erhalten Sie dafür einen eigenen Preis.',
     steps: [
       { name: 'Ihre Zustimmung', text: 'Sagen Sie uns, dass Sie einverstanden sind. Sie erhalten dann den Auftrag zur digitalen Unterschrift.' },
       { name: 'Umsetzung', text: 'Nach der Unterzeichnung starten wir nach Zeitplan.' },
       { name: 'Erste Testversion', text: 'Sie testen selbst. Wir passen an, wo es nötig ist.' },
     ],
-    indicative: 'Die Preise in diesem Angebot sind fest und zzgl. MwSt. Der Auftrag beginnt erst, wenn Sie ihn unterzeichnen. Unsere allgemeinen Bedingungen erhalten Sie zusammen mit dem Auftrag.',
+    indicative: 'Die Preise in diesem Angebot sind fest und exkl. MwSt. Der Auftrag beginnt erst, wenn Sie ihn unterzeichnen. Unsere allgemeinen Bedingungen erhalten Sie zusammen mit dem Auftrag.',
     valid: 'Dieses Angebot gilt bis einschließlich {date}.',
     subject: 'Ihr Angebot {number} von SEMANU', mailTitle: 'Ihr Angebot liegt bereit',
     mailText: ['vielen Dank für das angenehme Gespräch und Ihr Interesse an SEMANU.', 'Im Anhang finden Sie unser Angebot mit festen Preisen und einer Übersicht dessen, was wir für Sie bauen.'],

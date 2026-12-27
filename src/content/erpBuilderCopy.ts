@@ -147,7 +147,7 @@ const DE = translate({
   next: 'Weiter',
   back: 'Zurück',
   priceLabel: 'Richtpreis',
-  priceOnce: 'einmalig, zuzüglich MwSt.',
+  priceOnce: 'einmalig, exkl. MwSt.',
   priceHosting: 'plus {price} pro Monat für Hosting und SLA',
   priceAnalysis: 'Inklusive Business-Analyse, dem ersten Schritt nach dem Kennenlernen. Ohne die Migration der Daten aus Ihrem heutigen System, Preis auf Anfrage.',
   removeLabel: '{module} entfernen',

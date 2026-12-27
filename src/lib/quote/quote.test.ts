@@ -69,7 +69,7 @@ describe('amounts', () => {
 
 describe('VAT', () => {
   it.each(QUOTE_LANGS)('the quote says that amounts exclude it, at the total and at the end, in %s', (lang) => {
-    const word = { nl: 'xclusief btw', en: 'xcluding VAT', de: 'zzgl. MwSt.', fr: 'ors TVA', es: 'IVA no incluido' }[lang].toLowerCase();
+    const word = { nl: 'xclusief btw', en: 'xcluding VAT', de: 'exkl. MwSt.', fr: 'ors TVA', es: 'IVA no incluido' }[lang].toLowerCase();
     const c = QUOTE_COPY[lang];
     for (const text of [c.totalText, c.onRequestTotal, c.indicative]) expect(text.toLowerCase()).toContain(word);
     expect(ERP_QUOTE_NL.totalText).toContain('Exclusief btw');

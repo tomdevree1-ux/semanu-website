@@ -152,7 +152,7 @@ const QUESTIONS: Record<FaqLocale, FaqQA[]> = {
     },
     {
       q: 'Was kostet ein Projekt?',
-      a: 'Für einen 3D-Konfigurator berechnen Sie den Richtpreis selbst auf unserer Website. Für andere Unternehmenssoftware erhalten Sie nach einem ersten Gespräch einen Preis. Sie zahlen einen einmaligen Betrag. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Jedes Projekt erhält ein schriftliches Angebot auf Basis des Umfangs, den wir gemeinsam festlegen. Alle Beträge verstehen sich zuzüglich MwSt.',
+      a: 'Für einen 3D-Konfigurator berechnen Sie den Richtpreis selbst auf unserer Website. Für andere Unternehmenssoftware erhalten Sie nach einem ersten Gespräch einen Preis. Sie zahlen einen einmaligen Betrag. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Jedes Projekt erhält ein schriftliches Angebot auf Basis des Umfangs, den wir gemeinsam festlegen. Alle Beträge verstehen sich exkl. MwSt.',
     },
     {
       q: 'Mit wem arbeite ich zusammen?',
