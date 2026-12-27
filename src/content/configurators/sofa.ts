@@ -111,7 +111,7 @@ export const SOFA: ProductPage = {
       // semanu-ops/configurators/sofa/src/assets; a new fabric adds eight sofas (five shapes, three left and right).
       ownCase: {
         title: 'Wat levert een sofaconfigurator u op?',
-        text: 'Dezelfde klant wil dezelfde sofa. Links vraagt hij ze per mail, rechts stelt hij ze eerst zelf samen. Het voorbeeld komt uit onze eigen demo op deze pagina, met voorbeeldprijzen.',
+        text: 'Dezelfde klant wil dezelfde sofa. De ene keer vraagt hij ze per mail, de andere keer stelt hij ze eerst zelf samen. Het voorbeeld komt uit onze eigen demo op deze pagina, met voorbeeldprijzen.',
         before: {
           title: 'Aanvraag per mail',
           quote: 'Dag, hebben jullie die grote sofa ook in een ruwe witte stof? En wat kost ze dan?',
