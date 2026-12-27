@@ -108,6 +108,7 @@ describe('order form', () => {
     keep('order-erp', made.pdf);
     const t = JSON.stringify(orderTerms('erp', 'nl', false));
     expect(t).not.toMatch(/Configurator|Leads|bezoekers|iFrame/);
+    for (const word of ['Back-ups en herstel', 'boekhoudpakket', '(EU) 2023/2854', 'terugkeren naar zijn oude systeem']) expect(t).toContain(word);
     expect(t).toContain('eigenaar van de Broncode');
   });
   it('no text, no pdf: other languages, and software terms on production', async () => {

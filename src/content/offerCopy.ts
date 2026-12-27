@@ -25,6 +25,8 @@ export type ExtraCopy = {
   monthly: string;
   yearly: string;
   hourly: string;
+  /** Offer for software: article 31(3) of the EU Data Act asks for this before signing. */
+  dataAct: string;
 };
 
 export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
@@ -40,6 +42,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     renewal: 'Hosting en SLA lopen {term} en worden telkens met {renewal} verlengd, tenzij u {notice} vooraf opzegt.',
     monthly: 'Hosting en SLA worden maandelijks vooraf gefactureerd.', yearly: 'Hosting en SLA worden jaarlijks vooraf gefactureerd.',
     hourly: 'Extra wensen na de ondertekening zijn meerwerk aan {price} per uur, altijd na uw akkoord.',
+    dataAct: 'Wij bouwen deze software op maat voor u. Daarom gelden artikel 23, d), artikel 29 en artikel 30, leden 1 en 3, van de Europese Data Act niet. U kunt wel op elk moment overstappen en u krijgt uw gegevens zonder kosten terug.',
   },
   en: {
     ownGroup: 'Custom made for you', extraGroup: 'Extra', customTitle: 'Custom software',
@@ -53,6 +56,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     renewal: 'Hosting and SLA run for {term} and are renewed by {renewal} each time, unless you cancel {notice} in advance.',
     monthly: 'Hosting and SLA are invoiced monthly in advance.', yearly: 'Hosting and SLA are invoiced yearly in advance.',
     hourly: 'Extra wishes after signing are additional work at {price} per hour, always after your approval.',
+    dataAct: 'We build this software to measure for you. That is why article 23(d), article 29 and article 30(1) and (3) of the EU Data Act do not apply. You can still switch at any time and you receive your data back free of charge.',
   },
   de: {
     ownGroup: 'Nach Maß für Sie', extraGroup: 'Extra', customTitle: 'Software nach Maß',
@@ -66,6 +70,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     renewal: 'Hosting und SLA laufen {term} und verlängern sich jeweils um {renewal}, sofern Sie nicht {notice} vorher kündigen.',
     monthly: 'Hosting und SLA werden monatlich im Voraus berechnet.', yearly: 'Hosting und SLA werden jährlich im Voraus berechnet.',
     hourly: 'Zusätzliche Wünsche nach der Unterzeichnung sind Mehrarbeit zu {price} pro Stunde, immer nach Ihrer Zustimmung.',
+    dataAct: 'Wir entwickeln diese Software nach Maß für Sie. Deshalb gelten Artikel 23 Buchstabe d, Artikel 29 sowie Artikel 30 Absätze 1 und 3 des EU Data Act nicht. Sie können trotzdem jederzeit wechseln und erhalten Ihre Daten kostenlos zurück.',
   },
   fr: {
     ownGroup: 'Sur mesure pour vous', extraGroup: 'Extra', customTitle: 'Logiciel sur mesure',
@@ -79,6 +84,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     renewal: 'L’hébergement et le SLA durent {term} et sont chaque fois prolongés de {renewal}, sauf si vous résiliez {notice} à l’avance.',
     monthly: 'L’hébergement et le SLA sont facturés chaque mois à l’avance.', yearly: 'L’hébergement et le SLA sont facturés chaque année à l’avance.',
     hourly: 'Les souhaits supplémentaires après la signature sont du travail en plus à {price} par heure, toujours après votre accord.',
+    dataAct: 'Nous développons ce logiciel sur mesure pour vous. C’est pourquoi l’article 23, point d), l’article 29 et l’article 30, paragraphes 1 et 3, du Data Act européen ne s’appliquent pas. Vous pouvez néanmoins changer de prestataire à tout moment et vous récupérez vos données sans frais.',
   },
   es: {
     ownGroup: 'A medida para usted', extraGroup: 'Extra', customTitle: 'Software a medida',
@@ -92,6 +98,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     renewal: 'El alojamiento y el SLA duran {term} y se prorrogan cada vez por {renewal}, salvo que cancele con {notice} de antelación.',
     monthly: 'El alojamiento y el SLA se facturan cada mes por adelantado.', yearly: 'El alojamiento y el SLA se facturan cada año por adelantado.',
     hourly: 'Los deseos adicionales después de la firma son trabajo extra a {price} por hora, siempre con su aprobación.',
+    dataAct: 'Desarrollamos este software a medida para usted. Por eso no se aplican el artículo 23, letra d), el artículo 29 ni el artículo 30, apartados 1 y 3, del Data Act europeo. Aun así puede cambiar de proveedor en cualquier momento y recibe sus datos sin coste.',
   },
 };
 

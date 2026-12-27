@@ -1,3 +1,4 @@
+import { EXTRA_COPY } from '@/content/offerCopy';
 import 'server-only';
 import { formatAmount, type Currency } from '@/lib/pricing/markets';
 import { customerLines, fill, quoteContent } from './content';
@@ -210,6 +211,7 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
     copy.owner,
     ...(erp && input.choices.kind === 'erp' && input.choices.modules.invoicing ? [erp.invoicing] : []),
     ...(erp && !offer ? [erp.analysisCost] : []),
+    ...(offer && input.choices.kind !== 'configurator' ? [EXTRA_COPY[lang].dataAct] : []),
   ];
   start(copy.know, list(know, 0, CW, 0, 10.5, false));
   k.y += list(know, X, CW, k.y);
