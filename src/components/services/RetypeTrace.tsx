@@ -11,11 +11,12 @@ function Size({ children }: { children: React.ReactNode }) {
 /**
  * The problem in one picture: a customer's gate travels through five loose
  * documents, is typed over every time and arrives in the workshop with two
- * digits swapped. Every document looks like what it is.
+ * digits swapped. Every document looks like what it is. On a phone and a tablet the
+ * documents are square tiles in a row to swipe through, on a computer they stand side by side.
  */
 export function RetypeTrace({ copy }: { copy: CustomErpCopy['trace'] }) {
   const [before, after] = copy.mail.split('{size}');
-  const paper = 'flex h-full min-h-[112px] flex-col rounded-[14px] bg-white p-4 text-[16px] leading-snug text-ink-soft shadow-[0_10px_30px_-16px_rgba(22,35,61,0.35)] lg:min-h-[208px]';
+  const paper = 'flex aspect-square flex-col overflow-hidden lg:aspect-auto lg:h-full rounded-[14px] bg-white p-4 text-[16px] leading-snug text-ink-soft shadow-[0_10px_30px_-16px_rgba(22,35,61,0.35)] lg:min-h-[208px]';
   const cell = 'border border-[#d5dbe6] px-2 py-1.5';
   const docs = [
     {
@@ -80,13 +81,16 @@ export function RetypeTrace({ copy }: { copy: CustomErpCopy['trace'] }) {
     },
   ];
   return (
-    <ol className="mt-[clamp(28px,3vw,48px)] grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-5">
+    <ol
+      tabIndex={0}
+      className="mt-[clamp(20px,3vw,48px)] flex snap-x snap-mandatory gap-x-7 overflow-x-auto overscroll-x-contain pb-7 pt-2 outline-offset-4 [scrollbar-width:none] max-lg:mx-[calc(-1*clamp(20px,4vw,56px))] max-lg:scroll-px-[clamp(20px,4vw,56px)] max-lg:px-[clamp(20px,4vw,56px)] lg:grid lg:grid-cols-5 lg:overflow-visible lg:p-0 [&::-webkit-scrollbar]:hidden"
+    >
       {docs.map((d, i) => (
-        <li key={d.name} className="relative flex flex-col">
+        <li key={d.name} className="relative flex w-[min(68vw,280px)] shrink-0 snap-start flex-col lg:w-auto">
           <h3 className="mb-3 font-sans text-[16px] font-semibold tracking-normal text-navy">{d.name}</h3>
           {d.body}
           {i > 0 && (
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="absolute -left-[22px] top-[calc(50%+10px)] hidden h-4 w-4 text-mint-deep lg:block">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="absolute -left-[22px] top-[calc(50%+10px)] h-4 w-4 text-mint-deep">
               <path d="M6 3l5 5-5 5" />
             </svg>
           )}
