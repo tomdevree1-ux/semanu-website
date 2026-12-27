@@ -58,7 +58,7 @@ export default async function ReferenzenPage({
     itemListElement: cases.map((cs, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: cs.name,
+      name: cs.title ?? cs.name,
       ...(cs.href ? { url: cs.href } : {}),
     })),
   };
@@ -132,7 +132,7 @@ export default async function ReferenzenPage({
                     {cs.tag}
                   </span>
                   <h2 className="mt-2.5 font-mono text-[24px] font-extrabold leading-tight tracking-[-0.015em] text-navy sm:text-[28px]">
-                    <BrandText>{cs.name}</BrandText>
+                    <BrandText>{cs.title ?? cs.name}</BrandText>
                   </h2>
                   <p className="mt-2.5 max-w-[62ch] leading-relaxed text-ink-soft">
                     <BrandText>{cs.summary ?? teaser(cs.result)}</BrandText>

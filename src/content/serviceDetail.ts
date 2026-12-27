@@ -117,8 +117,23 @@ export type ServiceDetail = {
 
 type DetailMap = Record<string, ServiceDetail>;
 
+const LOGOS = [
+{ name: 'SAP' },
+{ name: 'Microsoft Dynamics' },
+{ name: 'Odoo' },
+{ name: 'Exact' },
+{ name: 'Teamleader' },
+{ name: 'HubSpot' },
+{ name: 'Salesforce' },
+{ name: 'Shopify' },
+{ name: 'WooCommerce' },
+{ name: 'Pipedrive' },
+{ name: 'Autodesk' },
+{ name: 'SolidWorks' },
+  ];
+
 // ============================================================
-// Content (NL, reused across all locales until translated)
+// Content per language, Dutch leads
 // ============================================================
 const nl: DetailMap = {
   'marketing-automation': {
@@ -294,20 +309,7 @@ const nl: DetailMap = {
       intro:
         'Een configurator staat niet op zichzelf. Wij koppelen hem rechtstreeks aan de platformen die u al gebruikt zodat een order automatisch doorstroomt zonder overtypen. Van een nieuwe aanvraag in uw CRM tot een stuklijst in uw ERP of een snijbestand voor uw CNC-machine. Zo loopt alles van verkoop tot productie in één keten.',
       items: ['ERP', 'CRM', 'PIM', 'CNC-machines', 'Webshop', 'Boekhouding', 'Productieapparatuur', 'Magazijn en logistiek'],
-      logos: [
-        { name: 'SAP' },
-        { name: 'Microsoft Dynamics' },
-        { name: 'Odoo' },
-        { name: 'Exact' },
-        { name: 'Teamleader' },
-        { name: 'HubSpot' },
-        { name: 'Salesforce' },
-        { name: 'Shopify' },
-        { name: 'WooCommerce' },
-        { name: 'Pipedrive' },
-        { name: 'Autodesk' },
-        { name: 'SolidWorks' },
-      ],
+      logos: LOGOS,
     },
     visual: ['Opties', 'Regels', 'Preview', 'Prijs', 'Aanvraag'],
     visualCaption: 'Van de eerste keuze tot een concrete aanvraag, in één flow.',
@@ -468,6 +470,21 @@ const en: DetailMap = {
   },
 
   '3d-configurators': {
+    exports: {
+      title: 'Quote, bill of materials or production file?\nNo problem.',
+      intro: 'More than something nice to play with: every configuration immediately delivers the documents your process needs. A quote for the customer, a technical drawing for work preparation and a bill of materials for purchasing or ERP. Other exports are possible too, such as cutting files for CNC machines or control data for production equipment. This is the bridge from sales to production.',
+      docs: [
+        { label: 'Quote | PDF', img: '/configurator-exports/offerte.jpg', alt: 'Example of a quote as a PDF from the configurator', caption: 'A quote for the customer, ready to send.' },
+        { label: 'Technical drawing | PDF', img: '/configurator-exports/tekening.jpg', alt: 'Example of a technical drawing as a PDF from the configurator', caption: 'For work preparation, without a drawing office.' },
+        { label: 'Bill of materials | BOM', img: '/configurator-exports/stuklijst.jpg', alt: 'Example of a bill of materials from the configurator', caption: 'Ready for purchasing or ERP.' },
+      ],
+    },
+    integrations: {
+      title: 'Connected to your\nexisting systems',
+      intro: 'A configurator does not stand on its own. We connect it directly to the platforms you already use so that an order flows through automatically without retyping. From a new request in your CRM to a bill of materials in your ERP or a cutting file for your CNC machine. That way everything from sales to production runs in one chain.',
+      items: ['ERP', 'CRM', 'PIM', 'CNC machines', 'Webshop', 'Accounting', 'Production equipment', 'Warehouse and logistics'],
+      logos: LOGOS,
+    },
     metaTitle: 'Have a 3D product configurator built',
     metaDescription:
       'Make configurable products sellable online: real-time 3D, configuration rules, pricing logic and connections to your webshop, CRM or ERP.',
@@ -674,6 +691,21 @@ const de: DetailMap = {
   },
 
   '3d-configurators': {
+    exports: {
+      title: 'Angebot, Stückliste oder Fertigungsdatei?\nKein Problem.',
+      intro: 'Mehr als eine Spielerei: Jede Konfiguration liefert sofort die Dokumente, die Ihr Prozess braucht. Ein Angebot für den Kunden, eine technische Zeichnung für die Arbeitsvorbereitung und eine Stückliste für Einkauf oder ERP. Auch andere Exporte sind möglich, etwa Schneiddateien für CNC-Maschinen oder Steuerdaten für Produktionsanlagen. Das ist die Brücke vom Verkauf zur Produktion.',
+      docs: [
+        { label: 'Angebot | PDF', img: '/configurator-exports/offerte.jpg', alt: 'Beispiel für ein Angebot als PDF aus dem Konfigurator', caption: 'Ein Angebot für den Kunden, bereit zum Versenden.' },
+        { label: 'Technische Zeichnung | PDF', img: '/configurator-exports/tekening.jpg', alt: 'Beispiel für eine technische Zeichnung als PDF aus dem Konfigurator', caption: 'Für die Arbeitsvorbereitung, ohne Zeichenbüro.' },
+        { label: 'Stückliste | BOM', img: '/configurator-exports/stuklijst.jpg', alt: 'Beispiel für eine Stückliste aus dem Konfigurator', caption: 'Bereit für Einkauf oder ERP.' },
+      ],
+    },
+    integrations: {
+      title: 'Verbunden mit Ihren\nbestehenden Systemen',
+      intro: 'Ein Konfigurator steht nicht für sich allein. Wir verbinden ihn direkt mit den Plattformen, die Sie bereits nutzen, damit ein Auftrag automatisch weiterläuft, ohne Abtippen. Von einer neuen Anfrage in Ihrem CRM bis zu einer Stückliste in Ihrem ERP oder einer Schneiddatei für Ihre CNC-Maschine. So läuft vom Verkauf bis zur Produktion alles in einer Kette.',
+      items: ['ERP', 'CRM', 'PIM', 'CNC-Maschinen', 'Webshop', 'Buchhaltung', 'Produktionsanlagen', 'Lager und Logistik'],
+      logos: LOGOS,
+    },
     metaTitle: '3D-Produktkonfigurator bauen lassen',
     metaDescription:
       'Machen Sie konfigurierbare Produkte online verkäuflich: Echtzeit 3D, Konfigurationsregeln, Preislogik und Verbindungen zu Ihrem Webshop, CRM oder ERP.',
@@ -687,7 +719,7 @@ const de: DetailMap = {
       title: 'Ein Möbelbauer, begraben unter Mails',
       problem: 'Ein Möbelbauer beantwortete jede Maßanfrage von Hand, in langen Mailketten über Holzart, Maße und Preis.',
       solution: 'semanu baute einen Konfigurator, in dem Kunden ihr Stück zusammenstellen und sofort einen Richtpreis sehen.',
-      result: 'Die Anfragen sind nun konkret und die Werkstatt verliert weniger Zeit mit Offerten von Hand.',
+      result: 'Die Anfragen sind nun konkret und die Werkstatt verliert weniger Zeit mit Angeboten von Hand.',
     },
     problemTitle: 'Konfigurierbare Produkte zu verkaufen kostet viel Erklärung',
     problemIntro: 'Wer Produkte mit vielen Varianten verkauft, kennt diese Hürden.',
@@ -749,7 +781,7 @@ const de: DetailMap = {
     outcomesLead: 'Weniger Angebotsarbeit von Hand und konkretere Anfragen.',
     faqTitle: 'Häufige Fragen zu 3D-Konfiguratoren',
     faq: [
-      { q: 'Was ist ein 3D-Produktkonfigurator?', a: 'Ein 3D-Produktkonfigurator ist eine interaktive Software mit der Kunden Produkte online individuell zusammenstellen können. Sie wählen beispielsweise Maße, Materialien, Farben und Ausführungen aus und sehen die Änderungen direkt in einer dreidimensionalen Darstellung. Je nach Umsetzung werden auch Preise automatisch berechnet. Dadurch vereinfachen Unternehmen den Verkaufsprozess und reduzieren den Aufwand für manuelle Offerten.' },
+      { q: 'Was ist ein 3D-Produktkonfigurator?', a: 'Ein 3D-Produktkonfigurator ist eine interaktive Software mit der Kunden Produkte online individuell zusammenstellen können. Sie wählen beispielsweise Maße, Materialien, Farben und Ausführungen aus und sehen die Änderungen direkt in einer dreidimensionalen Darstellung. Je nach Umsetzung werden auch Preise automatisch berechnet. Dadurch vereinfachen Unternehmen den Verkaufsprozess und reduzieren den Aufwand für manuelle Angebote.' },
       { q: 'Was ist der Unterschied zwischen einem 3D-Viewer und einem 3D-Konfigurator?', a: 'Ein 3D-Viewer ermöglicht es, ein Produkt aus verschiedenen Perspektiven zu betrachten. Ein 3D-Konfigurator geht einen Schritt weiter: Kunden können das Produkt selbst verändern, beispielsweise durch die Auswahl unterschiedlicher Maße, Materialien oder Ausführungen. Dabei berücksichtigt der Konfigurator technische Regeln und kann automatisch passende Preise berechnen. So wird aus einer einfachen Produktvisualisierung ein interaktives Verkaufswerkzeug.' },
       { q: 'Für welche Produkte eignet sich ein 3D-Konfigurator?', a: 'Ein 3D-Produktkonfigurator eignet sich besonders für Produkte mit vielen Varianten oder individuellen Anpassungsmöglichkeiten. Typische Beispiele sind Möbel, Fenster, Türen, Treppen, Pergolen, Maschinen und industrielle Bauteile. Besonders sinnvoll ist ein Konfigurator, wenn Kunden heute viele Rückfragen stellen oder individuelle Angebote manuell erstellt werden müssen. Ein Konfigurator vereinfacht diesen Prozess und macht komplexe Produkte leichter verständlich.' },
       { q: 'Was kostet die Entwicklung eines 3D-Produktkonfigurators?', a: 'Das zeigt Ihnen der Rechner auf unserer Seite über 3D-Konfiguratoren sofort. Der Richtpreis hängt von den Abmessungen (feste Maße oder frei wählbar), der Anzahl der Produktfamilien und den gewählten Bausteinen ab, etwa Stückliste, technische Zeichnungen, weitere Sprachen oder eine Anbindung an Ihr ERP. Sie zahlen einen einmaligen Betrag. Danach wählen Sie: selbst hosten ohne Monatsbetrag oder uns Hosting, SLA und Wartung überlassen. Nach Ihrer Anfrage sehen wir uns Ihr Produkt an und Sie erhalten ein passendes Angebot.' },
@@ -880,6 +912,21 @@ const fr: DetailMap = {
   },
 
   '3d-configurators': {
+    exports: {
+      title: 'Devis, nomenclature ou fichier de production ?\nAucun problème.',
+      intro: 'Bien plus qu’un gadget : chaque configuration fournit aussitôt les documents dont votre processus a besoin. Un devis pour le client, un dessin technique pour la préparation du travail et une nomenclature pour les achats ou l’ERP. D’autres exports sont possibles, comme des fichiers de découpe pour machines CNC ou des données de commande pour vos équipements de production. C’est le pont entre la vente et la production.',
+      docs: [
+        { label: 'Devis | PDF', img: '/configurator-exports/offerte.jpg', alt: 'Exemple de devis en PDF issu du configurateur', caption: 'Un devis pour le client, prêt à envoyer.' },
+        { label: 'Dessin technique | PDF', img: '/configurator-exports/tekening.jpg', alt: 'Exemple de dessin technique en PDF issu du configurateur', caption: 'Pour la préparation du travail, sans bureau de dessin.' },
+        { label: 'Nomenclature | BOM', img: '/configurator-exports/stuklijst.jpg', alt: 'Exemple de nomenclature issue du configurateur', caption: 'Prête pour les achats ou l’ERP.' },
+      ],
+    },
+    integrations: {
+      title: 'Relié à vos\nsystèmes existants',
+      intro: 'Un configurateur ne fonctionne pas seul. Nous le relions directement aux plateformes que vous utilisez déjà pour qu’une commande suive son chemin automatiquement, sans ressaisie. D’une nouvelle demande dans votre CRM à une nomenclature dans votre ERP ou un fichier de découpe pour votre machine CNC. Tout se déroule ainsi en une seule chaîne, de la vente à la production.',
+      items: ['ERP', 'CRM', 'PIM', 'Machines CNC', 'Boutique en ligne', 'Comptabilité', 'Équipements de production', 'Entrepôt et logistique'],
+      logos: LOGOS,
+    },
     metaTitle: 'Faire construire un configurateur de produit 3D',
     metaDescription:
       'Rendez vos produits configurables vendables en ligne : 3D en temps réel, règles de configuration, logique de prix et connexions à votre boutique, CRM ou ERP.',
@@ -1086,6 +1133,21 @@ const es: DetailMap = {
   },
 
   '3d-configurators': {
+    exports: {
+      title: '¿Presupuesto, lista de materiales o archivo de producción?\nSin problema.',
+      intro: 'Mucho más que un juego: cada configuración entrega al instante los documentos que necesita su proceso. Un presupuesto para el cliente, un plano técnico para la preparación del trabajo y una lista de materiales para compras o ERP. También son posibles otras exportaciones, como archivos de corte para máquinas CNC o datos de control para equipos de producción. Este es el puente entre la venta y la producción.',
+      docs: [
+        { label: 'Presupuesto | PDF', img: '/configurator-exports/offerte.jpg', alt: 'Ejemplo de un presupuesto en PDF generado por el configurador', caption: 'Un presupuesto para el cliente, listo para enviar.' },
+        { label: 'Plano técnico | PDF', img: '/configurator-exports/tekening.jpg', alt: 'Ejemplo de un plano técnico en PDF generado por el configurador', caption: 'Para la preparación del trabajo, sin oficina de dibujo.' },
+        { label: 'Lista de materiales | BOM', img: '/configurator-exports/stuklijst.jpg', alt: 'Ejemplo de una lista de materiales generada por el configurador', caption: 'Lista para compras o ERP.' },
+      ],
+    },
+    integrations: {
+      title: 'Conectado con sus\nsistemas actuales',
+      intro: 'Un configurador no funciona aislado. Lo conectamos directamente con las plataformas que ya utiliza para que un pedido avance automáticamente sin volver a teclear nada. Desde una nueva solicitud en su CRM hasta una lista de materiales en su ERP o un archivo de corte para su máquina CNC. Así todo, de la venta a la producción, funciona en una sola cadena.',
+      items: ['ERP', 'CRM', 'PIM', 'Máquinas CNC', 'Tienda en línea', 'Contabilidad', 'Equipos de producción', 'Almacén y logística'],
+      logos: LOGOS,
+    },
     metaTitle: 'Mandar construir un configurador de producto 3D',
     metaDescription:
       'Haga vendibles en línea sus productos configurables: 3D en tiempo real, reglas de configuración, lógica de precios y conexiones a su tienda, CRM o ERP.',

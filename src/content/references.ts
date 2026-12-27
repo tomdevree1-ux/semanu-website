@@ -10,6 +10,8 @@ export type RefQuote = { text: string; author: string; role: string };
 
 export type RefCase = {
   name: string;
+  /** Shown instead of the name, which is the key of the images and the order. */
+  title?: string;
   tag: string;
   status: RefStatus;
   href?: string;
@@ -66,33 +68,34 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       { n: '1', l: 'Fester Ansprechpartner' },
     ],
     intro:
-      'Kein klassisches Portfolio, sondern ausführliche Business Cases: was das Unternehmen macht, wo es hakte und wie semanu geholfen hat. Ehrlich beschrieben und mit Resultat.',
+      'Kein klassisches Portfolio, sondern ausführliche Business Cases: was das Unternehmen macht, wo es hakte und wie semanu geholfen hat. Ehrlich beschrieben und mit Ergebnis.',
     statusLive: 'Live',
     statusDev: 'In Entwicklung',
     visit: 'Zur Website',
     companyLabel: 'Das Unternehmen',
     challengeLabel: 'Die Herausforderung',
     solutionLabel: 'Die Lösung',
-    resultLabel: 'Das Resultat',
+    resultLabel: 'Das Ergebnis',
     cases: [
       {
         name: 'semanu interactieve kiosk',
-        tag: '3D-configurator',
+        title: 'Interaktiver Kiosk von semanu',
+        tag: '3D-Konfigurator',
         summary:
           "Ein Showcase von semanu: ein interaktiver Kiosk mit einem 3D-Schrankkonfigurator für Showrooms. Besucher wählen Maße, Einteilung, Materialien und Oberflächen selbst und sehen ihren Schrank sofort in 3D. Der Preis passt sich bei jeder Wahl an. So beginnt das Verkaufsgespräch mit einem konkreten Entwurf statt mit einer vagen Frage. Derselbe 3D-Konfigurator läuft auch online auf der Website.",
         status: 'live',
         company:
-          'semanu bouwt interactieve 3D-configuratoren en kiosks waarmee klanten een product zelf samenstellen.',
+          'semanu baut interaktive 3D-Konfiguratoren und Kioske, mit denen Kunden ein Produkt selbst zusammenstellen.',
         challenge:
-          'Producten op maat vragen veel overleg en handmatige offertes voordat een klant beslist.',
+          'Maßgefertigte Produkte brauchen viel Abstimmung und manuelle Angebote, bevor ein Kunde entscheidet.',
         solution:
-          'Een interactieve kiosk waarmee bezoekers ruimte, indeling en afwerking kiezen, live in 3D zien en meteen de prijs krijgen.',
+          'Ein interaktiver Kiosk, an dem Besucher Raum, Einteilung und Ausführung wählen, alles live in 3D sehen und sofort den Preis erhalten.',
         result:
           'Kunden stellen ihr Produkt an einem interaktiven Kiosk selbst zusammen, live in 3D und sofort mit dem richtigen Preis.',
       },
       {
         name: 'Poortland',
-        tag: 'Workflowautomatisering',
+        tag: 'Workflow-Automatisierung',
         summary:
           "Poortland entwirft und montiert architektonische Tore und Überdachungen. semanu baute Unternehmenssoftware nach Maß, die den gesamten Ablauf in einer Übersicht bündelt: vom ersten Lead bis zu Planung und Produktion. Anfragen aus Instagram, Facebook, dem Kontaktformular, E-Mail oder Telefon landen in einem CRM. Von dort verfolgt das Team jedes Angebot und plant Produktion und Montage, ohne lose Listen oder E-Mail-Ketten. Die mehrsprachige Website mit Angebotstool und CMS speist diese Übersicht und hält Poortland in Google und AI-Assistenten sichtbar (SEO und GEO).",
         status: 'live',
@@ -101,9 +104,9 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         challenge:
           'Anfragen kamen über mehrere Kanäle gleichzeitig (Social, Kontaktformular, Email und Telefon), sodass ein Lead leicht verloren ging. Die Website liess sich intern kaum aktualisieren und brachte nicht durchgehend die richtigen Besucher.',
         solution:
-          'semanu baute eine vollständige Website mit CMS-Modul, damit das Team Fotos und Inhalte selbst pflegt. Ein integriertes Angebotstool lässt Besucher ein passendes Angebot anfragen und die Website läuft in vier Sprachen mit hreflang. semanu betreut die Google Ads und eine Sichtbarkeitsschleife hält SEO und GEO jeden Monat im Blick. Ein integriertes CRM-Modul erfasst jeden Lead aus vier Kanälen (Meta mit Instagram und Facebook, dem Kontaktformular, Email und Telefon) und begleitet ihn vom ersten Kontakt bis zur unterschriebenen Offerte.',
+          'semanu baute eine vollständige Website mit CMS-Modul, damit das Team Fotos und Inhalte selbst pflegt. Ein integriertes Angebotstool lässt Besucher ein passendes Angebot anfragen und die Website läuft in vier Sprachen mit hreflang. semanu betreut die Google Ads und eine Sichtbarkeitsschleife hält SEO und GEO jeden Monat im Blick. Ein integriertes CRM-Modul erfasst jeden Lead aus vier Kanälen (Meta mit Instagram und Facebook, dem Kontaktformular, Email und Telefon) und begleitet ihn vom ersten Kontakt bis zum unterschriebenen Angebot.',
         result:
-          'Vom ersten Kundenkontakt bis zur Montage: Angebot, Produktion und Planung verbunden in einem digitalen Fluss. Poortland pflegt die eigene Website, bleibt in Suche und AI sichtbar und verfolgt jeden Lead an einem Ort, vom ersten Kontakt bis zur unterschriebenen Offerte.',
+          'Vom ersten Kundenkontakt bis zur Montage: Angebot, Produktion und Planung verbunden in einem digitalen Fluss. Poortland pflegt die eigene Website, bleibt in Suche und AI sichtbar und verfolgt jeden Lead an einem Ort, vom ersten Kontakt bis zum unterschriebenen Angebot.',
         quote: {
           text: 'semanu hat uns klar und persönlich durch den ganzen Prozess geführt. Wir fühlten uns eingebunden, ohne alles selbst managen zu müssen. Unsere Website wirkt jetzt professionell und vertrauenswürdig. Wir empfehlen semanu jedem Unternehmen, das eine moderne Website ohne Stress möchte.',
           author: 'Poortland',
@@ -133,7 +136,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         challenge:
           'Jede Anfrage musste von Hand berechnet und angeboten werden. Das band Fachleute an repetitive Kalkulationen, verzögerte Antworten und begrenzte, wie viele Anfragen das Team bewältigen konnte.',
         solution:
-          'semanu baute einen 3D-Konfigurator als Webshop. Kunden stellen ihre Platte selbst zusammen, sehen das Resultat live in 3D, erhalten sofort einen Preis und bestellen direkt online.',
+          'semanu baute einen 3D-Konfigurator als Webshop. Kunden stellen ihre Platte selbst zusammen, sehen das Ergebnis live in 3D, erhalten sofort einen Preis und bestellen direkt online.',
         result:
           'Kunden bestellen rund um die Uhr selbst und das manuelle Offerieren entfällt. Ein komplexes Produkt ist in wenigen Klicks bestellbar und das Team hat den Rücken frei für die Fertigung.',
       },
@@ -168,22 +171,23 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     cases: [
       {
         name: 'semanu interactieve kiosk',
-        tag: '3D-configurator',
+        title: 'Borne interactive de semanu',
+        tag: 'Configurateur 3D',
         summary:
           "Une vitrine de semanu : une borne interactive avec un configurateur 3D d’armoires pour les showrooms. Les visiteurs choisissent eux-mêmes dimensions, aménagement, matériaux et finitions et voient leur armoire en 3D immédiatement. Le prix s’adapte à chaque choix. La discussion commerciale démarre ainsi sur un projet concret plutôt que sur une question vague. Le même configurateur 3D fonctionne aussi en ligne, sur le site web.",
         status: 'live',
         company:
-          'semanu bouwt interactieve 3D-configuratoren en kiosks waarmee klanten een product zelf samenstellen.',
+          'semanu crée des configurateurs 3D interactifs et des bornes avec lesquels les clients composent eux-mêmes un produit.',
         challenge:
-          'Producten op maat vragen veel overleg en handmatige offertes voordat een klant beslist.',
+          'Les produits sur mesure demandent beaucoup d’échanges et de devis manuels avant qu’un client se décide.',
         solution:
-          'Een interactieve kiosk waarmee bezoekers ruimte, indeling en afwerking kiezen, live in 3D zien en meteen de prijs krijgen.',
+          'Une borne interactive où les visiteurs choisissent l’espace, l’aménagement et la finition, voient le tout en direct en 3D et obtiennent aussitôt le prix.',
         result:
           'Les clients composent eux-mêmes leur produit sur une borne interactive, en 3D et en direct, avec le bon prix immédiatement.',
       },
       {
         name: 'Poortland',
-        tag: 'Workflowautomatisering',
+        tag: 'Automatisation des workflows',
         summary:
           "Poortland conçoit et installe des portails et des auvents architecturaux. semanu a créé un logiciel d’entreprise sur mesure qui réunit tout le parcours dans une seule vue : du premier lead à la planification et à la production. Les demandes venant d’Instagram, de Facebook, du formulaire de contact, de l’e-mail ou du téléphone arrivent dans un seul CRM. L’équipe y suit chaque devis et planifie la production et la pose, sans listes éparses ni chaînes d’e-mails. Le site multilingue avec outil de devis et CMS alimente cette vue et garde Poortland visible dans Google et les assistants AI (SEO et GEO).",
         status: 'live',
@@ -259,22 +263,23 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     cases: [
       {
         name: 'semanu interactieve kiosk',
-        tag: '3D-configurator',
+        title: 'semanu interactive kiosk',
+        tag: '3D configurator',
         summary:
           "A semanu showcase: an interactive kiosk with a 3D cabinet configurator for showrooms. Visitors choose dimensions, layout, materials and finish themselves and see their cabinet in 3D right away. The price updates with every choice. The sales conversation starts from a concrete design instead of a vague question. The same 3D configurator also runs online on the website.",
         status: 'live',
         company:
-          'semanu bouwt interactieve 3D-configuratoren en kiosks waarmee klanten een product zelf samenstellen.',
+          'semanu builds interactive 3D configurators and kiosks that let customers put a product together themselves.',
         challenge:
-          'Producten op maat vragen veel overleg en handmatige offertes voordat een klant beslist.',
+          'Custom products take a lot of back and forth and manual quotes before a customer decides.',
         solution:
-          'Een interactieve kiosk waarmee bezoekers ruimte, indeling en afwerking kiezen, live in 3D zien en meteen de prijs krijgen.',
+          'An interactive kiosk where visitors choose the space, layout and finish, see it live in 3D and get the price right away.',
         result:
           'Customers configure their own product on an interactive kiosk, live in 3D and with the right price straight away.',
       },
       {
         name: 'Poortland',
-        tag: 'Workflowautomatisering',
+        tag: 'Workflow automation',
         summary:
           "Poortland designs and installs architectural gates and canopies. semanu built custom business software that brings the whole journey into one overview: from the first lead to planning and production. Requests from Instagram, Facebook, the contact form, email or phone land in one CRM. From there the team follows up every quote and plans production and installation, without loose lists or email threads. The multilingual website with quote tool and CMS feeds that overview and keeps Poortland visible in Google and AI assistants (SEO and GEO).",
         status: 'live',
@@ -350,24 +355,25 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     cases: [
       {
         name: 'semanu interactieve kiosk',
-        tag: '3D-configurator',
+        title: 'Quiosco interactivo de semanu',
+        tag: 'Configurador 3D',
         summary:
           "Un escaparate propio de semanu: un quiosco interactivo con un configurador 3D de armarios para showrooms. Los visitantes eligen ellos mismos medidas, distribución, materiales y acabados y ven su armario en 3D al instante. El precio se ajusta con cada elección. Así la conversación de venta empieza con un diseño concreto en lugar de una pregunta vaga. El mismo configurador 3D también funciona en línea, en la web.",
         status: 'live',
         company:
-          'semanu bouwt interactieve 3D-configuratoren en kiosks waarmee klanten een product zelf samenstellen.',
+          'semanu crea configuradores 3D interactivos y quioscos con los que los clientes componen un producto ellos mismos.',
         challenge:
-          'Producten op maat vragen veel overleg en handmatige offertes voordat een klant beslist.',
+          'Los productos a medida exigen mucha consulta y presupuestos manuales antes de que un cliente decida.',
         solution:
-          'Een interactieve kiosk waarmee bezoekers ruimte, indeling en afwerking kiezen, live in 3D zien en meteen de prijs krijgen.',
+          'Un quiosco interactivo en el que los visitantes eligen espacio, distribución y acabado, lo ven en directo en 3D y obtienen el precio al instante.',
         result:
           'Los clientes configuran ellos mismos su producto en un quiosco interactivo, en 3D y en directo, con el precio correcto al instante.',
       },
       {
         name: 'Poortland',
-        tag: 'Workflowautomatisering',
+        tag: 'Automatización de flujos de trabajo',
         summary:
-          "Poortland diseña e instala puertas y pérgolas arquitectónicas. semanu creó software empresarial a medida que reúne todo el recorrido en una sola vista: desde el primer lead hasta la planificación y la producción. Las solicitudes de Instagram, Facebook, el formulario de contacto, el correo o el teléfono llegan a un único CRM. Desde ahí el equipo sigue cada presupuesto y planifica la producción y la instalación, sin listas sueltas ni cadenas de correos. La web multilingüe con herramienta de presupuestos y CMS alimenta esa vista y mantiene a Poortland visible en Google y en los asistentes de AI (SEO y GEO).",
+          "Poortland diseña e instala portones y cubiertas arquitectónicos. semanu creó software empresarial a medida que reúne todo el recorrido en una sola vista: desde el primer lead hasta la planificación y la producción. Las solicitudes de Instagram, Facebook, el formulario de contacto, el correo o el teléfono llegan a un único CRM. Desde ahí el equipo sigue cada presupuesto y planifica la producción y la instalación, sin listas sueltas ni cadenas de correos. La web multilingüe con herramienta de presupuestos y CMS alimenta esa vista y mantiene a Poortland visible en Google y en los asistentes de AI (SEO y GEO).",
         status: 'live',
         company:
           'Poortland diseña, fabrica e instala portones y cubiertas arquitectónicas para viviendas donde estética, seguridad y acabado se encuentran.',

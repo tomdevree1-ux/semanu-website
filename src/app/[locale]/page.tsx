@@ -114,7 +114,7 @@ const de: HomeContent = {
   },
   servicesHead: { title: 'Von der Idee zur funktionierenden Software.' },
   trio: [
-    { title: 'Ein Plan', text: 'Starke Resultate beginnen mit einem klaren Plan, der Ihre Prozesse und Ziele verbindet.' },
+    { title: 'Ein Plan', text: 'Starke Ergebnisse beginnen mit einem klaren Plan, der Ihre Prozesse und Ziele verbindet.' },
     { title: 'Ein Team', text: 'Design und Entwicklung in einem Team mit AI als Verstärker statt Silos.' },
     { title: 'Ein Partner', text: 'Von der ersten Skizze bis zur Software im täglichen Einsatz, ohne Übergaben oder Lücken im Ablauf. Auf lange Sicht ausgerichtet.' },
   ],
@@ -129,9 +129,9 @@ const de: HomeContent = {
     body: 'AI steht bei jedem Schritt an erster Stelle, als Verstärker und nicht als Ersatz. Unsere Experten kombinieren AI mit menschlicher Expertise, um Softwareentwicklung, Geschäftsprozesse und digitale Workflows schneller und intelligenter zu machen. Die Kontrolle bleibt bei unseren Menschen: über kontinuierliches Feedback prüfen und verbessern sie die Ergebnisse der AI. So entstehen bessere Software, effizientere Prozesse und schnellere digitale Lösungen für Ihr Unternehmen.',
     cta: 'Gespräch starten',
   },
-  refHead: { title: 'Von Expertise zu messbarem Resultat.', link: 'Alle Referenzen' },
+  refHead: { title: 'Von Expertise zu messbaren Ergebnissen.', link: 'Alle Referenzen' },
   refIntro:
-    'Entdecken Sie, wie semanu KMU beim Digitalisieren hilft mit 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit konkreten Resultaten aus der Praxis.',
+    'Entdecken Sie, wie semanu KMU beim Digitalisieren hilft mit 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit konkreten Ergebnissen aus der Praxis.',
   cases: [
     {
       client: 'Poortland ERP',
@@ -185,7 +185,7 @@ const fr: HomeContent = {
     },
     {
       client: 'SEMANU 3D Configurator Kiosk',
-      text: 'Les clients configurent leurs produits sur un kiosque interactif immersif, en direct en 3D et avec le bon prix tout de suite.',
+      text: 'Les clients configurent leurs produits sur une borne interactive immersive, en direct en 3D et avec le bon prix tout de suite.',
       alt: 'Borne interactive avec un configurateur 3D d’armoires dans un showroom',
     },
   ],
@@ -213,7 +213,7 @@ const es: HomeContent = {
     { value: 1, label: 'interlocutor', desc: 'Siempre habla con la misma persona.' },
     { value: 10, prefix: '+', label: 'años de experiencia', desc: 'Proyectos digitales para pymes.' },
     { value: 175, label: 'configuradores creados', desc: 'Prototipos y versiones para clientes en 3D.' },
-    { value: null, prefix: 'AI', label: 'driven', desc: 'la AI como motor pero solo donde resulta demostrablemente útil.' },
+    { value: null, prefix: 'AI', label: 'driven', desc: 'La AI como motor pero solo donde resulta demostrablemente útil.' },
   ],
   aiFirst: {
     body: 'La AI va primero en cada paso, como amplificador y no como sustituto. Nuestros expertos combinan la AI con la experiencia humana para hacer el desarrollo de software, los procesos de negocio y los flujos digitales más rápidos e inteligentes. El control sigue en manos de nuestro equipo: mediante feedback continuo revisan y mejoran los resultados de la AI. Así logramos mejor software, procesos más eficientes y soluciones digitales más rápidas para su empresa.',

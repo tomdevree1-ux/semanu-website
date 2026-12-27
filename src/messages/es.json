@@ -70,7 +70,7 @@
     "h2": "Hablemos de su proyecto.",
     "intro": "¿Una pregunta, un presupuesto o simplemente un breve intercambio? Escríbanos. Recibirá una respuesta personal, no un ticket anónimo.",
     "bookHint": "O elija directamente una cita: 30 minutos, sin compromiso y gratis.",
-    "emailLabel": "Email",
+    "emailLabel": "Correo electrónico",
     "phoneLabel": "Teléfono",
     "cityLabel": "Ciudad",
     "city": "Amberes",
@@ -84,7 +84,7 @@
   "form": {
     "firstname": "Nombre",
     "lastname": "Apellido",
-    "email": "Email",
+    "email": "Correo electrónico",
     "phone": "Teléfono",
     "phoneRecommended": "Teléfono (opcional, recomendado)",
     "company": "Empresa",
@@ -202,7 +202,7 @@
     "founderTitle": "Detrás de semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Fundador",
-    "founderText": "El software debe adaptarse a su empresa y no al revés. Con esa idea creamos semanu. Antes solo las grandes empresas podían permitírselo. Gracias a la IA, ahora también es posible para las pymes. Trabajamos para empresas de la industria manufacturera de toda Europa.",
+    "founderText": "El software debe adaptarse a su empresa y no al revés. Con esa idea creamos semanu. Antes solo las grandes empresas podían permitírselo. Gracias a la AI, ahora también es posible para las pymes. Trabajamos para empresas de la industria manufacturera de toda Europa.",
     "ctaTitle": "¿Tiene en mente un proyecto de configurador o de software?",
     "ctaButton": "Hable de su proyecto",
     "metaDescription": "semanu es un socio digital AI-first para pymes en Europa: software empresarial integrado a medida y configuradores 3D. Conozca quién está detrás."

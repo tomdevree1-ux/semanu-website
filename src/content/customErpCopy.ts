@@ -242,7 +242,7 @@ export const CUSTOM_ERP_TRANSLATIONS: Record<'en' | 'de' | 'fr' | 'es', CustomEr
       { title: 'Después', text: 'Seguimos siendo su socio de software mientras usted quiera.' },
     ],
     caseTitle: 'En la práctica: Poortland',
-    caseText: 'Para Poortland, fabricante de puertas y cubiertas en Malinas (Bélgica), reunimos presupuestos, producción y planificación en un solo flujo digital.',
+    caseText: 'Para Poortland, fabricante de portones y cubiertas en Malinas (Bélgica), reunimos presupuestos, producción y planificación en un solo flujo digital.',
     caseLink: 'Lea el caso',
     caseImageAlt: 'Poortland en tableta y móvil: la vista de leads en su plataforma a medida y el sitio web',
     teaserTitle: '¿Necesita un sistema completo?',

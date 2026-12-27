@@ -75,7 +75,7 @@
     "cityLabel": "Ville",
     "city": "Anvers",
     "timeLabel": "Délai de réponse",
-    "time": "En général sous 1 jour ouvré",
+    "time": "En général sous 1 jour ouvrable",
     "formTitle": "Envoyer un message",
     "formSub": "Nous vous répondons personnellement.",
     "okTitle": "Merci pour votre message !",
@@ -202,7 +202,7 @@
     "founderTitle": "Derrière semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Fondateur",
-    "founderText": "Le logiciel doit s’adapter à votre entreprise et non l’inverse. C’est avec cette idée que nous avons créé semanu. Avant, seules les grandes entreprises pouvaient se le permettre. Grâce à l’IA, c’est désormais possible pour les PME aussi. Nous travaillons pour des entreprises de l’industrie manufacturière dans toute l’Europe.",
+    "founderText": "Le logiciel doit s’adapter à votre entreprise et non l’inverse. C’est avec cette idée que nous avons créé semanu. Avant, seules les grandes entreprises pouvaient se le permettre. Grâce à l’AI, c’est désormais possible pour les PME aussi. Nous travaillons pour des entreprises de l’industrie manufacturière dans toute l’Europe.",
     "ctaTitle": "Un projet de configurateur ou de logiciel en tête ?",
     "ctaButton": "Parler de votre projet",
     "metaDescription": "semanu est un partenaire digital AI-first pour les PME en Europe : logiciels d’entreprise intégrés sur mesure et configurateurs 3D. Qui sommes-nous ?"

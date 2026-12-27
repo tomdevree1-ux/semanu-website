@@ -8,6 +8,8 @@ import { whatsappHref } from '@/lib/contact';
 // The aria-label is localized for screen readers (WhatsApp stays a brand name).
 const LABEL = 'Chat via WhatsApp';
 const ARIA: Record<string, string> = {
+  nl: 'Chat met semanu via WhatsApp',
+  es: 'Chatear con semanu por WhatsApp',
   de: 'Auf WhatsApp mit semanu chatten',
   fr: 'Discuter avec semanu sur WhatsApp',
   en: 'Chat with semanu on WhatsApp',
@@ -33,7 +35,7 @@ function Glyph({ size = 24 }: { size?: number }) {
  */
 export function WhatsAppButton() {
   const locale = useLocale();
-  const aria = ARIA[locale] ?? ARIA.de;
+  const aria = ARIA[locale] ?? ARIA.en;
   const href = whatsappHref();
   const [collapsed, setCollapsed] = useState(false);
   const [leaving, setLeaving] = useState(false);

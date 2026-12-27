@@ -218,7 +218,7 @@ const deServices: Service[] = [
       'Ein interaktives Tool, mit dem Kunden Produkte selbst in 3D zusammenstellen. Eingebaute Produktionsregeln stellen sicher, dass nur technisch machbare Kombinationen möglich sind.\n\nDaraus erstellt das Tool direkt vollständige Angebote, Stücklisten, technische Zeichnungen, Zuschnittlisten, Fundamentpläne und mehr. So gehen Bestellungen fehlerfrei und vollständig vorbereitet in die Produktion, mit den richtigen Maßen, Materialien und Optionen.',
     audience: ['Hersteller', 'Maßanfertiger', 'Webshops', 'Sales Teams'],
     builds: ['Echtzeit 3D', 'Produktoptionen und Varianten', 'Konfigurationsregeln', 'Preislogik', 'Angebots- und Bestellanfragen', 'Integrationen'],
-    benefits: ['Weniger Offertenarbeit', 'Konkretere Anfragen', 'Kunden konfigurieren selbst', 'Sofort ein Richtpreis'],
+    benefits: ['Weniger Angebotsarbeit', 'Konkretere Anfragen', 'Kunden konfigurieren selbst', 'Sofort ein Richtpreis'],
     examples: ['Möbelkonfigurator', 'Tor und Geländer', 'Maßgefertigte Maschine'],
     ctaLabel: 'Besprechen Sie Ihren Produktkonfigurator',
     ctaHref: HREF.configurator,

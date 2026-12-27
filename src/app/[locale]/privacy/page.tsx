@@ -34,7 +34,7 @@ export async function generateMetadata({
   const doc = await getLegalDoc('privacy', locale);
   return pageMetadata({
     title: `${doc?.title ?? 'Datenschutz'}`,
-    description: DESC[locale] ?? DESC.de,
+    description: DESC[locale] ?? DESC.en,
     path: '/privacy',
     locale,
   });
@@ -64,8 +64,8 @@ export default async function DatenschutzPage({
           <h1 className="h2">{doc.title}</h1>
           {doc.updated ? (
             <p className="mt-2 text-sm text-ink-soft">
-              {doc.version ? `${VERSION_LABEL[locale] ?? VERSION_LABEL.de} ${doc.version} - ` : ''}
-              {UPDATED_LABEL[locale] ?? UPDATED_LABEL.de} {formatDate(doc.updated, locale)}
+              {doc.version ? `${VERSION_LABEL[locale] ?? VERSION_LABEL.en} ${doc.version} - ` : ''}
+              {UPDATED_LABEL[locale] ?? UPDATED_LABEL.en} {formatDate(doc.updated, locale)}
             </p>
           ) : null}
           <div

@@ -6,6 +6,8 @@ import { getLegalDoc } from '@/lib/legal';
 import { pageMetadata } from '@/lib/seo/metadata';
 
 const UPDATED_LABEL: Record<string, string> = {
+  nl: 'Laatst bijgewerkt',
+  es: 'Última actualización',
   de: 'Zuletzt aktualisiert',
   fr: 'Dernière mise à jour',
   en: 'Last updated',
@@ -30,7 +32,7 @@ export async function generateMetadata({
   const doc = await getLegalDoc('legal-notice', locale);
   return pageMetadata({
     title: `${doc?.title ?? 'Impressum'}`,
-    description: DESC[locale] ?? DESC.de,
+    description: DESC[locale] ?? DESC.en,
     path: '/legal-notice',
     locale,
   });
@@ -60,7 +62,7 @@ export default async function ImpressumPage({
           <h1 className="h2">{doc.title}</h1>
           {doc.updated ? (
             <p className="mt-2 text-sm text-ink-soft">
-              {UPDATED_LABEL[locale] ?? UPDATED_LABEL.de} {formatDate(doc.updated, locale)}
+              {UPDATED_LABEL[locale] ?? UPDATED_LABEL.en} {formatDate(doc.updated, locale)}
             </p>
           ) : null}
           <div

@@ -70,7 +70,7 @@
     "h2": "Sprechen wir über Ihr Projekt.",
     "intro": "Eine Frage, ein Angebot oder einfach kurz austauschen? Schreiben Sie uns. Sie erhalten eine persönliche Antwort, kein anonymes Ticket.",
     "bookHint": "Oder wählen Sie direkt einen Termin: 30 Minuten, unverbindlich und kostenlos.",
-    "emailLabel": "Email",
+    "emailLabel": "E-Mail",
     "phoneLabel": "Telefon",
     "cityLabel": "Stadt",
     "city": "Antwerpen",
@@ -84,7 +84,7 @@
   "form": {
     "firstname": "Vorname",
     "lastname": "Nachname",
-    "email": "Email",
+    "email": "E-Mail",
     "phone": "Telefon",
     "phoneRecommended": "Telefon (optional, empfohlen)",
     "company": "Firma",
@@ -202,7 +202,7 @@
     "founderTitle": "Hinter semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Gründer",
-    "founderText": "Software muss sich Ihrem Unternehmen anpassen und nicht umgekehrt. Mit dieser Idee haben wir semanu gegründet. Früher konnten sich das nur große Unternehmen leisten. Dank KI geht das jetzt auch für KMU. Wir arbeiten für Unternehmen der Fertigungsindustrie in ganz Europa.",
+    "founderText": "Software muss sich Ihrem Unternehmen anpassen und nicht umgekehrt. Mit dieser Idee haben wir semanu gegründet. Früher konnten sich das nur große Unternehmen leisten. Dank AI geht das jetzt auch für KMU. Wir arbeiten für Unternehmen der Fertigungsindustrie in ganz Europa.",
     "ctaTitle": "Ein Konfigurator- oder Softwareprojekt geplant?",
     "ctaButton": "Projekt besprechen",
     "metaDescription": "semanu ist ein AI-first Digitalpartner für KMU in Europa: integrierte Unternehmenssoftware nach Maß und 3D-Konfiguratoren. Lernen Sie uns kennen."

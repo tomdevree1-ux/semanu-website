@@ -46,7 +46,7 @@ export function Footer() {
               href="https://www.linkedin.com/company/semanu"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="SEMANU on LinkedIn"
+              aria-label="SEMANU LinkedIn"
               className="inline-flex items-center gap-2 text-sm text-paper/80 transition-colors hover:text-spark"
             >
               <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden>

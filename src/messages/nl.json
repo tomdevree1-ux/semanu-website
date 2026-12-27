@@ -70,7 +70,7 @@
     "h2": "Laten we het over uw project hebben.",
     "intro": "Een vraag, een offerte of gewoon even kort overleggen? Schrijf ons. U krijgt een persoonlijk antwoord, geen anoniem ticket.",
     "bookHint": "Of kies meteen een afspraak: 30 minuten, vrijblijvend en gratis.",
-    "emailLabel": "Email",
+    "emailLabel": "E-mail",
     "phoneLabel": "Telefoon",
     "cityLabel": "Stad",
     "city": "Antwerpen",
@@ -84,7 +84,7 @@
   "form": {
     "firstname": "Voornaam",
     "lastname": "Achternaam",
-    "email": "Email",
+    "email": "E-mail",
     "phone": "Telefoon",
     "phoneRecommended": "Telefoon (optioneel, aanbevolen)",
     "company": "Bedrijf",

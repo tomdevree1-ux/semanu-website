@@ -189,7 +189,7 @@ export function Header() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label="Menu"
+          aria-label={locale === 'de' ? 'Menü' : locale === 'es' ? 'Menú' : 'Menu'}
           className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-navy/5 min-[1100px]:hidden"
         >
           <svg
