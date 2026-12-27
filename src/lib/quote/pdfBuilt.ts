@@ -34,11 +34,16 @@ function tabLines(k: Kit, title: string, room: number): string[] {
   return cuts.reduce((a, b) => (width(b) < width(a) ? b : a));
 }
 
-/** Tab of a card index: along the full height of its group, the title from bottom to top. */
-function tab(k: Kit, title: string, at: number, h: number) {
-  const r = 9;
-  k.doc.save().moveTo(X + TAB, at).lineTo(X + r, at).quadraticCurveTo(X, at, X, at + r).lineTo(X, at + h - r).quadraticCurveTo(X, at + h, X + r, at + h).lineTo(X + TAB, at + h).fill(WASH).restore();
+/**
+ * Tab of a card index: along the full height of its group, the title from bottom to top. Over
+ * two pages it is one tab: the title stands on the first part, the side where it goes on is straight.
+ */
+function tab(k: Kit, title: string, at: number, h: number, from: boolean, on: boolean) {
+  const top = from ? 0 : 9;
+  const end = on ? 0 : 9;
+  k.doc.save().moveTo(X + TAB, at).lineTo(X + top, at).quadraticCurveTo(X, at, X, at + top).lineTo(X, at + h - end).quadraticCurveTo(X, at + h, X + end, at + h).lineTo(X + TAB, at + h).fill(WASH).restore();
   k.doc.save().lineWidth(1.5).strokeColor(DEEP).moveTo(X + TAB, at).lineTo(X + TAB, at + h).stroke().restore();
+  if (from) return;
   const lines = tabLines(k, title, h - 14);
   const step = 13;
   k.doc.save().translate(X, at + h).rotate(-90);
@@ -47,8 +52,7 @@ function tab(k: Kit, title: string, at: number, h: number) {
 }
 
 /**
- * What we build: a tab per group on the left, its parts with a description next to it. A
- * group that goes on on the next page gets its tab again. `tail` is the height of the total under it.
+ * What we build: a tab per group on the left, its parts with a description next to it. `tail` is the height of the total under it.
  */
 export function builtGroups(k: Kit, groups: Group[], onRequest: string, tail = 0) {
   const x = X + TAB + 16;
@@ -58,15 +62,16 @@ export function builtGroups(k: Kit, groups: Group[], onRequest: string, tail = 0
     const nh = k.heightOf(r.name, name);
     return { g, i, r, nh, h: nh + body(k, r, 0, 0, w, onRequest, false) + 17 };
   }));
-  const least = (g: Group) => Math.max(...tabLines(k, g.title, 0).map((l) => k.oneLine(l, TITLE))) + 16;
+  // Room for the title, only needed where it stands.
+  const least = (g: Group, first: number) => first ? 0 : Math.max(...tabLines(k, g.title, 0).map((l) => k.oneLine(l, TITLE))) + 16;
 
   // First which rows share a page, then the drawing: a tab is as high as its rows.
   type Block = { g: Group; rows: typeof rows; at: number; h: number; page: boolean };
   const blocks: Block[] = [];
   const add = (list: Block[], row: (typeof rows)[number], page: boolean): Block[] => {
     const last = list.at(-1);
-    if (last && row.i && !page) return [...list.slice(0, -1), { ...last, rows: [...last.rows, row], h: Math.max(least(row.g), last.rows.reduce((n, y) => n + y.h, row.h)) }];
-    return [...list, { g: row.g, rows: [row], at: page || !last ? (page ? TOP : k.y) : last.at + last.h + GAP, h: Math.max(least(row.g), row.h), page }];
+    if (last && row.i && !page) return [...list.slice(0, -1), { ...last, rows: [...last.rows, row], h: Math.max(least(row.g, last.rows[0].i), last.rows.reduce((n, y) => n + y.h, row.h)) }];
+    return [...list, { g: row.g, rows: [row], at: page || !last ? (page ? TOP : k.y) : last.at + last.h + GAP, h: Math.max(least(row.g, row.i), row.h), page }];
   };
   rows.forEach((row, n) => {
     // A group never starts with its first row alone at the bottom.
@@ -77,10 +82,10 @@ export function builtGroups(k: Kit, groups: Group[], onRequest: string, tail = 0
     blocks.splice(-1, 1, ...add(blocks.slice(-1), row, over && !fresh));
   });
 
-  for (const b of blocks) {
+  blocks.forEach((b, n) => {
     if (b.page) k.page();
     k.y = b.at;
-    tab(k, b.g.title, b.at, b.h);
+    tab(k, b.g.title, b.at, b.h, b.rows[0].i > 0, blocks[n + 1]?.g === b.g);
     b.rows.forEach(({ r, nh, h }, i) => {
       if (i) k.dotted(x, k.y, w);
       k.put(r.name, x, k.y + 7, name);
@@ -88,5 +93,5 @@ export function builtGroups(k: Kit, groups: Group[], onRequest: string, tail = 0
       k.y += h;
     });
     k.y = b.at + b.h;
-  }
+  });
 }
