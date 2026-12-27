@@ -211,7 +211,7 @@ export const SOFA_TRANSLATIONS: Record<'en' | 'de' | 'fr' | 'es', ProductPageCop
       ],
     },
     demo: {
-      title: 'Composez vous-même un canapé',
+      title: 'Composez vous\u2011même un canapé',
       text: 'Choisissez une disposition, placez la méridienne ou l’angle à gauche ou à droite et changez de tissu. Les dimensions et le prix indicatif s’adaptent aussitôt. C’est une démo sans marque, avec des prix d’exemple.',
       button: 'Lancer la démo',
       frameTitle: 'Démo du configurateur 3D pour canapés',
