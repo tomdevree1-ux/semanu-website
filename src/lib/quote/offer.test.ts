@@ -83,6 +83,14 @@ describe('offer', () => {
     keep('offer-erp', made.pdf);
     expect(made.html).not.toContain('Business analyse');
   });
+  it('writes an ERP in every language', async () => {
+    for (const lang of QUOTE_LANGS) {
+      const made = (await makeQuote(parse({ lang, choices: erp(), terms: { ...terms, planning: [] } }), meta))!;
+      keep(`erp-${lang}`, made.pdf);
+      const text = JSON.stringify(quoteContent(parse({ lang, choices: erp() })).groups);
+      expect(/\b(het|voor|niet|koppelingen|talen)\b/.test(text)).toBe(lang === 'nl');
+    }
+  });
   it('without a planning of its own still says what happens when', async () => {
     const made = (await makeQuote(parse({ doc: 'offer', choices: { kind: 'configurator', conf: { ...conf, size: 'fixed', models: 'no', parts: ['quote', 'bom', 'cutlist', 'dealers'] }, hosting: 'essential' }, terms: { hourly: 95 }, families: [{ id: 'configurator', lines: [{ name: '3D-modellen voor uw configurator', once: 900, settles: 'models' }] }] }), meta))!;
     keep('offer-plan', made.pdf);

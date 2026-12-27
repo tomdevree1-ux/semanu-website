@@ -49,7 +49,7 @@ export function builtGroups(k: Kit, groups: Group[], onRequest: string, tail = 0
     if (!shown && g.title) {
       k.put(g.title, X, k.y + 6, { size: 12.5, bold: true, color: DEEP, width: left - 14 });
       shown = true;
-    } else if (i) k.dotted(X + left, k.y, w);
+    } else if (i && k.y > TOP) k.dotted(X + left, k.y, w);
     k.put(r.name, X + left, k.y + 7, name);
     body(k, r, X + left, k.y + 9 + nh, w, onRequest, true);
     k.y += h;

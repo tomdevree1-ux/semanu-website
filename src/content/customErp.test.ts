@@ -13,7 +13,7 @@ describe('custom ERP page', () => {
   it('is visible on staging', async () => {
     const m = await load('staging');
     expect(m.getCustomErp('nl')?.h1).toBe('ERP op maat laten bouwen met AI');
-    expect(m.getCustomErp('fr')).toBeNull();
+    expect(m.customErpLocales().sort()).toEqual(['de', 'en', 'es', 'fr', 'nl']);
   });
 
   it('stays hidden on production until approved', async () => {

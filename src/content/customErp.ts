@@ -8,6 +8,7 @@
 import { env } from '@/lib/env';
 import type { ErpBuilderCopy } from './erpBuilder';
 import { ERP_BUILDER_NL } from './erpBuilder';
+import { CUSTOM_ERP_TRANSLATIONS } from './customErpCopy';
 
 /**
  * Set to true once Tom has approved the copy. Until then the page exists on
@@ -144,6 +145,7 @@ export const CUSTOM_ERP: Partial<Record<string, CustomErpCopy>> = {
     finalCta: 'Plan een gesprek',
     finalSecondary: 'Bekijk onze bedrijfssoftware',
   },
+  ...CUSTOM_ERP_TRANSLATIONS,
 };
 
 /** Locales the page is available in right now; empty on production until approved. */

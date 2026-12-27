@@ -4,6 +4,7 @@ import { formatAmount, type Currency } from '@/lib/pricing/markets';
 import { customerLines, fill, quoteContent } from './content';
 import type { QuoteInput } from './input';
 import { builtGroups } from './pdfBuilt';
+import type { Milestone } from './planning';
 import { offerTerms, priceTable, type PriceRow } from './pdfTerms';
 import { asset, BOTTOM, CW, DEEP, H, MINT, MM, NAVY, PAPER, pdfKit, TOP, W, WASH, X } from './pdfKit';
 
@@ -13,8 +14,8 @@ import { asset, BOTTOM, CW, DEEP, H, MINT, MM, NAVY, PAPER, pdfKit, TOP, W, WASH
 export type QuoteMeta = { number: string; version: number; /** yyyy-mm-dd */ issued: string; validUntil: string };
 export type QuoteAmounts = { once: number; monthly: number };
 
-export const quoteAmountText = (n: number, input: Pick<QuoteInput, 'currency' | 'lang' | 'choices'>) => {
-  const s = formatAmount(n, input.currency as Currency, input.choices.kind === 'erp' ? 'nl' : input.lang);
+export const quoteAmountText = (n: number, input: Pick<QuoteInput, 'currency' | 'lang'>) => {
+  const s = formatAmount(n, input.currency as Currency, input.lang);
   // The font has no narrow space, the thousands separator in French.
   return s.replace(/\u202f/g, '\u00a0').replace(/^([€£])/, '$1\u00a0');
 };
@@ -24,7 +25,7 @@ export const longDate = (iso: string, lang: QuoteInput['lang']) => new Intl.Date
 
 
 /** `prices`: what the client may see per part, empty for totals only. `otherMonthly`: the service level that was not chosen. */
-export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMeta, prices: PriceRow[] = [], otherMonthly: number | null = null): Promise<Buffer> {
+export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMeta, planning: Milestone[] = [], prices: PriceRow[] = [], otherMonthly: number | null = null): Promise<Buffer> {
   const content = quoteContent(input);
   const { copy, product, groups, onRequest, erp, lang } = content;
   const offer = input.doc === 'offer';
@@ -179,7 +180,7 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
   }
 
   if (offer) {
-    offerTerms(k, input, content, amounts, prices);
+    offerTerms(k, input, content, amounts, planning, prices);
   } else if (prices.length) priceTable(k, input, content, amounts, prices);
 
   const steps = erp && !offer ? erp.steps : copy.steps;

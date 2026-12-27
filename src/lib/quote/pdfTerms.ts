@@ -1,4 +1,5 @@
 import 'server-only';
+import type { Milestone } from './planning';
 import { months } from '@/content/offerCopy';
 import { fill, type QuoteContent } from './content';
 import type { QuoteInput } from './input';
@@ -65,15 +66,13 @@ export function priceTable(k: Kit, input: QuoteInput, { copy, extra, erp }: Quot
     [extra.pricesHead.name, extra.pricesHead.once, ...(self ? [] : [extra.pricesHead.monthly])], rows.map((r) => line(r.name, r.once, r.monthly)), line(copy.totalText, amounts.once, amounts.monthly));
 }
 
-export function offerTerms(k: Kit, input: QuoteInput, content: QuoteContent, amounts: QuoteAmounts, prices: PriceRow[]) {
+export function offerTerms(k: Kit, input: QuoteInput, content: QuoteContent, amounts: QuoteAmounts, planning: Milestone[], prices: PriceRow[]) {
   const { extra, lang, copy } = content;
   const t = input.terms;
   const money = (n: number) => quoteAmountText(n, input);
   if (prices.length) priceTable(k, input, content, amounts, prices);
-  // The working days to test are those of the general terms (article 5).
-  const plan = t.planning.length ? t.planning : extra.milestones.map((m) => ({ ...m, when: fill(m.when, { n: input.choices.kind === 'configurator' ? 10 : 15 }) }));
   k.start(extra.planning, 90);
-  table(k, [{ width: CW * 0.4 }, { width: CW * 0.6 }], null, plan.map((p) => [p.name, p.when]));
+  table(k, [{ width: CW * 0.4 }, { width: CW * 0.6 }], null, planning.map((p) => [p.name, p.when]));
   if (amounts.once > 0) {
     k.start(extra.payment, 50);
     table(k, [{ width: 48 }, { width: CW - 148 }, { width: 100, align: 'right' }], null, installments(amounts.once, t.schedule).map((s) => [

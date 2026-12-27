@@ -1,3 +1,4 @@
+import { SOFA_TRANSLATIONS } from './sofaCopy';
 import type { ProductPage } from './types';
 
 // 3D configurator for sofas. This page owns "3D-configurator voor sofa's" and
@@ -194,5 +195,6 @@ export const SOFA: ProductPage = {
       },
       footerName: 'Sofaconfigurator',
     },
+    ...SOFA_TRANSLATIONS,
   },
 };

@@ -15,6 +15,8 @@ export type Pain = { title: string; today: string; solution: string };
 export type Feature = { title: string; text: string; image?: { src: string; alt: string } };
 
 export type ProductPageCopy = {
+  /** Hero picture and video with the texts of this language in it; without it those of the page. */
+  media?: { video: string; poster: string };
   metaTitle: string;
   metaDescription: string;
   /** Name in the breadcrumb and in the structured data. */

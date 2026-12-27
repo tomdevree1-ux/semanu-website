@@ -62,7 +62,7 @@ describe.each(pages)('configurator page $slug in $locale', ({ page, locale, copy
   });
 
   it('has its files and leaves a group that exists', () => {
-    const files = [page.media.video, page.media.poster, ...copy.features.flatMap((f) => (f.image ? [f.image.src] : [])), ...(copy.ownCase?.steps ?? []).map((s) => s.image.src), ...Object.values(page.demo?.posters ?? {})];
+    const files = [(copy.media ?? page.media).video, (copy.media ?? page.media).poster, ...copy.features.flatMap((f) => (f.image ? [f.image.src] : [])), ...(copy.ownCase?.steps ?? []).map((s) => s.image.src), ...Object.values(page.demo?.posters ?? {})];
     for (const f of files) expect(inPublic(f), f).toBe(true);
     if (copy.leavesGroup) expect(groups(locale).map((g) => g.title)).toContain(copy.leavesGroup.title);
   });

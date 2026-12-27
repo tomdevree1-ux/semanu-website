@@ -29,10 +29,13 @@ export type ExtraCopy = {
   hourly: string;
   /** Offer for software: article 31(3) of the EU Data Act asks for this before signing. */
   dataAct: string;
+  /** For the third and the last milestone, from planning.ts. */
+  weeks: { test: string; live: string; testPhase: string; livePhases: string };
 };
 
 export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
   nl: {
+    weeks: { test: '{from} tot {to} weken na de start', live: '{from} tot {to} weken na de start, na uw goedkeuring', testPhase: '{from} tot {to} weken na de start, voor de eerste fase', livePhases: 'In fases, de data leggen we samen vast' },
     ownGroup: 'Op maat voor u', extraGroup: 'Extra', customTitle: 'Software op maat',
     prices: 'Prijs per onderdeel', pricesHead: { name: 'Onderdeel', once: 'Eenmalig', monthly: 'Per maand' }, base: 'Basis', adjustment: 'Aanpassing van het totaal',
     planning: 'Voorziene planning', milestones: [{ name: 'Aanlevering van uw informatie', when: 'Door u, vóór de start van de bouw' }, { name: 'Start van de bouw', when: 'Na uw eerste betaling, zodra alle informatie er is' }, { name: 'Eerste testversie', when: 'De datum leggen we samen vast bij de start' }, { name: 'Testen en aanpassen', when: 'U test {n} werkdagen, wij passen aan' }, { name: 'Livegang', when: 'Na uw goedkeuring, op een dag die u past' }],
@@ -48,6 +51,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     dataAct: 'Wij bouwen deze software op maat voor u. Daarom gelden artikel 23, d), artikel 29 en artikel 30, leden 1 en 3, van de Europese Data Act niet. U kunt wel op elk moment overstappen en u krijgt uw gegevens zonder kosten terug.',
   },
   en: {
+    weeks: { test: '{from} to {to} weeks after the start', live: '{from} to {to} weeks after the start, once you approve', testPhase: '{from} to {to} weeks after the start, for the first phase', livePhases: 'In phases, we set the dates together' },
     ownGroup: 'Custom made for you', extraGroup: 'Extra', customTitle: 'Custom software',
     prices: 'Price per item', pricesHead: { name: 'Item', once: 'One-off', monthly: 'Per month' }, base: 'Base', adjustment: 'Adjustment of the total',
     planning: 'Planning', milestones: [{ name: 'Delivery of your information', when: 'By you, before the build starts' }, { name: 'Start of the build', when: 'After your first payment, once all information is in' }, { name: 'First test version', when: 'We set the date together at the start' }, { name: 'Testing and adjusting', when: 'You test for {n} working days, we adjust' }, { name: 'Go-live', when: 'After your approval, on a day that suits you' }],
@@ -63,6 +67,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     dataAct: 'We build this software to measure for you. That is why article 23(d), article 29 and article 30(1) and (3) of the EU Data Act do not apply. You can still switch at any time and you receive your data back free of charge.',
   },
   de: {
+    weeks: { test: '{from} bis {to} Wochen nach dem Start', live: '{from} bis {to} Wochen nach dem Start, nach Ihrer Freigabe', testPhase: '{from} bis {to} Wochen nach dem Start, für die erste Phase', livePhases: 'In Phasen, die Termine legen wir gemeinsam fest' },
     ownGroup: 'Nach Maß für Sie', extraGroup: 'Extra', customTitle: 'Software nach Maß',
     prices: 'Preis pro Position', pricesHead: { name: 'Position', once: 'Einmalig', monthly: 'Pro Monat' }, base: 'Basis', adjustment: 'Anpassung des Gesamtpreises',
     planning: 'Zeitplan', milestones: [{ name: 'Lieferung Ihrer Informationen', when: 'Durch Sie, vor dem Beginn der Entwicklung' }, { name: 'Beginn der Entwicklung', when: 'Nach Ihrer ersten Zahlung, sobald alle Informationen da sind' }, { name: 'Erste Testversion', when: 'Das Datum legen wir beim Start gemeinsam fest' }, { name: 'Testen und anpassen', when: 'Sie testen {n} Werktage, wir passen an' }, { name: 'Livegang', when: 'Nach Ihrer Freigabe, an einem Tag Ihrer Wahl' }],
@@ -78,6 +83,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     dataAct: 'Wir entwickeln diese Software nach Maß für Sie. Deshalb gelten Artikel 23 Buchstabe d, Artikel 29 sowie Artikel 30 Absätze 1 und 3 des EU Data Act nicht. Sie können trotzdem jederzeit wechseln und erhalten Ihre Daten kostenlos zurück.',
   },
   fr: {
+    weeks: { test: '{from} à {to} semaines après le démarrage', live: '{from} à {to} semaines après le démarrage, après votre accord', testPhase: '{from} à {to} semaines après le démarrage, pour la première phase', livePhases: 'Par phases, nous fixons les dates ensemble' },
     ownGroup: 'Sur mesure pour vous', extraGroup: 'Extra', customTitle: 'Logiciel sur mesure',
     prices: 'Prix par élément', pricesHead: { name: 'Élément', once: 'Montant unique', monthly: 'Par mois' }, base: 'Base', adjustment: 'Ajustement du total',
     planning: 'Planning', milestones: [{ name: 'Remise de vos informations', when: 'Par vous, avant le début du développement' }, { name: 'Début du développement', when: 'Après votre premier paiement, dès que tout est reçu' }, { name: 'Première version de test', when: 'Nous fixons la date ensemble au démarrage' }, { name: 'Tests et adaptations', when: 'Vous testez pendant {n} jours ouvrables, nous adaptons' }, { name: 'Mise en ligne', when: 'Après votre accord, à la date qui vous convient' }],
@@ -93,6 +99,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     dataAct: 'Nous développons ce logiciel sur mesure pour vous. C’est pourquoi l’article 23, point d), l’article 29 et l’article 30, paragraphes 1 et 3, du Data Act européen ne s’appliquent pas. Vous pouvez néanmoins changer de prestataire à tout moment et vous récupérez vos données sans frais.',
   },
   es: {
+    weeks: { test: 'De {from} a {to} semanas después del inicio', live: 'De {from} a {to} semanas después del inicio, tras su aprobación', testPhase: 'De {from} a {to} semanas después del inicio, para la primera fase', livePhases: 'Por fases, fijamos juntos las fechas' },
     ownGroup: 'A medida para usted', extraGroup: 'Extra', customTitle: 'Software a medida',
     prices: 'Precio por elemento', pricesHead: { name: 'Elemento', once: 'Importe único', monthly: 'Al mes' }, base: 'Base', adjustment: 'Ajuste del total',
     planning: 'Planificación', milestones: [{ name: 'Entrega de su información', when: 'Por su parte, antes de iniciar el desarrollo' }, { name: 'Inicio del desarrollo', when: 'Tras su primer pago, cuando tengamos toda la información' }, { name: 'Primera versión de prueba', when: 'Fijamos la fecha juntos al inicio' }, { name: 'Pruebas y ajustes', when: 'Usted prueba durante {n} días laborables, nosotros ajustamos' }, { name: 'Puesta en marcha', when: 'Tras su aprobación, el día que le convenga' }],

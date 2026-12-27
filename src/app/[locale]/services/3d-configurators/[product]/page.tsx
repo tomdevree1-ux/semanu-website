@@ -72,7 +72,7 @@ export default async function ProductConfiguratorPage({ params }: Props) {
   return (
     <SiteShell>
       <JsonLd data={structuredData} />
-      <ProductLanding page={page} copy={c} />
+      <ProductLanding page={page} copy={c} locale={locale} />
     </SiteShell>
   );
 }

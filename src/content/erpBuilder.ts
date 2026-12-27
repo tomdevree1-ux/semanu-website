@@ -152,6 +152,15 @@ export function erpOnRequest(modules: ErpModule[], selection: ErpSelection, conf
   return [...modules.flatMap((m) => [...(m.onRequest && selection[m.id] ? [m.name] : []), ...ownParts(m, selection).map((p) => `${m.name}: ${p}`)]), ...(chosen ? confOnRequest(chosen) : [])];
 }
 
+/** The same selection with the Dutch names of the parts: SEMANU OPS reads Dutch, whatever the visitor sees. */
+export function inDutch(modules: ErpModule[], selection: ErpSelection): ErpSelection {
+  const dutch = new Map(ERP_BUILDER_NL.phases.flatMap((p) => p.modules).map((m) => [m.id, m.parts]));
+  return Object.fromEntries(Object.entries(selection).map(([id, chosen]) => {
+    const parts = modules.find((m) => m.id === id)?.parts ?? [];
+    return [id, chosen.map((p) => dutch.get(id)?.[parts.indexOf(p)] ?? p)];
+  }));
+}
+
 /** The selection as readable text for the lead card in OPS. */
 export function erpNote(copy: ErpBuilderCopy, selection: ErpSelection, answers: ErpAnswers, conf: ConfChoice = CONF_START): string {
   const modules = copy.phases.flatMap((p) => p.modules).filter((m) => selection[m.id]);

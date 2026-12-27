@@ -8,8 +8,10 @@ import { BaseList, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSt
 import { ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
   chosenConf,
+  ERP_BUILDER_NL,
   erpNote,
   erpOnRequest,
+  inDutch,
   ownParts,
   modulesWithoutPart,
   type ErpBuilderCopy,
@@ -82,7 +84,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   // The price only shows from step 2 on, so step 1 asks for nothing.
   const { price, busy } = useEstimate(step > 1 ? request : null);
   const priceText = price?.once ?? '...';
-  const hostingName = copy.hostingOptions.find((o) => o.id === hosting)?.name;
+  const hostingName = ERP_BUILDER_NL.hostingOptions.find((o) => o.id === hosting)?.name;
+  const dutch = inDutch(modules, selection);
 
   function pickModule(id: string, pointer: boolean) {
     if (added.includes(id)) return; // second half of a double click
@@ -320,8 +323,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
             quote={erpChoices(modules, selection, conf, hosting)}
             ready={chosen.length > 0}
             blocked={() => blocked(4)}
-            onRequest={erpOnRequest(modules, selection, conf)}
-            note={(answers) => erpNote(copy, selection, { ...answers, hosting: hostingName }, conf)}
+            onRequest={erpOnRequest(ERP_BUILDER_NL.phases.flatMap((p) => p.modules), dutch, conf)}
+            note={(answers) => erpNote(ERP_BUILDER_NL, dutch, { ...answers, users: ERP_BUILDER_NL.userOptions[copy.userOptions.indexOf(answers.users)] ?? answers.users, hosting: hostingName }, conf)}
             onSent={() => {
               setSent(true);
               track('erp_quote_requested', { modules: chosen.length });

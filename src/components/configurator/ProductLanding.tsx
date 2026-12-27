@@ -42,7 +42,8 @@ function FeatureCard({ feature }: { feature: Feature }) {
   );
 }
 
-export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: ProductPageCopy }) {
+export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; copy: ProductPageCopy; locale: string }) {
+  const media = c.media ?? page.media;
   const cta = (from: string) => ({ event: 'service_cta_clicked', eventParams: { service: `configurator_${page.slug}`, from } });
   return (
     <>
@@ -65,8 +66,8 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
           </div>
           <div className="lg:col-span-7">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] shadow-[var(--shadow-device)]">
-              <Image src={page.media.poster} alt={c.heroImageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
-              <video className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" src={page.media.video} autoPlay muted loop playsInline aria-hidden />
+              <Image src={media.poster} alt={c.heroImageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+              <video className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" src={media.video} autoPlay muted loop playsInline aria-hidden />
             </div>
           </div>
         </div>
@@ -105,7 +106,7 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
                 <h2 className={`${H2} !text-white`}>{c.demo.title}</h2>
                 <p className="max-w-[60ch] text-[clamp(17px,1.2vw,19px)] leading-[1.6] text-paper/85">{c.demo.text}</p>
               </div>
-              <ProductDemo {...page.demo} title={c.demo.frameTitle} button={c.demo.button} openLink={c.demo.openLink} product={page.slug} />
+              <ProductDemo {...page.demo} src={locale === 'nl' ? page.demo.src : `${page.demo.src}?lang=${locale}`} title={c.demo.frameTitle} button={c.demo.button} openLink={c.demo.openLink} product={page.slug} />
             </div>
           </div>
         </section>
