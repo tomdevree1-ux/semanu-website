@@ -87,6 +87,8 @@ Once your opportunities are scored and functionally described, split them across
 
 Without those foundations, ambitious projects remain built on shifting sand.
 
+A quick win does not have to be AI, by the way. Your own website often still has [low-hanging fruit you can pick yourself](/en/blog/seo-geo-smb-checklist).
+
 ## Step 7: plan experiments with clear boundaries
 
 Before you launch a strategic project, plan an experiment with sharp boundaries. Decide up front which results the experiment must achieve to count as a success. For example:

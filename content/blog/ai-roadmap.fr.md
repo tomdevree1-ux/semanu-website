@@ -87,6 +87,8 @@ Une fois vos opportunités notées et décrites fonctionnellement, répartissez-
 
 Sans ces fondations, les projets ambitieux restent bâtis sur du sable.
 
+Une amélioration rapide ne passe d’ailleurs pas forcément par l’IA. Votre propre site offre souvent encore [des gains faciles à votre portée](/fr/blog/seo-geo-smb-checklist).
+
 ## Étape 7 : planifiez des expérimentations avec des limites claires
 
 Avant de lancer un projet stratégique, planifiez une expérimentation avec des limites nettes. Fixez à l'avance les résultats qu'elle doit atteindre pour être considérée comme réussie. Par exemple :

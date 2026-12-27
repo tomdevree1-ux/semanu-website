@@ -42,6 +42,8 @@ Para una empresa pequeña una mención vale por eso más que nunca. La IA rara v
 
 Ese bucle de comprobar y mejorar es el núcleo del asunto. Se le puede llamar Feedback Loop: cada mes, compruebe cómo aparece en Google y en las respuestas de IA. Así corrige antes de que un hueco empiece a costarle clientes.
 
+¿Quiere revisar primero su web usted mismo? Repase nuestras [nueve comprobaciones de SEO y GEO para pymes](/es/blog/seo-geo-smb-checklist).
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">¿Quiere que la IA trabaje también en su empresa?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> desarrolla <a href="/es/services/business-software">software empresarial a medida</a> y <a href="/es/services/3d-configurators">configuradores 3D</a> impulsados por la IA. Cuéntenos qué quiere conseguir. Juntos definimos el primer paso.</p>

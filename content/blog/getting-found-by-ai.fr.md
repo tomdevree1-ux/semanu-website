@@ -42,6 +42,8 @@ Pour une petite entreprise, une mention vaut donc plus que jamais. L'IA montre r
 
 Cette boucle de vérification et d'amélioration est le cœur du sujet. On peut l'appeler le Feedback Loop : chaque mois, vérifiez comment vous apparaissez sur Google et dans les réponses IA. Ainsi vous corrigez avant qu'un écart ne vous coûte des clients.
 
+Vous voulez d’abord vérifier votre site vous-même ? Parcourez nos [neuf contrôles SEO et GEO pour les PME](/fr/blog/seo-geo-smb-checklist).
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Et si l'IA travaillait aussi dans votre entreprise ?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> développe des <a href="/fr/services/business-software">logiciels d'entreprise sur mesure</a> et des <a href="/fr/services/3d-configurators">configurateurs 3D</a> propulsés par l'IA. Dites-nous ce que vous voulez atteindre. Ensemble, nous définissons la première étape.</p>

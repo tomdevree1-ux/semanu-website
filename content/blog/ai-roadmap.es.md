@@ -87,6 +87,8 @@ Una vez puntuadas y descritas las oportunidades, repártalas en tres categorías
 
 Sin esas bases, los proyectos ambiciosos se construyen sobre arena.
 
+Por cierto, una mejora rápida no tiene por qué ser IA. En su propia web suelen quedar [mejoras fáciles que puede hacer usted mismo](/es/blog/seo-geo-smb-checklist).
+
 ## Paso 7: planifique experimentos con límites claros
 
 Antes de lanzar un proyecto estratégico, planifique un experimento con límites precisos. Fije de antemano qué resultados debe alcanzar para considerarse un éxito. Por ejemplo:

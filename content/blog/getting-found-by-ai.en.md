@@ -42,6 +42,8 @@ For a small business a mention is therefore more valuable than ever. The AI rare
 
 That loop of checking and improving is the core of it. You could call it a feedback loop: every month, check how you show up on Google and in AI answers. That way you fix things before a gap starts costing you customers.
 
+Want to check your website yourself first? Go through our [nine SEO and GEO checks for small businesses](/en/blog/seo-geo-smb-checklist).
+
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
   <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Want AI to do real work in your business?</strong>
   <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> builds <a href="/en/services/business-software">custom business software</a> and <a href="/en/services/3d-configurators">3D configurators</a> with AI as the engine. Tell us what you want to achieve. Together we work out the first step.</p>

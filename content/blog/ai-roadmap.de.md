@@ -87,6 +87,8 @@ Sobald Ihre Chancen bewertet und funktional beschrieben sind, verteilen Sie sie 
 
 Ohne diese Fundamente bleiben ehrgeizige Projekte auf Sand gebaut.
 
+Eine schnelle Verbesserung muss übrigens keine KI sein. Auf der eigenen Website gibt es oft noch [einfache Maßnahmen, die Sie selbst umsetzen](/de/blog/seo-geo-smb-checklist).
+
 ## Schritt 7: Planen Sie Experimente mit klaren Grenzen
 
 Bevor Sie ein strategisches Projekt starten, planen Sie ein Experiment mit klaren Grenzen. Sie legen vorab fest, welche Ergebnisse das Experiment erreichen muss, um als erfolgreich zu gelten. Zum Beispiel:
