@@ -3,27 +3,34 @@ import type { CaseCopy, CaseStudy } from './caseStudies';
 // The template for a new case, on staging only: /nl/references/template. Copy it into
 // caseStudies.ts, replace every text and translate it. The headings name the client, because
 // two pages with the same heading fail the SEO check of a deploy.
+// Rules (Tom, 27 December 2026): cards of two or three short sentences, only figures the client
+// confirms and lets us publish, search terms from Search Console in the h1, one h2 and the
+// built cards. No Google review: leave `review` out, the section then stays away.
 
 const NL: CaseCopy = {
-  metaTitle: 'Case [klant]: van [begin] tot [einde]',
-  metaDescription: 'Hoe [klant], maker van [product], met [wat we bouwden] van semanu [concreet resultaat]. Tussen 110 en 160 tekens, met het product en het resultaat erin.',
-  h1: '[Klant] doet [wat nu lukt], van [begin] tot [einde]',
-  intro: 'Twee zinnen. Wat maakt [klant] en voor wie? Wat bouwde semanu en wat verandert dat voor hen?',
+  metaTitle: 'Case [klant]: [oplossing] voor [product]',
+  metaDescription: 'Hoe [klant], maker van [product], met [oplossing] van semanu [concreet resultaat]. Tussen 110 en 160 tekens, met het product en het resultaat erin.',
+  tags: ['[Sector]', '[3D-configurator of ERP op maat]', '[Stad, land]'],
+  h1: 'Hoe [klant] [kernresultaat] met [oplossing]',
+  intro: 'Hoogstens twee zinnen. Wat maakt [klant] en voor wie? Wat bouwde semanu en wat verandert dat?',
   imageAlt: 'Beschrijf wat er op de foto staat, met de naam van de klant',
-  facts: [{ label: 'Bedrijf', value: '[Klant], [stad]' }, { label: 'Producten', value: '[Wat ze maken]' }, { label: 'Gebouwd', value: '[Configurator, offerte, stuklijst]' }],
-  problemTitle: 'Waar [klant] vastliep',
-  problem: ['Eén herkenbare situatie van vóór het project. Hoe kwam een aanvraag binnen en wie rekende de prijs uit?', 'Wat ging daardoor mis of duurde te lang? Enkel feiten die de klant bevestigt.'],
-  builtTitle: 'Wat we voor [klant] bouwden', builtText: 'Eén zin over het geheel. Daarna vier onderdelen, telkens met wat de gebruiker ermee doet.',
-  built: [{ title: '[Onderdeel 1]', text: 'Wat ziet of doet de klant van [klant] hier?' }, { title: '[Onderdeel 2]', text: 'Wat doet de verkoper hier?' }, { title: '[Onderdeel 3]', text: 'Wat krijgt de productie?' }, { title: '[Onderdeel 4]', text: 'Waarmee is het verbonden? Boekhouding, ERP of website.' }],
-  resultTitle: 'Wat het [klant] oplevert', result: ['Het resultaat in één zin, liefst met een cijfer dat de klant zelf geeft en laat publiceren.', 'Geen cijfer? Beschrijf wat er niet meer hoeft: overtypen, narekenen, nabellen.'],
-  quote: { text: 'Hier komt de Google review of een uitspraak van de klant, letterlijk overgenomen.', author: '[Naam]', role: '[Functie], [klant]' },
-  serviceText: 'Verkoopt u ook producten op maat?', serviceLink: 'Bekijk hoe we 3D-configuratoren bouwen',
-  finalTitle: 'Een vraag die past bij dit probleem?', finalText: 'Eén zin over wat de lezer ons kan vertellen. We komen persoonlijk bij u terug met een eerlijke inschatting.', finalCta: 'Contact opnemen', finalSecondary: 'Alle referenties',
+  facts: [{ value: '[Cijfer]', label: 'Hoogstens tien woorden, bevestigd door de klant' }, { value: '[Van naar]', label: 'Bijvoorbeeld van vijf kanalen naar één overzicht' }, { value: '[0]', label: 'Wat het team nu niet meer hoeft te doen' }],
+  problemTitle: '[Herkenbare groeipijn van de sector]',
+  problem: [{ title: '[Knelpunt 1]', text: 'Hoe kwam een aanvraag binnen en wie rekende de prijs uit?' }, { title: '[Knelpunt 2]', text: 'Wat duurde te lang of ging fout? Zonder de klant af te kraken.' }, { title: '[Knelpunt 3]', text: 'Wat hield de groei tegen?' }],
+  builtTitle: 'Wat we precies bouwden voor [klant]',
+  built: [{ title: '[Onderdeel 1]', text: 'Wat ziet of doet de klant van [klant] hier? Hoogstens twee zinnen.' }, { title: '[Onderdeel 2]', text: 'Wat doet de verkoper hier?' }, { title: '[Onderdeel 3]', text: 'Wat krijgt de productie?' }, { title: '[Onderdeel 4]', text: 'Waarmee is het verbonden?' }],
+  projectTitle: 'Het project van [klant] in het kort',
+  project: [{ label: 'Modules', value: '[Lijst van de onderdelen]' }, { label: 'Koppelingen', value: '[Boekhouding, ERP, machines]' }, { label: 'Doorlooptijd', value: '[Aantal weken, enkel als het klopt]' }],
+  finalTitle: 'Ook zo’n [oplossing] voor uw [sector]?', finalText: 'Eén of twee zinnen over wat de lezer ons kan vertellen.', finalCta: 'Bespreek uw project',
+  serviceLink: '[Ontdek onze 3D-configurator voor product]',
 };
+const REVIEW = { text: 'Hier komt de Google review, letterlijk overgenomen.', author: '[Naam]', role: '[Functie], [klant]' };
 
-export const CASE_TEMPLATE: Omit<CaseStudy, 'copy'> & { copy: Partial<CaseStudy['copy']> } = {
+export const CASE_TEMPLATE: Omit<CaseStudy, 'copy' | 'review'> & { copy: Partial<CaseStudy['copy']>; review: { url: string; stars: number; copy: { nl: typeof REVIEW } } } = {
   slug: 'template',
+  client: '[Klant]',
   image: '/hero-dashboard.jpg',
   service: '/services/3d-configurators',
+  review: { url: 'https://www.google.com/maps', stars: 5, copy: { nl: REVIEW } },
   copy: { nl: NL },
 };

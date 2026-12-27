@@ -5,8 +5,8 @@ import { setRequestLocale } from 'next-intl/server';
 import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteShell } from '@/components/SiteShell';
-import { FinalCTA } from '@/components/services/blocks';
-import { CASE_STUDIES, READ_REVIEW, type CaseLocale } from '@/content/caseStudies';
+import { TrackedLink } from '@/components/TrackedLink';
+import { CASE_STUDIES, REVIEW_COPY, type CaseLocale, type CaseReview } from '@/content/caseStudies';
 import { CASE_TEMPLATE } from '@/content/caseTemplate';
 import { REFERENCES } from '@/content/references';
 import { Link } from '@/i18n/navigation';
@@ -16,9 +16,13 @@ import { pageMetadata } from '@/lib/seo/metadata';
 
 type Props = { params: Promise<{ locale: string; case: string }> };
 
-const SECTION = 'bg-paper py-[clamp(36px,4.6vw,68px)] text-ink';
+const SECTION = 'bg-paper pt-[clamp(36px,4.6vw,68px)] text-ink';
+const ROUND = 'rounded-[24px]';
+const PAD = 'p-[clamp(24px,2.8vw,44px)]';
+const GAP = '[--gap:clamp(14px,1.4vw,24px)]';
+const H3 = 'font-display text-[clamp(20px,1.7vw,26px)] font-semibold leading-tight tracking-[-0.02em] text-navy';
 const H2 = 'max-w-[24ch] text-balance font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(28px,3.2vw,48px)]';
-const TEXT = 'max-w-[62ch] text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft';
+const TEXT = 'text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft';
 
 // The template is there to look at, on staging only.
 const CASES = env.isProduction ? CASE_STUDIES : [...CASE_STUDIES, CASE_TEMPLATE];
@@ -57,24 +61,29 @@ export default async function CasePage({ params }: Props) {
         { '@type': 'ListItem', position: 2, name: c.metaTitle, item: url },
       ],
     },
-    { '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.metaDescription, image: `${env.siteUrl}${study.image}`, inLanguage: locale, mainEntityOfPage: url, author: org, publisher: org },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.metaDescription, image: `${env.siteUrl}${study.image}`, inLanguage: locale, mainEntityOfPage: url, about: { '@type': 'Organization', name: study.client }, author: org, publisher: org },
   ];
+
+  const review = study.review && (study.review.copy as Partial<Record<string, CaseReview>>)[locale];
 
   return (
     <SiteShell>
       <JsonLd data={ld} />
-      <section className={SECTION}>
+      <section className="bg-paper pt-[clamp(28px,3vw,48px)] text-ink">
         <div className="container-site">
-          <h1 className="max-w-[22ch] text-balance font-display font-semibold leading-[1.08] tracking-[-0.035em] text-navy text-[clamp(34px,4.4vw,68px)]">{c.h1}</h1>
-          <p className={`mt-6 ${TEXT}`}><BrandText>{c.intro}</BrandText></p>
-          <div className="relative mt-[clamp(28px,3vw,44px)] aspect-[3/2] overflow-hidden rounded-[24px] lg:aspect-[2/1]">
+          <ul className="flex flex-wrap gap-2">
+            {c.tags.map((t) => <li key={t} className="rounded-full bg-mint-wash px-4 py-1.5 text-[15px] font-medium text-navy">{t}</li>)}
+          </ul>
+          <h1 className="mt-6 max-w-[20ch] text-balance font-display font-semibold leading-[1.05] tracking-[-0.035em] text-navy text-[clamp(36px,5vw,76px)]">{c.h1}</h1>
+          <p className={`mt-6 max-w-[62ch] ${TEXT}`}><BrandText>{c.intro}</BrandText></p>
+          <div className={`relative mt-[clamp(28px,3vw,44px)] aspect-[3/2] overflow-hidden lg:aspect-[2/1] ${ROUND}`}>
             <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1440px) 1296px, 100vw" className="object-cover" />
           </div>
-          <dl className="mt-6 grid gap-6 md:grid-cols-3">
-            {c.facts.map((f) => (
-              <div key={f.label} className="rounded-[20px] bg-white p-[clamp(20px,1.8vw,28px)]">
-                <dt className="text-[15px] font-semibold text-mint-deep">{f.label}</dt>
-                <dd className="mt-1 text-[18px] font-semibold leading-snug text-navy">{f.value}</dd>
+          <dl className={`${GAP} mt-[var(--gap)] grid gap-[var(--gap)] md:grid-cols-3`}>
+            {c.facts.map((f, i) => (
+              <div key={f.label} className={`flex flex-col-reverse justify-end ${ROUND} ${PAD} ${i === 0 ? 'bg-navy' : 'bg-white'}`}>
+                <dt className={`mt-3 text-[18px] leading-snug ${i === 0 ? 'text-paper/85' : 'text-ink-soft'}`}>{f.label}</dt>
+                <dd className={`font-display text-[clamp(44px,5vw,76px)] font-semibold leading-none tracking-[-0.04em] ${i === 0 ? 'text-mint' : 'text-navy'}`}>{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -82,48 +91,81 @@ export default async function CasePage({ params }: Props) {
       </section>
 
       <section className={SECTION}>
-        <div className="container-site">
-          <h2 className={H2}>{c.problemTitle}</h2>
-          {c.problem.map((p) => <p key={p} className={`mt-5 ${TEXT}`}>{p}</p>)}
+        <div className={`container-site ${GAP}`}>
+          <div className={`bg-white ${ROUND} ${PAD}`}>
+            <h2 className={H2}>{c.problemTitle}</h2>
+            <div className="mt-[clamp(24px,2.6vw,40px)] grid gap-[var(--gap)] md:grid-cols-3">
+              {c.problem.map((b) => (
+                <div key={b.title} className="rounded-[20px] bg-paper p-[clamp(20px,2vw,30px)]">
+                  <h3 className={H3}>{b.title}</h3>
+                  <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">{b.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       <section className={SECTION}>
-        <div className="container-site">
+        <div className={`container-site ${GAP}`}>
           <h2 className={H2}>{c.builtTitle}</h2>
-          <p className={`mt-5 ${TEXT}`}>{c.builtText}</p>
-          <div className="mt-[clamp(24px,2.6vw,40px)] grid gap-6 md:grid-cols-2">
-            {c.built.map((b) => (
-              <div key={b.title} className="rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2.4vw,36px)]">
-                <h3 className="font-display text-[clamp(20px,1.7vw,26px)] font-semibold leading-tight tracking-[-0.02em] text-navy">{b.title}</h3>
-                <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">{b.text}</p>
+          <div className="mt-[clamp(24px,2.6vw,40px)] grid gap-[var(--gap)] lg:grid-cols-5">
+            {c.built.map((b, i) => (
+              <div key={b.title} className={`${ROUND} ${PAD} ${i % 4 === 0 || i % 4 === 3 ? 'bg-hero-wash lg:col-span-3' : 'bg-white lg:col-span-2'}`}>
+                <h3 className={H3}>{b.title}</h3>
+                <p className="mt-3 max-w-[48ch] text-[17px] leading-relaxed text-ink-soft">{b.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {study.review && review && (
+        <section className={SECTION}>
+          <div className="container-site">
+            <figure className={`bg-white ${ROUND} ${PAD}`}>
+              <p className="text-[18px] font-semibold text-navy">
+                <span aria-hidden className="mr-2 tracking-[0.08em] text-mint-deep">{'★'.repeat(study.review.stars)}</span>
+                {REVIEW_COPY[locale as CaseLocale].stars.replace('{n}', String(study.review.stars))}
+              </p>
+              <blockquote className="mt-5 max-w-[42ch] font-display text-[clamp(22px,2.4vw,36px)] font-medium leading-snug tracking-[-0.02em] text-navy">“{review.text}”</blockquote>
+              <figcaption className="mt-6 text-[17px] text-ink-soft"><strong className="font-semibold text-navy">{review.author}</strong>, {review.role}</figcaption>
+              <a href={study.review.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-mint-deep underline underline-offset-4">{REVIEW_COPY[locale as CaseLocale].link}</a>
+            </figure>
+          </div>
+        </section>
+      )}
+
       <section className={SECTION}>
         <div className="container-site">
-          <h2 className={H2}>{c.resultTitle}</h2>
-          {c.result.map((p) => <p key={p} className={`mt-5 ${TEXT}`}>{p}</p>)}
-          {c.quote && (
-            <figure className="mt-[clamp(28px,3vw,44px)] max-w-[900px] rounded-[24px] bg-white p-[clamp(24px,2.8vw,44px)]">
-              <blockquote className="text-[clamp(19px,1.6vw,24px)] font-medium leading-snug text-navy">“{c.quote.text}”</blockquote>
-              <figcaption className="mt-4 text-[16px] text-ink-soft">
-                <strong className="font-semibold text-navy">{c.quote.author}</strong>, {c.quote.role}
-                {study.reviewUrl && <> - <a href={study.reviewUrl} target="_blank" rel="noopener noreferrer" className="text-mint-deep underline underline-offset-4">{READ_REVIEW[locale as CaseLocale]}</a></>}
-              </figcaption>
-            </figure>
-          )}
-          <p className={`mt-8 ${TEXT}`}>
-            {c.serviceText}{' '}
-            <Link href={study.service} className="font-semibold text-mint-deep underline underline-offset-4">{c.serviceLink}</Link>
-          </p>
+          <div className={`grid gap-8 bg-white lg:grid-cols-[2fr_3fr] ${ROUND} ${PAD}`}>
+            <h2 className={H2}>{c.projectTitle}</h2>
+            <dl className="grid gap-6">
+              {c.project.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-[16px] font-semibold text-mint-deep">{f.label}</dt>
+                  <dd className="mt-1 text-[18px] leading-relaxed text-navy">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
-      <FinalCTA title={c.finalTitle} text={c.finalText} ctaLabel={c.finalCta} ctaHref="/contact" secondaryLabel={c.finalSecondary} secondaryHref="/references" serviceId={`case-${slug}`} />
+      <section className="bg-paper py-[clamp(36px,4.6vw,68px)]">
+        <div className="container-site">
+          <div className={`bg-navy ${ROUND} p-[clamp(28px,4.4vw,72px)]`}>
+            <h2 className="max-w-[20ch] text-balance font-display text-[clamp(30px,3.8vw,56px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white">{c.finalTitle}</h2>
+            <p className="mt-5 max-w-[56ch] text-[clamp(17px,1.3vw,20px)] leading-[1.6] text-paper/85">{c.finalText}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <TrackedLink href="/contact" className="btn btn-spark" event="service_cta_clicked" eventParams={{ service: `case-${slug}`, from: 'case_final' }}>
+                {c.finalCta} <span aria-hidden className="btn-arrow" />
+              </TrackedLink>
+              <Link href={study.service} className="btn btn-ghost">{c.serviceLink}</Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </SiteShell>
   );
 }
