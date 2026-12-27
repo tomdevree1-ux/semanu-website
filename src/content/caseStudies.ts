@@ -79,7 +79,7 @@ const POORTLAND: CaseStudy = {
       ],
       flowTitle: 'Zo loopt een order door het platform',
       flowText: 'Elke stap werkt verder met de gegevens van de vorige. Niemand begint opnieuw.',
-      flow: ['Aanvraag', 'Prijsraming', 'Offerte', 'Dossier', 'Planning', 'Werkbon', 'Factuur'],
+      flow: ['Aanvraag', 'Prijsraming', 'Offerte', 'Dossier', 'Planning', 'Plaatsing', 'Factuur'],
       builtTitle: 'Wat we bouwden voor Poortland',
       built: [
         { title: 'Alle aanvragen in één inbox', text: 'Website, telefoon, mail en sociale media komen samen. De klant laadt zelf foto’s van de plek op via een persoonlijke link.', image: { src: '/portfolio/poortland-inbox.jpg', alt: 'Leadoverzicht in Poortland Operations met naam, kanaal, vraag en status' } },
@@ -117,7 +117,7 @@ const POORTLAND: CaseStudy = {
       ],
       flowTitle: 'How an order runs through the platform',
       flowText: 'Every step continues with the data of the previous one. Nobody starts again.',
-      flow: ['Enquiry', 'Estimate', 'Quote', 'Project file', 'Planning', 'Job sheet', 'Invoice'],
+      flow: ['Enquiry', 'Estimate', 'Quote', 'Project file', 'Planning', 'Installation', 'Invoice'],
       builtTitle: 'What we built for Poortland',
       built: [
         { title: 'All enquiries in one inbox', text: 'Website, phone, email and social media come together. Customers upload photos of the location through a personal link.', image: { src: '/portfolio/poortland-inbox.jpg', alt: 'Lead overview in Poortland Operations with name, channel, question and status' } },
@@ -155,7 +155,7 @@ const POORTLAND: CaseStudy = {
       ],
       flowTitle: 'So läuft ein Auftrag durch die Plattform',
       flowText: 'Jeder Schritt arbeitet mit den Daten des vorigen weiter. Niemand fängt von vorne an.',
-      flow: ['Anfrage', 'Richtpreis', 'Angebot', 'Projektakte', 'Planung', 'Arbeitsschein', 'Rechnung'],
+      flow: ['Anfrage', 'Richtpreis', 'Angebot', 'Projektakte', 'Planung', 'Montage', 'Rechnung'],
       builtTitle: 'Was wir für Poortland gebaut haben',
       built: [
         { title: 'Alle Anfragen in einem Posteingang', text: 'Website, Telefon, E\u2011Mail und soziale Medien laufen zusammen. Kunden laden Fotos vom Standort über einen persönlichen Link hoch.', image: { src: '/portfolio/poortland-inbox.jpg', alt: 'Lead-Übersicht in Poortland Operations mit Name, Kanal, Frage und Status' } },
@@ -193,7 +193,7 @@ const POORTLAND: CaseStudy = {
       ],
       flowTitle: 'Le parcours d’une commande dans la plateforme',
       flowText: 'Chaque étape reprend les données de la précédente. Personne ne recommence à zéro.',
-      flow: ['Demande', 'Estimation', 'Devis', 'Dossier', 'Planning', 'Bon de travail', 'Facture'],
+      flow: ['Demande', 'Estimation', 'Devis', 'Dossier', 'Planning', 'Pose', 'Facture'],
       builtTitle: 'Ce que nous avons construit pour Poortland',
       built: [
         { title: 'Toutes les demandes au même endroit', text: 'Site, téléphone, e\u2011mail et réseaux sociaux se rejoignent. Le client envoie des photos du lieu par un lien personnel.', image: { src: '/portfolio/poortland-inbox.jpg', alt: 'Vue des leads dans Poortland Operations avec nom, canal, question et statut' } },
@@ -231,7 +231,7 @@ const POORTLAND: CaseStudy = {
       ],
       flowTitle: 'Así recorre un pedido la plataforma',
       flowText: 'Cada paso continúa con los datos del anterior. Nadie empieza de nuevo.',
-      flow: ['Solicitud', 'Estimación', 'Presupuesto', 'Expediente', 'Planificación', 'Parte de trabajo', 'Factura'],
+      flow: ['Solicitud', 'Estimación', 'Presupuesto', 'Expediente', 'Planificación', 'Instalación', 'Factura'],
       builtTitle: 'Qué construimos para Poortland',
       built: [
         { title: 'Todas las solicitudes en una bandeja', text: 'Web, teléfono, correo y redes sociales se unen. El cliente sube fotos del lugar con un enlace personal.', image: { src: '/portfolio/poortland-inbox.jpg', alt: 'Vista de leads en Poortland Operations con nombre, canal, pregunta y estado' } },

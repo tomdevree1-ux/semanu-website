@@ -94,9 +94,9 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       {
         name: 'Poortland',
         href: '/references/poortland',
-        tag: 'Workflow-Automatisierung',
+        tag: 'Individuelles ERP',
         summary:
-          "Poortland entwirft und montiert architektonische Tore und Überdachungen. semanu baute Unternehmenssoftware nach Maß, die den gesamten Ablauf in einer Übersicht bündelt: vom ersten Lead bis zu Planung und Produktion. Anfragen aus Instagram, Facebook, dem Kontaktformular, E-Mail oder Telefon landen in einem CRM. Von dort verfolgt das Team jedes Angebot und plant Produktion und Montage, ohne lose Listen oder E-Mail-Ketten. Die mehrsprachige Website mit Angebotstool und CMS speist diese Übersicht und hält Poortland in Google und KI-Assistenten sichtbar (SEO und GEO).",
+          'Poortland arbeitete mit einem Altsystem, losen Tabellen und eigener Software für die Preise. semanu entwickelte eine Plattform für Büro, Werkstatt und Baustelle: von Anfrage, Preis und Angebot bis zu Planung, Montage und Rechnung.',
         status: 'live',
         company:
           'Poortland entwirft, fertigt und montiert architektonische Tore und Überdachungen für Wohnhäuser, bei denen Ausstrahlung, Sicherheit und Verarbeitung zusammenkommen.',
@@ -186,9 +186,9 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       {
         name: 'Poortland',
         href: '/references/poortland',
-        tag: 'Automatisation des workflows',
+        tag: 'ERP sur mesure',
         summary:
-          "Poortland conçoit et installe des portails et des auvents architecturaux. semanu a créé un logiciel d’entreprise sur mesure qui réunit tout le parcours dans une seule vue : du premier lead à la planification et à la production. Les demandes venant d’Instagram, de Facebook, du formulaire de contact, de l’e-mail ou du téléphone arrivent dans un seul CRM. L’équipe y suit chaque devis et planifie la production et la pose, sans listes éparses ni chaînes d’e-mails. Le site multilingue avec outil de devis et CMS alimente cette vue et garde Poortland visible dans Google et les assistants IA (SEO et GEO).",
+          'Poortland travaillait avec un ancien système, des tableurs épars et un logiciel séparé pour les prix. semanu a créé une seule plateforme pour le bureau, l’atelier et le chantier : de la demande, du prix et du devis au planning, à la pose et à la facture.',
         status: 'live',
         company:
           'Poortland conçoit, fabrique et pose des portails et des couvertures architecturaux pour des habitations où allure, sécurité et finition se rejoignent.',
@@ -278,9 +278,9 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       {
         name: 'Poortland',
         href: '/references/poortland',
-        tag: 'Workflow automation',
+        tag: 'Custom ERP',
         summary:
-          "Poortland designs and installs architectural gates and canopies. semanu built custom business software that brings the whole journey into one overview: from the first lead to planning and production. Requests from Instagram, Facebook, the contact form, email or phone land in one CRM. From there the team follows up every quote and plans production and installation, without loose lists or email threads. The multilingual website with quote tool and CMS feeds that overview and keeps Poortland visible in Google and AI assistants (SEO and GEO).",
+          'Poortland worked with a legacy system, loose spreadsheets and separate software for prices. semanu built one platform for office, workshop and site: from enquiry, price and quote to planning, installation and invoice.',
         status: 'live',
         company:
           'Poortland designs, builds and installs architectural gates and canopies for homes where looks, security and finish come together.',
@@ -370,9 +370,9 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       {
         name: 'Poortland',
         href: '/references/poortland',
-        tag: 'Automatización de flujos de trabajo',
+        tag: 'ERP a medida',
         summary:
-          "Poortland diseña e instala portones y cubiertas arquitectónicos. semanu creó software empresarial a medida que reúne todo el recorrido en una sola vista: desde el primer lead hasta la planificación y la producción. Las solicitudes de Instagram, Facebook, el formulario de contacto, el correo o el teléfono llegan a un único CRM. Desde ahí el equipo sigue cada presupuesto y planifica la producción y la instalación, sin listas sueltas ni cadenas de correos. La web multilingüe con herramienta de presupuestos y CMS alimenta esa vista y mantiene a Poortland visible en Google y en los asistentes de IA (SEO y GEO).",
+          'Poortland trabajaba con un sistema heredado, hojas de cálculo sueltas y un software aparte para los precios. semanu creó una sola plataforma para oficina, taller y obra: desde la solicitud, el precio y el presupuesto hasta la planificación, la instalación y la factura.',
         status: 'live',
         company:
           'Poortland diseña, fabrica e instala portones y cubiertas arquitectónicas para viviendas donde estética, seguridad y acabado se encuentran.',
@@ -461,9 +461,9 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       {
         name: 'Poortland',
         href: '/references/poortland',
-        tag: 'Workflowautomatisering',
+        tag: 'ERP op maat',
         summary:
-          "Poortland ontwerpt en plaatst architecturale poorten en overkappingen. semanu bouwde bedrijfssoftware op maat die het volledige traject in één overzicht brengt: van de eerste lead tot planning en productie. Aanvragen uit Instagram, Facebook, het contactformulier, e-mail of telefoon komen in één CRM terecht. Van daaruit volgt het team elke offerte op en plant het productie en plaatsing, zonder losse lijstjes of mailketens. De meertalige website met offertetool en CMS voedt dat overzicht en houdt Poortland zichtbaar in Google en AI-assistenten (SEO en GEO).",
+          'Poortland werkte met een legacy systeem, losse spreadsheets en aparte software voor de prijzen. semanu bouwde één platform voor kantoor, atelier en werf: van aanvraag, prijs en offerte tot planning, plaatsing en factuur.',
         status: 'live',
         company:
           'Poortland ontwerpt, maakt en plaatst architecturale poorten en overkappingen voor woningen waar uitstraling, veiligheid en afwerking samenkomen.',
