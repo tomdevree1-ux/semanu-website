@@ -6,7 +6,7 @@ updated: "2026-10-16"
 ## Anbieter
 
 SEMANU BV
-Kattendijkdok-Oostkaai 9, 2000 Antwerpen, Belgien
+Kattendijkdok-Oostkaai 9 bus 201, 2000 Antwerpen, Belgien
 
 ## Geschäftsführer
 

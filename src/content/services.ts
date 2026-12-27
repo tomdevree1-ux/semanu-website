@@ -178,12 +178,12 @@ const deServices: Service[] = [
     title: 'Workflowautomatisierung',
     short: 'Automatisieren Sie wiederkehrende Arbeit und verbinden Sie Ihre Systeme.',
     description:
-      'Wiederkehrende Schritte automatisieren und bestehende Systeme über Integrationen und API verbinden mit gezieltem Einsatz von AI.',
+      'Wiederkehrende Schritte automatisieren und bestehende Systeme über Integrationen und API verbinden mit gezieltem Einsatz von KI.',
     explainerTitle: 'Was ist Workflowautomatisierung?',
     explainerText:
       'Das automatische Ausführen oder Verbinden wiederkehrender Schritte in einem Geschäftsprozess, damit Mitarbeiter weniger manuelle Arbeit leisten.',
     audience: ['Operations Manager', 'Geschäftsführer', 'Administration', 'Sales Teams'],
-    builds: ['Systemintegrationen', 'CRM und ERP Workflows', 'Dokumentenverarbeitung', 'Datensynchronisation', 'AI-gestützte Workflows'],
+    builds: ['Systemintegrationen', 'CRM und ERP Workflows', 'Dokumentenverarbeitung', 'Datensynchronisation', 'KI-gestützte Workflows'],
     benefits: ['Weniger manuelle Arbeit', 'Weniger Fehler', 'Mehr Überblick', 'Systeme, die zusammenarbeiten'],
     examples: ['Lead ins CRM', 'Rechnungsverarbeitung', 'Automatische Nachverfolgung'],
     ctaLabel: 'Lassen Sie uns Ihren Workflow ansehen',
@@ -233,12 +233,12 @@ const frServices: Service[] = [
     title: 'Automatisation des workflows',
     short: 'Automatisez le travail répétitif et reliez vos systèmes.',
     description:
-      'Automatiser les étapes récurrentes et relier les systèmes existants via des intégrations et une API avec un usage ciblé de l’AI.',
+      'Automatiser les étapes récurrentes et relier les systèmes existants via des intégrations et une API avec un usage ciblé de l’IA.',
     explainerTitle: 'L’automatisation des workflows, c’est quoi ?',
     explainerText:
       'Exécuter ou relier automatiquement des étapes récurrentes d’un processus métier, pour que les collaborateurs fassent moins de travail manuel.',
     audience: ['responsables opérations', 'dirigeants', 'administration', 'équipes commerciales'],
-    builds: ['Intégrations de systèmes', 'Workflows CRM et ERP', 'Traitement de documents', 'Synchronisation de données', 'Workflows assistés par l’AI'],
+    builds: ['Intégrations de systèmes', 'Workflows CRM et ERP', 'Traitement de documents', 'Synchronisation de données', 'Workflows assistés par l’IA'],
     benefits: ['Moins de travail manuel', 'Moins d’erreurs', 'Plus de visibilité', 'Des systèmes qui collaborent'],
     examples: ['Lead vers le CRM', 'Traitement des factures', 'Relance automatique'],
     ctaLabel: 'Analysons votre workflow',
@@ -288,12 +288,12 @@ const esServices: Service[] = [
     title: 'Automatización de flujos',
     short: 'Automatice el trabajo repetitivo y conecte sus sistemas.',
     description:
-      'Automatizar los pasos recurrentes y conectar los sistemas existentes mediante integraciones y API con un uso específico de la AI.',
+      'Automatizar los pasos recurrentes y conectar los sistemas existentes mediante integraciones y API con un uso específico de la IA.',
     explainerTitle: '¿Qué es la automatización de flujos?',
     explainerText:
       'Ejecutar o conectar automáticamente pasos recurrentes de un proceso de negocio, para que el personal haga menos trabajo manual.',
     audience: ['responsables de operaciones', 'gerentes', 'administración', 'equipos comerciales'],
-    builds: ['Integraciones de sistemas', 'Flujos de CRM y ERP', 'Procesamiento de documentos', 'Sincronización de datos', 'Flujos asistidos por AI'],
+    builds: ['Integraciones de sistemas', 'Flujos de CRM y ERP', 'Procesamiento de documentos', 'Sincronización de datos', 'Flujos asistidos por IA'],
     benefits: ['Menos trabajo manual', 'Menos errores', 'Más visibilidad', 'Sistemas que colaboran'],
     examples: ['Lead al CRM', 'Procesamiento de facturas', 'Seguimiento automático'],
     ctaLabel: 'Analicemos su flujo de trabajo',
@@ -456,16 +456,16 @@ const enFields: ContentFields = {
 
 const deFields: ContentFields = {
   metaTitle: 'Dienstleistungen für KMU in Europa',
-  metaDescription: '3D-Konfiguratoren und Unternehmenssoftware nach Maß für KMU in Europa. semanu digitalisiert Ihre Prozesse mit AI als Motor.',
+  metaDescription: '3D-Konfiguratoren und Unternehmenssoftware nach Maß für KMU in Europa. semanu digitalisiert Ihre Prozesse mit KI als Motor.',
   ogTitle: 'Digitale Dienstleistungen für KMU',
   ogDescription: '3D-Konfiguratoren und maßgeschneiderte Unternehmenssoftware mit Workflowautomatisierung. semanu ist der digitale Partner für KMU in Europa.',
   eyebrow: 'Was wir tun',
   h1: 'Zwei Dienstleistungen, die Ihr Unternehmen digital voranbringen.',
-  heroSub: 'semanu ist der digitale Partner für KMU in Europa. Wir bauen 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit AI als Motor.',
+  heroSub: 'semanu ist der digitale Partner für KMU in Europa. Wir bauen 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit KI als Motor.',
   ctaExplore: 'Dienstleistungen entdecken',
   ctaContact: 'Ihr Projekt besprechen',
   introTitle: 'Was macht semanu?',
-  introText: 'semanu hilft KMU, ihre Prozesse, Software und ihren Verkauf intelligenter zu machen. Wir kombinieren Technologie, Automatisierung und AI dort, wo es nachweisbar nützlich ist.',
+  introText: 'semanu hilft KMU, ihre Prozesse, Software und ihren Verkauf intelligenter zu machen. Wir kombinieren Technologie, Automatisierung und KI dort, wo es nachweisbar nützlich ist.',
   introLead: 'semanu baut Konfiguratoren, Software und Automatisierung aus einer Hand. Sie starten mit einem klaren Bedarf und bauen von dort weiter.',
   quickLinksLabel: 'Zu einer Dienstleistung',
   forWhoLabel: 'Für wen',
@@ -473,12 +473,12 @@ const deFields: ContentFields = {
   benefitsLabel: 'Vorteile',
   examplesLabel: 'Beispiele',
   seoGeo: {
-    title: 'Gebaut für Suche, AI-Auffindbarkeit und echte Kunden',
+    title: 'Gebaut für Suche, KI-Auffindbarkeit und echte Kunden',
     intro:
-      'Eine moderne Website muss für Menschen, Suchmaschinen und AI-Systeme klar sein. semanu strukturiert Ihre Inhalte, damit Kunden verstehen, was Sie anbieten und Suchmaschinen sie korrekt lesen können.',
+      'Eine moderne Website muss für Menschen, Suchmaschinen und KI-Systeme klar sein. semanu strukturiert Ihre Inhalte, damit Kunden verstehen, was Sie anbieten und Suchmaschinen sie korrekt lesen können.',
     explainerTitle: 'Was ist GEO?',
     explainerText:
-      'GEO steht für Generative Engine Optimisation. Es hilft AI-Suchsystemen, Ihr Unternehmen, Ihre Dienstleistungen und Ihre Expertise zu verstehen, damit sie Sie genauer beschreiben und empfehlen können.',
+      'GEO steht für Generative Engine Optimisation. Es hilft KI-Suchsystemen, Ihr Unternehmen, Ihre Dienstleistungen und Ihre Expertise zu verstehen, damit sie Sie genauer beschreiben und empfehlen können.',
     points: ['klare Dienstleistungsstruktur', 'verständliche Erklärungen', 'starke interne Links', 'Metadaten und strukturierte Daten', 'FAQ Inhalte', 'SEO und GEO freundlich', 'Inhalte, die echte Kundenfragen beantworten'],
     ctaLabel: 'Projekt besprechen',
     ctaHref: '/contact',
@@ -487,7 +487,7 @@ const deFields: ContentFields = {
   howIntro:
     'Sie brauchen nicht alles auf einmal. Die meisten Unternehmen starten mit einem klaren Bedarf. semanu hilft Ihnen Schritt für Schritt.',
   howSteps: [
-    { title: 'Den größten Gewinn finden', text: 'Jedes Projekt beginnt mit einer kurzen Analyse Ihrer Prozesse: wo bringen Software, Automatisierung und AI den größten Mehrwert?' },
+    { title: 'Den größten Gewinn finden', text: 'Jedes Projekt beginnt mit einer kurzen Analyse Ihrer Prozesse: wo bringen Software, Automatisierung und KI den größten Mehrwert?' },
     { title: 'Verbinden und automatisieren', text: 'Workflowautomatisierung nimmt wiederkehrende Arbeit ab und verbindet Ihre bestehenden Systeme.' },
     { title: 'Bauen, was fehlt', text: 'Maßgeschneiderte Software ergänzt dort, wo Standardpakete zu kurz greifen.' },
     { title: 'Verkaufen und konfigurieren', text: '3D-Konfiguratoren machen konfigurierbare Produkte online verkäuflich.' },
@@ -496,8 +496,8 @@ const deFields: ContentFields = {
   faq: [
     { q: 'Welche Dienstleistungen bietet semanu?', a: '3D-Konfiguratoren und Unternehmenssoftware nach Maß, inklusive Workflowautomatisierung. Zusammen helfen sie Ihnen zu verbinden, zu automatisieren, zu bauen und zu verkaufen.' },
     { q: 'Muss ich alles auf einmal nehmen?', a: 'Nein. Die meisten Unternehmen starten mit einem klaren Bedarf, etwa einem Ablauf oder einem Produkt. Von dort bauen sie weiter.' },
-    { q: 'Setzen Sie immer AI ein?', a: 'Nein. AI ist ein Mittel, kein Ziel. Wir setzen es ein, wo es nachweisbar nützlich ist und wählen klassische Technologie, wo sie besser passt.' },
-    { q: 'Was ist GEO?', a: 'GEO steht für Generative Engine Optimisation. Es hilft AI-Suchsystemen, Ihr Unternehmen, Ihre Dienstleistungen und Ihre Expertise zu verstehen, damit sie Sie genauer beschreiben und empfehlen können.' },
+    { q: 'Setzen Sie immer KI ein?', a: 'Nein. KI ist ein Mittel, kein Ziel. Wir setzen es ein, wo es nachweisbar nützlich ist und wählen klassische Technologie, wo sie besser passt.' },
+    { q: 'Was ist GEO?', a: 'GEO steht für Generative Engine Optimisation. Es hilft KI-Suchsystemen, Ihr Unternehmen, Ihre Dienstleistungen und Ihre Expertise zu verstehen, damit sie Sie genauer beschreiben und empfehlen können.' },
   ],
   finalTitle: 'Nicht sicher, was Ihr Unternehmen braucht?',
   finalText:
@@ -508,16 +508,16 @@ const deFields: ContentFields = {
 
 const frFields: ContentFields = {
   metaTitle: 'Services pour PME en Europe',
-  metaDescription: 'Configurateurs 3D et logiciels d’entreprise sur mesure pour les PME en Europe. semanu digitalise vos processus avec l’AI comme moteur.',
+  metaDescription: 'Configurateurs 3D et logiciels d’entreprise sur mesure pour les PME en Europe. semanu digitalise vos processus avec l’IA comme moteur.',
   ogTitle: 'Services digitaux pour PME',
   ogDescription: 'Configurateurs 3D et logiciels d’entreprise sur mesure avec automatisation des workflows. semanu est le partenaire digital des PME en Europe.',
   eyebrow: 'Ce que nous faisons',
   h1: 'Deux services qui font avancer votre entreprise sur le plan digital.',
-  heroSub: 'semanu est le partenaire digital des PME en Europe. Nous construisons des configurateurs 3D et des logiciels d’entreprise sur mesure avec l’AI comme moteur.',
+  heroSub: 'semanu est le partenaire digital des PME en Europe. Nous construisons des configurateurs 3D et des logiciels d’entreprise sur mesure avec l’IA comme moteur.',
   ctaExplore: 'Découvrir les services',
   ctaContact: 'Parler de votre projet',
   introTitle: 'Que fait semanu ?',
-  introText: 'semanu aide les PME à rendre leurs processus, leurs logiciels et leurs ventes plus intelligents. Nous combinons technologie, automatisation et AI là où c’est réellement utile.',
+  introText: 'semanu aide les PME à rendre leurs processus, leurs logiciels et leurs ventes plus intelligents. Nous combinons technologie, automatisation et IA là où c’est réellement utile.',
   introLead: 'semanu construit configurateurs, logiciels et automatisations chez un seul partenaire. Vous démarrez avec un besoin clair et construisez à partir de là.',
   quickLinksLabel: 'Vers un service',
   forWhoLabel: 'Pour qui',
@@ -525,12 +525,12 @@ const frFields: ContentFields = {
   benefitsLabel: 'Avantages',
   examplesLabel: 'Exemples',
   seoGeo: {
-    title: 'Conçu pour la recherche, la visibilité AI et de vrais clients',
+    title: 'Conçu pour la recherche, la visibilité IA et de vrais clients',
     intro:
-      'Un site moderne doit être clair pour les personnes, les moteurs de recherche et les systèmes AI. semanu structure votre contenu pour que les clients comprennent votre offre et que les moteurs de recherche la lisent correctement.',
+      'Un site moderne doit être clair pour les personnes, les moteurs de recherche et les systèmes IA. semanu structure votre contenu pour que les clients comprennent votre offre et que les moteurs de recherche la lisent correctement.',
     explainerTitle: 'GEO, c’est quoi ?',
     explainerText:
-      'GEO signifie Generative Engine Optimisation. Cela aide les systèmes de recherche AI à comprendre votre entreprise, vos services et votre expertise pour vous décrire et vous recommander plus précisément.',
+      'GEO signifie Generative Engine Optimisation. Cela aide les systèmes de recherche IA à comprendre votre entreprise, vos services et votre expertise pour vous décrire et vous recommander plus précisément.',
     points: ['structure de services claire', 'explications compréhensibles', 'liens internes solides', 'métadonnées et données structurées', 'contenu FAQ', 'adapté au SEO et au GEO', 'du contenu qui répond aux vraies questions des clients'],
     ctaLabel: 'Parler de votre projet',
     ctaHref: '/contact',
@@ -539,7 +539,7 @@ const frFields: ContentFields = {
   howIntro:
     'Vous n’avez pas besoin de tout en même temps. La plupart des entreprises démarrent avec un besoin clair. semanu vous aide pas à pas.',
   howSteps: [
-    { title: 'Trouver le plus grand gain', text: 'Chaque projet commence par une courte analyse de vos processus : où les logiciels, l’automatisation et l’AI apportent-ils le plus de valeur ?' },
+    { title: 'Trouver le plus grand gain', text: 'Chaque projet commence par une courte analyse de vos processus : où les logiciels, l’automatisation et l’IA apportent-ils le plus de valeur ?' },
     { title: 'Relier et automatiser', text: 'L’automatisation des workflows supprime le travail répétitif et relie vos systèmes existants.' },
     { title: 'Construire ce qui manque', text: 'Le logiciel sur mesure complète là où les solutions standard sont insuffisantes.' },
     { title: 'Vendre et configurer', text: 'Les configurateurs 3D rendent les produits configurables vendables en ligne.' },
@@ -548,8 +548,8 @@ const frFields: ContentFields = {
   faq: [
     { q: 'Quels services propose semanu ?', a: 'Des configurateurs 3D et des logiciels d’entreprise sur mesure, automatisation des workflows comprise. Ensemble, ils vous aident à relier, automatiser, construire et vendre.' },
     { q: 'Faut-il tout prendre en même temps ?', a: 'Non. La plupart des entreprises démarrent avec un besoin clair, par exemple un processus ou un produit. À partir de là, elles construisent.' },
-    { q: 'Utilisez-vous toujours l’AI ?', a: 'Non. L’AI est un moyen, pas un but. Nous l’utilisons là où elle est réellement utile et choisissons une technologie classique là où elle convient mieux.' },
-    { q: 'GEO, c’est quoi ?', a: 'GEO signifie Generative Engine Optimisation. Cela aide les systèmes de recherche AI à comprendre votre entreprise, vos services et votre expertise pour vous décrire et vous recommander plus précisément.' },
+    { q: 'Utilisez-vous toujours l’IA ?', a: 'Non. L’IA est un moyen, pas un but. Nous l’utilisons là où elle est réellement utile et choisissons une technologie classique là où elle convient mieux.' },
+    { q: 'GEO, c’est quoi ?', a: 'GEO signifie Generative Engine Optimisation. Cela aide les systèmes de recherche IA à comprendre votre entreprise, vos services et votre expertise pour vous décrire et vous recommander plus précisément.' },
   ],
   finalTitle: 'Vous ne savez pas ce dont votre entreprise a besoin ?',
   finalText:
@@ -560,16 +560,16 @@ const frFields: ContentFields = {
 
 const esFields: ContentFields = {
   metaTitle: 'Servicios para pymes en Europa',
-  metaDescription: 'Configuradores 3D y software empresarial a medida para pymes en Europa. semanu digitaliza sus procesos con la AI como motor.',
+  metaDescription: 'Configuradores 3D y software empresarial a medida para pymes en Europa. semanu digitaliza sus procesos con la IA como motor.',
   ogTitle: 'Servicios digitales para pymes',
   ogDescription: 'Configuradores 3D y software empresarial a medida con automatización de flujos. semanu es el socio digital para pymes en Europa.',
   eyebrow: 'Lo que hacemos',
   h1: 'Dos servicios que impulsan su empresa en lo digital.',
-  heroSub: 'semanu es el socio digital para pymes en Europa. Creamos configuradores 3D y software empresarial a medida con la AI como motor.',
+  heroSub: 'semanu es el socio digital para pymes en Europa. Creamos configuradores 3D y software empresarial a medida con la IA como motor.',
   ctaExplore: 'Descubrir los servicios',
   ctaContact: 'Hablar de su proyecto',
   introTitle: '¿Qué hace semanu?',
-  introText: 'semanu ayuda a las pymes a hacer más inteligentes sus procesos, su software y sus ventas. Combinamos tecnología, automatización y AI donde resulta demostrablemente útil.',
+  introText: 'semanu ayuda a las pymes a hacer más inteligentes sus procesos, su software y sus ventas. Combinamos tecnología, automatización y IA donde resulta demostrablemente útil.',
   introLead: 'semanu crea configuradores, software y automatizaciones como un solo socio. Empieza con una necesidad clara y construye a partir de ahí.',
   quickLinksLabel: 'Ir a un servicio',
   forWhoLabel: 'Para quién',
@@ -577,12 +577,12 @@ const esFields: ContentFields = {
   benefitsLabel: 'Ventajas',
   examplesLabel: 'Ejemplos',
   seoGeo: {
-    title: 'Diseñado para la búsqueda, la visibilidad en AI y clientes reales',
+    title: 'Diseñado para la búsqueda, la visibilidad en IA y clientes reales',
     intro:
-      'Un sitio web moderno debe ser claro para las personas, los motores de búsqueda y los sistemas de AI. semanu estructura su contenido para que los clientes entiendan lo que ofrece y los motores de búsqueda lo lean correctamente.',
+      'Un sitio web moderno debe ser claro para las personas, los motores de búsqueda y los sistemas de IA. semanu estructura su contenido para que los clientes entiendan lo que ofrece y los motores de búsqueda lo lean correctamente.',
     explainerTitle: '¿Qué es GEO?',
     explainerText:
-      'GEO significa Generative Engine Optimisation. Ayuda a los sistemas de búsqueda de AI a entender su empresa, sus servicios y su experiencia para describirle y recomendarle con más precisión.',
+      'GEO significa Generative Engine Optimisation. Ayuda a los sistemas de búsqueda de IA a entender su empresa, sus servicios y su experiencia para describirle y recomendarle con más precisión.',
     points: ['estructura de servicios clara', 'explicaciones comprensibles', 'enlaces internos sólidos', 'metadatos y datos estructurados', 'contenido de FAQ', 'apto para SEO y GEO', 'contenido que responde a preguntas reales de clientes'],
     ctaLabel: 'Hablar de su proyecto',
     ctaHref: '/contact',
@@ -591,7 +591,7 @@ const esFields: ContentFields = {
   howIntro:
     'No necesita todo a la vez. La mayoría de las empresas empiezan con una necesidad clara. semanu le ayuda paso a paso.',
   howSteps: [
-    { title: 'Encontrar la mayor ganancia', text: 'Cada proyecto empieza con un breve análisis de sus procesos: ¿dónde aportan más valor el software, la automatización y la AI?' },
+    { title: 'Encontrar la mayor ganancia', text: 'Cada proyecto empieza con un breve análisis de sus procesos: ¿dónde aportan más valor el software, la automatización y la IA?' },
     { title: 'Conectar y automatizar', text: 'La automatización de flujos elimina el trabajo repetitivo y conecta sus sistemas existentes.' },
     { title: 'Construir lo que falta', text: 'El software a medida completa donde los paquetes estándar se quedan cortos.' },
     { title: 'Vender y configurar', text: 'Los configuradores 3D hacen vendibles en línea los productos configurables.' },
@@ -600,8 +600,8 @@ const esFields: ContentFields = {
   faq: [
     { q: '¿Qué servicios ofrece semanu?', a: 'Configuradores 3D y software empresarial a medida, incluida la automatización de flujos. Juntos le ayudan a conectar, automatizar, construir y vender.' },
     { q: '¿Tengo que contratarlo todo a la vez?', a: 'No. La mayoría de las empresas empiezan con una necesidad clara, como un flujo o un producto. A partir de ahí construyen.' },
-    { q: '¿Usan siempre AI?', a: 'No. La AI es un medio, no un fin. La usamos donde resulta demostrablemente útil y elegimos tecnología clásica donde encaja mejor.' },
-    { q: '¿Qué es GEO?', a: 'GEO significa Generative Engine Optimisation. Ayuda a los sistemas de búsqueda de AI a entender su empresa, sus servicios y su experiencia para describirle y recomendarle con más precisión.' },
+    { q: '¿Usan siempre IA?', a: 'No. La IA es un medio, no un fin. La usamos donde resulta demostrablemente útil y elegimos tecnología clásica donde encaja mejor.' },
+    { q: '¿Qué es GEO?', a: 'GEO significa Generative Engine Optimisation. Ayuda a los sistemas de búsqueda de IA a entender su empresa, sus servicios y su experiencia para describirle y recomendarle con más precisión.' },
   ],
   finalTitle: '¿No sabe qué necesita su empresa?',
   finalText:

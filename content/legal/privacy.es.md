@@ -8,7 +8,7 @@ Esta política explica cómo SEMANU trata los datos personales en semanu.eu, sem
 
 ## 1. Responsable del tratamiento
 
-SEMANU BV, Kattendijkdok-Oostkaai 9, 2000 Amberes, Bélgica. Número de empresa y de IVA: BE0828.291.116. Correo electrónico: [hello@semanu.eu](mailto:hello@semanu.eu). Teléfono: +32 496 04 56 06. SEMANU no está obligada a designar un delegado de protección de datos. Nuestra dirección general es el punto de contacto para la privacidad.
+SEMANU BV, Kattendijkdok-Oostkaai 9 bus 201, 2000 Amberes, Bélgica. Número de empresa y de IVA: BE0828.291.116. Correo electrónico: [hello@semanu.eu](mailto:hello@semanu.eu). Teléfono: +32 496 04 56 06. SEMANU no está obligada a designar un delegado de protección de datos. Nuestra dirección general es el punto de contacto para la privacidad.
 
 ## 2. Resumen
 

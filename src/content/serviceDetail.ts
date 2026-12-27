@@ -589,7 +589,7 @@ const de: DetailMap = {
     heroHeadline: 'Workflowautomatisierung, die Ihre Systeme zusammenarbeiten lässt.',
     heroSub:
       'semanu automatisiert wiederkehrende Schritte und verbindet Ihre bestehende Software, damit Ihr Team weniger abtippt und weniger Fehler macht. Für KMU ohne großes IT-Team.',
-    trust: ['verbindet bestehende Systeme', 'weniger manuelle Arbeit', 'AI nur wo es zählt'],
+    trust: ['verbindet bestehende Systeme', 'weniger manuelle Arbeit', 'KI nur wo es zählt'],
     problemTitle: 'Wiederkehrende Handarbeit kostet still jede Woche Zeit',
     problemIntro: 'Wer mit losen Systemen arbeitet, kennt diese Engpässe.',
     problemCards: [
@@ -599,7 +599,7 @@ const de: DetailMap = {
     ],
     engineTitle: 'Von losen Schritten\nzu einem Flow',
     engineText:
-      'Wir betrachten den Workflow, wie er heute wirklich abläuft, bestimmen, welche Schritte sich für Automatisierung eignen und bauen die Verbindungen über API und Integrationen. So müssen Sie Ihre Systeme nicht ersetzen. AI setzen wir gezielt ein, nur dort, wo ein Schritt unstrukturierte Informationen interpretieren muss.',
+      'Wir betrachten den Workflow, wie er heute wirklich abläuft, bestimmen, welche Schritte sich für Automatisierung eignen und bauen die Verbindungen über API und Integrationen. So müssen Sie Ihre Systeme nicht ersetzen. KI setzen wir gezielt ein, nur dort, wo ein Schritt unstrukturierte Informationen interpretieren muss.',
     visual: ['Formular', 'Lead gespeichert', 'Email versendet', 'Team benachrichtigt', 'Nachverfolgung'],
     visualCaption: 'Ein Ereignis, die nächsten Schritte automatisch erledigt.',
     buildsTitle: 'Was semanu aufsetzt',
@@ -625,7 +625,7 @@ const de: DetailMap = {
       { q: 'Was ist Workflowautomatisierung?', a: 'Das automatische Ausführen oder Verbinden wiederkehrender Schritte in einem Geschäftsprozess, damit Mitarbeiter diese Arbeit nicht mehr von Hand erledigen.' },
       { q: 'Welche Geschäftsprozesse lassen sich automatisieren?', a: 'Prozesse, die wiederkehren und festen Regeln folgen, etwa Daten zwischen Systemen übertragen, Dokumente verarbeiten oder Bestätigungen und Erinnerungen versenden.' },
       { q: 'Lässt sich Automatisierung mit bestehender Software verbinden?', a: 'Ja. Über API und Integrationen verbinden wir Systeme, die Sie bereits nutzen, sodass Sie sie nicht ersetzen müssen.' },
-      { q: 'Wann ist AI für Automatisierung nötig?', a: 'Nur wenn ein Schritt unstrukturierte Informationen interpretieren muss, etwa eine frei geschriebene Email. Für regelbasierte Schritte ist klassische Automatisierung besser.' },
+      { q: 'Wann ist KI für Automatisierung nötig?', a: 'Nur wenn ein Schritt unstrukturierte Informationen interpretieren muss, etwa eine frei geschriebene Email. Für regelbasierte Schritte ist klassische Automatisierung besser.' },
       { q: 'Was ist der Unterschied zu RPA?', a: 'RPA ahmt Handlungen in den Bildschirmen eines Programms nach. Eine API-Verbindung arbeitet direkt zwischen Systemen und ist meist stabiler. Wir wählen RPA nur, wenn eine Verbindung fehlt.' },
     ],
     finalTitle: 'Lassen Sie uns Ihren Workflow ansehen',
@@ -810,7 +810,7 @@ const fr: DetailMap = {
     heroHeadline: 'Une automatisation des workflows qui fait collaborer vos systèmes.',
     heroSub:
       'semanu automatise les étapes récurrentes et relie vos logiciels existants, pour que votre équipe recopie moins et fasse moins d’erreurs. Pour les PME sans grande équipe IT.',
-    trust: ['relie les systèmes existants', 'moins de travail manuel', 'l’AI seulement là où elle compte'],
+    trust: ['relie les systèmes existants', 'moins de travail manuel', 'l’IA seulement là où elle compte'],
     problemTitle: 'Le travail manuel récurrent coûte du temps chaque semaine, en silence',
     problemIntro: 'Quiconque travaille avec des systèmes dispersés reconnaît ces blocages.',
     problemCards: [
@@ -820,7 +820,7 @@ const fr: DetailMap = {
     ],
     engineTitle: 'D’étapes isolées\nà un seul flux',
     engineText:
-      'Nous regardons le workflow tel qu’il se déroule réellement aujourd’hui, déterminons quelles étapes se prêtent à l’automatisation et construisons les connexions via API et intégrations. Vous n’avez donc pas à remplacer vos systèmes. Nous utilisons l’AI de manière ciblée, seulement là où une étape doit interpréter de l’information non structurée.',
+      'Nous regardons le workflow tel qu’il se déroule réellement aujourd’hui, déterminons quelles étapes se prêtent à l’automatisation et construisons les connexions via API et intégrations. Vous n’avez donc pas à remplacer vos systèmes. Nous utilisons l’IA de manière ciblée, seulement là où une étape doit interpréter de l’information non structurée.',
     visual: ['Formulaire', 'Lead enregistré', 'Email envoyé', 'Équipe avertie', 'Relance'],
     visualCaption: 'Un événement, les étapes suivantes traitées automatiquement.',
     buildsTitle: 'Ce que semanu met en place',
@@ -846,7 +846,7 @@ const fr: DetailMap = {
       { q: 'L’automatisation des workflows, c’est quoi ?', a: 'Exécuter ou relier automatiquement des étapes récurrentes d’un processus métier, pour que les collaborateurs ne fassent plus ce travail à la main.' },
       { q: 'Quels processus métier peuvent être automatisés ?', a: 'Des processus qui reviennent et suivent des règles fixes, comme transférer des données entre systèmes, traiter des documents ou envoyer des confirmations et des rappels.' },
       { q: 'L’automatisation peut-elle se connecter aux logiciels existants ?', a: 'Oui. Via API et intégrations, nous relions les systèmes que vous utilisez déjà, pour que vous n’ayez pas à les remplacer.' },
-      { q: 'Quand l’AI est-elle nécessaire pour l’automatisation ?', a: 'Seulement quand une étape doit interpréter de l’information non structurée, comme un e-mail rédigé librement. Pour des étapes basées sur des règles, l’automatisation classique est meilleure.' },
+      { q: 'Quand l’IA est-elle nécessaire pour l’automatisation ?', a: 'Seulement quand une étape doit interpréter de l’information non structurée, comme un e-mail rédigé librement. Pour des étapes basées sur des règles, l’automatisation classique est meilleure.' },
       { q: 'Quelle est la différence avec le RPA ?', a: 'Le RPA imite des actions dans les écrans d’un programme. Une connexion API travaille directement entre systèmes et est généralement plus stable. Nous choisissons le RPA seulement quand une connexion manque.' },
     ],
     finalTitle: 'Analysons votre workflow',
@@ -1031,7 +1031,7 @@ const es: DetailMap = {
     heroHeadline: 'Automatización de flujos que hace colaborar sus sistemas.',
     heroSub:
       'semanu automatiza pasos recurrentes y conecta su software existente, para que su equipo reescriba menos y cometa menos errores. Para pymes sin un gran equipo de IT.',
-    trust: ['conecta los sistemas existentes', 'menos trabajo manual', 'AI solo donde cuenta'],
+    trust: ['conecta los sistemas existentes', 'menos trabajo manual', 'IA solo donde cuenta'],
     problemTitle: 'El trabajo manual recurrente cuesta tiempo cada semana, en silencio',
     problemIntro: 'Quien trabaja con sistemas sueltos reconoce estos cuellos de botella.',
     problemCards: [
@@ -1041,7 +1041,7 @@ const es: DetailMap = {
     ],
     engineTitle: 'De pasos sueltos\na un solo flujo',
     engineText:
-      'Observamos el flujo tal como funciona hoy de verdad, determinamos qué pasos se prestan a la automatización y construimos las conexiones mediante API e integraciones. Así no tiene que reemplazar sus sistemas. Usamos la AI de forma específica, solo donde un paso debe interpretar información no estructurada.',
+      'Observamos el flujo tal como funciona hoy de verdad, determinamos qué pasos se prestan a la automatización y construimos las conexiones mediante API e integraciones. Así no tiene que reemplazar sus sistemas. Usamos la IA de forma específica, solo donde un paso debe interpretar información no estructurada.',
     visual: ['Formulario', 'Lead guardado', 'Correo enviado', 'Equipo avisado', 'Seguimiento'],
     visualCaption: 'Un evento, los siguientes pasos gestionados automáticamente.',
     buildsTitle: 'Qué pone en marcha semanu',
@@ -1067,7 +1067,7 @@ const es: DetailMap = {
       { q: '¿Qué es la automatización de flujos?', a: 'Ejecutar o conectar automáticamente pasos recurrentes de un proceso de negocio, para que el personal ya no haga ese trabajo a mano.' },
       { q: '¿Qué procesos de negocio se pueden automatizar?', a: 'Procesos que se repiten y siguen reglas fijas, como transferir datos entre sistemas, procesar documentos o enviar confirmaciones y recordatorios.' },
       { q: '¿La automatización puede conectarse con el software existente?', a: 'Sí. Mediante API e integraciones conectamos sistemas que ya usa, para que no tenga que reemplazarlos.' },
-      { q: '¿Cuándo hace falta AI para la automatización?', a: 'Solo cuando un paso debe interpretar información no estructurada, como un correo escrito libremente. Para pasos basados en reglas, la automatización clásica es mejor.' },
+      { q: '¿Cuándo hace falta IA para la automatización?', a: 'Solo cuando un paso debe interpretar información no estructurada, como un correo escrito libremente. Para pasos basados en reglas, la automatización clásica es mejor.' },
       { q: '¿Cuál es la diferencia con el RPA?', a: 'El RPA imita acciones en las pantallas de un programa. Una conexión API trabaja directamente entre sistemas y suele ser más estable. Elegimos el RPA solo cuando falta una conexión.' },
     ],
     finalTitle: 'Analicemos su flujo de trabajo',

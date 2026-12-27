@@ -28,7 +28,7 @@ export async function GET(): Promise<Response> {
 
   const body = `# semanu
 
-SEMANU (legal entity SEMANU BV, Kattendijkdok-Oostkaai 9, 2000 Antwerpen, Belgium; company number 0828.291.116, VAT BE0828.291.116) is a digital partner for small and medium businesses across Europe. SEMANU builds 3D product configurators and custom business software, AI-first, including design, build, hosting and ongoing support. The website is ${base}.
+SEMANU (legal entity SEMANU BV, Kattendijkdok-Oostkaai 9 bus 201, 2000 Antwerpen, Belgium; company number 0828.291.116, VAT BE0828.291.116) is a digital partner for small and medium businesses across Europe. SEMANU builds 3D product configurators and custom business software, AI-first, including design, build, hosting and ongoing support. The website is ${base}.
 
 ## Services
 - 3D product configurators: customers configure a product themselves, see it live in 3D and get an indicative price; output can feed production or ERP.
@@ -44,6 +44,7 @@ ${caseLines}
 - 3D configurators: ${base}/en/services/3d-configurators
 - Business software: ${base}/en/services/business-software
 - Client stories: ${base}/en/references
+- Case Poortland (custom ERP for a gate manufacturer): ${base}/en/references/poortland
 - FAQ: ${base}/en/faq
 - Blog: ${base}/en/blog
 - Contact: ${base}/en/contact

@@ -15,6 +15,8 @@ import { getConfCopy } from '@/content/configuratorCopy';
 import { DemoFrame } from '@/components/configurator/DemoFrame';
 import { TryMeSection } from '@/components/configurator/TryMeSection';
 import { FinalCTA } from './blocks';
+import { PriceExamples } from './PriceExamples';
+import { ReadNext } from './ReadNext';
 import { UseCaseGrid } from './UseCaseGrid';
 import { productTiles } from '@/content/configurators';
 import type { Service, ServicesContent } from '@/content/services';
@@ -26,13 +28,15 @@ type Props = {
   content: ServicesContent;
   navServicesLabel: string;
   locale: string;
+  /** Amounts of the price examples, on the configurator page. */
+  prices?: { once: string; monthly: string }[];
 };
 
 const Arrow = () => <span aria-hidden className="btn-arrow" />;
 
 // Live cabinet configurator per site language (hosted on SEMANU, same look as semanu).
 
-export function ServiceFlow({ service, detail, content, navServicesLabel, locale }: Props) {
+export function ServiceFlow({ service, detail, content, navServicesLabel, locale, prices }: Props) {
   const isConfigurator = service.id === '3d-configurators';
   const confCopy = getConfCopy(locale);
   return (
@@ -225,6 +229,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
             <ConfiguratorBuilder copy={confCopy}>
               <h2 className="h2 text-balance text-white">{confCopy.title}</h2>
             </ConfiguratorBuilder>
+            {prices && <PriceExamples locale={locale} copy={confCopy} prices={prices} />}
           </div>
         </section>
       )}
@@ -375,6 +380,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
             <BrandText>{detail.faqTitle.replace(/3D-/g, '3D\u2011')}</BrandText>
           </h2>
           <FaqAccordion items={detail.faq} />
+          {isConfigurator && <ReadNext locale={locale} slugs={['3d-configurator-cost', 'configurator-to-production']} />}
         </div>
       </section>
 

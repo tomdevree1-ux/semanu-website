@@ -27,10 +27,10 @@ export async function generateMetadata({
     nl: 'SEMANU: 3D-configuratoren en bedrijfssoftware voor kmo’s',
   };
   const descriptions: Record<string, string> = {
-    de: 'semanu ist der digitale Partner für KMU in Europa: 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit AI als Motor. Schneller und günstiger digitalisieren.',
-    fr: 'semanu est le partenaire digital des PME en Europe : configurateurs 3D et logiciels d’entreprise sur mesure avec l’AI comme moteur. Plus vite, à moindre coût.',
+    de: 'semanu ist der digitale Partner für KMU in Europa: 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit KI als Motor. Schneller und günstiger digitalisieren.',
+    fr: 'semanu est le partenaire digital des PME en Europe : configurateurs 3D et logiciels d’entreprise sur mesure avec l’IA comme moteur. Plus vite, à moindre coût.',
     en: 'semanu is the digital partner for SMEs in Europe: 3D configurators and custom business software with AI as the engine. Digitalise faster and more affordably.',
-    es: 'semanu es el socio digital para pymes en Europa: configuradores 3D y software empresarial a medida con la AI como motor. Digitalizar más rápido y más económico.',
+    es: 'semanu es el socio digital para pymes en Europa: configuradores 3D y software empresarial a medida con la IA como motor. Digitalizar más rápido y más económico.',
     nl: '3D-configuratoren en bedrijfssoftware op maat voor kmo’s, gebouwd met AI als motor. U wordt eigenaar en semanu blijft uw servicepartner als u dat wilt.',
   };
   const title = titles[locale] ?? titles.nl;
@@ -105,7 +105,7 @@ const en: HomeContent = {
 const de: HomeContent = {
   hero: {
     h1: '3D-\u2060Konfiguratoren und Unternehmenssoftware für KMU',
-    sub: 'Von Ambition zu digitalem Vorsprung: maßgeschneidert, mit AI als Motor.',
+    sub: 'Von Ambition zu digitalem Vorsprung: maßgeschneidert, mit KI als Motor.',
     cta: 'Gespräch starten',
   },
   kloof: {
@@ -115,7 +115,7 @@ const de: HomeContent = {
   servicesHead: { title: 'Von der Idee zur funktionierenden Software.' },
   trio: [
     { title: 'Ein Plan', text: 'Starke Ergebnisse beginnen mit einem klaren Plan, der Ihre Prozesse und Ziele verbindet.' },
-    { title: 'Ein Team', text: 'Design und Entwicklung in einem Team mit AI als Verstärker statt Silos.' },
+    { title: 'Ein Team', text: 'Design und Entwicklung in einem Team mit KI als Verstärker statt Silos.' },
     { title: 'Ein Partner', text: 'Von der ersten Skizze bis zur Software im täglichen Einsatz, ohne Übergaben oder Lücken im Ablauf. Auf lange Sicht ausgerichtet.' },
   ],
   factsHead: { title: 'Warum Unternehmen semanu wählen.', link: 'Über uns' },
@@ -123,10 +123,10 @@ const de: HomeContent = {
     { value: 1, label: 'Ansprechpartner', desc: 'Sie sprechen immer mit derselben Person.' },
     { value: 10, prefix: '+', label: 'Jahre Erfahrung', desc: 'Digitale Projekte für KMU.' },
     { value: 175, label: 'Konfiguratoren gebaut', desc: 'Prototypen und Kundenversionen in 3D.' },
-    { value: null, prefix: 'AI', label: 'driven', desc: 'AI als Motor aber nur dort, wo es nachweisbar nützlich ist.' },
+    { value: null, prefix: 'KI', label: 'im Einsatz', desc: 'KI als Motor aber nur dort, wo es nachweisbar nützlich ist.' },
   ],
   aiFirst: {
-    body: 'AI steht bei jedem Schritt an erster Stelle, als Verstärker und nicht als Ersatz. Unsere Experten kombinieren AI mit menschlicher Expertise, um Softwareentwicklung, Geschäftsprozesse und digitale Workflows schneller und intelligenter zu machen. Die Kontrolle bleibt bei unseren Menschen: über kontinuierliches Feedback prüfen und verbessern sie die Ergebnisse der AI. So entstehen bessere Software, effizientere Prozesse und schnellere digitale Lösungen für Ihr Unternehmen.',
+    body: 'KI steht bei jedem Schritt an erster Stelle, als Verstärker und nicht als Ersatz. Unsere Experten kombinieren KI mit menschlicher Expertise, um Softwareentwicklung, Geschäftsprozesse und digitale Workflows schneller und intelligenter zu machen. Die Kontrolle bleibt bei unseren Menschen: über kontinuierliches Feedback prüfen und verbessern sie die Ergebnisse der KI. So entstehen bessere Software, effizientere Prozesse und schnellere digitale Lösungen für Ihr Unternehmen.',
     cta: 'Gespräch starten',
   },
   refHead: { title: 'Von Expertise zu messbaren Ergebnissen.', link: 'Alle Referenzen' },
@@ -150,7 +150,7 @@ const de: HomeContent = {
 const fr: HomeContent = {
   hero: {
     h1: 'Configurateurs 3D et logiciels d’entreprise pour PME',
-    sub: 'De l’ambition à l’avance digitale : sur mesure, avec l’AI comme moteur.',
+    sub: 'De l’ambition à l’avance digitale : sur mesure, avec l’IA comme moteur.',
     cta: 'Démarrer la conversation',
   },
   kloof: {
@@ -160,7 +160,7 @@ const fr: HomeContent = {
   servicesHead: { title: 'De l’idée au logiciel opérationnel.' },
   trio: [
     { title: 'Un plan', text: 'Les bons résultats commencent par un plan clair qui relie vos processus et vos objectifs.' },
-    { title: 'Une équipe', text: 'Design et développement dans une seule équipe avec l’AI comme amplificateur plutôt que des silos.' },
+    { title: 'Une équipe', text: 'Design et développement dans une seule équipe avec l’IA comme amplificateur plutôt que des silos.' },
     { title: 'Un partenaire', text: 'De la première esquisse au logiciel utilisé chaque jour, sans transferts ni ruptures dans le flux. Orienté long terme.' },
   ],
   factsHead: { title: 'Pourquoi les entreprises choisissent semanu', link: 'À propos' },
@@ -168,10 +168,10 @@ const fr: HomeContent = {
     { value: 1, label: 'interlocuteur', desc: 'Vous parlez toujours à la même personne.' },
     { value: 10, prefix: '+', label: 'ans d’expérience', desc: 'Projets digitaux pour les PME.' },
     { value: 175, label: 'configurateurs réalisés', desc: 'Prototypes et versions clients en 3D.' },
-    { value: null, prefix: 'AI', label: 'driven', desc: 'L’AI comme moteur mais seulement là où elle est réellement utile.' },
+    { value: null, prefix: 'IA', label: 'intégrée', desc: 'L’IA comme moteur mais seulement là où elle est réellement utile.' },
   ],
   aiFirst: {
-    body: 'L’AI passe en premier à chaque étape, comme amplificateur et non comme remplacement. Nos experts combinent l’AI avec l’expertise humaine pour rendre le développement logiciel, les processus métier et les workflows digitaux plus rapides et plus intelligents. Le contrôle reste chez nos équipes : grâce à un feedback continu, elles évaluent et améliorent les résultats de l’AI. Ainsi nous obtenons de meilleurs logiciels, des processus plus efficaces et des solutions digitales plus rapides pour votre entreprise.',
+    body: 'L’IA passe en premier à chaque étape, comme amplificateur et non comme remplacement. Nos experts combinent l’IA avec l’expertise humaine pour rendre le développement logiciel, les processus métier et les workflows digitaux plus rapides et plus intelligents. Le contrôle reste chez nos équipes : grâce à un feedback continu, elles évaluent et améliorent les résultats de l’IA. Ainsi nous obtenons de meilleurs logiciels, des processus plus efficaces et des solutions digitales plus rapides pour votre entreprise.',
     cta: 'Démarrer la conversation',
   },
   refHead: { title: 'De l’expertise à des résultats mesurables.', link: 'Toutes les références' },
@@ -195,7 +195,7 @@ const fr: HomeContent = {
 const es: HomeContent = {
   hero: {
     h1: 'Configuradores 3D y software empresarial para pymes',
-    sub: 'De la ambición a la ventaja digital: a medida, con la AI como motor.',
+    sub: 'De la ambición a la ventaja digital: a medida, con la IA como motor.',
     cta: 'Iniciar la conversación',
   },
   kloof: {
@@ -205,7 +205,7 @@ const es: HomeContent = {
   servicesHead: { title: 'De la idea al software en funcionamiento.' },
   trio: [
     { title: 'Un plan', text: 'Los buenos resultados empiezan con un plan claro que conecta sus procesos y objetivos.' },
-    { title: 'Un equipo', text: 'Diseño y desarrollo en un solo equipo con la AI como amplificador en lugar de silos.' },
+    { title: 'Un equipo', text: 'Diseño y desarrollo en un solo equipo con la IA como amplificador en lugar de silos.' },
     { title: 'Un socio', text: 'Del primer boceto al software que funciona cada día, sin traspasos ni huecos en el flujo. Orientado al largo plazo.' },
   ],
   factsHead: { title: 'Por qué las empresas eligen semanu', link: 'Sobre nosotros' },
@@ -213,10 +213,10 @@ const es: HomeContent = {
     { value: 1, label: 'interlocutor', desc: 'Siempre habla con la misma persona.' },
     { value: 10, prefix: '+', label: 'años de experiencia', desc: 'Proyectos digitales para pymes.' },
     { value: 175, label: 'configuradores creados', desc: 'Prototipos y versiones para clientes en 3D.' },
-    { value: null, prefix: 'AI', label: 'driven', desc: 'La AI como motor pero solo donde resulta demostrablemente útil.' },
+    { value: null, prefix: 'IA', label: 'integrada', desc: 'La IA como motor pero solo donde resulta demostrablemente útil.' },
   ],
   aiFirst: {
-    body: 'La AI va primero en cada paso, como amplificador y no como sustituto. Nuestros expertos combinan la AI con la experiencia humana para hacer el desarrollo de software, los procesos de negocio y los flujos digitales más rápidos e inteligentes. El control sigue en manos de nuestro equipo: mediante feedback continuo revisan y mejoran los resultados de la AI. Así logramos mejor software, procesos más eficientes y soluciones digitales más rápidas para su empresa.',
+    body: 'La IA va primero en cada paso, como amplificador y no como sustituto. Nuestros expertos combinan la IA con la experiencia humana para hacer el desarrollo de software, los procesos de negocio y los flujos digitales más rápidos e inteligentes. El control sigue en manos de nuestro equipo: mediante feedback continuo revisan y mejoran los resultados de la IA. Así logramos mejor software, procesos más eficientes y soluciones digitales más rápidas para su empresa.',
     cta: 'Iniciar la conversación',
   },
   refHead: { title: 'De la experiencia a resultados medibles.', link: 'Todas las referencias' },

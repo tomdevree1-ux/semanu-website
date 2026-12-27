@@ -162,7 +162,7 @@ export default async function LocaleLayout({
     sameAs: ['https://www.linkedin.com/company/semanu', 'https://www.semanu.be'],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Kattendijkdok-Oostkaai 9',
+      streetAddress: 'Kattendijkdok-Oostkaai 9 bus 201',
       postalCode: '2000',
       addressLocality: 'Antwerpen',
       addressCountry: 'BE',

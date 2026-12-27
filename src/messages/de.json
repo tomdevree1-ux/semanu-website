@@ -9,7 +9,7 @@
   },
   "meta": {
     "title": "AI-first Digitalpartner für KMU in Europa",
-    "description": "semanu baut 3D-Konfiguratoren und Unternehmenssoftware nach Maß für KMU in Europa: Automatisierung, Portale, CRM und AI. Persönlich aus Antwerpen."
+    "description": "semanu baut 3D-Konfiguratoren und Unternehmenssoftware nach Maß für KMU in Europa: Automatisierung, Portale, CRM und KI. Persönlich aus Antwerpen."
   },
   "lang": {
     "label": "Sprache",
@@ -38,7 +38,7 @@
     "howDesc": "Unser Ablauf in fünf Schritten",
     "faqDesc": "Antworten auf häufige Fragen",
     "aboutDesc": "Wer hinter semanu steht",
-    "blogDesc": "Über AI, Software und 3D-Konfiguratoren",
+    "blogDesc": "Über KI, Software und 3D-Konfiguratoren",
     "contactDesc": "Sprechen wir über Ihr Projekt",
     "start": "Jetzt starten",
     "pill3d": "3D-Konfiguratoren",
@@ -51,7 +51,7 @@
     "navTitle": "Navigation",
     "legalTitle": "Legal",
     "contactTitle": "Kontakt",
-    "location": "Kattendijkdok-Oostkaai 9, 2000 Antwerpen",
+    "location": "Kattendijkdok-Oostkaai 9 bus 201, 2000 Antwerpen",
     "rights": "Alle Rechte vorbehalten.",
     "legal": {
       "cookieSettings": "Cookie-Einstellungen",
@@ -120,7 +120,7 @@
   },
   "blog": {
     "title": "Blog",
-    "intro": "Beiträge über AI, Unternehmenssoftware und 3D-Konfiguratoren für KMU: was funktioniert, was es bringt und wie Sie starten.",
+    "intro": "Beiträge über KI, Unternehmenssoftware und 3D-Konfiguratoren für KMU: was funktioniert, was es bringt und wie Sie starten.",
     "readMore": "Weiterlesen",
     "back": "Zurück zum Blog",
     "toc": "In diesem Artikel",
@@ -133,7 +133,7 @@
     "authorRole": "Gründer von semanu",
     "authorBio": "Tom de Vree entwickelt 3D-Konfiguratoren, Unternehmenssoftware und Automatisierungen für KMU in Europa.",
     "updatedLabel": "Aktualisiert am",
-    "metaDescription": "Der Blog von semanu über AI, Unternehmenssoftware nach Maß und 3D-Konfiguratoren für KMU in Europa: praktische Einblicke, Beispiele und erste Schritte.",
+    "metaDescription": "Der Blog von semanu über KI, Unternehmenssoftware nach Maß und 3D-Konfiguratoren für KMU in Europa: praktische Einblicke, Beispiele und erste Schritte.",
     "servicesTitle": "Was wir bauen"
   },
   "cookie": {
@@ -162,7 +162,7 @@
     "saasTitle": "Ihre eigene Software, ohne Sorgen",
     "saasText": "Sie erhalten Software, die sich nach Ihrem Unternehmen richtet und Sie werden selbst Eigentümer. Sie wählen, wo sie läuft: auf Ihrem eigenen Server oder bei uns, auf einem europäischen Server, den wir sicher und aktuell halten. Sie beginnen mit dem Modul, das heute den größten Nutzen bringt. Wächst Ihr Unternehmen, wächst die Software mit: zusätzliche Module, Nutzer oder Anbindungen, ohne neu anzufangen.",
     "visionTitle": "Wohin wir wollen",
-    "visionText": "Wir wollen, dass kein KMU in Europa zurückbleibt, weil Individualsoftware zu teuer oder zu langsam ist. AI verändert, wie Software entsteht. Was sich früher nur Konzerne leisten konnten, ist heute für jedes Unternehmen erreichbar. semanu will der führende Partner in Europa für KMU sein, die AI-first arbeiten wollen. AI erledigt die Arbeit. Die Kontrolle bleibt beim Menschen.",
+    "visionText": "Wir wollen, dass kein KMU in Europa zurückbleibt, weil Individualsoftware zu teuer oder zu langsam ist. KI verändert, wie Software entsteht. Was sich früher nur Konzerne leisten konnten, ist heute für jedes Unternehmen erreichbar. semanu will der führende Partner in Europa für KMU sein, die AI-first arbeiten wollen. KI erledigt die Arbeit. Die Kontrolle bleibt beim Menschen.",
     "principlesTitle": "So arbeiten wir",
     "principles": [
       {
@@ -182,8 +182,8 @@
         "text": "Sie erweitern Modul für Modul, wenn Sie bereit sind."
       },
       {
-        "title": "Ehrlich über AI",
-        "text": "Wir setzen AI dort ein, wo sie hilft. Wo sie nicht hilft, sagen wir es."
+        "title": "Ehrlich über KI",
+        "text": "Wir setzen KI dort ein, wo sie hilft. Wo sie nicht hilft, sagen wir es."
       },
       {
         "title": "Kein Lock-in",
@@ -202,7 +202,7 @@
     "founderTitle": "Hinter semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Gründer",
-    "founderText": "Software muss sich Ihrem Unternehmen anpassen und nicht umgekehrt. Mit dieser Idee haben wir semanu gegründet. Früher konnten sich das nur große Unternehmen leisten. Dank AI geht das jetzt auch für KMU. Wir arbeiten für Unternehmen der Fertigungsindustrie in ganz Europa.",
+    "founderText": "Software muss sich Ihrem Unternehmen anpassen und nicht umgekehrt. Mit dieser Idee haben wir semanu gegründet. Früher konnten sich das nur große Unternehmen leisten. Dank KI geht das jetzt auch für KMU. Wir arbeiten für Unternehmen der Fertigungsindustrie in ganz Europa.",
     "ctaTitle": "Ein Konfigurator- oder Softwareprojekt geplant?",
     "ctaButton": "Projekt besprechen",
     "metaDescription": "semanu ist ein AI-first Digitalpartner für KMU in Europa: integrierte Unternehmenssoftware nach Maß und 3D-Konfiguratoren. Lernen Sie uns kennen."
@@ -228,6 +228,6 @@
     "eyebrowOutcomes": "Ergebnisse",
     "eyebrowFaq": "FAQ",
     "relatedTitle": "Verwandte Leistungen",
-    "entityLine": "semanu ist ein digitaler Partner aus Antwerpen für KMU in Europa: 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit Automatisierung und AI."
+    "entityLine": "semanu ist ein digitaler Partner aus Antwerpen für KMU in Europa: 3D-Konfiguratoren und Unternehmenssoftware nach Maß mit Automatisierung und KI."
   }
 }

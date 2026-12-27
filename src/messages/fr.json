@@ -9,7 +9,7 @@
   },
   "meta": {
     "title": "Partenaire digital AI-first pour les PME en Europe",
-    "description": "semanu crée des configurateurs 3D et des logiciels d’entreprise sur mesure pour les PME en Europe : automatisation, portails, CRM et AI. Depuis Anvers."
+    "description": "semanu crée des configurateurs 3D et des logiciels d’entreprise sur mesure pour les PME en Europe : automatisation, portails, CRM et IA. Depuis Anvers."
   },
   "lang": {
     "label": "Langue",
@@ -38,7 +38,7 @@
     "howDesc": "Notre processus en cinq étapes",
     "faqDesc": "Réponses aux questions fréquentes",
     "aboutDesc": "Qui se cache derrière semanu",
-    "blogDesc": "Sur l’AI, le logiciel et les configurateurs 3D",
+    "blogDesc": "Sur l’IA, le logiciel et les configurateurs 3D",
     "contactDesc": "Parlons de votre projet",
     "start": "Commencer",
     "pill3d": "Configurateurs 3D",
@@ -51,7 +51,7 @@
     "navTitle": "Navigation",
     "legalTitle": "Légal",
     "contactTitle": "Contact",
-    "location": "Kattendijkdok-Oostkaai 9, 2000 Antwerpen",
+    "location": "Kattendijkdok-Oostkaai 9 bus 201, 2000 Antwerpen",
     "rights": "Tous droits réservés.",
     "legal": {
       "cookieSettings": "Paramètres des cookies",
@@ -120,7 +120,7 @@
   },
   "blog": {
     "title": "Blog",
-    "intro": "Articles sur l’AI, les logiciels d’entreprise et les configurateurs 3D pour PME : ce qui fonctionne, ce que cela apporte et comment commencer.",
+    "intro": "Articles sur l’IA, les logiciels d’entreprise et les configurateurs 3D pour PME : ce qui fonctionne, ce que cela apporte et comment commencer.",
     "readMore": "Lire la suite",
     "back": "Retour au blog",
     "toc": "Dans cet article",
@@ -133,7 +133,7 @@
     "authorRole": "fondateur de semanu",
     "authorBio": "Tom de Vree conçoit des configurateurs 3D, des logiciels d’entreprise et des automatisations pour les PME en Europe.",
     "updatedLabel": "Mis à jour le",
-    "metaDescription": "Le blog de semanu sur l’AI, les logiciels d’entreprise sur mesure et les configurateurs 3D pour les PME en Europe : conseils pratiques et exemples.",
+    "metaDescription": "Le blog de semanu sur l’IA, les logiciels d’entreprise sur mesure et les configurateurs 3D pour les PME en Europe : conseils pratiques et exemples.",
     "servicesTitle": "Ce que nous construisons"
   },
   "cookie": {
@@ -162,7 +162,7 @@
     "saasTitle": "Votre propre logiciel, sans soucis",
     "saasText": "Vous obtenez un logiciel qui suit le fonctionnement de votre entreprise et vous en devenez propriétaire. Vous choisissez où il tourne : sur votre propre serveur ou chez nous, sur un serveur européen que nous maintenons sûr et à jour. Vous commencez par le module qui apporte le plus de valeur aujourd’hui. Si votre entreprise grandit, le logiciel grandit aussi : modules, utilisateurs ou connexions supplémentaires sans repartir de zéro.",
     "visionTitle": "Où nous allons",
-    "visionText": "Nous voulons qu’aucune PME en Europe ne reste à la traîne parce que le sur mesure est trop cher ou trop lent. L’AI change la façon dont les logiciels sont créés. Ce que seules les multinationales pouvaient se permettre devient accessible à toute entreprise. semanu veut être le partenaire de référence en Europe pour les PME qui veulent travailler AI-first. L’AI fait le travail. Les humains gardent le contrôle.",
+    "visionText": "Nous voulons qu’aucune PME en Europe ne reste à la traîne parce que le sur mesure est trop cher ou trop lent. L’IA change la façon dont les logiciels sont créés. Ce que seules les multinationales pouvaient se permettre devient accessible à toute entreprise. semanu veut être le partenaire de référence en Europe pour les PME qui veulent travailler AI-first. L’IA fait le travail. Les humains gardent le contrôle.",
     "principlesTitle": "Notre façon de travailler",
     "principles": [
       {
@@ -182,8 +182,8 @@
         "text": "Vous ajoutez des modules quand vous êtes prêt."
       },
       {
-        "title": "Honnête sur l’AI",
-        "text": "Nous utilisons l’AI là où elle aide. Quand elle n’aide pas, nous le disons."
+        "title": "Honnête sur l’IA",
+        "text": "Nous utilisons l’IA là où elle aide. Quand elle n’aide pas, nous le disons."
       },
       {
         "title": "Pas de dépendance",
@@ -202,7 +202,7 @@
     "founderTitle": "Derrière semanu",
     "founderName": "Tom de Vree",
     "founderRole": "Fondateur",
-    "founderText": "Le logiciel doit s’adapter à votre entreprise et non l’inverse. C’est avec cette idée que nous avons créé semanu. Avant, seules les grandes entreprises pouvaient se le permettre. Grâce à l’AI, c’est désormais possible pour les PME aussi. Nous travaillons pour des entreprises de l’industrie manufacturière dans toute l’Europe.",
+    "founderText": "Le logiciel doit s’adapter à votre entreprise et non l’inverse. C’est avec cette idée que nous avons créé semanu. Avant, seules les grandes entreprises pouvaient se le permettre. Grâce à l’IA, c’est désormais possible pour les PME aussi. Nous travaillons pour des entreprises de l’industrie manufacturière dans toute l’Europe.",
     "ctaTitle": "Un projet de configurateur ou de logiciel en tête ?",
     "ctaButton": "Parler de votre projet",
     "metaDescription": "semanu est un partenaire digital AI-first pour les PME en Europe : logiciels d’entreprise intégrés sur mesure et configurateurs 3D. Qui sommes-nous ?"
@@ -228,6 +228,6 @@
     "eyebrowOutcomes": "Résultats",
     "eyebrowFaq": "FAQ",
     "relatedTitle": "Services associés",
-    "entityLine": "semanu est un partenaire digital basé à Anvers pour les PME en Europe : configurateurs 3D et logiciels d’entreprise sur mesure avec automatisation et AI."
+    "entityLine": "semanu est un partenaire digital basé à Anvers pour les PME en Europe : configurateurs 3D et logiciels d’entreprise sur mesure avec automatisation et IA."
   }
 }

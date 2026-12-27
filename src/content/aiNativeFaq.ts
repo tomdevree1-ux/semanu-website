@@ -98,7 +98,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
     items: [
       {
         q: 'Was ist AI-first Unternehmenssoftware?',
-        a: 'AI-first Unternehmenssoftware ist Software, bei der künstliche Intelligenz bei jedem Schritt an erster Stelle steht, vom ersten Entwurf bis zum täglichen Einsatz. Sie unterstützt Unternehmen dabei, Geschäftsprozesse zu automatisieren, Daten intelligent zu verarbeiten und wiederkehrende Aufgaben zu reduzieren. Die Kontrolle bleibt beim Menschen: Ihr Team entscheidet und unser Team prüft und verbessert, was AI vorschlägt. So entsteht maßgeschneiderte Software, die genau auf Ihre Geschäftsprozesse abgestimmt ist.',
+        a: 'AI-first Unternehmenssoftware ist Software, bei der künstliche Intelligenz bei jedem Schritt an erster Stelle steht, vom ersten Entwurf bis zum täglichen Einsatz. Sie unterstützt Unternehmen dabei, Geschäftsprozesse zu automatisieren, Daten intelligent zu verarbeiten und wiederkehrende Aufgaben zu reduzieren. Die Kontrolle bleibt beim Menschen: Ihr Team entscheidet und unser Team prüft und verbessert, was KI vorschlägt. So entsteht maßgeschneiderte Software, die genau auf Ihre Geschäftsprozesse abgestimmt ist.',
       },
       {
         q: 'Was kostet die Entwicklung einer individuellen Unternehmenssoftware?',
@@ -106,7 +106,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       },
       {
         q: 'Wie lange dauert die Entwicklung einer individuellen Software?',
-        a: 'Die Entwicklungsdauer hängt vom Umfang und der Komplexität Ihres Projekts ab. Eine einzelne Funktion oder ein überschaubares Modul lässt sich in der Regel schneller umsetzen als eine vollständige Unternehmensplattform. Durch den gezielten Einsatz von AI im Entwicklungsprozess können wir viele Arbeitsschritte beschleunigen. Gemeinsam definieren wir die wichtigsten Funktionen und einen realistischen Zeitplan.',
+        a: 'Die Entwicklungsdauer hängt vom Umfang und der Komplexität Ihres Projekts ab. Eine einzelne Funktion oder ein überschaubares Modul lässt sich in der Regel schneller umsetzen als eine vollständige Unternehmensplattform. Durch den gezielten Einsatz von KI im Entwicklungsprozess können wir viele Arbeitsschritte beschleunigen. Gemeinsam definieren wir die wichtigsten Funktionen und einen realistischen Zeitplan.',
       },
       {
         q: 'Kann die Software mit unserem bestehenden ERP oder CRM verbunden werden?',
@@ -125,8 +125,8 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
         a: 'Ja. Unsere Unternehmenssoftware ist modular aufgebaut. Sie können beispielsweise mit einer Lösung für die Angebotserstellung, Zeiterfassung oder Produktionsplanung beginnen. Wenn Ihr Unternehmen wächst oder neue Anforderungen entstehen, lassen sich weitere Module ergänzen. So investieren Sie nur in die Funktionen, die Sie tatsächlich benötigen und behalten die Kosten unter Kontrolle.',
       },
       {
-        q: 'Welche Geschäftsprozesse lassen sich mit AI automatisieren?',
-        a: 'AI kann zahlreiche wiederkehrende Aufgaben in Ihrem Unternehmen unterstützen oder automatisieren. Dazu gehören beispielsweise die Verarbeitung von Kundenanfragen, die Erstellung von Angeboten, die Auswertung von Dokumenten oder die Aufbereitung von Produktionsdaten. Welche Prozesse sich sinnvoll automatisieren lassen, hängt von Ihren bestehenden Abläufen ab. Wir analysieren gemeinsam, wo AI den größten Mehrwert bietet.',
+        q: 'Welche Geschäftsprozesse lassen sich mit KI automatisieren?',
+        a: 'KI kann zahlreiche wiederkehrende Aufgaben in Ihrem Unternehmen unterstützen oder automatisieren. Dazu gehören beispielsweise die Verarbeitung von Kundenanfragen, die Erstellung von Angeboten, die Auswertung von Dokumenten oder die Aufbereitung von Produktionsdaten. Welche Prozesse sich sinnvoll automatisieren lassen, hängt von Ihren bestehenden Abläufen ab. Wir analysieren gemeinsam, wo KI den größten Mehrwert bietet.',
       },
       {
         q: 'Werde ich Eigentümer meiner Software?',
@@ -139,7 +139,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
     items: [
       {
         q: 'Un logiciel d’entreprise AI-first, c’est quoi ?',
-        a: 'Un logiciel d’entreprise AI-first place l’intelligence artificielle en premier à chaque étape, de la première conception à l’usage quotidien. Il aide les entreprises à automatiser leurs processus, à traiter les données de manière intelligente et à réduire les tâches répétitives. Le contrôle reste humain : votre équipe décide et la nôtre vérifie et améliore ce que l’AI propose. Vous obtenez ainsi un logiciel sur mesure parfaitement adapté à vos processus métier.',
+        a: 'Un logiciel d’entreprise AI-first place l’intelligence artificielle en premier à chaque étape, de la première conception à l’usage quotidien. Il aide les entreprises à automatiser leurs processus, à traiter les données de manière intelligente et à réduire les tâches répétitives. Le contrôle reste humain : votre équipe décide et la nôtre vérifie et améliore ce que l’IA propose. Vous obtenez ainsi un logiciel sur mesure parfaitement adapté à vos processus métier.',
       },
       {
         q: 'Combien coûte le développement d’un logiciel d’entreprise sur mesure ?',
@@ -147,7 +147,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       },
       {
         q: 'Quelle est la durée de développement d’un logiciel sur mesure ?',
-        a: 'La durée de développement dépend de l’ampleur et de la complexité de votre projet. Une fonction isolée ou un module de taille limitée se réalise généralement plus vite qu’une plateforme d’entreprise complète. En utilisant l’AI de manière ciblée dans le processus de développement, nous accélérons de nombreuses étapes. Ensemble, nous définissons les fonctions prioritaires et un calendrier réaliste.',
+        a: 'La durée de développement dépend de l’ampleur et de la complexité de votre projet. Une fonction isolée ou un module de taille limitée se réalise généralement plus vite qu’une plateforme d’entreprise complète. En utilisant l’IA de manière ciblée dans le processus de développement, nous accélérons de nombreuses étapes. Ensemble, nous définissons les fonctions prioritaires et un calendrier réaliste.',
       },
       {
         q: 'Connecter le logiciel à notre ERP ou CRM existant, c’est possible ?',
@@ -166,8 +166,8 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
         a: 'Oui. Notre logiciel d’entreprise est modulaire. Vous pouvez par exemple commencer par une solution pour les devis, l’enregistrement du temps de travail ou la planification de la production. Quand votre entreprise grandit ou que de nouveaux besoins apparaissent, d’autres modules viennent s’ajouter. Vous n’investissez ainsi que dans les fonctions dont vous avez réellement besoin et vous gardez les coûts sous contrôle.',
       },
       {
-        q: 'Quels processus métier automatiser avec l’AI ?',
-        a: 'L’AI peut soutenir ou automatiser de nombreuses tâches répétitives dans votre entreprise. Pensez au traitement des demandes clients, à l’établissement de devis, à l’analyse de documents ou à la préparation de données de production. Les processus qu’il est judicieux d’automatiser dépendent de votre fonctionnement actuel. Ensemble, nous analysons où l’AI apporte la plus grande valeur ajoutée.',
+        q: 'Quels processus métier automatiser avec l’IA ?',
+        a: 'L’IA peut soutenir ou automatiser de nombreuses tâches répétitives dans votre entreprise. Pensez au traitement des demandes clients, à l’établissement de devis, à l’analyse de documents ou à la préparation de données de production. Les processus qu’il est judicieux d’automatiser dépendent de votre fonctionnement actuel. Ensemble, nous analysons où l’IA apporte la plus grande valeur ajoutée.',
       },
       {
         q: 'Est-ce que je deviens propriétaire de mon logiciel ?',
@@ -180,7 +180,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
     items: [
       {
         q: '¿Qué es el software empresarial AI-first?',
-        a: 'El software empresarial AI-first es software en el que la inteligencia artificial va primero en cada paso, desde el primer diseño hasta el uso diario. Ayuda a las empresas a automatizar procesos de negocio, tratar los datos de forma inteligente y reducir las tareas repetitivas. El control sigue en manos de las personas: su equipo decide y el nuestro revisa y mejora lo que propone la AI. Así nace un software a medida, ajustado exactamente a sus procesos de negocio.',
+        a: 'El software empresarial AI-first es software en el que la inteligencia artificial va primero en cada paso, desde el primer diseño hasta el uso diario. Ayuda a las empresas a automatizar procesos de negocio, tratar los datos de forma inteligente y reducir las tareas repetitivas. El control sigue en manos de las personas: su equipo decide y el nuestro revisa y mejora lo que propone la IA. Así nace un software a medida, ajustado exactamente a sus procesos de negocio.',
       },
       {
         q: '¿Cuánto cuesta desarrollar software empresarial a medida?',
@@ -188,7 +188,7 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
       },
       {
         q: '¿Cuánto tiempo lleva desarrollar software a medida?',
-        a: 'El plazo de desarrollo depende del alcance y la complejidad de su proyecto. Una sola función o un módulo acotado suele realizarse más rápido que una plataforma empresarial completa. Gracias al uso específico de la AI en el proceso de desarrollo podemos acelerar muchos pasos. Juntos definimos las funciones más importantes y un calendario realista.',
+        a: 'El plazo de desarrollo depende del alcance y la complejidad de su proyecto. Una sola función o un módulo acotado suele realizarse más rápido que una plataforma empresarial completa. Gracias al uso específico de la IA en el proceso de desarrollo podemos acelerar muchos pasos. Juntos definimos las funciones más importantes y un calendario realista.',
       },
       {
         q: '¿Se puede conectar el software con nuestro ERP o CRM actual?',
@@ -207,8 +207,8 @@ export const AI_NATIVE_FAQ: Record<ServicesLocale, AiNativeFaq> = {
         a: 'Sí. Nuestro software empresarial tiene una estructura modular. Puede empezar por ejemplo con una solución para la elaboración de presupuestos, el registro de horas o la planificación de la producción. Cuando su empresa crezca o surjan nuevas necesidades, se pueden añadir más módulos. Así solo invierte en las funciones que realmente necesita y mantiene los costes bajo control.',
       },
       {
-        q: '¿Qué procesos de negocio se pueden automatizar con AI?',
-        a: 'La AI puede apoyar o automatizar numerosas tareas repetitivas en su empresa. Piense en el tratamiento de consultas de clientes, la elaboración de presupuestos, el análisis de documentos o la preparación de datos de producción. Qué procesos conviene automatizar depende de su forma de trabajar actual. Juntos analizamos dónde aporta la AI el mayor valor.',
+        q: '¿Qué procesos de negocio se pueden automatizar con IA?',
+        a: 'La IA puede apoyar o automatizar numerosas tareas repetitivas en su empresa. Piense en el tratamiento de consultas de clientes, la elaboración de presupuestos, el análisis de documentos o la preparación de datos de producción. Qué procesos conviene automatizar depende de su forma de trabajar actual. Juntos analizamos dónde aporta la IA el mayor valor.',
       },
       {
         q: '¿Soy propietario de mi software?',

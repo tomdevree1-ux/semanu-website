@@ -8,7 +8,10 @@ import { SERVICE_SLUGS, serviceBySlug, type ServicesLocale } from '@/content/ser
 import { getServiceDetail } from '@/content/serviceDetail';
 import { AREA_SERVED } from '@/lib/seo/area-served';
 import { ServiceFlow } from '@/components/services/ServiceFlow';
+import { PRICE_EXAMPLES } from '@/content/priceExamples';
 import { env } from '@/lib/env';
+import { estimate } from '@/lib/pricing/estimate';
+import { confRequest } from '@/lib/pricing/request';
 import { pageMetadata } from '@/lib/seo/metadata';
 
 function pick(locale: string): ServicesLocale {
@@ -60,6 +63,8 @@ export default async function ServicePage({
   const navServicesLabel = tn('services');
   const entityLine = (await getTranslations('serviceUi'))('entityLine');
 
+  const prices = s.id === '3d-configurators' ? await Promise.all(PRICE_EXAMPLES.map(async (conf) => (await estimate(confRequest(conf)!, null, locale))!)) : undefined;
+
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -96,7 +101,7 @@ export default async function ServicePage({
   return (
     <SiteShell>
       <JsonLd data={[breadcrumbLd, serviceLd, faqLd]} />
-      <ServiceFlow service={s} detail={detail} content={c} navServicesLabel={navServicesLabel} locale={locale} />
+      <ServiceFlow service={s} detail={detail} content={c} navServicesLabel={navServicesLabel} locale={locale} prices={prices} />
       {/* One-sentence entity summary — crawlable plain text that helps AI
           assistants describe semanu accurately (GEO). */}
       <section className="bg-ink py-6">

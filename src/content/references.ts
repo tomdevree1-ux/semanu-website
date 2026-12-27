@@ -58,7 +58,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
   de: {
     title: 'Referenzen: echte Business Cases',
     description:
-      'Vier echte Fälle statt Portfolio: was das Unternehmen macht, wo es hakte und wie semanu half. Mit Poortland, einem 3D-Konfigurator und einem Kiosk.',
+      'Echte Fälle statt Portfolio: was das Unternehmen macht, wo es hakte und wie semanu half. Mit Poortland und einem Kiosk mit 3D-Konfigurator.',
     eyebrow: 'Referenzen',
     h1: 'Was Unternehmen mit semanu erreichen',
     heroViewProjects: 'Zu den Fällen',
@@ -95,9 +95,10 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       },
       {
         name: 'Poortland',
+        href: '/references/poortland',
         tag: 'Workflow-Automatisierung',
         summary:
-          "Poortland entwirft und montiert architektonische Tore und Überdachungen. semanu baute Unternehmenssoftware nach Maß, die den gesamten Ablauf in einer Übersicht bündelt: vom ersten Lead bis zu Planung und Produktion. Anfragen aus Instagram, Facebook, dem Kontaktformular, E-Mail oder Telefon landen in einem CRM. Von dort verfolgt das Team jedes Angebot und plant Produktion und Montage, ohne lose Listen oder E-Mail-Ketten. Die mehrsprachige Website mit Angebotstool und CMS speist diese Übersicht und hält Poortland in Google und AI-Assistenten sichtbar (SEO und GEO).",
+          "Poortland entwirft und montiert architektonische Tore und Überdachungen. semanu baute Unternehmenssoftware nach Maß, die den gesamten Ablauf in einer Übersicht bündelt: vom ersten Lead bis zu Planung und Produktion. Anfragen aus Instagram, Facebook, dem Kontaktformular, E-Mail oder Telefon landen in einem CRM. Von dort verfolgt das Team jedes Angebot und plant Produktion und Montage, ohne lose Listen oder E-Mail-Ketten. Die mehrsprachige Website mit Angebotstool und CMS speist diese Übersicht und hält Poortland in Google und KI-Assistenten sichtbar (SEO und GEO).",
         status: 'live',
         company:
           'Poortland entwirft, fertigt und montiert architektonische Tore und Überdachungen für Wohnhäuser, bei denen Ausstrahlung, Sicherheit und Verarbeitung zusammenkommen.',
@@ -106,7 +107,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         solution:
           'semanu baute eine vollständige Website mit CMS-Modul, damit das Team Fotos und Inhalte selbst pflegt. Ein integriertes Angebotstool lässt Besucher ein passendes Angebot anfragen und die Website läuft in vier Sprachen mit hreflang. semanu betreut die Google Ads und eine Sichtbarkeitsschleife hält SEO und GEO jeden Monat im Blick. Ein integriertes CRM-Modul erfasst jeden Lead aus vier Kanälen (Meta mit Instagram und Facebook, dem Kontaktformular, Email und Telefon) und begleitet ihn vom ersten Kontakt bis zum unterschriebenen Angebot.',
         result:
-          'Vom ersten Kundenkontakt bis zur Montage: Angebot, Produktion und Planung verbunden in einem digitalen Fluss. Poortland pflegt die eigene Website, bleibt in Suche und AI sichtbar und verfolgt jeden Lead an einem Ort, vom ersten Kontakt bis zum unterschriebenen Angebot.',
+          'Vom ersten Kundenkontakt bis zur Montage: Angebot, Produktion und Planung verbunden in einem digitalen Fluss. Poortland pflegt die eigene Website, bleibt in Suche und KI sichtbar und verfolgt jeden Lead an einem Ort, vom ersten Kontakt bis zum unterschriebenen Angebot.',
         quote: {
           text: 'semanu hat uns klar und persönlich durch den ganzen Prozess geführt. Wir fühlten uns eingebunden, ohne alles selbst managen zu müssen. Unsere Website wirkt jetzt professionell und vertrauenswürdig. Wir empfehlen semanu jedem Unternehmen, das eine moderne Website ohne Stress möchte.',
           author: 'Poortland',
@@ -150,7 +151,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
   fr: {
     title: 'Références : des business cases réels',
     description:
-      'Quatre cas réels plutôt qu’un portfolio : ce que fait l’entreprise, où ça coinçait et comment semanu a aidé. Dont Poortland et un configurateur 3D.',
+      'Des cas réels plutôt qu’un portfolio : ce que fait l’entreprise, où ça coinçait et comment semanu a aidé. Avec Poortland et une borne 3D.',
     eyebrow: 'Références',
     h1: 'Ce que les entreprises accomplissent avec semanu',
     heroViewProjects: 'Voir les cas',
@@ -187,9 +188,10 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       },
       {
         name: 'Poortland',
+        href: '/references/poortland',
         tag: 'Automatisation des workflows',
         summary:
-          "Poortland conçoit et installe des portails et des auvents architecturaux. semanu a créé un logiciel d’entreprise sur mesure qui réunit tout le parcours dans une seule vue : du premier lead à la planification et à la production. Les demandes venant d’Instagram, de Facebook, du formulaire de contact, de l’e-mail ou du téléphone arrivent dans un seul CRM. L’équipe y suit chaque devis et planifie la production et la pose, sans listes éparses ni chaînes d’e-mails. Le site multilingue avec outil de devis et CMS alimente cette vue et garde Poortland visible dans Google et les assistants AI (SEO et GEO).",
+          "Poortland conçoit et installe des portails et des auvents architecturaux. semanu a créé un logiciel d’entreprise sur mesure qui réunit tout le parcours dans une seule vue : du premier lead à la planification et à la production. Les demandes venant d’Instagram, de Facebook, du formulaire de contact, de l’e-mail ou du téléphone arrivent dans un seul CRM. L’équipe y suit chaque devis et planifie la production et la pose, sans listes éparses ni chaînes d’e-mails. Le site multilingue avec outil de devis et CMS alimente cette vue et garde Poortland visible dans Google et les assistants IA (SEO et GEO).",
         status: 'live',
         company:
           'Poortland conçoit, fabrique et pose des portails et des couvertures architecturaux pour des habitations où allure, sécurité et finition se rejoignent.',
@@ -198,7 +200,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         solution:
           'semanu a construit pour Poortland un site complet avec un module CMS, pour que l’équipe mette à jour ses photos et son contenu quand elle le souhaite. Un outil de devis intégré permet aux visiteurs de demander une offre sur mesure et le site tourne en quatre langues avec hreflang. semanu gère les Google Ads et une boucle de visibilité surveille le SEO et le GEO chaque mois. Un module CRM intégré capte chaque lead depuis quatre canaux (Meta avec Instagram et Facebook, le formulaire de contact, e-mail et téléphone) et le suit du premier contact jusqu’au devis signé.',
         result:
-          'Du premier contact client à la pose : devis, production et planning reliés dans un seul flux digital. Poortland met à jour son propre site, reste visible dans la recherche et l’AI et suit chaque lead à un seul endroit, du premier message au devis signé.',
+          'Du premier contact client à la pose : devis, production et planning reliés dans un seul flux digital. Poortland met à jour son propre site, reste visible dans la recherche et l’IA et suit chaque lead à un seul endroit, du premier message au devis signé.',
         quote: {
           text: 'semanu nous a guidés de façon claire et personnelle tout au long du projet. Nous nous sommes sentis impliqués sans devoir tout gérer seuls. Notre site paraît maintenant professionnel et digne de confiance. Nous recommandons semanu à toute entreprise qui veut un site moderne sans stress.',
           author: 'Poortland',
@@ -242,7 +244,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
   en: {
     title: 'Client stories: real business cases',
     description:
-      'Four real cases instead of a portfolio: what the company does, where it got stuck and how semanu helped. Including Poortland and a 3D configurator.',
+      'Real cases instead of a portfolio: what the company does, where it got stuck and how semanu helped. With Poortland and a 3D configurator kiosk.',
     eyebrow: 'Client stories',
     h1: 'What businesses achieve with semanu',
     heroViewProjects: 'See the cases',
@@ -279,6 +281,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       },
       {
         name: 'Poortland',
+        href: '/references/poortland',
         tag: 'Workflow automation',
         summary:
           "Poortland designs and installs architectural gates and canopies. semanu built custom business software that brings the whole journey into one overview: from the first lead to planning and production. Requests from Instagram, Facebook, the contact form, email or phone land in one CRM. From there the team follows up every quote and plans production and installation, without loose lists or email threads. The multilingual website with quote tool and CMS feeds that overview and keeps Poortland visible in Google and AI assistants (SEO and GEO).",
@@ -334,7 +337,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
   es: {
     title: 'Referencias: casos de negocio reales',
     description:
-      'Cuatro casos reales en lugar de un portfolio: qué hace la empresa, dónde se atascaba y cómo ayudó semanu. Entre ellos Poortland y un configurador 3D.',
+      'Casos reales en lugar de un portfolio: qué hace la empresa, dónde se atascaba y cómo ayudó semanu. Con Poortland y un quiosco con configurador 3D.',
     eyebrow: 'Referencias',
     h1: 'Lo que las empresas logran con semanu',
     heroViewProjects: 'Ver los casos',
@@ -371,9 +374,10 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       },
       {
         name: 'Poortland',
+        href: '/references/poortland',
         tag: 'Automatización de flujos de trabajo',
         summary:
-          "Poortland diseña e instala portones y cubiertas arquitectónicos. semanu creó software empresarial a medida que reúne todo el recorrido en una sola vista: desde el primer lead hasta la planificación y la producción. Las solicitudes de Instagram, Facebook, el formulario de contacto, el correo o el teléfono llegan a un único CRM. Desde ahí el equipo sigue cada presupuesto y planifica la producción y la instalación, sin listas sueltas ni cadenas de correos. La web multilingüe con herramienta de presupuestos y CMS alimenta esa vista y mantiene a Poortland visible en Google y en los asistentes de AI (SEO y GEO).",
+          "Poortland diseña e instala portones y cubiertas arquitectónicos. semanu creó software empresarial a medida que reúne todo el recorrido en una sola vista: desde el primer lead hasta la planificación y la producción. Las solicitudes de Instagram, Facebook, el formulario de contacto, el correo o el teléfono llegan a un único CRM. Desde ahí el equipo sigue cada presupuesto y planifica la producción y la instalación, sin listas sueltas ni cadenas de correos. La web multilingüe con herramienta de presupuestos y CMS alimenta esa vista y mantiene a Poortland visible en Google y en los asistentes de IA (SEO y GEO).",
         status: 'live',
         company:
           'Poortland diseña, fabrica e instala portones y cubiertas arquitectónicas para viviendas donde estética, seguridad y acabado se encuentran.',
@@ -382,7 +386,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         solution:
           'semanu construyó para Poortland un sitio completo con un módulo CMS, para que el equipo actualice sus fotos y su contenido cuando quiera. Una herramienta de presupuestos integrada permite a los visitantes pedir una oferta a medida y el sitio funciona en cuatro idiomas con hreflang. semanu gestiona los Google Ads y un bucle de visibilidad supervisa el SEO y el GEO cada mes. Un módulo CRM integrado capta cada lead desde cuatro canales (Meta con Instagram y Facebook, el formulario de contacto, email y teléfono) y lo acompaña desde el primer contacto hasta el presupuesto firmado.',
         result:
-          'Del primer contacto con el cliente hasta la instalación: presupuesto, producción y planificación conectados en un solo flujo digital. Poortland actualiza su propio sitio, sigue visible en la búsqueda y la AI y hace seguimiento de cada lead en un solo lugar, del primer mensaje a la oferta firmada.',
+          'Del primer contacto con el cliente hasta la instalación: presupuesto, producción y planificación conectados en un solo flujo digital. Poortland actualiza su propio sitio, sigue visible en la búsqueda y la IA y hace seguimiento de cada lead en un solo lugar, del primer mensaje a la oferta firmada.',
         quote: {
           text: 'semanu nos guió de forma clara y personal durante todo el proceso. Nos sentimos implicados sin tener que gestionarlo todo nosotros mismos. Nuestro sitio web ahora parece profesional y fiable. Recomendamos semanu a cualquier empresa que quiera un sitio moderno sin estrés.',
           author: 'Poortland',
@@ -426,7 +430,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
   nl: {
     title: 'Referenties: echte business cases',
     description:
-      'Vier echte cases in plaats van een portfolio: wat het bedrijf doet, waar het vastliep en hoe semanu hielp. Met onder meer Poortland en een 3D-configurator.',
+      'Echte cases in plaats van een portfolio: wat het bedrijf doet, waar het vastliep en hoe semanu hielp. Met Poortland en een kiosk met 3D-configurator.',
     eyebrow: 'Referenties',
     h1: 'Wat bedrijven met\nsemanu bereiken.',
     heroViewProjects: 'Naar de cases',
@@ -462,6 +466,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       },
       {
         name: 'Poortland',
+        href: '/references/poortland',
         tag: 'Workflowautomatisering',
         summary:
           "Poortland ontwerpt en plaatst architecturale poorten en overkappingen. semanu bouwde bedrijfssoftware op maat die het volledige traject in één overzicht brengt: van de eerste lead tot planning en productie. Aanvragen uit Instagram, Facebook, het contactformulier, e-mail of telefoon komen in één CRM terecht. Van daaruit volgt het team elke offerte op en plant het productie en plaatsing, zonder losse lijstjes of mailketens. De meertalige website met offertetool en CMS voedt dat overzicht en houdt Poortland zichtbaar in Google en AI-assistenten (SEO en GEO).",

@@ -8,7 +8,7 @@ This policy explains how SEMANU processes personal data on semanu.eu, semanu.be,
 
 ## 1. Controller
 
-SEMANU BV, Kattendijkdok-Oostkaai 9, 2000 Antwerp, Belgium. Company and VAT number: BE0828.291.116. Email: [hello@semanu.eu](mailto:hello@semanu.eu). Phone: +32 496 04 56 06. SEMANU is not required to appoint a data protection officer. Our general address is the contact point for privacy.
+SEMANU BV, Kattendijkdok-Oostkaai 9 bus 201, 2000 Antwerp, Belgium. Company and VAT number: BE0828.291.116. Email: [hello@semanu.eu](mailto:hello@semanu.eu). Phone: +32 496 04 56 06. SEMANU is not required to appoint a data protection officer. Our general address is the contact point for privacy.
 
 ## 2. Overview
 

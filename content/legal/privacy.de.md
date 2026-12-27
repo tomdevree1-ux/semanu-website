@@ -8,7 +8,7 @@ Diese Erklärung beschreibt, wie SEMANU personenbezogene Daten auf semanu.eu, se
 
 ## 1. Verantwortlicher
 
-SEMANU BV, Kattendijkdok-Oostkaai 9, 2000 Antwerpen, Belgien. Unternehmens- und Umsatzsteuernummer: BE0828.291.116. E-Mail: [hello@semanu.eu](mailto:hello@semanu.eu). Telefon: +32 496 04 56 06. Ein Datenschutzbeauftragter ist für SEMANU nicht vorgeschrieben. Unsere allgemeine Adresse ist die Anlaufstelle für Datenschutz.
+SEMANU BV, Kattendijkdok-Oostkaai 9 bus 201, 2000 Antwerpen, Belgien. Unternehmens- und Umsatzsteuernummer: BE0828.291.116. E-Mail: [hello@semanu.eu](mailto:hello@semanu.eu). Telefon: +32 496 04 56 06. Ein Datenschutzbeauftragter ist für SEMANU nicht vorgeschrieben. Unsere allgemeine Adresse ist die Anlaufstelle für Datenschutz.
 
 ## 2. Überblick
 

@@ -8,7 +8,7 @@ Deze verklaring legt uit hoe SEMANU persoonsgegevens verwerkt op semanu.eu, sema
 
 ## 1. Verantwoordelijke
 
-SEMANU BV, Kattendijkdok-Oostkaai 9, 2000 Antwerpen, België. Ondernemingsnummer en btw: BE0828.291.116. E-mail: [hello@semanu.eu](mailto:hello@semanu.eu). Telefoon: +32 496 04 56 06. Een functionaris voor gegevensbescherming is voor SEMANU niet verplicht. Het algemene adres is ons aanspreekpunt voor privacy.
+SEMANU BV, Kattendijkdok-Oostkaai 9 bus 201, 2000 Antwerpen, België. Ondernemingsnummer en btw: BE0828.291.116. E-mail: [hello@semanu.eu](mailto:hello@semanu.eu). Telefoon: +32 496 04 56 06. Een functionaris voor gegevensbescherming is voor SEMANU niet verplicht. Het algemene adres is ons aanspreekpunt voor privacy.
 
 ## 2. Overzicht
 

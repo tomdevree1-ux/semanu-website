@@ -7,6 +7,7 @@ import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { ReadNext } from '@/components/services/ReadNext';
 import { FinalCTA } from '@/components/services/blocks';
 import { StepLine } from '@/components/services/StepLine';
 import { RetypeTrace } from '@/components/services/RetypeTrace';
@@ -159,7 +160,7 @@ export default async function CustomErpPage({ params }: Props) {
             <div className="flex flex-col justify-center p-[clamp(24px,3.4vw,56px)] lg:col-span-5">
               <h2 className="font-display font-semibold leading-[1.1] tracking-[-0.03em] text-navy text-[clamp(26px,2.6vw,40px)]">{c.caseTitle}</h2>
               <p className={LEAD}>{c.caseText}</p>
-              <Link href="/references" className="mt-6 inline-block font-semibold text-mint-deep underline underline-offset-4">
+              <Link href="/references/poortland" className="mt-6 inline-block font-semibold text-mint-deep underline underline-offset-4">
                 {c.caseLink}
               </Link>
             </div>
@@ -243,6 +244,7 @@ export default async function CustomErpPage({ params }: Props) {
             <BrandText>{c.faqTitle}</BrandText>
           </h2>
           <FaqAccordion items={c.faq} />
+          <ReadNext locale={locale} slugs={['erp-total-cost-of-ownership', 'erp-integration-mistakes']} />
         </div>
       </section>
 

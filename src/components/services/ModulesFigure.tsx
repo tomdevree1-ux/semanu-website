@@ -10,9 +10,9 @@ type Names = { hub: string; modules: [string, string, string, string, string, st
 const NAMES: Record<string, Names> = {
   nl: { hub: 'AI-laag', modules: ['CRM', 'Configurator', 'Offerte', 'Planning', 'Productie', 'Facturatie'] },
   en: { hub: 'AI layer', modules: ['CRM', 'Configurator', 'Quotes', 'Planning', 'Production', 'Invoicing'] },
-  de: { hub: 'AI-Schicht', modules: ['CRM', 'Konfigurator', 'Angebote', 'Planung', 'Produktion', 'Rechnungen'] },
-  fr: { hub: 'Couche AI', modules: ['CRM', 'Configurateur', 'Devis', 'Planning', 'Production', 'Facturation'] },
-  es: { hub: 'Capa AI', modules: ['CRM', 'Configurador', 'Presupuestos', 'Planificación', 'Producción', 'Facturación'] },
+  de: { hub: 'KI-Schicht', modules: ['CRM', 'Konfigurator', 'Angebote', 'Planung', 'Produktion', 'Rechnungen'] },
+  fr: { hub: 'Couche IA', modules: ['CRM', 'Configurateur', 'Devis', 'Planning', 'Production', 'Facturation'] },
+  es: { hub: 'Capa IA', modules: ['CRM', 'Configurador', 'Presupuestos', 'Planificación', 'Producción', 'Facturación'] },
 };
 
 const SIZE = 452;

@@ -122,7 +122,7 @@ export async function orderPdf(input: QuoteInput, amounts: QuoteAmounts, meta: M
   };
   const [, ...address] = customerLines({ ...input.customer, name: 'x' }, lang);
   k.y = Math.max(
-    party(X, 'SEMANU BV', ['BE 0828.291.116', 'Kattendijkdok-Oostkaai 9', '2000 Antwerpen', c.country, '', c.represented, `Tom de Vree, ${c.role}`, '', c.asSemanu]),
+    party(X, 'SEMANU BV', ['BE 0828.291.116', 'Kattendijkdok-Oostkaai 9 bus 201', '2000 Antwerpen', c.country, '', c.represented, `Tom de Vree, ${c.role}`, '', c.asSemanu]),
     party(X + CW / 2 + 5, input.customer.company, [...address, '', c.represented, signer, '', c.asClient]),
   );
   k.start(c.subject, 40);

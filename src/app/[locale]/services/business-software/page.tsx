@@ -7,6 +7,7 @@ import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { ReadNext } from '@/components/services/ReadNext';
 import { FinalCTA } from '@/components/services/blocks';
 import { TrackedLink } from '@/components/TrackedLink';
 import { pageMetadata } from '@/lib/seo/metadata';
@@ -28,9 +29,9 @@ const STUDY_SLUG = 'build-or-outsource-software-ai';
 const STUDY_LINK: Record<string, { lead: string; label: string }> = {
   nl: { lead: 'Twijfelt u tussen zelf bouwen met AI en uitbesteden?', label: 'Lees onze literatuurstudie op basis van 21 bronnen' },
   en: { lead: 'Torn between building with AI yourself and outsourcing?', label: 'Read our literature review of 21 sources' },
-  de: { lead: 'Unsicher zwischen Eigenbau mit AI und Auslagern?', label: 'Lesen Sie unsere Literaturstudie mit 21 Quellen' },
-  fr: { lead: 'Vous hésitez entre développer avec l’AI et externaliser ?', label: 'Lisez notre revue de littérature de 21 sources' },
-  es: { lead: '¿Duda entre desarrollar con AI y externalizar?', label: 'Lea nuestra revisión de literatura de 21 fuentes' },
+  de: { lead: 'Unsicher zwischen Eigenbau mit KI und Auslagern?', label: 'Lesen Sie unsere Literaturstudie mit 21 Quellen' },
+  fr: { lead: 'Vous hésitez entre développer avec l’IA et externaliser ?', label: 'Lisez notre revue de littérature de 21 sources' },
+  es: { lead: '¿Duda entre desarrollar con IA y externalizar?', label: 'Lea nuestra revisión de literatura de 21 fuentes' },
 };
 
 const DARK_GRADIENT =
@@ -376,6 +377,7 @@ export default async function AiNativePage({
             {faq.title}
           </h2>
           <FaqAccordion items={faq.items} />
+          <ReadNext locale={locale} slugs={['erp-integration-mistakes', 'ai-roadmap']} />
           {isPostPublished(locale, STUDY_SLUG) && STUDY_LINK[locale] ? (
             <p className="mt-10 text-[clamp(16px,1.2vw,18px)] text-ink-soft">
               {STUDY_LINK[locale].lead}{' '}

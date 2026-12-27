@@ -12,9 +12,9 @@ import { serviceLinks, type ServicesLocale } from '@/content/services';
 const BLOG_TITLE: Record<string, string> = {
   nl: 'Blog over configuratoren, bedrijfssoftware en AI',
   en: 'Blog on configurators, business software and AI',
-  de: 'Blog über Konfiguratoren, Unternehmenssoftware und AI',
-  fr: 'Blog sur les configurateurs, les logiciels d’entreprise et l’AI',
-  es: 'Blog sobre configuradores, software empresarial y AI',
+  de: 'Blog über Konfiguratoren, Unternehmenssoftware und KI',
+  fr: 'Blog sur les configurateurs, les logiciels d’entreprise et l’IA',
+  es: 'Blog sobre configuradores, software empresarial y IA',
 };
 
 export async function generateMetadata({

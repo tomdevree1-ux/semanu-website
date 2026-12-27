@@ -6,7 +6,9 @@ import { TrackedLink } from '@/components/TrackedLink';
 import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
+import { env } from '@/lib/env';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { READ_CASE } from '@/content/caseStudies';
 import { REFERENCES, REF_IMAGES, type RefLocale } from '@/content/references';
 
 function pick(locale: string): RefLocale {
@@ -59,7 +61,7 @@ export default async function ReferenzenPage({
       '@type': 'ListItem',
       position: i + 1,
       name: cs.title ?? cs.name,
-      ...(cs.href ? { url: cs.href } : {}),
+      ...(cs.href ? { url: cs.href.startsWith('http') ? cs.href : `${env.siteUrl}/${locale}${cs.href}` } : {}),
     })),
   };
 
@@ -137,6 +139,7 @@ export default async function ReferenzenPage({
                   <p className="mt-2.5 max-w-[62ch] leading-relaxed text-ink-soft">
                     <BrandText>{cs.summary ?? teaser(cs.result)}</BrandText>
                   </p>
+                  {cs.href && <span className="mt-4 inline-block font-semibold text-mint-deep underline underline-offset-4">{READ_CASE[pick(locale)]}</span>}
                 </>
               );
               if (!href) {

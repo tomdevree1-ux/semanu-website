@@ -1,6 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import de from '@/messages/de.json';
+import es from '@/messages/es.json';
+import fr from '@/messages/fr.json';
+import { AI_NATIVE_FAQ } from './aiNativeFaq';
+import { BUSINESS_SOFTWARE } from './businessSoftware';
+import { SERVICES } from './services';
+import { CASE_STUDIES } from './caseStudies';
+import { PRICE_EXAMPLES_COPY } from './priceExamples';
 import { SERVICE_DETAIL } from './serviceDetail';
 import { REFERENCES } from './references';
 import { PRODUCT_PAGES } from './configurators';
@@ -19,6 +27,8 @@ const CONTENT: Record<string, Record<string, unknown>> = {
   'ERP builder': ERP_BUILDER,
   'ERP quote': ERP_QUOTE,
   'service pages': SERVICE_DETAIL,
+  'price examples': PRICE_EXAMPLES_COPY,
+  ...Object.fromEntries(CASE_STUDIES.map((c) => [`case ${c.slug}`, c.copy])),
   ...Object.fromEntries(PRODUCT_PAGES.map((p) => [p.slug, p.copy])),
 };
 
@@ -30,6 +40,21 @@ describe.each(Object.entries(CONTENT))('translations of the %s', (_, copy) => {
     // Notes for SEMANU OPS stay Dutch.
     const text = JSON.stringify(copy[lang], (k, v) => (/^(note|img|src)/.test(k) ? undefined : v));
     expect(text.match(DUTCH)?.[0]).toBeUndefined();
+  });
+});
+
+describe('native words', () => {
+  it('says KI in German and IA in French and Spanish, except in AI-first', () => {
+    for (const [name, copy] of Object.entries({ ...CONTENT, services: SERVICES, software: BUSINESS_SOFTWARE, faq: AI_NATIVE_FAQ, messages: { de, fr, es } } as Record<string, Record<string, unknown>>)) for (const l of ['de', 'fr', 'es']) {
+      expect(JSON.stringify(copy[l], (k, v) => (/^note/.test(k) ? undefined : v)).match(/.{0,20}\bAI\b(?![-\u2011 ]first).{0,20}/)?.[0], `${name} ${l}`).toBeUndefined();
+    }
+  });
+  it('keeps the title and description of a case within what Google shows', () => {
+    for (const c of CASE_STUDIES) for (const copy of Object.values(c.copy)) {
+      expect(copy.metaTitle.length).toBeLessThanOrEqual(60);
+      expect(copy.metaDescription.length).toBeGreaterThanOrEqual(110);
+      expect(copy.metaDescription.length).toBeLessThanOrEqual(160);
+    }
   });
 });
 
