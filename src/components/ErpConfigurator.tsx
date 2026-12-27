@@ -54,10 +54,10 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
             <TrashIcon className="h-[22px] w-[22px]" />
           </button>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[16px] text-navy">
-            {confLines(value, confCopy).map((l) => (
-              <li key={l} className="flex items-center gap-2">
+            {confLines(value, confCopy).map(({ text }) => (
+              <li key={text} className="flex items-center gap-2">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4 shrink-0 text-mint-deep"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
-                {l}
+                {text}
               </li>
             ))}
           </ul>

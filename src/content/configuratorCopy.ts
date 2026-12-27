@@ -26,6 +26,8 @@ export type ConfCopy = {
   otherRemove: string;
   onRequest: string;
   dealersLabel: string;
+  /** The number is DEALERS_INCLUDED in src/lib/pricing/priceList.ts. */
+  dealersInfo: string;
   languages: string;
   integrations: string;
   less: string;
@@ -80,6 +82,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     },
     other: 'Iets anders', otherPlaceholder: 'Typ wat u nodig hebt', otherAdd: 'Toevoegen', otherRemove: 'Weglaten', onRequest: 'prijs op aanvraag',
     dealersLabel: 'Aantal dealers',
+    dealersInfo: '5 dealers zijn inbegrepen. Extra dealers verhogen enkel het maandbedrag voor hosting en SLA.',
     languages: 'Extra talen',
     integrations: 'Koppelingen met webshop, CRM of ERP',
     less: 'Minder', more: 'Meer',
@@ -127,6 +130,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     },
     other: 'Something else', otherPlaceholder: 'Type what you need', otherAdd: 'Add', otherRemove: 'Remove', onRequest: 'price on request',
     dealersLabel: 'Number of dealers',
+    dealersInfo: '5 dealers are included. Extra dealers only raise the monthly amount for hosting and SLA.',
     languages: 'Extra languages',
     integrations: 'Integrations with webshop, CRM or ERP',
     less: 'Fewer', more: 'More',
@@ -174,6 +178,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     },
     other: 'Etwas anderes', otherPlaceholder: 'Was brauchen Sie?', otherAdd: 'Hinzufügen', otherRemove: 'Entfernen', onRequest: 'Preis auf Anfrage',
     dealersLabel: 'Anzahl Händler',
+    dealersInfo: '5 Händler sind inbegriffen. Weitere Händler erhöhen nur den Monatsbetrag für Hosting und SLA.',
     languages: 'Weitere Sprachen',
     integrations: 'Schnittstellen zu Webshop, CRM oder ERP',
     less: 'Weniger', more: 'Mehr',
@@ -221,6 +226,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     },
     other: 'Autre chose', otherPlaceholder: 'Indiquez votre besoin', otherAdd: 'Ajouter', otherRemove: 'Retirer', onRequest: 'prix sur demande',
     dealersLabel: 'Nombre de revendeurs',
+    dealersInfo: '5 revendeurs sont inclus. Les revendeurs supplémentaires augmentent uniquement le montant mensuel pour l’hébergement et le SLA.',
     languages: 'Langues supplémentaires',
     integrations: 'Connexions avec webshop, CRM ou ERP',
     less: 'Moins', more: 'Plus',
@@ -268,6 +274,7 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     },
     other: 'Otra cosa', otherPlaceholder: 'Escriba lo que necesita', otherAdd: 'Añadir', otherRemove: 'Quitar', onRequest: 'precio a consultar',
     dealersLabel: 'Número de distribuidores',
+    dealersInfo: '5 distribuidores están incluidos. Los distribuidores adicionales solo aumentan el importe mensual de alojamiento y SLA.',
     languages: 'Idiomas adicionales',
     integrations: 'Conexiones con tienda en línea, CRM o ERP',
     less: 'Menos', more: 'Más',

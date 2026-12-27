@@ -4,9 +4,10 @@ import { useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
 import { Reveal } from '@/components/Reveal';
+import { TrashIcon } from '@/components/ErpSystem';
 import { PartQuestions } from '@/components/ConfiguratorParts';
 import { StepButtons } from '@/components/StepButtons';
-import { confLines, needsModels, productAnswered, type ConfChoice } from '@/content/configuratorBuilder';
+import { confLines, needsModels, productAnswered, type ConfChoice, type ConfLine } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import { useEstimate } from '@/components/useEstimate';
 import { confRequest } from '@/lib/pricing/request';
@@ -52,6 +53,19 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
     });
   }
 
+  /** Takes a line out of the summary; the focus stays in the list. */
+  function removeLine(line: ConfLine, index: number) {
+    set(line.without);
+    if (line.without.size === '') {
+      goTo(1);
+      return;
+    }
+    requestAnimationFrame(() => {
+      const bins = rootRef.current?.querySelectorAll<HTMLElement>('[data-conf-remove]');
+      bins?.[Math.min(index, bins.length - 1)]?.focus({ preventScroll: true });
+    });
+  }
+
   return (
     <div ref={rootRef} className="scroll-mt-24 rounded-[24px] bg-navy p-[clamp(12px,1.75vw,28px)] pt-[clamp(20px,2.2vw,34px)]">
       <div className="px-2">{children}</div>
@@ -85,10 +99,15 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
           {choice.size ? (
             <>
               <ul className="mt-4 space-y-2 text-[16px] text-paper/90">
-                {lines.map((l) => (
-                  <li key={l} className="flex gap-2.5">
+                {lines.map((l, i) => (
+                  <li key={l.text} className="flex gap-2.5">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-1 h-4 w-4 shrink-0 text-mint"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
-                    {l}
+                    <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{l.text}</span>
+                    {!finished && (
+                      <button type="button" data-conf-remove aria-label={`${copy.otherRemove}: ${l.text}`} title={copy.otherRemove} onClick={() => removeLine(l, i)} className="-my-2 -mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-paper/70 transition-colors hover:bg-white/10 hover:text-white">
+                        <TrashIcon className="h-5 w-5" />
+                      </button>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -48,17 +48,23 @@ export const needsModels = (c: ConfChoice) => c.size !== 'free' && c.models === 
 /** The questions before the number of families are answered; 3D models only count with fixed sizes. */
 export const productAnswered = (c: ConfChoice) => c.size === 'free' || (c.size === 'fixed' && c.models !== '');
 
-/** The choices as short lines in the language of the page. */
-export function confLines(c: ConfChoice, copy: ConfCopy): string[] {
+/** A line of the summary; `without` is the change that takes it out. */
+export type ConfLine = { text: string; without: Partial<ConfChoice> };
+
+/** The choices as short lines in the language of the page. Without the size the question about it opens again. */
+export function confLines(c: ConfChoice, copy: ConfCopy): ConfLine[] {
   if (!c.size) return [];
   return [
-    copy.sizes[c.size].name,
-    c.families > 1 ? `${c.families} ${copy.families}` : '',
-    ...CONF_PART_IDS.filter((id) => c.parts.includes(id)).map((id) => (id === 'dealers' ? `${copy.parts.dealers} (${c.dealers})` : copy.parts[id])),
-    ...c.own.map((o) => `${o.text} (${copy.onRequest})`),
-    c.languages ? `${copy.languages}: ${c.languages}` : '',
-    c.integrations ? `${copy.integrations}: ${c.integrations}` : '',
-  ].filter(Boolean);
+    { text: copy.sizes[c.size].name, without: { size: '', models: '' } },
+    ...(c.families > 1 ? [{ text: `${c.families} ${copy.families}`, without: { families: 1 } }] : []),
+    ...CONF_PART_IDS.filter((id) => c.parts.includes(id)).map((id) => ({
+      text: id === 'dealers' ? `${copy.parts.dealers} (${c.dealers})` : copy.parts[id],
+      without: { parts: c.parts.filter((p) => p !== id) },
+    })),
+    ...c.own.map((o) => ({ text: `${o.text} (${copy.onRequest})`, without: { own: c.own.filter((x) => x !== o) } })),
+    ...(c.languages ? [{ text: `${copy.languages}: ${c.languages}`, without: { languages: 0 } }] : []),
+    ...(c.integrations ? [{ text: `${copy.integrations}: ${c.integrations}`, without: { integrations: 0 } }] : []),
+  ] as ConfLine[];
 }
 
 /** What still has to be priced, in Dutch for OPS. */

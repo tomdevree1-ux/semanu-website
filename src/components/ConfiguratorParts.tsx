@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { Check } from '@/components/ErpSteps';
 import { HEAD, Stepper, type SetChoice } from '@/components/ConfiguratorOptions';
+import { InfoTip } from '@/components/InfoTip';
 import { PartDrawing } from '@/components/ConfiguratorDrawings';
 import { CONF_GROUPS, CONF_MAX, CONF_NOT_IN_ERP, CONF_OWN_LENGTH, CONF_OWN_MAX, CONF_PART_IDS, type ConfChoice, type ConfGroup, type ConfPart } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
@@ -113,7 +114,8 @@ export function PartQuestions({ copy, choice, set, inErp = false }: { copy: Conf
             <div className="mt-5 grid gap-3">
               {!inErp && choice.parts.includes('dealers') && (
                 <div className={row}>
-                  <Stepper copy={copy} label={copy.dealersLabel} value={choice.dealers} min={1} max={CONF_MAX.dealers} onChange={(dealers) => set({ dealers })} /> {copy.dealersLabel}
+                  <Stepper copy={copy} label={copy.dealersLabel} value={choice.dealers} min={1} max={CONF_MAX.dealers} onChange={(dealers) => set({ dealers })} />
+                  <span className="flex items-center gap-2">{copy.dealersLabel} <InfoTip label={`${copy.dealersLabel}: ${copy.info}`} text={copy.dealersInfo} /></span>
                 </div>
               )}
               <div className={row}>
