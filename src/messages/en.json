@@ -68,8 +68,11 @@
   "contact": {
     "eyebrow": "Contact",
     "h2": "Let’s talk about your project.",
-    "intro": "A question, a quote or just a quick chat? Drop us a line. You’ll get a personal reply, not an anonymous ticket.",
-    "bookHint": "Or pick a time directly: 30 minutes, free and without obligation.",
+    "metaDescription": "A question, a quote or just a quick chat? Drop us a line. You’ll get a personal reply, not an anonymous ticket.",
+    "intro": "A question, a quote or just a quick chat? Write to us or book a short call right away. You’ll always get a personal reply, not an anonymous ticket.",
+    "bookTitle": "Rather pick a time right away?",
+    "bookText": "Choose a slot in our calendar for a first call without obligation.",
+    "bookButton": "Book a call",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
     "cityLabel": "City",

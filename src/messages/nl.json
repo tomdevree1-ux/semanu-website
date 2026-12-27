@@ -68,8 +68,11 @@
   "contact": {
     "eyebrow": "Contact",
     "h2": "Laten we het over uw project hebben.",
-    "intro": "Een vraag, een offerte of gewoon even kort overleggen? Schrijf ons. U krijgt een persoonlijk antwoord, geen anoniem ticket.",
-    "bookHint": "Of kies meteen een afspraak: 30 minuten, vrijblijvend en gratis.",
+    "metaDescription": "Een vraag, een offerte of gewoon even kort overleggen? Schrijf ons. U krijgt een persoonlijk antwoord, geen anoniem ticket.",
+    "intro": "Een vraag, een offerte of gewoon even kort overleggen? Schrijf ons of plan direct een kort gesprek in. U krijgt altijd een persoonlijk antwoord, geen anoniem ticket.",
+    "bookTitle": "Liever meteen een moment vastleggen?",
+    "bookText": "Kies direct een tijdslot in onze agenda voor een vrijblijvende kennismaking.",
+    "bookButton": "Plan een gesprek in",
     "emailLabel": "E-mail",
     "phoneLabel": "Telefoon",
     "cityLabel": "Stad",

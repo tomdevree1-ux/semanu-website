@@ -68,8 +68,11 @@
   "contact": {
     "eyebrow": "Contact",
     "h2": "Parlons de votre projet.",
-    "intro": "Une question, une demande d’offre ou simplement un échange ? Votre message est le bienvenu. Vous recevrez une réponse personnelle, pas un ticket anonyme.",
-    "bookHint": "Ou choisissez directement un créneau : 30 minutes, sans engagement et gratuit.",
+    "metaDescription": "Une question, une demande d’offre ou simplement un échange ? Votre message est le bienvenu. Vous recevrez une réponse personnelle, pas un ticket anonyme.",
+    "intro": "Une question, une demande d’offre ou simplement un échange ? Écrivez-nous ou réservez directement un court entretien. Vous recevez toujours une réponse personnelle, pas un ticket anonyme.",
+    "bookTitle": "Vous préférez fixer un moment tout de suite ?",
+    "bookText": "Choisissez directement un créneau dans notre agenda pour un premier échange sans engagement.",
+    "bookButton": "Réserver un entretien",
     "emailLabel": "E-mail",
     "phoneLabel": "Téléphone",
     "cityLabel": "Ville",

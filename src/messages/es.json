@@ -68,8 +68,11 @@
   "contact": {
     "eyebrow": "Contacto",
     "h2": "Hablemos de su proyecto.",
-    "intro": "¿Una pregunta, un presupuesto o simplemente un breve intercambio? Escríbanos. Recibirá una respuesta personal, no un ticket anónimo.",
-    "bookHint": "O elija directamente una cita: 30 minutos, sin compromiso y gratis.",
+    "metaDescription": "¿Una pregunta, un presupuesto o simplemente un breve intercambio? Escríbanos. Recibirá una respuesta personal, no un ticket anónimo.",
+    "intro": "¿Una pregunta, un presupuesto o simplemente un breve intercambio? Escríbanos o reserve directamente una breve conversación. Siempre recibirá una respuesta personal, no un ticket anónimo.",
+    "bookTitle": "¿Prefiere fijar un momento ahora mismo?",
+    "bookText": "Elija directamente un hueco en nuestra agenda para una primera conversación sin compromiso.",
+    "bookButton": "Reservar una conversación",
     "emailLabel": "Correo electrónico",
     "phoneLabel": "Teléfono",
     "cityLabel": "Ciudad",

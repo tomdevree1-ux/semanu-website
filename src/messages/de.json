@@ -68,8 +68,11 @@
   "contact": {
     "eyebrow": "Kontakt",
     "h2": "Sprechen wir über Ihr Projekt.",
-    "intro": "Eine Frage, ein Angebot oder einfach kurz austauschen? Schreiben Sie uns. Sie erhalten eine persönliche Antwort, kein anonymes Ticket.",
-    "bookHint": "Oder wählen Sie direkt einen Termin: 30 Minuten, unverbindlich und kostenlos.",
+    "metaDescription": "Eine Frage, ein Angebot oder einfach kurz austauschen? Schreiben Sie uns. Sie erhalten eine persönliche Antwort, kein anonymes Ticket.",
+    "intro": "Eine Frage, ein Angebot oder einfach kurz austauschen? Schreiben Sie uns oder buchen Sie direkt ein kurzes Gespräch. Sie erhalten immer eine persönliche Antwort, kein anonymes Ticket.",
+    "bookTitle": "Lieber gleich einen Termin festlegen?",
+    "bookText": "Wählen Sie direkt ein Zeitfenster in unserem Kalender für ein unverbindliches Kennenlernen.",
+    "bookButton": "Gespräch buchen",
     "emailLabel": "E-Mail",
     "phoneLabel": "Telefon",
     "cityLabel": "Stadt",

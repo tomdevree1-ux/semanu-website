@@ -3,7 +3,7 @@
  * only loads after a click on the booking button. Visitors who accepted all cookies in a
  * banner that names it skip Calendly's own cookie question; everyone else gets that question.
  */
-const BOOKING_URL = 'https://calendly.com/semanu/30min';
+export const BOOKING_URL = 'https://calendly.com/semanu/30min';
 
 export const BOOKING_ORIGIN = 'https://calendly.com';
 

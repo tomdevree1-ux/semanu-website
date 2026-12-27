@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SiteShell } from '@/components/SiteShell';
+import { BookingCard } from '@/components/BookingCard';
 import { ContactForm } from '@/components/ContactForm';
 import { env } from '@/lib/env';
 import { PHONE_DISPLAY, PHONE_TEL_HREF } from '@/lib/contact';
@@ -22,12 +23,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'nav' });
-  // Reuse the on-page contact intro (personal reply, not an anonymous ticket) as
-  // the meta description so the two never drift and stay localized.
+  // The intro on the page also offers the calendar and is too long for a search result.
   const tc = await getTranslations({ locale, namespace: 'contact' });
   return pageMetadata({
     title: CONTACT_TITLE[locale] ?? `${t('contact')}`,
-    description: tc('intro'),
+    description: tc('metaDescription'),
     path: '/contact',
     locale,
   });
@@ -113,6 +113,7 @@ export default async function KontaktPage({
                 <dd className="mt-1">{t('time')}</dd>
               </div>
             </dl>
+            <BookingCard />
           </div>
 
           <div className="lg:order-1 lg:col-span-7">
