@@ -11,7 +11,7 @@ export type OrderCopy = {
   planning: string; planningText: string; milestone: string; when: string; supply: string; supplyWhen: string;
   fees: string; feesHead: string[]; once: string; onceTotal: string; monthly: { signed: string; delivered: string }; hosting: string; monthlyTotal: string; perMonth: string;
   installments: string; installmentText: string; hourly: string; currency: string; vat: { reverse: string; normal: string }; yearly: string;
-  adjustment: string; implementation: string;
+  implementation: string;
   duration: string; start: { signed: string; delivered: string }; noTerm: string; term: string; renewal: string; notice: string; selfHost: string; self: string;
   special: string;
   documents: string; documentsText: string; documentsSelf: string; accept: string;
@@ -34,7 +34,7 @@ export const ORDER_COPY: Record<OrderLang, OrderCopy> = {
     installments: 'De eenmalige vergoeding wordt gefactureerd in deze schijven:', installmentText: '{when}, te betalen binnen {n} dagen', hourly: 'Optioneel meerwerk: {price} per uur, maandelijks gefactureerd na prestatie.',
     currency: 'Alle bedragen zijn in {currency} en exclusief btw.', vat: { reverse: 'De btw wordt verlegd naar de Klant.', normal: 'De btw wordt aangerekend volgens de regels die gelden op het ogenblik van facturatie.' },
     yearly: 'In afwijking van artikel 10.2 van de Algemene Voorwaarden wordt de vergoeding voor hosting, onderhoud en SLA jaarlijks vooraf gefactureerd, aan {price} per jaar.',
-    adjustment: 'Aanpassing van het totaal', implementation: 'Implementatie volgens Bijlage 2',
+    implementation: 'Implementatie volgens Bijlage 2',
     duration: 'Duur, hosting en einde',
     start: { signed: 'De vergoeding voor hosting, onderhoud en SLA start bij de ondertekening van deze Opdrachtbon.', delivered: 'De vergoeding voor hosting, onderhoud en SLA start pas bij de livegang.' },
     noTerm: 'Er is geen minimale looptijd. Elke partij kan de hosting, het onderhoud en de SLA op elk moment schriftelijk opzeggen met een termijn van {notice}, die ingaat op de eerste dag van de maand na de opzegging. Artikel 15.6 en de verwijzing naar een minimale looptijd in artikel 15.1 van de Algemene Voorwaarden zijn niet van toepassing.',
@@ -66,7 +66,7 @@ export const ORDER_COPY: Record<OrderLang, OrderCopy> = {
     installments: 'The one-off fee is invoiced in these instalments:', installmentText: '{when}, payable within {n} days', hourly: 'Optional additional work: {price} per hour, invoiced monthly after performance.',
     currency: 'All amounts are in {currency} and exclusive of VAT.', vat: { reverse: 'VAT is reverse charged to the Client.', normal: 'VAT is charged according to the rules that apply at the time of invoicing.' },
     yearly: 'By way of derogation from clause 10.2 of the General Terms and Conditions, the fee for hosting, maintenance and SLA is invoiced yearly in advance, at {price} per year.',
-    adjustment: 'Adjustment of the total', implementation: 'Implementation according to Annex 2',
+    implementation: 'Implementation according to Annex 2',
     duration: 'Duration, hosting and end',
     start: { signed: 'The fee for hosting, maintenance and SLA starts when this Order Form is signed.', delivered: 'The fee for hosting, maintenance and SLA only starts at go-live.' },
     noTerm: 'There is no minimum term. Either party may cancel the hosting, maintenance and SLA in writing at any time with a notice period of {notice}, which starts on the first day of the month after the cancellation. Clause 15.6 and the reference to a minimum term in clause 15.1 of the General Terms and Conditions do not apply.',

@@ -81,7 +81,7 @@ export async function makeQuote(input: QuoteInput, meta: QuoteMeta) {
   const priced = await quoteAmounts(input);
   if (!priced) return null;
   const { amounts } = priced;
-  const pdf = await quotePdf(input, amounts, meta, input.terms.planning.length ? input.terms.planning : priced.planning, input.terms.showPrices ? priced.lines : [], await otherLevel(input));
+  const pdf = await quotePdf(input, amounts, meta, input.terms.planning.length ? input.terms.planning : priced.planning, await otherLevel(input));
   const text = { once: quoteAmountText(amounts.once, input), monthly: quoteAmountText(amounts.monthly, input) };
   const version = meta.version > 1 ? ` v${meta.version}` : '';
   return {
@@ -109,7 +109,7 @@ export async function makeOrder(input: QuoteInput, meta: { number: string; issue
   const subject = input.terms.subject || fill(c.defaultSubject, { product: quoteContent({ ...input, lang }).product });
   const base = { ...priced, subject, title: `${TITLES[input.lang]} ${meta.number} - ${subject}`, filename: `${TITLES[input.lang]} ${meta.number} - SEMANU.pdf` };
   if (!terms) return { ...base, pdf: null, fields: null };
-  const { pdf, fields } = await orderPdf(input, priced.amounts, priced.lines, meta, terms, lang);
+  const { pdf, fields } = await orderPdf(input, priced.amounts, meta, terms, lang);
   return { ...base, pdf: pdf.toString('base64'), fields };
 }
 

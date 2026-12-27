@@ -9,7 +9,7 @@ import { resetRates } from '@/lib/pricing/markets';
 import { quoteContent } from './content';
 import { makeOrder, makeQuote, quoteAmounts } from './engine';
 import { QUOTE_LANGS, quoteInputSchema, type QuoteInput } from './input';
-import { installments, priceRows } from './pdfTerms';
+import { installments } from './pdfTerms';
 
 const customer = { company: 'Voorbeeld NV', name: 'Jan Peeters', email: 'jan@voorbeeld.be', vat: 'BE 0123.456.789', vatStatus: 'valid', street: 'Voorbeeldstraat 1', postcode: '9000', city: 'Gent', country: 'BE' };
 const conf = { ...CONF_START, size: 'free' as const, models: '' as const, families: 3, languages: 2, integrations: 2, dealers: 9, parts: ['quote', 'bom', 'dealers'] };
@@ -39,13 +39,13 @@ describe('price per part', () => {
       expect(r.lines.every((l) => l.name && !l.name.includes('undefined'))).toBe(true);
     }
   });
-  it('an own total shows as an adjustment, never as a sum that is wrong', () => {
-    const rows = priceRows([{ family: 'A', name: 'x', once: 100, monthly: 10 }, { family: 'A', name: 'y', once: 50, monthly: 0 }], { once: 120, monthly: 10 }, true, 'Aanpassing');
-    expect(rows).toEqual([{ family: 'A', name: 'A', once: 150, monthly: 10 }, { family: 'Aanpassing', name: 'Aanpassing', once: -30, monthly: 0 }]);
-  });
-  it('the client only sees it when it is switched on', async () => {
-    const of = async (showPrices: boolean) => (await makeQuote(parse({ doc: 'offer', terms: { ...terms, showPrices } }), meta))!;
-    expect((await of(true)).pdf.length).toBeGreaterThan((await of(false)).pdf.length);
+  it('never reaches the client', async () => {
+    const sent = { doc: 'offer', choices: erp(), terms: { ...terms, showPrices: true } };
+    expect(parse(sent).terms).not.toHaveProperty('showPrices');
+    const priced = (await quoteAmounts(parse(sent)))!;
+    const made = (await makeQuote(parse(sent), meta))!;
+    expect(priced.lines.length).toBeGreaterThan(20);
+    expect(JSON.stringify([made.html, made.text, made.facts])).not.toContain('Prijs per onderdeel');
   });
 });
 
@@ -72,14 +72,14 @@ describe('own product families and article lines', () => {
 
 describe('offer', () => {
   it.each(QUOTE_LANGS)('is a full document in %s', async (lang) => {
-    const made = (await makeQuote(parse({ lang, doc: 'offer', families: [own], terms: { ...terms, showPrices: true, term: 12, renewal: 12 } }), meta))!;
+    const made = (await makeQuote(parse({ lang, doc: 'offer', families: [own], terms: { ...terms, term: 12, renewal: 12 } }), meta))!;
     keep(`offer-${lang}`, made.pdf);
     expect(made.subject).toContain('OF-2026-001');
     expect(made.filename).toContain(OFFER_COPY[lang].file);
     expect(made.html).not.toMatch(/\{\w+\}/);
   });
   it('an ERP offer no longer sells the business analysis as the next step', async () => {
-    const made = (await makeQuote(parse({ doc: 'offer', choices: erp('premium'), terms: { ...terms, subject: 'ERP op maat', planning: [], showPrices: true } }), meta))!;
+    const made = (await makeQuote(parse({ doc: 'offer', choices: erp('premium'), terms: { ...terms, subject: 'ERP op maat', planning: [] } }), meta))!;
     keep('offer-erp', made.pdf);
     expect(made.html).not.toContain('Business analyse');
   });

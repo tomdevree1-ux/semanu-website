@@ -107,7 +107,6 @@ export const termsSchema = z.object({
   domain: free(160),
   extra: free(1500),
   /** The client sees the price per product family. OPS always shows it. */
-  showPrices: z.boolean().default(false),
 });
 export type QuoteTerms = z.infer<typeof termsSchema>;
 

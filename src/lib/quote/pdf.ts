@@ -5,7 +5,7 @@ import { customerLines, fill, quoteContent } from './content';
 import type { QuoteInput } from './input';
 import { builtGroups } from './pdfBuilt';
 import type { Milestone } from './planning';
-import { offerTerms, priceTable, type PriceRow } from './pdfTerms';
+import { offerTerms } from './pdfTerms';
 import { asset, BOTTOM, CW, DEEP, H, MINT, MM, NAVY, PAPER, pdfKit, TOP, W, WASH, X } from './pdfKit';
 
 // The price estimate and the offer as a pdf. Layout approved by Tom on 26 December 2026:
@@ -24,8 +24,8 @@ const LOCALE = { nl: 'nl-BE', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES'
 export const longDate = (iso: string, lang: QuoteInput['lang']) => new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
 
-/** `prices`: what the client may see per part, empty for totals only. `otherMonthly`: the service level that was not chosen. */
-export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMeta, planning: Milestone[] = [], prices: PriceRow[] = [], otherMonthly: number | null = null): Promise<Buffer> {
+/** `otherMonthly`: the service level that was not chosen. */
+export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMeta, planning: Milestone[] = [], otherMonthly: number | null = null): Promise<Buffer> {
   const content = quoteContent(input);
   const { copy, product, groups, onRequest, erp, lang } = content;
   const offer = input.doc === 'offer';
@@ -180,8 +180,8 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
   }
 
   if (offer) {
-    offerTerms(k, input, content, amounts, planning, prices);
-  } else if (prices.length) priceTable(k, input, content, amounts, prices);
+    offerTerms(k, input, content, amounts, planning);
+  }
 
   const steps = erp && !offer ? erp.steps : copy.steps;
   const sw = (CW - 28) / 3;

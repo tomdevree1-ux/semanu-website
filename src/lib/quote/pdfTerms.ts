@@ -6,24 +6,8 @@ import type { QuoteInput } from './input';
 import { longDate, quoteAmountText, type QuoteAmounts } from './pdf';
 import { CW, DEEP, WASH, X, type Kit } from './pdfKit';
 
-// Parts of the pdf that only show when Tom fills them in: price per part, planning,
-// payment and terms.
-
-export type PriceRow = { family: string; name: string; once: number; monthly: number };
-
-/** An ERP by product family, anything smaller by line. The rows always add up to the total. */
-export function priceRows(rows: PriceRow[], amounts: QuoteAmounts, perFamily: boolean, adjustment: string): PriceRow[] {
-  const out: PriceRow[] = [];
-  for (const r of rows) {
-    const same = perFamily ? out.find((o) => o.family === r.family) : undefined;
-    if (same) {
-      same.once += r.once;
-      same.monthly += r.monthly;
-    } else out.push({ ...r, name: perFamily ? r.family : r.name });
-  }
-  const rest = { once: amounts.once - out.reduce((n, r) => n + r.once, 0), monthly: amounts.monthly - out.reduce((n, r) => n + r.monthly, 0) };
-  return Math.abs(rest.once) >= 0.005 || Math.abs(rest.monthly) >= 0.005 ? [...out, { family: adjustment, name: adjustment, ...rest }] : out;
-}
+// Parts of the pdf that only an offer has: planning, payment and terms. The client never
+// sees a price per part, only totals (Tom, 27 December 2026).
 
 type Column = { width: number; align?: 'right' };
 
@@ -56,21 +40,10 @@ export function table(k: Kit, columns: Column[], head: string[] | null, rows: st
   k.y += h;
 }
 
-export function priceTable(k: Kit, input: QuoteInput, { copy, extra, erp }: QuoteContent, amounts: QuoteAmounts, prices: PriceRow[]) {
-  const money = (n: number) => (n ? `${n < 0 ? '-\u00a0' : ''}${quoteAmountText(Math.abs(n), input)}` : '-');
-  const rows = priceRows(prices, amounts, !!erp, extra.adjustment);
-  const self = input.choices.hosting === 'self';
-  const line = (name: string, once: number, monthly: number) => [name, money(once), ...(self ? [] : [money(monthly)])];
-  k.start(extra.prices, 70);
-  table(k, self ? [{ width: CW - 110 }, { width: 110, align: 'right' }] : [{ width: CW - 210 }, { width: 110, align: 'right' }, { width: 100, align: 'right' }],
-    [extra.pricesHead.name, extra.pricesHead.once, ...(self ? [] : [extra.pricesHead.monthly])], rows.map((r) => line(r.name, r.once, r.monthly)), line(copy.totalText, amounts.once, amounts.monthly));
-}
-
-export function offerTerms(k: Kit, input: QuoteInput, content: QuoteContent, amounts: QuoteAmounts, planning: Milestone[], prices: PriceRow[]) {
+export function offerTerms(k: Kit, input: QuoteInput, content: QuoteContent, amounts: QuoteAmounts, planning: Milestone[]) {
   const { extra, lang, copy } = content;
   const t = input.terms;
   const money = (n: number) => quoteAmountText(n, input);
-  if (prices.length) priceTable(k, input, content, amounts, prices);
   k.start(extra.planning, 90);
   table(k, [{ width: CW * 0.4 }, { width: CW * 0.6 }], null, planning.map((p) => [p.name, p.when]));
   if (amounts.once > 0) {

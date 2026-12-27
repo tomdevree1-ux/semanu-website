@@ -179,7 +179,6 @@ function termFacts({ terms: t }: QuoteInput): string[] {
     ...t.planning.map((p) => `Planning ${p.name}: ${p.when}`),
     ...(t.domain ? [`Webadres: ${t.domain}`] : []),
     ...(t.extra ? [`Bijzondere afspraken: ${t.extra}`] : []),
-    `Prijs per onderdeel zichtbaar voor de klant: ${t.showPrices ? 'ja' : 'nee'}`,
   ];
 }
 

@@ -6,7 +6,7 @@ import { customerLines, fill, quoteContent, rowText } from './content';
 import type { QuoteInput } from './input';
 import { longDate, quoteAmountText, type QuoteAmounts } from './pdf';
 import { BOTTOM, CW, DEEP, H, MM, NAVY, pdfKit, WASH, X, type Kit } from './pdfKit';
-import { installments, priceRows, table, type PriceRow } from './pdfTerms';
+import { installments, table } from './pdfTerms';
 
 // The order form as a pdf, in the order of 2026-020: the form itself, the general terms, the
 // SLA, the specifications and the subprocessors. SEMANU OPS puts it in the tab Work order as
@@ -59,16 +59,14 @@ function chapter(k: Kit, over: string, title: string, sub: string) {
   k.y += 7 * MM;
 }
 
-function fees(k: Kit, input: QuoteInput, c: OrderCopy, lang: OrderLang, amounts: QuoteAmounts, prices: PriceRow[], sla: string) {
+function fees(k: Kit, input: QuoteInput, c: OrderCopy, lang: OrderLang, amounts: QuoteAmounts, sla: string) {
   const t = input.terms;
   const money = (n: number) => `${n < 0 ? '-\u00a0' : ''}${quoteAmountText(Math.abs(n), { ...input, lang })}`;
   const columns = [{ width: CW - 130 }, { width: 130, align: 'right' as const }];
-  // Per part only when the client saw that in the offer too.
-  const rows = t.showPrices ? priceRows(prices, amounts, input.choices.kind === 'erp', c.adjustment).filter((r) => r.once) : [{ name: c.implementation, once: amounts.once }];
   const currency = `${(new Intl.DisplayNames([lang], { type: 'currency' }).of(input.currency) ?? '').replace(/^Euro$/, 'euro')} (${input.currency})`;
   k.start(c.fees, 90);
   k.y += k.put(c.once, X, k.y, { size: 11, bold: true, color: DEEP }) + 2;
-  table(k, columns, null, rows.map((r) => [r.name, money(r.once)]), [c.onceTotal, money(amounts.once)]);
+  table(k, columns, null, [[c.implementation, money(amounts.once)]], [c.onceTotal, money(amounts.once)]);
   if (amounts.once > 0) {
     k.y += 10;
     k.need(50);
@@ -91,7 +89,7 @@ function fees(k: Kit, input: QuoteInput, c: OrderCopy, lang: OrderLang, amounts:
   }
 }
 
-export async function orderPdf(input: QuoteInput, amounts: QuoteAmounts, prices: PriceRow[], meta: Meta, terms: OrderTerms, lang: OrderLang): Promise<{ pdf: Buffer; fields: SignatureFields; subject: string }> {
+export async function orderPdf(input: QuoteInput, amounts: QuoteAmounts, meta: Meta, terms: OrderTerms, lang: OrderLang): Promise<{ pdf: Buffer; fields: SignatureFields; subject: string }> {
   const c = ORDER_COPY[lang];
   const content = quoteContent({ ...input, lang, doc: 'offer' });
   const t = input.terms;
@@ -135,7 +133,7 @@ export async function orderPdf(input: QuoteInput, amounts: QuoteAmounts, prices:
   k.start(c.planning, 110);
   paragraph(c.planningText);
   table(k, [{ width: CW * 0.5 }, { width: CW * 0.5 }], [c.milestone, c.when], [[c.supply, c.supplyWhen], ...t.planning.map((p) => [p.name, p.when])]);
-  fees(k, input, c, lang, amounts, prices, sla);
+  fees(k, input, c, lang, amounts, sla);
 
   k.start(c.duration, 60);
   const values = { notice: months(t.notice, lang), term: months(t.term ?? 0, lang), renewal: months(t.renewal ?? 0, lang) };
