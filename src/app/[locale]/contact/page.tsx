@@ -79,7 +79,7 @@ export default async function KontaktPage({
             <h1 className="h2 mt-4 text-ink">{t('h2')}</h1>
             <p className="lead mt-4 text-ink-soft">{t('intro')}</p>
 
-            <dl className="mt-8 space-y-4">
+            <dl className="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2">
               <div>
                 <dt className="text-sm text-navy">
                   {t('emailLabel')}
