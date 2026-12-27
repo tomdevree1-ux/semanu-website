@@ -254,7 +254,7 @@ const nl: DetailMap = {
       'semanu bouwt 3D-configuratoren waarmee klanten uw product samenstellen, de prijs zien en een aanvraag versturen, gekoppeld aan uw systemen.',
     heroHeadline: 'Van complexe producten naar online verkoop.',
     heroSub:
-      '3D-productconfiguratoren op maat voor fabrikanten, waarmee klanten complexe producten online kunnen configureren, direct de prijs zien en bestellen. U wordt eigenaar van uw configurator.',
+      '3D-productconfiguratoren op maat voor fabrikanten, waarmee klanten complexe producten online kunnen configureren, direct de prijs zien en bestellen. De configurator is van u, met de volledige broncode.',
     trust: ['U wordt eigenaar', 'Prijs in realtime', 'Stuklijsten en meer', 'Augmented reality (AR)', 'ERP en CRM-connectie'],
     scenario: {
       title: 'Een meubelmaker, bedolven onder de mails',
@@ -492,7 +492,7 @@ const en: DetailMap = {
       'semanu builds 3D configurators that let customers compose your product, see the price and send a request, connected to your systems.',
     heroHeadline: 'Turn complex products into online sales.',
     heroSub:
-      'Custom 3D product configurators for manufacturers that let customers configure, price and order complex products online. You own your configurator.',
+      'Custom 3D product configurators for manufacturers that let customers configure, price and order complex products online. The configurator is yours, with the full source code.',
     trust: ['You own it', 'Real-time pricing', 'Parts lists and more', 'Augmented reality (AR)', 'ERP and CRM connection'],
     scenario: {
       title: 'A furniture maker, buried in emails',
@@ -713,7 +713,7 @@ const de: DetailMap = {
       'semanu baut 3D-Konfiguratoren mit denen Kunden Ihr Produkt zusammenstellen, den Preis sehen und eine Anfrage senden, verbunden mit Ihren Systemen.',
     heroHeadline: 'Komplexe Produkte erfolgreich online verkaufen.',
     heroSub:
-      'Maßgeschneiderte 3D-Produktkonfiguratoren für Hersteller mit denen Kunden komplexe Produkte online konfigurieren, Preise berechnen und direkt bestellen können. Der Konfigurator gehört Ihnen.',
+      'Maßgeschneiderte 3D-Produktkonfiguratoren für Hersteller mit denen Kunden komplexe Produkte online konfigurieren, Preise berechnen und direkt bestellen können. Der Konfigurator gehört Ihnen, mit dem vollständigen Quellcode.',
     trust: ['Sie werden Eigentümer', 'Preis in Echtzeit', 'Stücklisten und mehr', 'Augmented Reality (AR)', 'ERP- und CRM-Anbindung'],
     scenario: {
       title: 'Ein Möbelbauer, begraben unter Mails',
@@ -934,7 +934,7 @@ const fr: DetailMap = {
       'semanu construit des configurateurs 3D qui laissent les clients composer votre produit, voir le prix et envoyer une demande, reliés à vos systèmes.',
     heroHeadline: 'Transformez vos produits complexes en ventes en ligne.',
     heroSub:
-      'Des configurateurs de produits 3D sur mesure pour les fabricants, permettant aux clients de configurer des produits complexes, d’obtenir leur prix et de les commander en ligne. Vous devenez propriétaire de votre configurateur.',
+      'Des configurateurs de produits 3D sur mesure pour les fabricants, permettant aux clients de configurer des produits complexes, d’obtenir leur prix et de les commander en ligne. Le configurateur est à vous, avec le code source complet.',
     trust: ['Vous en êtes propriétaire', 'Prix calculé en temps réel', 'Nomenclatures et plus', 'Réalité augmentée (AR)', 'Connexion ERP et CRM'],
     scenario: {
       title: 'Un fabricant de meubles, enseveli sous les mails',
@@ -1155,7 +1155,7 @@ const es: DetailMap = {
       'semanu construye configuradores 3D con los que los clientes componen su producto, ven el precio y envían una solicitud, conectados a sus sistemas.',
     heroHeadline: 'Convierta productos complejos en ventas online.',
     heroSub:
-      'Configuradores de productos 3D a medida para fabricantes, que permiten a los clientes configurar productos complejos, calcular su precio y pedirlos online. Usted es el propietario de su configurador.',
+      'Configuradores de productos 3D a medida para fabricantes, que permiten a los clientes configurar productos complejos, calcular su precio y pedirlos online. El configurador es suyo, con todo el código fuente.',
     trust: ['Usted es el propietario', 'Precio en tiempo real', 'Listas de piezas y más', 'Realidad aumentada (AR)', 'Conexión ERP y CRM'],
     scenario: {
       title: 'Un ebanista, sepultado en correos',
