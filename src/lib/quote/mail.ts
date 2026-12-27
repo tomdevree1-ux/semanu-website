@@ -21,7 +21,7 @@ export function quoteMail(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteM
   const facts: [string, string][] = [
     ...(erp ? [[erp.modules, String(modules)] as [string, string]] : []),
     [copy.once, quoteAmountText(amounts.once, input)],
-    ...(hosting === 'self' ? [] : [[erp ? `${copy.hosting} ${hosting === 'premium' ? 'Premium' : 'Essential'}` : copy.hosting, fill(copy.perMonth, { price: quoteAmountText(amounts.monthly, input) })] as [string, string]]),
+    ...(hosting === 'self' ? [] : [[erp || hosting === 'premium' ? `${copy.hosting} ${hosting === 'premium' ? 'Premium' : 'Essential'}` : copy.hosting, fill(copy.perMonth, { price: quoteAmountText(amounts.monthly, input) })] as [string, string]]),
   ];
   const fact = ([k, v]: [string, string], i: number) => `${i ? '<tr><td colspan="2" style="border-top:2px dotted #A3C4B6;font-size:0;line-height:0;height:0">&nbsp;</td></tr>' : ''}<tr><td style="padding:11px 12px 11px 0;color:${NAVY};font-size:15px">${esc(k)}</td><td align="right" style="padding:11px 0;color:${NAVY};font-size:16px;font-weight:bold">${esc(v)}</td></tr>`;
   const list = onRequest.map((r) => `<tr><td valign="top" style="padding:4px 12px 4px 0;color:${DEEP};font-size:18px;line-height:24px;font-weight:bold">&rsaquo;</td><td style="padding:4px 0;font-size:16px;line-height:24px;color:${NAVY}">${esc(r.name)}</td></tr>`).join('');

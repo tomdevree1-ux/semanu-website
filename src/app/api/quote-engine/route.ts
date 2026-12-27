@@ -18,7 +18,7 @@ const schema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('price'), input: quoteInputSchema }),
   z.object({ action: z.literal('make'), input: quoteInputSchema, meta: z.object({ number: z.string().max(20), version: z.number().int().min(1).max(999), issued: day, validUntil: day }) }),
   z.object({ action: z.literal('order'), input: quoteInputSchema, meta: z.object({ number: z.string().max(20), issued: day }) }),
-  z.object({ action: z.literal('convert'), currency: z.string().refine((c) => (CURRENCIES as string[]).includes(c)), amounts: z.array(z.number().min(0).max(10_000_000)).max(100) }),
+  z.object({ action: z.literal('convert'), currency: z.string().refine((c) => (CURRENCIES as string[]).includes(c)), amounts: z.array(z.number().min(0).max(10_000_000)).max(100), step: z.union([z.literal(1), z.literal(5)]).default(1) }),
   z.object({ action: z.literal('vat'), vat: z.string().trim().min(4).max(24) }),
   z.object({ action: z.literal('address'), country: z.string().regex(/^[A-Z]{2}$/), postcode: z.string().max(12).default(''), city: z.string().max(80).default(''), street: z.string().max(80).optional() }),
 ]);
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) return NextResponse.json({ error: 'validation', issues: parsed.error.flatten() }, { status: 422, headers });
   const body = parsed.data;
   if (body.action === 'catalog') return NextResponse.json(quoteCatalog(), { headers });
-  if (body.action === 'convert') return NextResponse.json({ amounts: await inCurrency(body.amounts, body.currency) }, { headers });
+  if (body.action === 'convert') return NextResponse.json({ amounts: await inCurrency(body.amounts, body.currency, body.step) }, { headers });
   if (body.action === 'vat') return NextResponse.json(await lookupVat(body.vat), { headers });
   if (body.action === 'address') {
     const { country, postcode, city, street } = body;

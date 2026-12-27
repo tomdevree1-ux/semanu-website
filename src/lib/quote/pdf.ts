@@ -156,8 +156,11 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
       const x = X + i * (cw + gap);
       const chosen = level === hosting;
       const monthly = chosen ? amounts.monthly : otherMonthly;
-      box(x, k.y, cw, cardH, chosen ? WASH : PAPER);
-      if (chosen) doc.roundedRect(x + 0.75, k.y + 0.75, cw - 1.5, cardH - 1.5, 13.5).lineWidth(1.5).strokeColor(DEEP).stroke();
+      if (chosen) box(x, k.y, cw, cardH, WASH);
+      // Dashed like an answer that is not chosen on the website.
+      doc.save().roundedRect(x + 0.75, k.y + 0.75, cw - 1.5, cardH - 1.5, 13.5).lineWidth(chosen ? 1.5 : 1.1).strokeColor(chosen ? DEEP : NAVY);
+      if (!chosen) doc.dash(4, { space: 3 });
+      doc.stroke().restore();
       put(level === 'premium' ? 'SLA Premium' : 'SLA Essential', x + 17, k.y + 12, { size: 13, bold: true, width: inner });
       if (chosen) pill(copy.slaChosen, x + cw - 14, k.y + 12);
       put(monthly === null ? copy.slaAsk : fill(copy.perMonth, { price: quoteAmountText(monthly, input) }), x + 17, k.y + 33, { size: 11, bold: true, color: DEEP, width: inner });

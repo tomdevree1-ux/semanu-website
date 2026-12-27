@@ -10,7 +10,7 @@ import { estimate } from '@/lib/pricing/estimate';
 import { resetRates } from '@/lib/pricing/markets';
 import { resetRateLimits } from '@/lib/security/memory-ratelimit';
 import { customerLines, quoteContent, quoteFacts, sentence } from './content';
-import { makeQuote, quoteAmounts } from './engine';
+import { inCurrency, makeQuote, quoteAmounts } from './engine';
 import { confChoices, erpChoices, QUOTE_LANGS, quoteInputSchema, toEstimate, type QuoteInput } from './input';
 
 const SECRET = 's'.repeat(40);
@@ -44,6 +44,18 @@ describe('amounts', () => {
       expect(plain(made.text.once)).toBe(plain(shown.once));
       expect(plain(made.text.monthly)).toBe(plain((choices.hosting === 'premium' && shown.premium) || shown.monthly));
     }
+  });
+  it('Premium of a configurator is a quarter more per month', async () => {
+    const of = async (hosting: string) => (await quoteAmounts(input({ choices: { kind: 'configurator', conf, hosting } })))!.amounts;
+    const [essential, premium] = [await of('essential'), await of('premium')];
+    expect(premium).toEqual({ once: essential.once, monthly: Math.round(essential.monthly * 1.25) });
+  });
+  it('the hourly rate comes from OPS: without one the documents do not name it', async () => {
+    expect(quoteFacts(input({ doc: 'offer' }), { once: '', monthly: '' }).join()).not.toContain('Meerwerk');
+    expect(quoteFacts(input({ doc: 'offer', terms: { hourly: 100 } }), { once: '', monthly: '' })).toContain('Meerwerk: 100 per uur');
+    expect(await inCurrency([95], 'AUD', 5)).toEqual([165]);
+    expect(await inCurrency([95], 'CHF', 5)).toEqual([100]);
+    expect(await inCurrency([95], 'EUR', 5)).toEqual([95]);
   });
   it('set by hand win, the calculated ones stay known', async () => {
     const r = (await quoteAmounts(input({ once: 9000, monthly: 0 })))!;

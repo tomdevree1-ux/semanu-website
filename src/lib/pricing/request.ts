@@ -20,11 +20,15 @@ const erpSchema = z.object({
     .refine((m) => Object.keys(m).length <= 30),
   conf: confSchema,
 });
-/** Hosting by SEMANU chosen: only then the lead card names the monthly amount. */
-const hosted = z.boolean().optional();
+const service = {
+  /** Hosting by SEMANU chosen: only then the lead card names the monthly amount. */
+  hosted: z.boolean().optional(),
+  /** SLA Premium instead of Essential. */
+  premium: z.boolean().optional(),
+};
 export const estimateSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('configurator'), conf: confSchema, hosted }),
-  erpSchema.extend({ kind: z.literal('erp'), hosted, /** SLA Premium instead of Essential. */ premium: z.boolean().optional() }),
+  z.object({ kind: z.literal('configurator'), conf: confSchema, ...service }),
+  erpSchema.extend({ kind: z.literal('erp'), ...service }),
 ]);
 export type EstimateRequest = z.infer<typeof estimateSchema>;
 export type ConfEstimate = z.infer<typeof confSchema>;

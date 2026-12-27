@@ -84,7 +84,7 @@ export function offerTerms(k: Kit, input: QuoteInput, content: QuoteContent, amo
   }
   const list = [
     ...(input.choices.hosting === 'self' ? [] : hostingTerms(input, content)),
-    fill(extra.hourly, { price: money(t.hourly) }),
+    ...(t.hourly === null ? [] : [fill(extra.hourly, { price: money(t.hourly) })]),
     ...t.extra.split('\n').map((s) => s.trim()).filter(Boolean),
   ];
   k.start(extra.terms, k.list(list, 0, CW, 0, 10.5, false));

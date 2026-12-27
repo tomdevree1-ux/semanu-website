@@ -85,7 +85,7 @@ function fees(k: Kit, input: QuoteInput, c: OrderCopy, lang: OrderLang, amounts:
     table(k, columns, null, [[fill(c.hosting, { sla }), money(amounts.monthly)]], [c.monthlyTotal, money(amounts.monthly)]);
   }
   k.y += 12;
-  for (const p of [fill(c.hourly, { price: money(t.hourly) }), `${fill(c.currency, { currency })} ${c.vat[t.reverseCharge ? 'reverse' : 'normal']}`, ...(sla && t.yearly ? [fill(c.yearly, { price: money(amounts.monthly * 12) })] : [])]) {
+  for (const p of [...(t.hourly === null ? [] : [fill(c.hourly, { price: money(t.hourly) })]), `${fill(c.currency, { currency })} ${c.vat[t.reverseCharge ? 'reverse' : 'normal']}`, ...(sla && t.yearly ? [fill(c.yearly, { price: money(amounts.monthly * 12) })] : [])]) {
     k.need(k.heightOf(p));
     k.y += k.put(p, X, k.y) + 5;
   }

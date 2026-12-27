@@ -28,7 +28,7 @@ export async function estimate(r: EstimateRequest, market: Market | null, locale
     monthly: await localAmount(a.monthly, currency, 1, locale),
   });
   if (r.kind !== 'erp') return show(e);
-  const total = { ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly), currency, 1, locale) };
+  const total = { ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly, 'erp'), currency, 1, locale) };
   return r.modules.configurator ? { ...total, conf: await show({ once: confPrice(r.conf), monthly: confMonthly(r.conf) }) } : total;
 }
 
@@ -36,7 +36,7 @@ export async function estimate(r: EstimateRequest, market: Market | null, locale
 export async function amountsIn(r: EstimateRequest, currency: Currency): Promise<{ once: number; monthly: number } | null> {
   const e = euros(r);
   if (!e) return null;
-  const monthly = r.kind === 'erp' && r.premium ? premiumMonthly(e.monthly) : e.monthly;
+  const monthly = r.premium ? premiumMonthly(e.monthly, r.kind) : e.monthly;
   return { once: await localNumber(e.once, currency, 10), monthly: await localNumber(monthly, currency, 1) };
 }
 

@@ -17,7 +17,7 @@ const own = { id: 'own-a1', name: 'Opmeting', text: 'Bij u ter plaatse', once: 5
 const parse = (o: Record<string, unknown> = {}): QuoteInput => quoteInputSchema.parse({ lang: 'nl', currency: 'EUR', customer, choices: { kind: 'configurator', conf, hosting: 'essential' }, ...o });
 const modules = ERP_BUILDER_NL.phases.flatMap((p) => p.modules);
 const erp = (hosting = 'essential') => ({ kind: 'erp', modules: Object.fromEntries(modules.map((m) => [m.id, { parts: m.parts.map((_, i) => i), own: [] as string[] }])), conf: { ...conf, parts: ['quote', 'bom'], models: '' }, hosting });
-const terms = { subject: '3D configurator voor poorten', signer: 'Jan Peeters', signerRole: 'zaakvoerder', planning: [{ name: 'Eerste testversie', when: '4 weken na de start' }], schedule: [{ pct: 30, trigger: 'signed' }, { pct: 30, trigger: 'date', date: '2027-03-01', due_days: 14 }, { pct: 40, trigger: 'delivered' }] };
+const terms = { subject: '3D configurator voor poorten', signer: 'Jan Peeters', signerRole: 'zaakvoerder', hourly: 95, planning: [{ name: 'Eerste testversie', when: '4 weken na de start' }], schedule: [{ pct: 30, trigger: 'signed' }, { pct: 30, trigger: 'date', date: '2027-03-01', due_days: 14 }, { pct: 40, trigger: 'delivered' }] };
 const meta = { number: 'OF-2026-001', version: 1, issued: '2026-12-26', validUntil: '2027-01-25' };
 const sum = (l: { once: number; monthly: number }[]) => [l.reduce((n, x) => n + x.once, 0), l.reduce((n, x) => n + x.monthly, 0)];
 /** `QUOTE_OUT=/some/folder` keeps the pdfs to look at. */
@@ -84,7 +84,7 @@ describe('offer', () => {
     expect(made.html).not.toContain('Business analyse');
   });
   it('without a planning of its own still says what happens when', async () => {
-    const made = (await makeQuote(parse({ doc: 'offer', choices: { kind: 'configurator', conf: { ...conf, size: 'fixed', models: 'no', parts: ['quote', 'bom', 'cutlist', 'dealers'] }, hosting: 'essential' }, families: [{ id: 'configurator', lines: [{ name: '3D-modellen voor uw configurator', once: 900, settles: 'models' }] }] }), meta))!;
+    const made = (await makeQuote(parse({ doc: 'offer', choices: { kind: 'configurator', conf: { ...conf, size: 'fixed', models: 'no', parts: ['quote', 'bom', 'cutlist', 'dealers'] }, hosting: 'essential' }, terms: { hourly: 95 }, families: [{ id: 'configurator', lines: [{ name: '3D-modellen voor uw configurator', once: 900, settles: 'models' }] }] }), meta))!;
     keep('offer-plan', made.pdf);
     keep('estimate', (await makeQuote(parse(), { ...meta, number: 'PR-2026-001' }))!.pdf);
     for (const lang of QUOTE_LANGS) expect(EXTRA_COPY[lang].milestones).toHaveLength(5);

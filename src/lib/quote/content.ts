@@ -162,7 +162,7 @@ function termFacts({ terms: t }: QuoteInput): string[] {
     ...(t.subject ? [`Onderwerp: ${t.subject}`] : []),
     ...(t.signer ? [`Ondertekenaar: ${[t.signer, t.signerRole].filter(Boolean).join(', ')}`] : []),
     `Betaling: ${t.schedule.map((s) => `${s.pct}% ${TRIGGER[s.trigger]}${s.date ? ` ${s.date}` : ''}`).join(', ')}`,
-    `Meerwerk: ${t.hourly} per uur`,
+    ...(t.hourly === null ? [] : [`Meerwerk: ${t.hourly} per uur`]),
     `Hosting en SLA: start ${TRIGGER[t.start]}, ${t.yearly ? 'jaarlijks' : 'maandelijks'} vooraf, ${t.term ? `looptijd ${t.term} maanden` : 'geen minimale looptijd'}${t.renewal ? `, verlenging ${t.renewal} maanden` : ''}, opzeg ${t.notice} maanden`,
     ...t.planning.map((p) => `Planning ${p.name}: ${p.when}`),
     ...(t.domain ? [`Webadres: ${t.domain}`] : []),

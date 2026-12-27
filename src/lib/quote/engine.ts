@@ -66,7 +66,7 @@ export async function quoteAmounts(input: QuoteInput): Promise<Priced | null> {
 /** Monthly amount of the service level that was not chosen. Null: no price list for it, or an amount set by hand. */
 async function otherLevel(input: QuoteInput): Promise<number | null> {
   const { choices } = input;
-  if (choices.kind !== 'erp' || choices.hosting === 'self' || input.monthly !== null) return null;
+  if (choices.kind === 'custom' || choices.hosting === 'self' || input.monthly !== null) return null;
   const other = await quoteAmounts({ ...input, choices: { ...choices, hosting: choices.hosting === 'premium' ? 'essential' : 'premium' } });
   return other?.amounts.monthly ?? null;
 }
@@ -107,8 +107,8 @@ export async function makeOrder(input: QuoteInput, meta: { number: string; issue
   return { ...base, pdf: pdf.toString('base64'), fields };
 }
 
-/** Amounts of the saved article lines are in euro: the wizard asks them in the currency of the quote. */
-export const inCurrency = (amounts: number[], currency: string) => Promise.all(amounts.map((n) => localNumber(n, currency as Currency, 1)));
+/** Amounts in OPS are in euro: the wizard asks them in the currency of the quote. An hourly rate rounds up to 5. */
+export const inCurrency = (amounts: number[], currency: string, step = 1) => Promise.all(amounts.map((n) => localNumber(n, currency as Currency, step)));
 
 /** One part with fixed sizes and one product family. */
 function partPrice(id: ConfPart): [number, number] {

@@ -11,9 +11,10 @@ export async function breakdownIn(r: EstimateRequest, currency: Currency): Promi
   const lines = r.kind === 'erp' ? erpLines(r) : confLines(r.conf);
   if (!lines.length) return { lines, once: 0, monthly: 0 };
   const sum = sumLines(lines);
-  if (r.kind === 'erp' && r.premium) {
-    lines.push({ family: 'premium', key: 'premium', once: 0, monthly: premiumMonthly(sum.monthly) - sum.monthly });
-    sum.monthly = premiumMonthly(sum.monthly);
+  if (r.premium) {
+    const monthly = premiumMonthly(sum.monthly, r.kind);
+    lines.push({ family: 'premium', key: 'premium', once: 0, monthly: monthly - sum.monthly });
+    sum.monthly = monthly;
   }
   const total = { once: await localNumber(sum.once, currency, 10), monthly: await localNumber(sum.monthly, currency, 1) };
   if (currency !== 'EUR') {

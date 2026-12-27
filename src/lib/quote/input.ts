@@ -27,7 +27,7 @@ const confSchema = z.object({
 export type QuoteConf = z.infer<typeof confSchema>;
 
 export const choicesSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('configurator'), conf: confSchema, hosting: z.enum(['essential', 'self']) }),
+  z.object({ kind: z.literal('configurator'), conf: confSchema, hosting: z.enum(['essential', 'premium', 'self']) }),
   z.object({
     kind: z.literal('erp'),
     modules: z
@@ -93,7 +93,8 @@ export const termsSchema = z.object({
   signer: free(120),
   signerRole: free(120),
   schedule: scheduleSchema.default([{ pct: 50, trigger: 'signed' }, { pct: 50, trigger: 'delivered' }]),
-  hourly: amount(10_000).default(95),
+  /** Rate for additional work in the currency of the quote. SEMANU OPS fills it in from its table `rates`; no rate in the code. */
+  hourly: amount(10_000).nullable().default(null),
   planning: z.array(z.object({ name: typed(120), when: typed(160) })).max(12).default([]),
   start: z.enum(['signed', 'delivered']).default('delivered'),
   yearly: z.boolean().default(false),
@@ -133,7 +134,7 @@ export function toEstimate(c: QuoteChoices): EstimateRequest | null {
   const conf = (x: QuoteConf) => ({
     size: x.size, families: x.families, parts: x.parts, dealers: x.dealers, languages: x.languages, integrations: x.integrations,
   });
-  if (c.kind === 'configurator') return { kind: 'configurator', conf: conf(c.conf), hosted: c.hosting !== 'self' };
+  if (c.kind === 'configurator') return { kind: 'configurator', conf: conf(c.conf), hosted: c.hosting !== 'self', premium: c.hosting === 'premium' };
   return {
     kind: 'erp',
     modules: Object.fromEntries(Object.entries(c.modules).map(([id, m]) => [id, { parts: m.parts, own: m.own.length }])),
