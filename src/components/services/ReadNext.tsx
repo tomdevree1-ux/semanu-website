@@ -10,8 +10,9 @@ export function ReadNext({ locale, slugs }: { locale: string; slugs: string[] })
   if (!posts.length) return null;
   return (
     <div className="mt-[clamp(28px,3vw,44px)]">
-      <h3 className="font-display text-[clamp(20px,1.7vw,26px)] font-semibold tracking-[-0.02em] text-navy">{TITLE[locale] ?? TITLE.en}</h3>
-      <ul className="mt-4 grid gap-4 md:grid-cols-2">
+      {/* A label, not a heading: it is the same on every page (scripts/seo-cannibalisation.mjs). */}
+      <p id="read-next" className="font-display text-[clamp(20px,1.7vw,26px)] font-semibold tracking-[-0.02em] text-navy">{TITLE[locale] ?? TITLE.en}</p>
+      <ul aria-labelledby="read-next" className="mt-4 grid gap-4 md:grid-cols-2">
         {posts.map((p) => (
           <li key={p.slug}>
             <Link href={`/blog/${p.slug}`} className="group block h-full rounded-[20px] border border-[var(--line)] bg-white p-[clamp(20px,1.8vw,28px)] transition-colors hover:border-mint-deep">
