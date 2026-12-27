@@ -67,14 +67,13 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
 
-  // The highlighted services, shown as pills in place of the old "Diensten"
+  // The two highlighted services, shown as pills in place of the old "Diensten"
   // dropdown. Hrefs come from the locale-aware services list so links stay correct.
   const svc = serviceLinks((['de', 'fr', 'en', 'es', 'nl'].includes(locale) ? locale : 'de') as ServicesLocale);
   const hrefFor = (id: string) => svc.find((s) => s.id === id)?.href ?? '/contact';
-  const SERVICE_PILLS: { id: string; label: string; short?: string; href: string }[] = [
+  const SERVICE_PILLS = [
     { id: '3d-configurators', label: t('pill3d'), href: hrefFor('3d-configurators') },
     { id: 'ai-native', label: t('pillAi'), href: hrefFor('ai-native') },
-    { id: 'custom-erp', label: t('pillErp'), short: 'ERP', href: '/services/custom-erp' },
   ];
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   // Transparent over the hero at the top; frosted white once scrolled so the
@@ -107,7 +106,7 @@ export function Header() {
           <BrandLogo className="text-[28px]" chevronColor="var(--color-mint-deep)" />
         </Link>
 
-        <nav className="ml-2 hidden flex-1 items-center gap-1 min-[1200px]:flex">
+        <nav className="ml-2 hidden flex-1 items-center gap-1 min-[1100px]:flex">
           {/* Highlighted service pills (replace the old Diensten dropdown). */}
           <div className="mr-1 flex items-center gap-2">
             {SERVICE_PILLS.map((p) => (
@@ -119,8 +118,7 @@ export function Header() {
                   isActive(p.href) ? 'bg-mint-soft' : 'bg-mint-wash hover:bg-mint-hover'
                 }`}
               >
-                {/* Three pills only fit a small laptop with the short name. */}
-                {p.short ? (<><span className="min-[1320px]:hidden">{p.short}</span><span className="hidden min-[1320px]:inline">{p.label}</span></>) : p.label}
+                {p.label}
                 <ArrowUpRight className="text-mint-deep transition-transform duration-150 group-hover/pill:translate-x-0.5 group-hover/pill:-translate-y-0.5" />
               </Link>
             ))}
@@ -178,7 +176,7 @@ export function Header() {
         </nav>
 
         {/* Desktop right: collapsed language pill (opens on hover) + the primary CTA. */}
-        <div className="ml-auto hidden items-center gap-4 min-[1200px]:flex">
+        <div className="ml-auto hidden items-center gap-4 min-[1100px]:flex">
           <Link href="/contact" className="btn btn-primary !px-5 !py-2.5 !text-sm">
             {t('start')} <span aria-hidden className="btn-arrow" />
           </Link>
@@ -192,7 +190,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={locale === 'de' ? 'Menü' : locale === 'es' ? 'Menú' : 'Menu'}
-          className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-navy/5 min-[1200px]:hidden"
+          className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-navy/5 min-[1100px]:hidden"
         >
           <svg
             aria-hidden
@@ -211,7 +209,7 @@ export function Header() {
 
       {/* Mobile dropdown menu. */}
       {open && (
-        <div id="mobile-menu" className="border-t border-[var(--line)] bg-white min-[1200px]:hidden">
+        <div id="mobile-menu" className="border-t border-[var(--line)] bg-white min-[1100px]:hidden">
           <nav className="container-site flex flex-col gap-1 py-4">
             {/* Highlighted service pills at the top of the mobile menu. */}
             <div className="mb-2 flex flex-col gap-2">
