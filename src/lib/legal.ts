@@ -12,7 +12,7 @@ const LEGAL_DIR = path.join(process.cwd(), 'content', 'legal');
 export async function getLegalDoc(
   slug: string,
   locale: string,
-): Promise<{ title: string; updated: string; html: string } | null> {
+): Promise<{ title: string; updated: string; version: string; html: string } | null> {
   const localized = path.join(LEGAL_DIR, `${slug}.${locale}.md`);
   const fallback = path.join(LEGAL_DIR, `${slug}.de.md`);
   const file = fs.existsSync(localized) ? localized : fallback;
@@ -24,6 +24,7 @@ export async function getLegalDoc(
   return {
     title: String(data.title ?? ''),
     updated: String(data.updated ?? ''),
+    version: String(data.version ?? ''),
     html,
   };
 }

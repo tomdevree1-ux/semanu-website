@@ -1,6 +1,7 @@
 ---
 title: "Privacyverklaring"
-updated: "2026-12-23"
+updated: "2026-12-27"
+version: "2.3"
 ---
 
 Deze verklaring legt uit hoe SEMANU persoonsgegevens verwerkt op semanu.eu, semanu.be, in het klantenportaal en in onze zakelijke contacten. Ze volgt de Algemene Verordening Gegevensbescherming (AVG) en de Belgische privacywetgeving.
@@ -38,6 +39,15 @@ We verwerken enkel de gegevens die we nodig hebben voor het doel hieronder. We v
 
 **3.8 Veilig secrets delen.** Via semanu.eu/secrets kunt u wachtwoorden en andere vertrouwelijke gegevens met ons uitwisselen. De inhoud wordt in uw browser versleuteld. De sleutel zit enkel in de link die de ontvanger per e-mail krijgt en wordt nergens door SEMANU bewaard. We verwerken enkel het e-mailadres van afzender en ontvanger, de omschrijving, tijdstippen en een gehasht IP-adres, en we sturen per e-mail een code en de link. De versleutelde inhoud wordt gewist zodra ze gelezen is of na 7 dagen, de overige gegevens na 90 dagen. Grond: uitvoering van de overeenkomst of precontractuele stappen (art. 6.1.b) en gerechtvaardigd belang voor beveiliging (art. 6.1.f).
 
+**3.9 Prijs berekenen, prijsramingen en offertes.** Berekent u een prijs op onze website en vraagt u de prijsraming aan, dan verwerken we uw naam, e-mailadres, bedrijf, btw-nummer, adres, uw keuzes en de berekende bedragen. We maken er een pdf van, mailen die naar u en bewaren de aanvraag in ons CRM. Dezelfde gegevens gebruiken we voor een offerte of opdrachtbon. Om u typwerk te besparen, zoekt onze server twee zaken op:
+
+- **Btw-nummer:** we sturen enkel het nummer naar VIES, de dienst van de Europese Commissie, en krijgen de geregistreerde naam en het adres terug.
+- **Straatnaam:** we sturen het land, de postcode, de gemeente en de straat die u typt naar Photon van komoot (Duitsland) en krijgen suggesties terug. Het huisnummer sturen we niet mee.
+
+Geen van beide ontvangt van ons uw naam, e-mailadres of IP-adres. U kunt alles ook zelf invullen. Grond: precontractuele stappen (art. 6.1.b).
+
+**3.10 Bezoeken aan onze website en demo's.** We tellen de bezoeken aan semanu.eu zelf en zonder cookies: de pagina, de verwijzende website, de browser en een code die elke dag verandert. Ze wordt berekend uit onder meer het IP-adres, dat we niet bewaren. Stuurden we uw bedrijf een eigen link naar een demo, dan zien we wanneer en hoe vaak die geopend wordt, uit welk land en op welk type toestel. We weten niet welke persoon kijkt. Zo weten we of een voorstel interesse wekt en of we het opvolgen. Grond: gerechtvaardigd belang (art. 6.1.f). U kunt hiertegen altijd bezwaar maken.
+
 ## 4. Verwerkers
 
 We werken met zorgvuldig gekozen dienstverleners, waar mogelijk in de EU en met een verwerkersovereenkomst:
@@ -54,6 +64,8 @@ We werken met zorgvuldig gekozen dienstverleners, waar mogelijk in de EU en met 
 - **Microsoft 365 en Google Workspace:** zakelijke e-mail
 - **Google (Analytics, Ads) en LinkedIn:** statistiek en advertentiemeting, enkel met toestemming
 
+VIES (Europese Commissie) en Photon (komoot, Duitsland) zijn geen verwerkers voor ons. Het zijn opzoekdiensten die enkel de gegevens uit 3.9 krijgen.
+
 ## 5. Doorgifte buiten de EU
 
 Sommige dienstverleners (bv. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) kunnen gegevens verwerken buiten de Europese Economische Ruimte, ook in de VS. Dat gebeurt onder de standaardcontractbepalingen van de Europese Commissie en, waar van toepassing, het EU-US Data Privacy Framework.
@@ -69,6 +81,9 @@ Sommige dienstverleners (bv. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) 
 - **Toegangslogs klantenportaal:** 24 maanden
 - **Server- en beveiligingslogboeken:** ongeveer 90 dagen
 - **Google Analytics:** 14 maanden
+- **Prijsramingen zonder vervolg:** 12 maanden na het laatste contact
+- **Bezoeken aan demo's via een eigen link:** 12 maanden
+- **Bezoektellingen van de website:** 25 maanden
 
 ## 7. Uw rechten
 
@@ -82,4 +97,4 @@ We beschermen gegevens met HTTPS, hosting in de EU met firewall, toegangscontrol
 
 We passen deze verklaring aan wanneer onze werkwijze verandert. De datum bovenaan toont de laatste versie.
 
-*Laatst bijgewerkt: 30 november 2026. Wijzigingshistoriek: 30 november 2026 onderdeel veilig secrets delen (3.8) toegevoegd. 16 november 2026 verklaringen van semanu.eu en semanu.be samengevoegd, onderdeel zakelijke prospectie (3.4) toegevoegd, recht van bezwaar verduidelijkt. 16 oktober 2026 (semanu.eu) en augustus 2026 (semanu.be): vorige versies.*
+*Versie 2.3, laatst bijgewerkt: 27 december 2026. Wijzigingshistoriek: 27 december 2026 (2.3) onderdelen prijs berekenen (3.9) en bezoeken aan website en demo's (3.10) toegevoegd. 23 december 2026 (2.2) agenda van Calendly in 3.6. 30 november 2026 (2.1) onderdeel veilig secrets delen (3.8) toegevoegd. 16 november 2026 (2.0) verklaringen van semanu.eu en semanu.be samengevoegd, onderdeel zakelijke prospectie (3.4) toegevoegd, recht van bezwaar verduidelijkt. 16 oktober 2026 (semanu.eu) en augustus 2026 (semanu.be): vorige versies.*

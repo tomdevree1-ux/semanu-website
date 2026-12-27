@@ -1,6 +1,7 @@
 ---
 title: "Datenschutzerklärung"
-updated: "2026-12-23"
+updated: "2026-12-27"
+version: "2.3"
 ---
 
 Diese Erklärung beschreibt, wie SEMANU personenbezogene Daten auf semanu.eu, semanu.be, im Kundenportal und in unseren geschäftlichen Kontakten verarbeitet. Sie folgt der Datenschutz-Grundverordnung (DSGVO) und dem belgischen Datenschutzrecht.
@@ -38,6 +39,15 @@ Wir verarbeiten nur die Daten, die wir für die unten genannten Zwecke benötige
 
 **3.8 Secrets sicher teilen.** Über semanu.eu/secrets können Sie Passwörter und andere vertrauliche Daten mit uns austauschen. Der Inhalt wird in Ihrem Browser verschlüsselt. Der Schlüssel ist nur Teil des Links, den der Empfänger per E-Mail erhält, und wird von SEMANU nirgends gespeichert. Wir verarbeiten nur die E-Mail-Adressen von Absender und Empfänger, die Beschreibung, Zeitpunkte und eine gehashte IP-Adresse und senden per E-Mail einen Code und den Link. Der verschlüsselte Inhalt wird gelöscht, sobald er gelesen wurde oder nach 7 Tagen, die übrigen Daten nach 90 Tagen. Grundlage: Vertragserfüllung oder vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b) und berechtigtes Interesse an der Sicherheit (Art. 6 Abs. 1 lit. f).
 
+**3.9 Preis berechnen, Preisschätzungen und Angebote.** Berechnen Sie auf unserer Website einen Preis und fordern Sie die Preisschätzung an, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen, Ihre USt-IdNr., Ihre Adresse, Ihre Auswahl und die berechneten Beträge. Wir erstellen daraus ein PDF, senden es Ihnen per E-Mail und speichern die Anfrage in unserem CRM. Dieselben Daten verwenden wir für ein Angebot oder einen Auftrag. Um Ihnen Tipparbeit zu ersparen, fragt unser Server zwei Dinge ab:
+
+- **USt-IdNr.:** Wir senden nur die Nummer an VIES, den Dienst der Europäischen Kommission, und erhalten den registrierten Namen und die Adresse.
+- **Straßenname:** Wir senden Land, Postleitzahl, Ort und die eingegebene Straße an Photon von komoot (Deutschland) und erhalten Vorschläge. Die Hausnummer senden wir nicht mit.
+
+Keiner der beiden Dienste erhält von uns Ihren Namen, Ihre E-Mail-Adresse oder Ihre IP-Adresse. Sie können auch alles selbst ausfüllen. Grundlage: vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b).
+
+**3.10 Besuche auf unserer Website und in Demos.** Wir zählen die Besuche auf semanu.eu selbst und ohne Cookies: die Seite, die verweisende Website, den Browser und einen Code, der sich täglich ändert. Er wird unter anderem aus der IP-Adresse berechnet, die wir nicht speichern. Haben wir Ihrem Unternehmen einen eigenen Link zu einer Demo gesendet, sehen wir, wann und wie oft er geöffnet wird, aus welchem Land und auf welchem Gerätetyp. Wir wissen nicht, welche Person zusieht. So erkennen wir, ob ein Vorschlag auf Interesse stößt und ob wir nachfassen. Grundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f). Sie können dem jederzeit widersprechen.
+
 ## 4. Auftragsverarbeiter
 
 Wir arbeiten mit sorgfältig ausgewählten Dienstleistern, wo möglich in der EU und mit einem Auftragsverarbeitungsvertrag:
@@ -54,6 +64,8 @@ Wir arbeiten mit sorgfältig ausgewählten Dienstleistern, wo möglich in der EU
 - **Microsoft 365 und Google Workspace:** geschäftliche E-Mail
 - **Google (Analytics, Ads) und LinkedIn:** Statistik und Werbemessung, nur mit Einwilligung
 
+VIES (Europäische Kommission) und Photon (komoot, Deutschland) sind keine Auftragsverarbeiter von uns. Es sind Auskunftsdienste, die nur die Daten aus 3.9 erhalten.
+
 ## 5. Übermittlung außerhalb der EU
 
 Einige Dienstleister (z. B. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, auch in den USA. Dies erfolgt auf Grundlage der Standardvertragsklauseln der Europäischen Kommission und, soweit anwendbar, des EU-US Data Privacy Framework.
@@ -69,6 +81,9 @@ Einige Dienstleister (z. B. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) k
 - **Zugriffsprotokolle des Kundenportals:** 24 Monate
 - **Server- und Sicherheitsprotokolle:** etwa 90 Tage
 - **Google Analytics:** 14 Monate
+- **Preisschätzungen ohne Folgeauftrag:** 12 Monate nach dem letzten Kontakt
+- **Besuche in Demos über einen eigenen Link:** 12 Monate
+- **Besuchszählungen der Website:** 25 Monate
 
 ## 7. Ihre Rechte
 
@@ -82,4 +97,4 @@ Wir schützen Daten mit HTTPS, Hosting in der EU mit Firewall, Zugriffskontrolle
 
 Wir passen diese Erklärung an, wenn sich unsere Arbeitsweise ändert. Das Datum oben zeigt die aktuelle Fassung.
 
-*Zuletzt aktualisiert: 30. November 2026. Änderungshistorie: 30. November 2026 Abschnitt Secrets sicher teilen (3.8) ergänzt. 16. November 2026 Erklärungen von semanu.eu und semanu.be zusammengeführt, Abschnitt geschäftliche Akquise (3.4) ergänzt, Widerspruchsrecht verdeutlicht. 16. Oktober 2026 (semanu.eu) und August 2026 (semanu.be): frühere Fassungen.*
+*Version 2.3, zuletzt aktualisiert: 27. Dezember 2026. Änderungshistorie: 27. Dezember 2026 (2.3) Abschnitte Preis berechnen (3.9) und Besuche auf Website und in Demos (3.10) ergänzt. 23. Dezember 2026 (2.2) Kalender von Calendly in 3.6. 30. November 2026 (2.1) Abschnitt Secrets sicher teilen (3.8) ergänzt. 16. November 2026 (2.0) Erklärungen von semanu.eu und semanu.be zusammengeführt, Abschnitt geschäftliche Akquise (3.4) ergänzt, Widerspruchsrecht verdeutlicht. 16. Oktober 2026 (semanu.eu) und August 2026 (semanu.be): frühere Fassungen.*

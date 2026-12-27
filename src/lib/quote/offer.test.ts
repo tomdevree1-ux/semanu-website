@@ -115,6 +115,9 @@ describe('order form', () => {
     expect(orderTerms('erp', 'nl', true)).toBeNull();
     expect(orderTerms('configurator', 'nl', true)).not.toBeNull();
   });
+  it('nothing written for one client', () => {
+    for (const lang of ['nl', 'en'] as const) expect(JSON.stringify(orderTerms('configurator', lang, true))).not.toMatch(/Austral|Outdoor|Stelacon/);
+  });
   it('the client becomes the owner', () => {
     for (const lang of ['nl', 'en'] as const) expect(JSON.stringify(orderTerms('configurator', lang, true)!.terms[5])).toMatch(/wordt eigenaar van de Broncode|becomes the owner of the Source Code/);
   });

@@ -1,6 +1,7 @@
 ---
 title: "Privacy Policy"
-updated: "2026-12-23"
+updated: "2026-12-27"
+version: "2.3"
 ---
 
 This policy explains how SEMANU processes personal data on semanu.eu, semanu.be, in the client portal and in our business contacts. It follows the General Data Protection Regulation (GDPR) and Belgian privacy law.
@@ -38,6 +39,15 @@ We only process the data we need for the purposes below. We do not sell personal
 
 **3.8 Sharing secrets securely.** Through semanu.eu/secrets you can exchange passwords and other confidential data with us. The content is encrypted in your browser. The key is only part of the link the recipient receives by email and SEMANU does not store it anywhere. We only process the sender's and recipient's email addresses, the description, timestamps and a hashed IP address, and we email a code and the link. The encrypted content is deleted as soon as it is read or after 7 days, the other data after 90 days. Legal basis: performance of the contract or steps prior to a contract (Art. 6.1.b) and legitimate interest in security (Art. 6.1.f).
 
+**3.9 Calculating a price, price estimates and offers.** If you calculate a price on our website and request the price estimate, we process your name, email address, company, VAT number, address, your choices and the calculated amounts. We turn them into a PDF, email it to you and keep the request in our CRM. We use the same data for an offer or order form. To save you typing, our server looks up two things:
+
+- **VAT number:** we only send the number to VIES, the service of the European Commission, and receive the registered name and address.
+- **Street name:** we send the country, postcode, town and the street you type to Photon by komoot (Germany) and receive suggestions. We do not send the house number.
+
+Neither of them receives your name, email address or IP address from us. You can also fill in everything yourself. Legal basis: steps prior to a contract (Art. 6.1.b).
+
+**3.10 Visits to our website and demos.** We count visits to semanu.eu ourselves and without cookies: the page, the referring website, the browser and a code that changes every day. It is calculated from the IP address among other things, which we do not store. If we sent your company its own link to a demo, we see when and how often it is opened, from which country and on which type of device. We do not know which person is looking. This tells us whether a proposal is of interest and whether to follow it up. Legal basis: legitimate interest (Art. 6.1.f). You can object to this at any time.
+
 ## 4. Processors
 
 We work with carefully selected service providers, in the EU where possible and with a data processing agreement:
@@ -54,6 +64,8 @@ We work with carefully selected service providers, in the EU where possible and 
 - **Microsoft 365 and Google Workspace:** business email
 - **Google (Analytics, Ads) and LinkedIn:** analytics and ad measurement, only with consent
 
+VIES (European Commission) and Photon (komoot, Germany) are not our processors. They are lookup services that only receive the data described in 3.9.
+
 ## 5. Transfers outside the EU
 
 Some providers (e.g. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) may process data outside the European Economic Area, including in the US. This takes place under the Standard Contractual Clauses of the European Commission and, where applicable, the EU-US Data Privacy Framework.
@@ -69,6 +81,9 @@ Some providers (e.g. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) may proc
 - **Client portal access logs:** 24 months
 - **Server and security logs:** about 90 days
 - **Google Analytics:** 14 months
+- **Price estimates without follow-up:** 12 months after the last contact
+- **Visits to demos through a company link:** 12 months
+- **Website visit counts:** 25 months
 
 ## 7. Your rights
 
@@ -82,4 +97,4 @@ We protect data with HTTPS, hosting in the EU with a firewall, access control wi
 
 We update this policy when our way of working changes. The date at the top shows the latest version.
 
-*Last updated: 30 November 2026. Change history: 30 November 2026 section on sharing secrets securely (3.8) added. 16 November 2026 policies of semanu.eu and semanu.be merged, section on business prospecting (3.4) added, right to object clarified. 16 October 2026 (semanu.eu) and August 2026 (semanu.be): previous versions.*
+*Version 2.3, last updated: 27 December 2026. Change history: 27 December 2026 (2.3) sections on calculating a price (3.9) and visits to the website and demos (3.10) added. 23 December 2026 (2.2) Calendly calendar in 3.6. 30 November 2026 (2.1) section on sharing secrets securely (3.8) added. 16 November 2026 (2.0) policies of semanu.eu and semanu.be merged, section on business prospecting (3.4) added, right to object clarified. 16 October 2026 (semanu.eu) and August 2026 (semanu.be): previous versions.*

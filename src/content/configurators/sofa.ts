@@ -30,15 +30,18 @@ export const SOFA: ProductPage = {
       heroCta: 'Plan een demo',
       heroDemoCta: 'Probeer hem zelf',
       heroImageAlt: '3D-configurator voor sofa’s met vijf opstellingen, vijf stoffen, afmetingen en een richtprijs',
-      // Counted in the demo: five shapes of which three exist left and right (8), times five fabrics.
+      // 62%: median share of phone sessions of 85 home and furniture shops, Littledata, 21 Sep to 19 Dec 2026.
+      // Not our own clients' numbers: our terms (article 18) keep those for the client.
+      // 40: counted in the demo, five shapes of which three exist left and right (8), times five fabrics.
       facts: {
-        title: 'Eén sofa, veertig uitvoeringen',
+        title: 'Uw klant kiest zijn sofa op zijn smartphone',
         items: [
-          { value: '5', label: 'opstellingen, van een zetel met longchair tot een U-vorm' },
-          { value: '5', label: 'stoffen: bouclé, fluweel, linnen, chenille en wol' },
-          { value: '40', label: 'uitvoeringen in 3D, zonder fotoshoot per combinatie' },
+          { value: '62%', label: 'van de bezoeken aan een doorsnee webshop voor wonen en meubelen komt van een smartphone' },
+          { value: '1', label: 'configurator voor smartphone, tablet en het scherm in uw winkel, zonder app' },
+          { value: '40', label: 'uitvoeringen in onze demo, zonder fotoshoot per combinatie' },
         ],
-        note: 'Geteld in onze eigen demo hieronder. Drie van de vijf opstellingen bestaan links en rechts.',
+        note: 'Mediaan van 85 webshops, september tot december 2026.',
+        source: { label: 'Bron: Littledata', href: 'https://www.littledata.io/benchmarks/mobile-traffic-share' },
       },
       demo: {
         title: 'Stel zelf een sofa samen',
@@ -65,13 +68,13 @@ export const SOFA: ProductPage = {
           solution: 'U voegt een stof één keer toe en ze werkt op elk element van uw collectie.',
         },
         {
-          title: 'De prijs komt pas na een mail',
-          today: 'Elementen, stofgroep en opties bepalen samen de prijs. Dat rekent een verkoper nu uit.',
-          solution: 'De configurator rekent met uw prijsregels en toont de richtprijs bij elke keuze.',
+          title: 'Realtime prijzen',
+          today: 'Elementen, stofgroep en opties bepalen samen de prijs. Nu wacht uw klant op een mail van uw verkoper.',
+          solution: 'De configurator rekent met uw prijsregels en past de prijs bij elke keuze meteen aan.',
         },
       ],
       featuresTitle: 'Wat uw sofaconfigurator kan',
-      featuresText: 'U kiest zelf welke onderdelen u nodig hebt. Later uitbreiden kan ook.',
+      featuresText: 'Dit zijn de onderdelen die meubelmerken het vaakst nodig hebben. U kiest wat bij uw collectie past.',
       features: [
         {
           title: 'Modulair samenstellen',
@@ -83,7 +86,7 @@ export const SOFA: ProductPage = {
         {
           title: 'Stoffen met structuur',
           text: 'Elke stof krijgt haar eigen textuur en haar eigen stofgroep. Kiest uw klant een duurdere stof, dan past de prijs zich aan.',
-          image: { src: '/configurators/sofa/fabric.jpg', alt: 'Detail van een hoekzetel in chenille met zichtbare weefstructuur' },
+          image: { src: '/configurators/sofa/fabric-swatch.jpg', alt: 'Lap chenille van dichtbij, met zichtbare weefstructuur en een omgeslagen hoek' },
         },
         {
           title: 'Afmetingen in beeld',
@@ -92,6 +95,11 @@ export const SOFA: ProductPage = {
         },
         { title: 'Bekijken in de woonkamer', text: 'Met AR zet uw klant de sofa via zijn smartphone op ware grootte in de kamer.' },
       ],
+      custom: {
+        title: 'Een configurator op maat',
+        text: 'Wij bouwen uw configurator rond uw collectie, uw prijsregels en uw huisstijl. Wilt u een functie die hier niet staat, zoals een keuze voor poten en kussens, een eigen kortingsregel of een prijslijst per dealer? Dan maken we ze voor u.',
+        cta: 'Bespreek uw wens',
+      },
       integrationTitle: 'Past in uw webshop en uw ERP',
       integrationText:
         'De configurator draait in uw bestaande website of webshop. Samenstelling, prijs en klantgegevens gaan via een koppeling naar uw ERP, PIM of CRM, zolang dat systeem een koppeling toelaat.',
@@ -111,6 +119,10 @@ export const SOFA: ProductPage = {
         {
           q: 'Kan een klant onmogelijke combinaties van elementen kiezen?',
           a: 'Nee, de configurator toont alleen combinaties die u ook echt maakt. Vooraf leggen we samen vast welke zitelementen, hoeken en longchairs op elkaar aansluiten en wat links of rechts kan. Die regels zitten in de configurator, zodat uw verkoper een samenstelling niet meer op haalbaarheid moet nakijken.',
+        },
+        {
+          q: 'Kunnen jullie de sofaconfigurator aanpassen aan onze wensen?',
+          a: 'Ja, u krijgt een configurator op maat. We bouwen hem rond uw collectie, uw prijsregels en uw huisstijl. Hebt u een functie nodig die niet op deze pagina staat, dan maken we die voor u. Ook als uw configurator al online staat, voegen we nieuwe functies toe. U kent vooraf de prijs.',
         },
         {
           q: 'Hoe rekent de configurator met stofgroepen?',

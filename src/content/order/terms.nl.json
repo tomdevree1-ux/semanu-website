@@ -209,7 +209,7 @@
    "title": "Persoonsgegevens",
    "items": [
     {
-     "text": "Voor de Leads is de Klant verwerkingsverantwoordelijke en SEMANU verwerker in de zin van de Algemene Verordening Gegevensbescherming (AVG). Voor een Klant in Zwitserland geldt dit ook in de zin van de Zwitserse federale wet betreffende de gegevensbescherming (DSG), voor een Klant in Australië in de zin van de Privacy Act 1988 en de Australian Privacy Principles. Voor een Klant buiten de Europese Unie blijft de Klant verantwoordelijk voor de naleving van de gegevensbescherming in zijn eigen land."
+     "text": "Voor de Leads is de Klant verwerkingsverantwoordelijke en SEMANU verwerker in de zin van de Algemene Verordening Gegevensbescherming (AVG). Voor een Klant in Zwitserland geldt dit ook in de zin van de Zwitserse federale wet betreffende de gegevensbescherming (DSG). Voor een Klant buiten de Europese Unie blijft de Klant verantwoordelijk voor de naleving van de gegevensbescherming in zijn eigen land."
     },
     {
      "text": "SEMANU verwerkt de identificatie- en contactgegevens (zoals naam, e-mailadres, telefoonnummer en adres) en de configuratie van bezoekers die via de Configurator een aanvraag versturen. Ze verwerkt ook de gegevens van de gebruikers van de beheeromgeving, zoals medewerkers en dealers van de Klant. Dat gebeurt zolang de overeenkomst loopt en uitsluitend om de Configurator te laten werken en de aanvragen aan de Klant te bezorgen."
@@ -218,7 +218,7 @@
      "text": "SEMANU verwerkt de Leads alleen volgens de schriftelijke instructies van de Klant en meldt het de Klant onmiddellijk als een instructie volgens haar in strijd is met de AVG. SEMANU neemt passende technische en organisatorische maatregelen, legt haar medewerkers en onderaannemers geheimhouding op en meldt een datalek zonder onredelijke vertraging aan de Klant. SEMANU helpt de Klant redelijkerwijs bij verzoeken van betrokkenen en bij zijn verplichtingen inzake beveiliging, datalekken en gegevensbeschermingseffectbeoordelingen."
     },
     {
-     "text": "SEMANU host de Configurator en de databank met Leads op servers binnen de Europese Unie, tenzij Bijlage 3 voor een Klant buiten Europa een regio dichter bij de Klant vermeldt. Gegevens worden niet buiten de Europese Economische Ruimte doorgegeven, tenzij naar een land met een passend beschermingsniveau of met passende waarborgen zoals voorzien in de AVG. Dat kan het geval zijn voor een subverwerker die e-mails verstuurt of die het aanvraagformulier beveiligt tegen spam en misbruik, zoals Cloudflare."
+     "text": "SEMANU host de Configurator en de databank met Leads op servers binnen de Europese Unie. Gegevens worden niet buiten de Europese Economische Ruimte doorgegeven, tenzij naar een land met een passend beschermingsniveau of met passende waarborgen zoals voorzien in de AVG. Dat kan het geval zijn voor een subverwerker die e-mails verstuurt of die het aanvraagformulier beveiligt tegen spam en misbruik, zoals Cloudflare."
     },
     {
      "text": "SEMANU mag subverwerkers inschakelen, zoals een hostingpartner of e-maildienst. De actuele lijst van subverwerkers staat in Bijlage 3, die bij de Opdrachtbon hoort. SEMANU meldt een nieuwe subverwerker vooraf aan de Klant, die daartegen binnen 14 dagen gemotiveerd bezwaar kan maken."

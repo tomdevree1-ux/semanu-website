@@ -85,7 +85,15 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-[15px] text-ink-soft">{c.facts.note}</p>
+            <p className="mt-5 text-[15px] text-ink-soft">
+              {c.facts.note}
+              {c.facts.source && (
+                <>
+                  {' '}
+                  <a href={c.facts.source.href} target="_blank" rel="noopener" className="text-mint-deep underline underline-offset-4">{c.facts.source.label}</a>
+                </>
+              )}
+            </p>
           </div>
         </section>
       )}
@@ -133,6 +141,15 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
             {c.features.map((f) => (
               <FeatureCard key={f.title} feature={f} />
             ))}
+          </div>
+          <div className={`mt-5 grid items-center gap-x-12 gap-y-6 rounded-[24px] bg-navy text-white lg:grid-cols-[1fr_auto] ${PAD}`} style={{ backgroundImage: DARK_GRADIENT }}>
+            <div>
+              <h3 className={`${CARD_H2} !text-white`}>{c.custom.title}</h3>
+              <p className="mt-3 max-w-[72ch] text-[clamp(17px,1.2vw,19px)] leading-[1.6] text-paper/85">{c.custom.text}</p>
+            </div>
+            <TrackedLink href={CTA_HREF} className="btn btn-spark justify-self-start" {...cta('custom')}>
+              {c.custom.cta} <Arrow />
+            </TrackedLink>
           </div>
         </div>
       </section>

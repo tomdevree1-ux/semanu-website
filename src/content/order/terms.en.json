@@ -209,7 +209,7 @@
    "title": "Personal data",
    "items": [
     {
-     "text": "For the Leads, the Client is the controller and SEMANU the processor within the meaning of the General Data Protection Regulation (GDPR). For a Client in Switzerland this also applies within the meaning of the Swiss Federal Act on Data Protection (FADP) and for a Client in Australia within the meaning of the Privacy Act 1988 and the Australian Privacy Principles. A Client outside the European Union remains responsible for compliance with data protection law in its own country."
+     "text": "For the Leads, the Client is the controller and SEMANU the processor within the meaning of the General Data Protection Regulation (GDPR). For a Client in Switzerland this also applies within the meaning of the Swiss Federal Act on Data Protection (FADP). A Client outside the European Union remains responsible for compliance with data protection law in its own country."
     },
     {
      "text": "SEMANU processes the identification and contact details (such as name, email address, telephone number and address) and the configuration of visitors who send a request through the Configurator. It also processes the data of users of the admin environment, such as the Client’s staff and dealers. It does so for as long as the agreement runs and solely to operate the Configurator and deliver the requests to the Client."
@@ -218,7 +218,7 @@
      "text": "SEMANU processes the Leads only on the Client’s written instructions and informs the Client immediately if, in its view, an instruction breaches the GDPR. SEMANU takes appropriate technical and organisational measures, imposes confidentiality on its staff and subcontractors and reports a data breach to the Client without undue delay. SEMANU reasonably assists the Client with requests from data subjects and with its obligations regarding security, data breaches and data protection impact assessments."
     },
     {
-     "text": "SEMANU hosts the Configurator and the database with Leads on servers within the European Union, unless Annex 3 states a region closer to the Client for a Client outside Europe. Data is not transferred outside the European Economic Area, except to a country with an adequate level of protection or with appropriate safeguards as provided for in the GDPR. This may be the case for a subprocessor that sends emails or protects the request form against spam and abuse, such as Cloudflare."
+     "text": "SEMANU hosts the Configurator and the database with Leads on servers within the European Union. Data is not transferred outside the European Economic Area, except to a country with an adequate level of protection or with appropriate safeguards as provided for in the GDPR. This may be the case for a subprocessor that sends emails or protects the request form against spam and abuse, such as Cloudflare."
     },
     {
      "text": "SEMANU may use subprocessors, such as a hosting partner or email service. The current list of subprocessors is set out in Annex 3 to the Order Form. SEMANU informs the Client in advance of a new subprocessor. The Client may raise a reasoned objection within 14 days."

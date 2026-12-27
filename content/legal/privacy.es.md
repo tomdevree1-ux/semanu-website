@@ -1,6 +1,7 @@
 ---
 title: "Política de privacidad"
-updated: "2026-12-23"
+updated: "2026-12-27"
+version: "2.3"
 ---
 
 Esta política explica cómo SEMANU trata los datos personales en semanu.eu, semanu.be, en el portal de clientes y en nuestros contactos profesionales. Sigue el Reglamento General de Protección de Datos (RGPD) y la legislación belga de privacidad.
@@ -38,6 +39,15 @@ Solo tratamos los datos que necesitamos para los fines indicados a continuación
 
 **3.8 Compartir secretos de forma segura.** A través de semanu.eu/secrets puede intercambiar con nosotros contraseñas y otros datos confidenciales. El contenido se cifra en su navegador. La clave solo forma parte del enlace que el destinatario recibe por correo y SEMANU no la guarda en ningún sitio. Solo tratamos las direcciones de correo del remitente y del destinatario, la descripción, las horas y una dirección IP cifrada mediante hash, y enviamos por correo un código y el enlace. El contenido cifrado se elimina en cuanto se lee o a los 7 días, y los demás datos a los 90 días. Base: ejecución del contrato o medidas precontractuales (art. 6.1.b) e interés legítimo en la seguridad (art. 6.1.f).
 
+**3.9 Cálculo de precios, estimaciones y presupuestos.** Si calcula un precio en nuestro sitio y solicita la estimación, tratamos su nombre, correo electrónico, empresa, número de IVA, dirección, sus elecciones y los importes calculados. Con ello creamos un PDF, se lo enviamos por correo y guardamos la solicitud en nuestro CRM. Usamos los mismos datos para un presupuesto o una orden de pedido. Para ahorrarle trabajo, nuestro servidor consulta dos cosas:
+
+- **Número de IVA:** solo enviamos el número a VIES, el servicio de la Comisión Europea, y recibimos el nombre y la dirección registrados.
+- **Nombre de la calle:** enviamos el país, el código postal, la localidad y la calle que escribe a Photon de komoot (Alemania) y recibimos sugerencias. No enviamos el número de la casa.
+
+Ninguno de los dos recibe de nosotros su nombre, su correo electrónico ni su dirección IP. También puede rellenarlo todo usted mismo. Base: medidas precontractuales (art. 6.1.b).
+
+**3.10 Visitas a nuestro sitio y a las demos.** Contamos nosotros mismos las visitas a semanu.eu, sin cookies: la página, el sitio de procedencia, el navegador y un código que cambia cada día. Se calcula, entre otros datos, a partir de la dirección IP, que no guardamos. Si enviamos a su empresa un enlace propio a una demo, vemos cuándo y cuántas veces se abre, desde qué país y en qué tipo de dispositivo. No sabemos qué persona la mira. Así sabemos si una propuesta despierta interés y si debemos darle seguimiento. Base: interés legítimo (art. 6.1.f). Puede oponerse en cualquier momento.
+
 ## 4. Encargados del tratamiento
 
 Trabajamos con proveedores elegidos con cuidado, en la UE siempre que es posible y con un contrato de encargo del tratamiento:
@@ -54,6 +64,8 @@ Trabajamos con proveedores elegidos con cuidado, en la UE siempre que es posible
 - **Microsoft 365 y Google Workspace:** correo electrónico profesional
 - **Google (Analytics, Ads) y LinkedIn:** estadísticas y medición publicitaria, solo con consentimiento
 
+VIES (Comisión Europea) y Photon (komoot, Alemania) no son encargados nuestros. Son servicios de consulta que solo reciben los datos descritos en 3.9.
+
 ## 5. Transferencias fuera de la UE
 
 Algunos proveedores (p. ej. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) pueden tratar datos fuera del Espacio Económico Europeo, también en EE. UU. Esto se hace al amparo de las cláusulas contractuales tipo de la Comisión Europea y, cuando proceda, del EU-US Data Privacy Framework.
@@ -69,6 +81,9 @@ Algunos proveedores (p. ej. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) p
 - **Registros de acceso al portal de clientes:** 24 meses
 - **Registros del servidor y de seguridad:** unos 90 días
 - **Google Analytics:** 14 meses
+- **Estimaciones sin continuidad:** 12 meses después del último contacto
+- **Visitas a demos mediante un enlace propio de la empresa:** 12 meses
+- **Recuento de visitas del sitio:** 25 meses
 
 ## 7. Sus derechos
 
@@ -82,4 +97,4 @@ Protegemos los datos con HTTPS, alojamiento en la UE con cortafuegos, control de
 
 Adaptamos esta política cuando cambia nuestra forma de trabajar. La fecha de arriba indica la versión más reciente.
 
-*Última actualización: 30 de noviembre de 2026. Historial de cambios: 30 de noviembre de 2026 sección sobre compartir secretos de forma segura (3.8) añadida. 16 de noviembre de 2026 políticas de semanu.eu y semanu.be unificadas, sección de prospección comercial (3.4) añadida, derecho de oposición aclarado. 16 de octubre de 2026 (semanu.eu) y agosto de 2026 (semanu.be): versiones anteriores.*
+*Versión 2.3, última actualización: 27 de diciembre de 2026. Historial de cambios: 27 de diciembre de 2026 (2.3) secciones sobre cálculo de precios (3.9) y visitas al sitio y a las demos (3.10) añadidas. 23 de diciembre de 2026 (2.2) agenda de Calendly en 3.6. 30 de noviembre de 2026 (2.1) sección sobre compartir secretos de forma segura (3.8) añadida. 16 de noviembre de 2026 (2.0) políticas de semanu.eu y semanu.be unificadas, sección de prospección comercial (3.4) añadida, derecho de oposición aclarado. 16 de octubre de 2026 (semanu.eu) y agosto de 2026 (semanu.be): versiones anteriores.*

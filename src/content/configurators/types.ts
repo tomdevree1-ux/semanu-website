@@ -23,7 +23,7 @@ export type ProductPageCopy = {
   heroDemoCta: string;
   heroImageAlt: string;
   /** 2. Figures, only when they can be proven */
-  facts?: { title: string; items: { value: string; label: string }[]; note: string };
+  facts?: { title: string; items: { value: string; label: string }[]; note: string; source?: { label: string; href: string } };
   /** 3. Live demo: the text says what can be changed, since a crawler cannot read the 3D */
   demo: { title: string; text: string; button: string; frameTitle: string; openLink: string };
   /** 4. Pain points of this trade */
@@ -33,6 +33,8 @@ export type ProductPageCopy = {
   featuresTitle: string;
   featuresText: string;
   features: Feature[];
+  /** Under the features: we build what is not in the list as well. */
+  custom: { title: string; text: string; cta: string };
   /** 6. Integrations and ownership */
   integrationTitle: string;
   integrationText: string;

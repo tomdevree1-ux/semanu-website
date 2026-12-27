@@ -32,9 +32,9 @@ describe.each(pages)('configurator page $slug in $locale', ({ page, locale, copy
     for (const f of copy.features) expect(sentences(f.text)).toBeLessThanOrEqual(2);
   });
 
-  it('answers five or six questions in 40 to 60 words', () => {
+  it('answers five to seven questions in 40 to 60 words', () => {
     expect(copy.faq.length).toBeGreaterThanOrEqual(5);
-    expect(copy.faq.length).toBeLessThanOrEqual(6);
+    expect(copy.faq.length).toBeLessThanOrEqual(7);
     for (const f of copy.faq) {
       expect(words(f.a), f.q).toBeGreaterThanOrEqual(40);
       expect(words(f.a), f.q).toBeLessThanOrEqual(60);

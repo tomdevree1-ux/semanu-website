@@ -13,6 +13,8 @@ const UPDATED_LABEL: Record<string, string> = {
   es: 'Última actualización',
 };
 
+const VERSION_LABEL: Record<string, string> = { de: 'Version', fr: 'Version', en: 'Version', nl: 'Versie', es: 'Versión' };
+
 // One-line factual meta description per locale (house copy rules: no dashes, no
 // comma before und/et/and, standard German ß).
 const DESC: Record<string, string> = {
@@ -62,6 +64,7 @@ export default async function DatenschutzPage({
           <h1 className="h2">{doc.title}</h1>
           {doc.updated ? (
             <p className="mt-2 text-sm text-ink-soft">
+              {doc.version ? `${VERSION_LABEL[locale] ?? VERSION_LABEL.de} ${doc.version} - ` : ''}
               {UPDATED_LABEL[locale] ?? UPDATED_LABEL.de} {formatDate(doc.updated, locale)}
             </p>
           ) : null}

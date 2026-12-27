@@ -2,9 +2,10 @@ import 'server-only';
 import en from './terms.en.json';
 import nl from './terms.nl.json';
 
-// General terms version 1.5 of 18 November 2026 and the SLA, word for word as in order form
-// 2026-020 (Dutch concept and signed English version): the client becomes the owner. Only
-// the names of the levels follow the website, SLA Essential and SLA Premium.
+// General terms and SLA: the client becomes the owner. Version 1.6 of 27 December 2026 is
+// version 1.5 without its two passages for a client in Australia (13.1 Privacy Act, 13.4
+// server region), which came from order form 2026-020. For a client there, put them back
+// in the special arrangements.
 
 export type TermItem = { text?: string; bullets?: string[]; /** Not numbered. */ plain?: boolean; table?: { head: string[]; rows: string[][] } };
 export type Article = { title: string; items: TermItem[] };
@@ -12,8 +13,8 @@ export type OrderTerms = { version: string; intro: string; terms: Article[]; sla
 export type OrderLang = 'nl' | 'en';
 
 const CONFIGURATOR: Record<OrderLang, OrderTerms> = {
-  nl: { version: '1.5, 18 november 2026', intro: 'Voor de ontwikkeling, hosting en het onderhoud van 3D configuratoren.', ...nl },
-  en: { version: '1.5, 18 November 2026', intro: 'For the development, hosting and maintenance of 3D configurators.', ...en },
+  nl: { version: '1.6, 27 december 2026', intro: 'Voor de ontwikkeling, hosting en het onderhoud van 3D configuratoren.', ...nl },
+  en: { version: '1.6, 27 December 2026', intro: 'For the development, hosting and maintenance of 3D configurators.', ...en },
 };
 
 /**
@@ -68,7 +69,7 @@ function software(base: OrderTerms): OrderTerms {
       table: i.table && { ...i.table, rows: i.table.rows.map((r) => r.map((c) => c.replace('De Toepassing is niet bereikbaar, laadt niet of bezoekers kunnen geen aanvraag versturen.', 'De Toepassing is niet bereikbaar of de Klant kan er niet mee werken.'))) },
     })),
   }));
-  return { version: '1.5 software op maat, concept 26 december 2026', intro: 'Voor de ontwikkeling, hosting en het onderhoud van software op maat.', terms, sla };
+  return { version: '1.6 software op maat, concept 27 december 2026', intro: 'Voor de ontwikkeling, hosting en het onderhoud van software op maat.', terms, sla };
 }
 
 /** Null: SEMANU has no text for this yet, Tom uploads the order form himself. */
