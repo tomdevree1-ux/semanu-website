@@ -28,7 +28,10 @@ export const sentence = (parts: string[], lang: QuoteLang) =>
 type Lines = (family: string) => QuoteLine[];
 const withText = (l: { name: string; text: string }) => (l.text ? `${l.name} (${l.text})` : l.name);
 /** Never an empty description for what was on request and got a price. */
-const lineText = (l: QuoteLine, lang: QuoteLang) => l.text || (l.settles ? PART_TEXTS[lang].settles[l.settles] : '');
+const lineText = (l: QuoteLine, lang: QuoteLang) => {
+  const t = PART_TEXTS[lang];
+  return l.settles ? `${l.text || t.settles[l.settles]} ${t.inTotal}` : l.text;
+};
 /** What Tom gave a price to is no longer on request. */
 const open = (items: OnRequest[], families: QuoteFamily[]): OnRequest[] => {
   const settled = families.flatMap((f) => f.lines.map((l) => l.settles));
@@ -73,7 +76,15 @@ function configurator(conf: Conf, lang: QuoteLang, copy: QuoteCopy, extra: Extra
         ...(conf.integrations ? [{ name: conf.integrations === 1 ? copy.integrationOne : fill(copy.integrationsText, { n: conf.integrations }), text: texts.integrations }] : []),
       ],
     },
-    { title: extra.extraGroup, rows: lines(CONFIGURATOR).map((l) => ({ name: l.name, text: lineText(l, lang) })) },
+    {
+      title: extra.extraGroup,
+      rows: [
+        ...lines(CONFIGURATOR).map((l) => ({ name: l.name, text: lineText(l, lang) })),
+        // In the list too, so nobody reads the total as the price with the models in it.
+        ...(confOnRequest(conf, copy).some((o) => o.key === 'models') && !lines(CONFIGURATOR).some((l) => l.settles === 'models')
+          ? [{ name: copy.models, text: `${texts.settles.models} ${texts.onTop}`, onRequest: true }] : []),
+      ],
+    },
   ];
   return { groups: groups.filter((g) => g.rows.length), onRequest: confOnRequest(conf, copy) };
 }

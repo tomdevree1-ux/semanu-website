@@ -13,11 +13,17 @@ export type PartTexts = {
   integrations: string;
   /** Under an article line that settles something on request and has no text of its own. */
   settles: { models: string; migration: string; reporting: string };
+  /** After an item on request: it is not in the total yet. */
+  onTop: string;
+  /** After an item that was on request and has a price now. */
+  inTotal: string;
   parts: Record<ConfPart, string>;
 };
 
 export const PART_TEXTS: Record<QuoteLang, PartTexts> = {
   nl: {
+    onTop: 'De prijs krijgt u op aanvraag en komt nog bij het totaal hieronder.',
+    inTotal: 'Deze prijs zit in het totaal hieronder.',
     families: 'We leggen samen vast welke modellen, materialen en kleuren uw klant kan kiezen en welke combinaties mogelijk zijn.',
     logic: 'De prijs rekent mee met elke keuze van uw klant, volgens uw prijslijst en uw regels.',
     languages: 'Uw klant kiest zelf in welke taal hij de configurator gebruikt.',
@@ -44,6 +50,8 @@ export const PART_TEXTS: Record<QuoteLang, PartTexts> = {
     },
   },
   en: {
+    onTop: 'The price is on request and comes on top of the total below.',
+    inTotal: 'This price is part of the total below.',
     families: 'Together we decide which models, materials and colours your customer can choose and which combinations are possible.',
     logic: 'The price follows every choice your customer makes, based on your price list and your rules.',
     languages: 'Your customer chooses the language of the configurator.',
@@ -70,6 +78,8 @@ export const PART_TEXTS: Record<QuoteLang, PartTexts> = {
     },
   },
   de: {
+    onTop: 'Der Preis ist auf Anfrage und kommt zum Gesamtbetrag unten noch hinzu.',
+    inTotal: 'Dieser Preis ist im Gesamtbetrag unten enthalten.',
     families: 'Gemeinsam legen wir fest, welche Modelle, Materialien und Farben Ihr Kunde wählen kann und welche Kombinationen möglich sind.',
     logic: 'Der Preis rechnet bei jeder Auswahl Ihres Kunden mit, nach Ihrer Preisliste und Ihren Regeln.',
     languages: 'Ihr Kunde wählt selbst, in welcher Sprache er den Konfigurator nutzt.',
@@ -96,6 +106,8 @@ export const PART_TEXTS: Record<QuoteLang, PartTexts> = {
     },
   },
   fr: {
+    onTop: 'Le prix est sur demande et s’ajoute au total ci-dessous.',
+    inTotal: 'Ce prix est compris dans le total ci-dessous.',
     families: 'Nous définissons ensemble les modèles, les matériaux et les couleurs au choix de votre client et les combinaisons possibles.',
     logic: 'Le prix suit chaque choix de votre client, selon votre liste de prix et vos règles.',
     languages: 'Votre client choisit lui-même la langue du configurateur.',
@@ -122,6 +134,8 @@ export const PART_TEXTS: Record<QuoteLang, PartTexts> = {
     },
   },
   es: {
+    onTop: 'El precio es a consultar y se suma al total de abajo.',
+    inTotal: 'Este precio está incluido en el total de abajo.',
     families: 'Definimos juntos qué modelos, materiales y colores puede elegir su cliente y qué combinaciones son posibles.',
     logic: 'El precio se calcula con cada elección de su cliente, según su lista de precios y sus reglas.',
     languages: 'Su cliente elige en qué idioma usa el configurador.',

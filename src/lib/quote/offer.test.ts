@@ -89,6 +89,15 @@ describe('offer', () => {
     keep('estimate', (await makeQuote(parse(), { ...meta, number: 'PR-2026-001' }))!.pdf);
     for (const lang of QUOTE_LANGS) expect(EXTRA_COPY[lang].milestones).toHaveLength(5);
   });
+  it('3D models: on request on top of the total, or in it once they have a price', async () => {
+    const choices = { kind: 'configurator', conf: { ...conf, size: 'fixed', models: 'no', parts: ['quote', 'bom', 'cutlist', 'dealers'] }, hosting: 'essential' };
+    const row = (families: unknown[]) => quoteContent(parse({ choices, families })).groups.at(-1)!.rows.at(-1)!;
+    expect(row([])).toMatchObject({ onRequest: true, text: expect.stringContaining('komt nog bij het totaal') });
+    const priced = row([{ id: 'configurator', lines: [{ name: '3D-modellen', once: 900, settles: 'models' }] }]);
+    expect(priced.onRequest).toBeUndefined();
+    expect(priced.text).toContain('zit in het totaal');
+    keep('offer-models', (await makeQuote(parse({ doc: 'offer', choices, terms: { hourly: 95 } }), meta))!.pdf);
+  });
   it('no part without a description', () => {
     for (const lang of QUOTE_LANGS) {
       const all = parse({ lang, choices: { kind: 'configurator', conf: { ...conf, parts: CONF_PART_IDS }, hosting: 'essential' }, families: [{ id: 'configurator', lines: [{ name: 'Modellen', settles: 'models' }] }] });
