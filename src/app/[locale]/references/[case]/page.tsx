@@ -71,10 +71,7 @@ export default async function CasePage({ params }: Props) {
       <JsonLd data={ld} />
       <section className="bg-paper pt-[clamp(28px,3vw,48px)] text-ink">
         <div className="container-site">
-          <ul className="flex flex-wrap gap-2">
-            {c.tags.map((t) => <li key={t} className="rounded-full bg-mint-wash px-4 py-1.5 text-[15px] font-medium text-navy">{t}</li>)}
-          </ul>
-          <h1 className="mt-6 max-w-[20ch] text-balance font-display font-semibold leading-[1.05] tracking-[-0.035em] text-navy text-[clamp(36px,5vw,76px)]">{c.h1}</h1>
+          <h1 className="max-w-[22ch] text-balance font-display font-semibold leading-[1.05] tracking-[-0.035em] text-navy text-[clamp(36px,5vw,76px)]">{c.h1}</h1>
           <p className={`mt-6 max-w-[62ch] ${TEXT}`}><BrandText>{c.intro}</BrandText></p>
           <div className={`relative mt-[clamp(28px,3vw,44px)] aspect-[3/2] overflow-hidden lg:aspect-[2/1] ${ROUND}`}>
             <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1440px) 1296px, 100vw" className="object-cover" />
@@ -109,7 +106,16 @@ export default async function CasePage({ params }: Props) {
       <section className={SECTION}>
         <div className={`container-site ${GAP}`}>
           <h2 className={H2}>{c.builtTitle}</h2>
-          <div className="mt-[clamp(24px,2.6vw,40px)] grid gap-[var(--gap)] lg:grid-cols-5">
+          <ol className={`mt-[clamp(24px,2.6vw,40px)] flex flex-col gap-5 bg-white lg:flex-row lg:gap-0 ${ROUND} ${PAD}`}>
+            {c.flow.map((step, i) => (
+              <li key={step} className="relative flex flex-1 items-center gap-4 lg:flex-col lg:gap-3 lg:text-center">
+                {i > 0 && <span aria-hidden className="absolute -top-5 left-[21px] h-5 w-0.5 bg-mint lg:left-[calc(-50%+22px)] lg:right-[calc(50%+22px)] lg:top-[21px] lg:h-0.5 lg:w-auto" />}
+                <span aria-hidden className={`grid h-11 w-11 shrink-0 place-items-center rounded-full text-[17px] font-semibold ${i === c.flow.length - 1 ? 'bg-navy text-mint' : 'bg-mint-wash text-navy'}`}>{i + 1}</span>
+                <span className="text-[17px] font-semibold leading-snug text-navy">{step}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-[var(--gap)] grid gap-[var(--gap)] lg:grid-cols-5">
             {c.built.map((b, i) => (
               <div key={b.title} className={`${ROUND} ${PAD} ${i % 4 === 0 || i % 4 === 3 ? 'bg-hero-wash lg:col-span-3' : 'bg-white lg:col-span-2'}`}>
                 <h3 className={H3}>{b.title}</h3>
