@@ -146,7 +146,6 @@ const nl: QuoteCopy = {
 /** What an ERP quote says differently. */
 export const ERP_QUOTE_NL = {
   title: 'ERP op maat',
-  foundation: 'Fundament',
   base: 'Basis',
   baseText: 'Het fundament van uw systeem. Iedereen heeft een eigen login met de juiste rechten en u ziet altijd wie wat gewijzigd heeft.',
   has: 'Inbegrepen',

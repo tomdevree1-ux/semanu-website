@@ -130,7 +130,7 @@ function erp(c: Extract<QuoteChoices, { kind: 'erp' }>, copy: QuoteCopy, lines: 
     }
     if (rows.length) groups.push({ title: phase.title, rows });
   }
-  groups.unshift({ title: e.foundation, rows: [{ name: e.base, text: e.baseText, parts: `${e.has}: ${e.baseParts}` }] });
+  groups.unshift({ title: '', rows: [{ name: e.base, text: e.baseText, parts: `${e.has}: ${e.baseParts}` }] });
   for (const l of lines('base')) groups[0].rows.push({ name: l.name, text: lineText(l, 'nl') });
   onRequest.push({ family: 'base', key: 'migration', name: e.migration, text: e.migrationText });
   return { groups, onRequest, modules };
@@ -157,7 +157,7 @@ export function quoteContent(input: Pick<QuoteInput, 'choices' | 'lang'> & Parti
     : choices.kind === 'configurator' ? { product: copy.confTitle, erp: null, modules: 0, ...configurator(choices.conf, lang, copy, extra, lines) }
     : { product: extra.customTitle, erp: null, modules: 0, groups: [] as Group[], onRequest: [] as OnRequest[] };
   const own = ownRows(families, lang);
-  if (own.length) made.groups.push({ title: extra.ownGroup, rows: own });
+  if (own.length) made.groups.push({ title: choices.kind === 'custom' ? '' : extra.ownGroup, rows: own });
   return { lang, copy, extra, ...made, product: input.terms?.subject || made.product, modules: made.modules + (choices.kind === 'erp' ? own.length : 0), onRequest: open(made.onRequest, families) };
 }
 
