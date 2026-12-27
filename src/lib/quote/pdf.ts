@@ -137,9 +137,8 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
     start(copy.sla, heightOf(copy.selfText));
     k.y += put(copy.selfText, X, k.y);
   } else {
-    const conf = input.choices.kind === 'configurator' ? input.choices.conf : null;
     const text = erp ? erp.slaText : copy.slaText;
-    const note = erp ? erp.slaNote : conf?.parts.includes('dealers') ? fill(copy.slaDealers, { n: conf.dealers }) : copy.slaNote;
+    const note = erp ? erp.slaUsers : '';
     // Both levels next to each other, so the client sees what the other one would bring.
     const gap = 14;
     const cw = (CW - gap) / 2;
@@ -150,7 +149,7 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
     const half = Math.ceil(copy.weDoList.length / 2);
     const cols = [copy.weDoList.slice(0, half), copy.weDoList.slice(half)];
     const bothH = 21 + Math.max(...cols.map((c) => list(c, 0, cw - 10, 0, 10, false)));
-    start(copy.sla, heightOf(text) + 10 + cardH + 14 + bothH + 8 + heightOf(note));
+    start(copy.sla, heightOf(text) + 10 + cardH + 14 + bothH + (note ? 8 + heightOf(note) : 0));
     k.y += put(text, X, k.y) + 9;
     (['essential', 'premium'] as const).forEach((level, i) => {
       const x = X + i * (cw + gap);
@@ -175,8 +174,8 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
     k.y += cardH + 14;
     put(copy.slaBoth, X, k.y, { size: 11, bold: true, color: DEEP });
     cols.forEach((c, i) => list(c, X + i * (cw + gap), cw - 10, k.y + 19, 10));
-    k.y += bothH + 8;
-    k.y += put(note, X, k.y);
+    k.y += bothH;
+    if (note) k.y += 8 + put(note, X, k.y + 8);
   }
 
   if (offer) {

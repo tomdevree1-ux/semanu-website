@@ -41,7 +41,7 @@ const MONTHLY_PRICE_LOGIC = 25;
 const MONTHLY_INTEGRATION = 15;
 const DEALERS_INCLUDED = 5;
 const MONTHLY_DEALERS = 50;
-const MONTHLY_EXTRA_DEALER = 10;
+const MONTHLY_EXTRA_DEALER = 25;
 
 const familyFiles = (part: ConfPart, families: number) => (CONF_GROUPS[part] === 'sales' ? 0 : (families - 1) * EXTRA_FAMILY_FILE);
 

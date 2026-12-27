@@ -61,7 +61,7 @@ describe('configurator price', () => {
   });
 
   it('counts dealers above five, languages and integrations', () => {
-    expect(confMonthly(conf({ parts: ['dealers'], dealers: 8 }))).toBe(124 + 50 + 30);
+    expect(confMonthly(conf({ parts: ['dealers'], dealers: 8 }))).toBe(124 + 50 + 3 * 25);
     expect(confPrice(conf({ languages: 2, integrations: 2 }))).toBe(2000 + 998 + 3000);
     expect(confMonthly(conf({ languages: 2, integrations: 2 }))).toBe(124 + 30);
   });

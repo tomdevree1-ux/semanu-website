@@ -45,8 +45,6 @@ export type QuoteCopy = {
   perMonth: string;
   weDoList: string[];
   fast: { k: string; essential: string; premium: string }[];
-  slaNote: string;
-  slaDealers: string;
   selfText: string;
   next: string;
   steps: { name: string; text: string }[];
@@ -120,8 +118,6 @@ const nl: QuoteCopy = {
     { k: 'Eerste reactie', essential: 'binnen 48 uur', premium: 'binnen 4 uur' },
     { k: 'Oplossing', essential: 'binnen 5 werkdagen', premium: 'binnen 24 uur' },
   ],
-  slaNote: 'Dit bedrag hangt niet af van het aantal bezoekers of aanvragen. Nieuwe functies bespreken we apart. De SLA is optioneel: u kunt ook zelf hosten en later nog wisselen.',
-  slaDealers: 'Dit bedrag geldt voor {n} dealers, hoeveel bezoekers of aanvragen u ook krijgt. Nieuwe functies bespreken we apart. De SLA is optioneel: u kunt ook zelf hosten en later nog wisselen.',
   selfText: 'U koos ervoor om zelf te hosten. U betaalt ons dan geen maandbedrag en zorgt zelf voor de server, de back-ups en de updates. Wilt u dit later toch aan ons overlaten? Dat kan altijd.',
   next: 'Hoe gaat het nu verder?',
   steps: [
@@ -166,7 +162,7 @@ export const ERP_QUOTE_NL = {
   analysisText: 'We brengen uw manier van werken, uw huidige software en uw uitzonderingen in kaart en leggen vast wat eerst komt. Gemiddeld duurt dat 2 tot 6 werkdagen. Dit is de eerste stap na het kennismakingsgesprek.',
   included: 'inbegrepen',
   slaText: 'Uw ERP is het hart van uw bedrijf. Met onze service level agreement (SLA) houden wij het veilig en up-to-date en weet u vooraf hoe snel u geholpen wordt als er iets misgaat.',
-  slaNote: 'U betaalt geen licentie per gebruiker, dus dit bedrag stijgt niet als er collega’s bij komen. Nieuwe functies bespreken we apart. De SLA is optioneel: u kunt ook zelf hosten en later nog wisselen.',
+  slaUsers: 'U betaalt geen licentie per gebruiker, dus dit bedrag stijgt niet als er collega’s bij komen.',
   steps: [
     { name: 'Kennismaking', text: 'We bellen u en overlopen uw keuzes en uw manier van werken.' },
     { name: 'Business analyse', text: 'Samen bepalen we wat u nodig hebt en de prijzen op maat.' },
@@ -228,8 +224,6 @@ const en: QuoteCopy = {
     { k: 'First response', essential: 'within 48 hours', premium: 'within 4 hours' },
     { k: 'Solution', essential: 'within 5 working days', premium: 'within 24 hours' },
   ],
-  slaNote: 'This amount does not depend on the number of visitors or requests. We discuss new features separately. The SLA is optional: you can also host it yourself and switch later.',
-  slaDealers: 'This amount is for {n} dealers, however many visitors or requests you get. We discuss new features separately. The SLA is optional: you can also host it yourself and switch later.',
   selfText: 'You chose to host it yourself. You pay us no monthly amount and take care of the server, the backups and the updates yourself. Would you rather leave this to us later on? That is always possible.',
   next: 'What happens next?',
   steps: [
@@ -306,8 +300,6 @@ const de: QuoteCopy = {
     { k: 'Erste Reaktion', essential: 'in 48 Stunden', premium: 'in 4 Stunden' },
     { k: 'Lösung', essential: 'in 5 Werktagen', premium: 'in 24 Stunden' },
   ],
-  slaNote: 'Dieser Betrag hängt nicht von der Anzahl der Besucher oder Anfragen ab. Neue Funktionen besprechen wir gesondert. Das SLA ist optional: Sie können auch selbst hosten und später noch wechseln.',
-  slaDealers: 'Dieser Betrag gilt für {n} Händler, unabhängig von der Anzahl der Besucher oder Anfragen. Neue Funktionen besprechen wir gesondert. Das SLA ist optional: Sie können auch selbst hosten und später noch wechseln.',
   selfText: 'Sie haben sich entschieden, selbst zu hosten. Sie zahlen uns dann keinen Monatsbetrag und kümmern sich selbst um den Server, die Backups und die Updates. Möchten Sie das später doch uns überlassen? Das ist jederzeit möglich.',
   next: 'Wie geht es jetzt weiter?',
   steps: [
@@ -384,8 +376,6 @@ const fr: QuoteCopy = {
     { k: 'Première réponse', essential: 'sous 48 heures', premium: 'sous 4 heures' },
     { k: 'Solution', essential: 'sous 5 jours ouvrables', premium: 'sous 24 heures' },
   ],
-  slaNote: 'Ce montant ne dépend pas du nombre de visiteurs ou de demandes. Nous discutons des nouvelles fonctions séparément. Le SLA est facultatif : vous pouvez aussi héberger vous-même et changer plus tard.',
-  slaDealers: 'Ce montant vaut pour {n} revendeurs, quel que soit le nombre de visiteurs ou de demandes. Nous discutons des nouvelles fonctions séparément. Le SLA est facultatif : vous pouvez aussi héberger vous-même et changer plus tard.',
   selfText: 'Vous avez choisi d’héberger vous-même. Vous ne nous payez alors aucun montant mensuel et vous vous occupez du serveur, des sauvegardes et des mises à jour. Vous préférez nous confier cela plus tard ? C’est toujours possible.',
   next: 'Quelle est la suite ?',
   steps: [
@@ -462,8 +452,6 @@ const es: QuoteCopy = {
     { k: 'Respuesta', essential: 'en 48 horas', premium: 'en 4 horas' },
     { k: 'Solución', essential: 'en 5 días laborables', premium: 'en 24 horas' },
   ],
-  slaNote: 'Este importe no depende del número de visitantes o solicitudes. Las funciones nuevas las tratamos aparte. El SLA es opcional: también puede alojarlo usted mismo y cambiar más adelante.',
-  slaDealers: 'Este importe es para {n} distribuidores, sea cual sea el número de visitantes o solicitudes. Las funciones nuevas las tratamos aparte. El SLA es opcional: también puede alojarlo usted mismo y cambiar más adelante.',
   selfText: 'Ha elegido alojarlo usted mismo. No nos paga ningún importe mensual y se ocupa usted del servidor, las copias de seguridad y las actualizaciones. ¿Prefiere dejarlo en nuestras manos más adelante? Siempre es posible.',
   next: '¿Cómo seguimos?',
   steps: [
