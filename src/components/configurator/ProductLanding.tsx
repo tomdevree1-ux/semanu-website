@@ -182,7 +182,7 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
             <ol className={`${GRID} md:grid-cols-3`}>
               {c.ownCase.steps.map((s) => (
                 <li key={s.title} className="overflow-hidden rounded-[24px] border border-[var(--line)] bg-white">
-                  <div className="relative aspect-[3/2]">
+                  <div className="relative aspect-[16/10]">
                     <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
                   </div>
                   <div className={PAD}>
