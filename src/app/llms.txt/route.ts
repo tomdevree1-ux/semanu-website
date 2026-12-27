@@ -12,7 +12,7 @@ import { isPostPublished } from '@/lib/blog';
  */
 const CASES = [
   '- Interactive kiosk (3D configurator): customers configure their products themselves on an interactive kiosk, live in 3D and with the right price straight away.',
-  '- Poortland (business software): from first customer contact to installation, quote, production and planning are connected in one digital flow and every lead is followed up in one place.',
+  '- Poortland Operations (custom ERP): Poortland makes and installs gates and canopies, with its own workshop in Mechelen, Belgium. One platform for office, workshop and site takes an order from enquiry to invoice: a price engine for 146 gate models, estimates and quotes, project files, planning, job sheets on the tablet with a customer signature, invoicing with export to Exact Online, and time registration.',
   '- SEMANU platform (business software): leads, quotes, NDAs and documents in one auditable flow, so one person runs dozens of engagements without admin overhead.',
   '- 3D configurator for online ordering (3D configurator): customers configure and order a complex product themselves around the clock and manual quoting disappears.',
 ];

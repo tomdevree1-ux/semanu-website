@@ -22,7 +22,6 @@ const PAD = 'p-[clamp(24px,2.8vw,44px)]';
 const GAP = '[--gap:clamp(14px,1.4vw,24px)]';
 const H3 = 'font-display text-[clamp(20px,1.7vw,26px)] font-semibold leading-tight tracking-[-0.02em] text-navy';
 const H2 = 'max-w-[24ch] text-balance font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(28px,3.2vw,48px)]';
-const TEXT = 'text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft';
 
 // The template is there to look at, on staging only.
 const CASES = env.isProduction ? CASE_STUDIES : [...CASE_STUDIES, CASE_TEMPLATE];
@@ -69,14 +68,27 @@ export default async function CasePage({ params }: Props) {
   return (
     <SiteShell>
       <JsonLd data={ld} />
-      <section className="bg-paper pt-[clamp(28px,3vw,48px)] text-ink">
+      {/* Same opening as the product pages: title left, picture right */}
+      <section className="bg-paper pt-[clamp(32px,4.6vw,72px)] text-ink">
         <div className="container-site">
-          <h1 className="max-w-[22ch] text-balance font-display font-semibold leading-[1.05] tracking-[-0.035em] text-navy text-[clamp(36px,5vw,76px)]">{c.h1}</h1>
-          <p className={`mt-6 max-w-[62ch] ${TEXT}`}><BrandText>{c.intro}</BrandText></p>
-          <div className={`relative mt-[clamp(28px,3vw,44px)] aspect-[3/2] overflow-hidden lg:aspect-[2/1] ${ROUND}`}>
-            <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1440px) 1296px, 100vw" className="object-cover" />
+          <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h1 className="text-balance font-display font-semibold leading-[1.04] tracking-[-0.035em] text-navy text-[clamp(36px,4vw,68px)]">{c.h1}</h1>
+              <p className="mt-[clamp(22px,2.2vw,34px)] max-w-[48ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft"><BrandText>{c.intro}</BrandText></p>
+              <div className="mt-[clamp(28px,3vw,44px)] flex flex-wrap gap-3">
+                <TrackedLink href="/contact" className="btn btn-primary" event="service_cta_clicked" eventParams={{ service: `case-${slug}`, from: 'case_hero' }}>
+                  {c.finalCta} <span aria-hidden className="btn-arrow" />
+                </TrackedLink>
+                <Link href={study.service} className="btn btn-ghost-ink">{c.serviceLink}</Link>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <div className={`relative aspect-[3/2] overflow-hidden shadow-[var(--shadow-device)] ${ROUND}`}>
+                <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+              </div>
+            </div>
           </div>
-          <dl className={`${GAP} mt-[var(--gap)] grid gap-[var(--gap)] md:grid-cols-3`}>
+          <dl className={`${GAP} mt-[clamp(36px,4.6vw,68px)] grid gap-[var(--gap)] md:grid-cols-3`}>
             {c.facts.map((f, i) => (
               <div key={f.label} className={`flex flex-col-reverse justify-end ${ROUND} ${PAD} ${i === 0 ? 'bg-navy' : 'bg-white'}`}>
                 <dt className={`mt-3 text-[18px] leading-snug ${i === 0 ? 'text-paper/85' : 'text-ink-soft'}`}>{f.label}</dt>
