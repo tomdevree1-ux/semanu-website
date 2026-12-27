@@ -69,47 +69,16 @@ export default async function ReferenzenPage({
     <SiteShell>
       <JsonLd data={itemListLd} />
 
-      {/* Hero — full-bleed light photo (tablet). Navy text on the bright left side,
-          with a soft light wash for legibility and a scroll-down affordance. */}
-      <section className="relative -mt-[72px] flex min-h-[520px] items-end overflow-hidden text-ink md:min-h-0 md:aspect-[16/9]">
-        <Image
-          src="/referenties-hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(244,246,250,0.95) 0%, rgba(244,246,250,0.8) 42%, rgba(244,246,250,0.2) 68%, rgba(244,246,250,0) 82%)',
-          }}
-        />
-        <div className="container-site relative pb-14 pt-[calc(72px+3rem)]">
-          <h1 className="max-w-[20ch] whitespace-pre-line font-display font-semibold leading-[1.0] tracking-[-0.04em] text-navy text-[clamp(38px,5vw,76px)]">
-            <BrandText>{c.h1}</BrandText>
-          </h1>
-          <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-ink-soft">
-            <BrandText>{c.intro}</BrandText>
-          </p>
-          <a
-            href="#cases"
-            aria-label={c.heroViewProjects}
-            className="mt-9 inline-flex h-12 w-12 items-center justify-center rounded-full border border-navy/30 text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-              <path d="M8 2.5v11M3.5 9l4.5 4.5L12.5 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
+      {/* A large title without a photo, then the cases: the same opening as the blog. */}
+      <section className="bg-paper pt-[clamp(32px,3.8vw,56px)] text-ink">
+        <div className="container-site">
+          <h1 className="max-w-[16ch] text-balance font-display text-[clamp(44px,6.6vw,96px)] font-semibold leading-[0.98] tracking-[-0.045em] text-navy"><BrandText>{c.h1}</BrandText></h1>
+          <p className="mt-[clamp(28px,2.8vw,42px)] max-w-[54ch] text-[clamp(17px,1.35vw,20px)] leading-[1.55] text-ink-soft"><BrandText>{c.intro}</BrandText></p>
         </div>
       </section>
 
-
       {/* Cases — two-column grid: image, category, title, one-line teaser. */}
-      <section id="cases" className="bg-paper py-[clamp(56px,9vh,110px)] text-ink">
+      <section id="cases" className="bg-paper pb-[clamp(64px,7vw,104px)] pt-[clamp(40px,4vw,56px)] text-ink">
         <div className="container-site">
           <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
             {cases.map((cs) => {

@@ -5,44 +5,15 @@ import { PageNav } from '@/components/PageNav';
 import { TrackedLink } from '@/components/TrackedLink';
 import { CONFIGURATORS_PATH } from '@/content/configurators';
 import { pageNav } from '@/content/pageNav';
-import type { Feature, ProductPage, ProductPageCopy } from '@/content/configurators/types';
+import type { ProductPage, ProductPageCopy } from '@/content/configurators/types';
+import { CARD, CARD_H2, CARD_TEXT, CARD_TITLE, DARK_GRADIENT, FeatureCard, GRID, H2, LEAD, PAD, SECTION } from './landingParts';
 import { ProductDemo } from './ProductDemo';
 
 // The nine sections of a configurator landing page: large rounded cards, large
 // titles, little text. Copy and media come from src/content/configurators.
 
 const CTA_HREF = '/contact?interest=3d-configurators';
-const SECTION = 'bg-paper py-[clamp(36px,4.6vw,68px)] text-ink';
-const H2 = 'max-w-[24ch] text-balance font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]';
-const CARD_H2 = 'font-display font-semibold leading-[1.1] tracking-[-0.03em] text-navy text-[clamp(26px,2.6vw,40px)]';
-const LEAD = 'mt-5 max-w-[60ch] text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft';
-const PAD = 'p-[clamp(24px,2.4vw,36px)]';
-const CARD = `rounded-[24px] border border-[var(--line)] bg-white ${PAD}`;
-const CARD_TITLE = 'font-display text-[clamp(22px,1.9vw,30px)] font-semibold leading-tight tracking-[-0.02em] text-navy';
-const CARD_TEXT = 'mt-3 text-[clamp(16px,1.15vw,18px)] leading-relaxed text-ink-soft';
-const GRID = 'mt-[clamp(28px,3vw,48px)] grid gap-5';
-const DARK_GRADIENT =
-  'radial-gradient(120% 140% at 88% 8%, rgba(147,230,190,0.20), rgba(147,230,190,0) 55%), radial-gradient(90% 120% at 0% 100%, rgba(147,230,190,0.10), rgba(147,230,190,0) 50%)';
-
 const Arrow = () => <span aria-hidden className="btn-arrow" />;
-
-function FeatureCard({ feature }: { feature: Feature }) {
-  const text = (
-    <>
-      <h3 className={CARD_TITLE}>{feature.title}</h3>
-      <p className={CARD_TEXT}>{feature.text}</p>
-    </>
-  );
-  if (!feature.image) return <div className={`rounded-[24px] bg-mint/20 ${PAD}`}>{text}</div>;
-  return (
-    <div className="grid overflow-hidden rounded-[24px] border border-[var(--line)] bg-white md:grid-cols-2 lg:col-span-2">
-      <div className={PAD}>{text}</div>
-      <div className="relative aspect-[3/2] md:aspect-auto md:min-h-[300px]">
-        <Image src={feature.image.src} alt={feature.image.alt} fill sizes="(min-width:1024px) 34vw, (min-width:768px) 50vw, 100vw" className="object-cover" />
-      </div>
-    </div>
-  );
-}
 
 export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; copy: ProductPageCopy; locale: string }) {
   const media = c.media ?? page.media;

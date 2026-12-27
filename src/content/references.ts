@@ -37,7 +37,6 @@ export type RefContent = {
   eyebrow: string;
   h1: string;
   intro: string;
-  heroViewProjects: string;
   stats: RefStat[];
   statusLive: string;
   statusDev: string;
@@ -61,7 +60,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       'Echte Fälle statt Portfolio: was das Unternehmen macht, wo es hakte und wie semanu half. Mit Poortland und einem Kiosk mit 3D-Konfigurator.',
     eyebrow: 'Referenzen',
     h1: 'Was Unternehmen mit semanu erreichen',
-    heroViewProjects: 'Zu den Fällen',
     stats: [
       { n: '4', l: 'Fälle im Detail' },
       { n: 'CH', l: 'Hosting und Support' },
@@ -154,7 +152,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       'Des cas réels plutôt qu’un portfolio : ce que fait l’entreprise, où ça coinçait et comment semanu a aidé. Avec Poortland et une borne 3D.',
     eyebrow: 'Références',
     h1: 'Ce que les entreprises accomplissent avec semanu',
-    heroViewProjects: 'Voir les cas',
     stats: [
       { n: '4', l: 'Cas en détail' },
       { n: 'CH', l: 'Hébergement et support' },
@@ -247,7 +244,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       'Real cases instead of a portfolio: what the company does, where it got stuck and how semanu helped. With Poortland and a 3D configurator kiosk.',
     eyebrow: 'Client stories',
     h1: 'What businesses achieve with semanu',
-    heroViewProjects: 'See the cases',
     stats: [
       { n: '4', l: 'Cases in detail' },
       { n: 'CH', l: 'Hosting and support' },
@@ -340,7 +336,6 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
       'Casos reales en lugar de un portfolio: qué hace la empresa, dónde se atascaba y cómo ayudó semanu. Con Poortland y un quiosco con configurador 3D.',
     eyebrow: 'Referencias',
     h1: 'Lo que las empresas logran con semanu',
-    heroViewProjects: 'Ver los casos',
     stats: [
       { n: '4', l: 'Casos en detalle' },
       { n: 'CH', l: 'Hosting y soporte' },
@@ -432,8 +427,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     description:
       'Echte cases in plaats van een portfolio: wat het bedrijf doet, waar het vastliep en hoe semanu hielp. Met Poortland en een kiosk met 3D-configurator.',
     eyebrow: 'Referenties',
-    h1: 'Wat bedrijven met\nsemanu bereiken.',
-    heroViewProjects: 'Naar de cases',
+    h1: 'Wat bedrijven met semanu bereiken',
     stats: [
       { n: '4', l: 'Cases in detail' },
       { n: 'CH', l: 'Hosting en support' },

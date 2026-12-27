@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteShell } from '@/components/SiteShell';
+import { CARD, CARD_H2, CARD_TEXT, CARD_TITLE, DARK_GRADIENT, FeatureCard, GRID, H2, LEAD, PAD, SECTION } from '@/components/configurator/landingParts';
 import { TrackedLink } from '@/components/TrackedLink';
 import { CASE_STUDIES, REVIEW_COPY, type CaseLocale, type CaseReview } from '@/content/caseStudies';
 import { CASE_TEMPLATE } from '@/content/caseTemplate';
@@ -15,13 +16,6 @@ import { env } from '@/lib/env';
 import { pageMetadata } from '@/lib/seo/metadata';
 
 type Props = { params: Promise<{ locale: string; case: string }> };
-
-const SECTION = 'bg-paper pt-[clamp(36px,4.6vw,68px)] text-ink';
-const ROUND = 'rounded-[24px]';
-const PAD = 'p-[clamp(24px,2.8vw,44px)]';
-const GAP = '[--gap:clamp(14px,1.4vw,24px)]';
-const H3 = 'font-display text-[clamp(20px,1.7vw,26px)] font-semibold leading-tight tracking-[-0.02em] text-navy';
-const H2 = 'max-w-[24ch] text-balance font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(28px,3.2vw,48px)]';
 
 // The template is there to look at, on staging only.
 const CASES = env.isProduction ? CASE_STUDIES : [...CASE_STUDIES, CASE_TEMPLATE];
@@ -60,80 +54,108 @@ export default async function CasePage({ params }: Props) {
         { '@type': 'ListItem', position: 2, name: c.metaTitle, item: url },
       ],
     },
-    { '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.metaDescription, image: `${env.siteUrl}${study.image}`, inLanguage: locale, mainEntityOfPage: url, about: { '@type': 'Organization', name: study.client }, author: org, publisher: org },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.metaDescription, image: `${env.siteUrl}${study.image}`, inLanguage: locale, mainEntityOfPage: url, about: { '@type': 'Organization', name: study.client, ...(study.clientUrl && { url: study.clientUrl }) }, author: org, publisher: org },
   ];
 
   const review = study.review && (study.review.copy as Partial<Record<string, CaseReview>>)[locale];
 
+  const named = study.clientUrl && c.intro.startsWith(study.client);
+  const cta = (from: string) => ({ event: 'service_cta_clicked', eventParams: { service: `case-${slug}`, from } });
+  const arrow = <span aria-hidden className="btn-arrow" />;
+
   return (
     <SiteShell>
       <JsonLd data={ld} />
-      {/* Same opening as the product pages: title left, picture right */}
-      <section className="bg-paper pt-[clamp(32px,4.6vw,72px)] text-ink">
+      <section className="bg-paper pb-[clamp(36px,4.6vw,68px)] pt-[clamp(32px,4.6vw,72px)] text-ink">
+        <div className="container-site grid items-center gap-x-14 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h1 className="text-balance font-display font-semibold leading-[1.04] tracking-[-0.035em] text-navy text-[clamp(36px,4vw,68px)]">{c.h1}</h1>
+            <p className="mt-[clamp(22px,2.2vw,34px)] max-w-[48ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft">
+              {named && <a href={study.clientUrl} target="_blank" rel="noopener" className="font-semibold text-mint-deep underline underline-offset-4">{study.client}</a>}
+              <BrandText>{named ? c.intro.slice(study.client.length) : c.intro}</BrandText>
+            </p>
+            <div className="mt-[clamp(28px,3vw,44px)] flex flex-wrap gap-3">
+              <TrackedLink href="/contact" className="btn btn-primary" {...cta('case_hero')}>{c.finalCta} {arrow}</TrackedLink>
+              <Link href={study.service} className="btn btn-ghost-ink">{c.serviceLink}</Link>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[24px] shadow-[var(--shadow-device)]">
+              <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={SECTION}>
         <div className="container-site">
-          <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <h1 className="text-balance font-display font-semibold leading-[1.04] tracking-[-0.035em] text-navy text-[clamp(36px,4vw,68px)]">{c.h1}</h1>
-              <p className="mt-[clamp(22px,2.2vw,34px)] max-w-[48ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft"><BrandText>{c.intro}</BrandText></p>
-              <div className="mt-[clamp(28px,3vw,44px)] flex flex-wrap gap-3">
-                <TrackedLink href="/contact" className="btn btn-primary" event="service_cta_clicked" eventParams={{ service: `case-${slug}`, from: 'case_hero' }}>
-                  {c.finalCta} <span aria-hidden className="btn-arrow" />
-                </TrackedLink>
-                <Link href={study.service} className="btn btn-ghost-ink">{c.serviceLink}</Link>
-              </div>
-            </div>
-            <div className="lg:col-span-7">
-              <div className={`relative aspect-[3/2] overflow-hidden shadow-[var(--shadow-device)] ${ROUND}`}>
-                <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
-              </div>
-            </div>
-          </div>
-          <dl className={`${GAP} mt-[clamp(36px,4.6vw,68px)] grid gap-[var(--gap)] md:grid-cols-3`}>
-            {c.facts.map((f, i) => (
-              <div key={f.label} className={`flex flex-col-reverse justify-end ${ROUND} ${PAD} ${i === 0 ? 'bg-navy' : 'bg-white'}`}>
-                <dt className={`mt-3 text-[18px] leading-snug ${i === 0 ? 'text-paper/85' : 'text-ink-soft'}`}>{f.label}</dt>
-                <dd className={`font-display text-[clamp(44px,5vw,76px)] font-semibold leading-none tracking-[-0.04em] ${i === 0 ? 'text-mint' : 'text-navy'}`}>{f.value}</dd>
+          <h2 className={H2}>{c.problemTitle}</h2>
+          <p className={LEAD}>{c.problemText}</p>
+          <div className={`${GRID} md:grid-cols-3`}>
+            {c.problem.map((p) => (
+              <div key={p.title} className={CARD}>
+                <h3 className={CARD_TITLE}>{p.title}</h3>
+                <p className={CARD_TEXT}>{p.today}</p>
+                <p className="mt-5 flex gap-3 text-[clamp(16px,1.15vw,18px)] font-medium leading-relaxed text-navy">
+                  <span aria-hidden className="text-mint-deep">✓</span>
+                  <span>{p.solution}</span>
+                </p>
               </div>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
       <section className={SECTION}>
-        <div className={`container-site ${GAP}`}>
-          <div className={`bg-white ${ROUND} ${PAD}`}>
-            <h2 className={H2}>{c.problemTitle}</h2>
-            <div className="mt-[clamp(24px,2.6vw,40px)] grid gap-[var(--gap)] md:grid-cols-3">
-              {c.problem.map((b) => (
-                <div key={b.title} className="rounded-[20px] bg-paper p-[clamp(20px,2vw,30px)]">
-                  <h3 className={H3}>{b.title}</h3>
-                  <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">{b.text}</p>
-                </div>
+        <div className="container-site">
+          <div className={`rounded-[24px] bg-navy text-white ${PAD}`} style={{ backgroundImage: DARK_GRADIENT }}>
+            <div className="grid gap-x-12 gap-y-4 lg:grid-cols-2 lg:items-end">
+              <h2 className={`${H2} !text-white`}>{c.flowTitle}</h2>
+              <p className="max-w-[60ch] text-[clamp(17px,1.2vw,19px)] leading-[1.6] text-paper/85">{c.flowText}</p>
+            </div>
+            <ol className="mt-[clamp(28px,3vw,48px)] flex flex-col gap-5 rounded-[16px] bg-white/[0.07] px-5 py-[clamp(24px,2.6vw,40px)] lg:flex-row lg:gap-0">
+              {c.flow.map((step, i) => (
+                <li key={step} className="relative flex flex-1 items-center gap-4 lg:flex-col lg:gap-4 lg:text-center">
+                  {i > 0 && <span aria-hidden className="absolute -top-5 left-[23px] h-5 w-0.5 bg-mint/40 lg:left-[calc(-50%+24px)] lg:right-[calc(50%+24px)] lg:top-[23px] lg:h-0.5 lg:w-auto" />}
+                  <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mint text-[18px] font-semibold text-navy">{i + 1}</span>
+                  <span className="text-[17px] font-semibold leading-snug">{step}</span>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </div>
       </section>
 
       <section className={SECTION}>
-        <div className={`container-site ${GAP}`}>
-          <h2 className={H2}>{c.builtTitle}</h2>
-          <ol className={`mt-[clamp(24px,2.6vw,40px)] flex flex-col gap-5 bg-white lg:flex-row lg:gap-0 ${ROUND} ${PAD}`}>
-            {c.flow.map((step, i) => (
-              <li key={step} className="relative flex flex-1 items-center gap-4 lg:flex-col lg:gap-3 lg:text-center">
-                {i > 0 && <span aria-hidden className="absolute -top-5 left-[21px] h-5 w-0.5 bg-mint lg:left-[calc(-50%+22px)] lg:right-[calc(50%+22px)] lg:top-[21px] lg:h-0.5 lg:w-auto" />}
-                <span aria-hidden className={`grid h-11 w-11 shrink-0 place-items-center rounded-full text-[17px] font-semibold ${i === c.flow.length - 1 ? 'bg-navy text-mint' : 'bg-mint-wash text-navy'}`}>{i + 1}</span>
-                <span className="text-[17px] font-semibold leading-snug text-navy">{step}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-[var(--gap)] grid gap-[var(--gap)] lg:grid-cols-5">
-            {c.built.map((b, i) => (
-              <div key={b.title} className={`${ROUND} ${PAD} ${i % 4 === 0 || i % 4 === 3 ? 'bg-hero-wash lg:col-span-3' : 'bg-white lg:col-span-2'}`}>
-                <h3 className={H3}>{b.title}</h3>
-                <p className="mt-3 max-w-[48ch] text-[17px] leading-relaxed text-ink-soft">{b.text}</p>
+        <div className="container-site">
+          <h2 className={H2}>{c.factsTitle}</h2>
+          <div className={`${GRID} md:grid-cols-3`}>
+            {c.facts.map((f, i) => (
+              <div key={i} className={CARD}>
+                <p className="font-display text-[clamp(56px,6vw,96px)] font-semibold leading-none tracking-[-0.04em] text-mint-deep">{f.value}</p>
+                <p className="mt-4 text-[clamp(17px,1.3vw,20px)] leading-snug text-navy">{f.label}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={SECTION}>
+        <div className="container-site">
+          <h2 className={H2}>{c.builtTitle}</h2>
+          <div className={`${GRID} lg:grid-cols-3`}>
+            {c.built.map((f, i) => <FeatureCard key={i} feature={f} />)}
+            <div className={`${CARD} lg:col-span-2`}>
+              <h3 className={CARD_H2}>{c.focus.title}</h3>
+              <p className={LEAD}>{c.focus.text}</p>
+              <ul className="mt-7 flex flex-wrap gap-2.5">
+                {c.focus.tags.map((t) => <li key={t} className="rounded-xl bg-paper px-4 py-2.5 text-[16px] font-semibold text-navy">{t}</li>)}
+              </ul>
+            </div>
+            <div className={`rounded-[24px] bg-mint/20 ${PAD}`}>
+              <h3 className={CARD_H2}>{c.focusAside.title}</h3>
+              <p className={CARD_TEXT}>{c.focusAside.text}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -141,9 +163,9 @@ export default async function CasePage({ params }: Props) {
       {study.review && review && (
         <section className={SECTION}>
           <div className="container-site">
-            <figure className={`bg-white ${ROUND} ${PAD}`}>
+            <figure className={CARD}>
               <p className="text-[18px] font-semibold text-navy">
-                <span aria-hidden className="mr-2 tracking-[0.08em] text-mint-deep">{'★'.repeat(study.review.stars)}</span>
+                <span aria-hidden className="mr-2 text-mint-deep">{'★'.repeat(study.review.stars)}</span>
                 {REVIEW_COPY[locale as CaseLocale].stars.replace('{n}', String(study.review.stars))}
               </p>
               <blockquote className="mt-5 max-w-[42ch] font-display text-[clamp(22px,2.4vw,36px)] font-medium leading-snug tracking-[-0.02em] text-navy">“{review.text}”</blockquote>
@@ -156,29 +178,25 @@ export default async function CasePage({ params }: Props) {
 
       <section className={SECTION}>
         <div className="container-site">
-          <div className={`grid gap-8 bg-white lg:grid-cols-[2fr_3fr] ${ROUND} ${PAD}`}>
-            <h2 className={H2}>{c.projectTitle}</h2>
-            <dl className="grid gap-6">
-              {c.project.map((f) => (
-                <div key={f.label}>
-                  <dt className="text-[16px] font-semibold text-mint-deep">{f.label}</dt>
-                  <dd className="mt-1 text-[18px] leading-relaxed text-navy">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <h2 className={H2}>{c.projectTitle}</h2>
+          <dl className={`${GRID} md:grid-cols-2`}>
+            {c.project.map((f) => (
+              <div key={f.label} className={CARD}>
+                <dt className={CARD_TITLE}>{f.label}</dt>
+                <dd className={CARD_TEXT}>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section className="bg-paper py-[clamp(36px,4.6vw,68px)]">
+      <section className="bg-paper pb-[clamp(56px,7vw,104px)] pt-[clamp(36px,4.6vw,68px)]">
         <div className="container-site">
-          <div className={`bg-navy ${ROUND} p-[clamp(28px,4.4vw,72px)]`}>
-            <h2 className="max-w-[20ch] text-balance font-display text-[clamp(30px,3.8vw,56px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white">{c.finalTitle}</h2>
+          <div className="rounded-[24px] bg-navy p-[clamp(28px,5vw,80px)] text-white" style={{ backgroundImage: DARK_GRADIENT }}>
+            <h2 className={`${H2} !text-white`}>{c.finalTitle}</h2>
             <p className="mt-5 max-w-[56ch] text-[clamp(17px,1.3vw,20px)] leading-[1.6] text-paper/85">{c.finalText}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <TrackedLink href="/contact" className="btn btn-spark" event="service_cta_clicked" eventParams={{ service: `case-${slug}`, from: 'case_final' }}>
-                {c.finalCta} <span aria-hidden className="btn-arrow" />
-              </TrackedLink>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <TrackedLink href="/contact" className="btn btn-spark" {...cta('case_final')}>{c.finalCta} {arrow}</TrackedLink>
               <Link href={study.service} className="btn btn-ghost">{c.serviceLink}</Link>
             </div>
           </div>
