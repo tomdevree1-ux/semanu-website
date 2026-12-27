@@ -4,6 +4,9 @@
 // Rule for every author: only facts we can prove. `facts` and `caseStudy` are
 // optional for that reason. Leave them out rather than invent a result, a
 // percentage or a client quote; note the source in a comment next to the copy.
+//
+// Never copy a page and swap the product: every title, question and image is the page's
+// own, and so is the demo. uniqueness.ts checks it in the tests (SEO and GEO, Tom, December 2026).
 
 /** What goes wrong today and what the configurator does about it. */
 export type Pain = { title: string; today: string; solution: string };
@@ -41,7 +44,9 @@ export type ProductPageCopy = {
   integrationSystems: string[];
   ownerTitle: string;
   ownerText: string;
-  /** 7. Case, only a real one */
+  /** 7. How we built the demo on this page, for as long as there is no client of this trade to show. The text says it is ours. */
+  ownCase?: { title: string; text: string; steps: { title: string; text: string; image: { src: string; alt: string } }[]; link: string; href: string };
+  /** 7. Case, only a real one: takes the place of ownCase. */
   caseStudy?: { title: string; text: string; quote?: { text: string; author: string; role: string }; link: string; href: string };
   /** 8. Questions about this product only */
   faqTitle: string;

@@ -6,7 +6,7 @@ import type { ProductPage } from './types';
 //
 // Sources: the shapes, fabrics, dimensions and example prices are those of our own
 // demo (semanu-ops/configurators/sofa). The systems are the ones on the general
-// configurator page, the case is the sheet configurator in references.ts and the
+// configurator page (confirmed by Tom, December 2026), the case is that same demo and the
 // optional parts are the ones of the price calculator (configuratorCopy.ts).
 export const SOFA: ProductPage = {
   slug: 'sofa',
@@ -104,14 +104,32 @@ export const SOFA: ProductPage = {
       integrationText:
         'De configurator draait in uw bestaande website of webshop. Samenstelling, prijs en klantgegevens gaan via een koppeling naar uw ERP, PIM of CRM, zolang dat systeem een koppeling toelaat.',
       integrationSystems: ['Shopify', 'WooCommerce', 'Odoo', 'Exact', 'Microsoft Dynamics', 'SAP', 'HubSpot', 'Salesforce'],
-      ownerTitle: 'U wordt eigenaar',
+      ownerTitle: 'De sofaconfigurator is van u',
       ownerText:
         'De configurator die wij voor u bouwen is van u, met de volledige broncode. U host hem zelf of laat de hosting en het onderhoud aan semanu over.',
-      // Real case (references.ts, "3D Configurator"). No sofa client to show yet, so the text says it is another product.
-      caseStudy: {
-        title: 'Klanten bestellen zelf en het handmatig offreren verdwijnt',
-        text: 'Een fabrikant van aluminium platen op maat rekende elke aanvraag met de hand uit. In de 3D-configurator die semanu bouwde, stelt de klant zijn plaat samen, ziet hij meteen de prijs en bestelt hij online. Een ander product dan een sofa maar dezelfde aanpak.',
-        link: 'Bekijk de volledige case',
+      // Our own demo, said so in the text: no sofa client to show yet. Seven glb files in
+      // semanu-ops/configurators/sofa/src/assets; a new fabric adds eight sofas (five shapes, three left and right).
+      ownCase: {
+        title: 'Zo bouwden we deze sofaconfigurator',
+        text: 'De demo op deze pagina maakten we zelf. Het is een voorbeeld en geen klant, zodat u kunt zien wat er achter zo’n configurator zit. Voor uw collectie volgen we dezelfde drie stappen.',
+        steps: [
+          {
+            title: 'Zeven elementen',
+            text: 'De sofa bestaat uit zeven losse 3D-elementen: zitelementen, hoeken en longchairs. Daarmee leggen we vijf opstellingen, drie ervan zowel links als rechts.',
+            image: { src: '/configurators/sofa/elements.jpg', alt: 'De zeven losse 3D-elementen van de sofa: twee hoeken, drie zitelementen en twee longchairs' },
+          },
+          {
+            title: 'Vijf stoffen',
+            text: 'Elke stof is één textuur die op alle elementen past. Komt er een stof bij, dan hebt u meteen acht nieuwe sofa’s.',
+            image: { src: '/configurators/sofa/swatches.jpg', alt: 'Vijf stofstalen naast elkaar: wol, fluweel, linnen, bouclé en chenille' },
+          },
+          {
+            title: 'Veertig sofa’s',
+            text: 'De configurator combineert alles en toont bij elke keuze de afmetingen en de richtprijs. Zonder fotoshoot en zonder rekenblad.',
+            image: { src: '/configurators/sofa/poster.jpg', alt: 'De afgewerkte sofaconfigurator met opstellingen, stoffen, afmetingen en richtprijs' },
+          },
+        ],
+        link: 'Bekijk wat we voor klanten bouwden',
         href: '/references',
       },
       faqTitle: 'Veelgestelde vragen over een sofaconfigurator',

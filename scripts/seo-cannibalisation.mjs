@@ -11,6 +11,8 @@
 //      (stop words and the brand do not count; share of the shorter title). A title
 //      with fewer than two content words ("Over SEMANU") claims no query, and the
 //      blog index is a hub that lists articles, so neither takes part in rule 3.
+//   4. no two pages with the same H1, and no two service or product pages with the same
+//      H2 or H3: every title answers something only that page answers.
 //
 // Usage:
 //   node scripts/seo-cannibalisation.mjs https://acc.semanu.eu   # before going live
@@ -55,6 +57,8 @@ function overlap(a, b) {
 }
 
 const allowed = (a, b) => ALLOWED.some(([x, y]) => (a.includes(x) && b.includes(y)) || (a.includes(y) && b.includes(x)));
+// The ERP builder opens the price wizard of the configurator page: the same questions on purpose.
+const sharesWizard = (a, b) => [a, b].every((p) => /\/services\/(custom-erp|3d-configurators)$/.test(p));
 const isHub = (path) => /^\/[a-z]{2}\/blog\/?$/.test(path);
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').trim();
 
@@ -79,7 +83,11 @@ for (let i = 0; i < urls.length; i += 8) {
         const title = decode((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
         const desc = decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
         const path = u.replace(BASE, '');
-        return { path, lang: path.split('/')[1] || '?', title, desc };
+        const main = (html.match(/<main[\s\S]*<\/main>/) || [html])[0].replace(/<script[\s\S]*?<\/script>/g, '');
+        const heads = [...main.matchAll(/<h([1-3])[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => [m[1], decode(m[2].replace(/<[^>]+>/g, '')).toLowerCase()]);
+        const h1 = heads.filter(([n]) => n === '1').map(([, t]) => t);
+        const subs = new Set(heads.filter(([n]) => n !== '1').map(([, t]) => t));
+        return { path, lang: path.split('/')[1] || '?', title, desc, h1, subs };
       } catch {
         return null;
       }
@@ -107,6 +115,9 @@ for (const lang of [...new Set(pages.map((p) => p.lang))]) {
   for (let i = 0; i < set.length; i++)
     for (let j = i + 1; j < set.length; j++) {
       const a = set[i], b = set[j];
+      for (const t of a.h1) if (t && b.h1.includes(t)) problems.push(`${lang}: same H1 on ${a.path} and ${b.path}\n    "${t}"`);
+      if (a.path.includes('/services/') && b.path.includes('/services/') && !sharesWizard(a.path, b.path))
+        for (const t of a.subs) if (b.subs.has(t)) problems.push(`${lang}: same heading on ${a.path} and ${b.path}\n    "${t}"`);
       if (isHub(a.path) || isHub(b.path) || allowed(a.path, b.path)) continue;
       const score = overlap(a.title, b.title);
       if (score >= THRESHOLD)

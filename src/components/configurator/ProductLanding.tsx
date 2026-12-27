@@ -173,7 +173,31 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
         </div>
       </section>
 
-      {/* 7. Case */}
+      {/* 7. Case: a client, or how we built the demo */}
+      {c.ownCase && !c.caseStudy && (
+        <section className={SECTION}>
+          <div className="container-site">
+            <h2 className={H2}>{c.ownCase.title}</h2>
+            <p className={LEAD}>{c.ownCase.text}</p>
+            <ol className={`${GRID} md:grid-cols-3`}>
+              {c.ownCase.steps.map((s) => (
+                <li key={s.title} className="overflow-hidden rounded-[24px] border border-[var(--line)] bg-white">
+                  <div className="relative aspect-[3/2]">
+                    <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className={PAD}>
+                    <h3 className={CARD_TITLE}>{s.title}</h3>
+                    <p className={CARD_TEXT}>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <TrackedLink href={c.ownCase.href} className="mt-7 inline-block text-[17px] font-semibold text-mint-deep underline underline-offset-4" {...cta('own_case')}>
+              {c.ownCase.link}
+            </TrackedLink>
+          </div>
+        </section>
+      )}
       {c.caseStudy && (
         <section className={SECTION}>
           <div className="container-site">

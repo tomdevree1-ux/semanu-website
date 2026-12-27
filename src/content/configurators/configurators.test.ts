@@ -6,6 +6,7 @@ import { getServiceDetail } from '@/content/serviceDetail';
 import { CUSTOM_ERP } from '@/content/customErp';
 import { getBusinessSoftware } from '@/content/businessSoftware';
 import { solutionLinks } from '@/content/solutions';
+import { tooAlike } from './uniqueness';
 import { PRODUCT_PAGES, getProductPage, productLocales, productPath, productTiles } from '.';
 
 const LOCALES = ['nl', 'en', 'de', 'fr', 'es'] as const;
@@ -61,9 +62,37 @@ describe.each(pages)('configurator page $slug in $locale', ({ page, locale, copy
   });
 
   it('has its files and leaves a group that exists', () => {
-    const files = [page.media.video, page.media.poster, ...copy.features.flatMap((f) => (f.image ? [f.image.src] : [])), ...Object.values(page.demo?.posters ?? {})];
+    const files = [page.media.video, page.media.poster, ...copy.features.flatMap((f) => (f.image ? [f.image.src] : [])), ...(copy.ownCase?.steps ?? []).map((s) => s.image.src), ...Object.values(page.demo?.posters ?? {})];
     for (const f of files) expect(inPublic(f), f).toBe(true);
     if (copy.leavesGroup) expect(groups(locale).map((g) => g.title)).toContain(copy.leavesGroup.title);
+  });
+});
+
+describe('every product page is its own page', () => {
+  it('has its own demo', () => {
+    const demos = PRODUCT_PAGES.map((p) => p.demo?.src);
+    expect(demos).not.toContain(undefined);
+    expect(new Set(demos).size).toBe(demos.length);
+  });
+
+  it('shares no title, question, image or text with another product page', () => {
+    for (const a of pages) for (const b of pages) if (a.locale === b.locale && a.slug < b.slug) expect(tooAlike(a.copy, b.copy), `${a.slug} and ${b.slug} (${a.locale})`).toEqual([]);
+  });
+
+  it('catches a copy with only the product swapped', () => {
+    const { copy } = pages[0];
+    const swapped = JSON.parse(JSON.stringify(copy).replace(/sofa/g, 'trap').replace(/Sofa/g, 'Trap')) as typeof copy;
+    const found = tooAlike(copy, swapped).join();
+    expect(found).toContain('same title');
+    expect(found).toContain('% of the text is the same');
+  });
+
+  it('asks no question of the general configurator page again', () => {
+    const plain = (s: string) => s.toLowerCase().replace(/[\u2010\u2011]/g, '-');
+    for (const { copy, locale } of pages) {
+      const general = JSON.stringify(getServiceDetail(locale, '3d-configurators')).toLowerCase();
+      for (const f of copy.faq) expect(general).not.toContain(plain(f.q));
+    }
   });
 });
 
