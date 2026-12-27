@@ -77,7 +77,7 @@ const nl: QuoteCopy = {
   page: 'Pagina {a} van {b}',
   thanks: 'Bedankt voor uw aanvraag en uw interesse in SEMANU',
   intro: [
-    'Wij zijn SEMANU en wij bouwen 3D configuratoren en bedrijfssoftware op maat. Wij doen dit omdat wij vinden dat kleine en middelgrote bedrijven eigenaar horen te zijn van hun eigen software.',
+    'Wij zijn SEMANU en bouwen 3D configuratoren en bedrijfssoftware op maat. Wij doen dit omdat wij vinden dat kleine en middelgrote bedrijven eigenaar horen te zijn van hun eigen software.',
     'Veel bedrijven moeten vandaag kiezen tussen standaardsoftware die nooit helemaal past en maatwerk dat te duur is of te lang duurt. Die keuze is voor ons niet meer nodig. Wij willen dat geen enkel bedrijf nog achterblijft omdat software op maat niet haalbaar is.',
     'Elk bedrijf werkt op zijn eigen manier en dat is steeds ons startpunt. Daar bouwen we onze software rond zodat deze ten dienste staat van uw bedrijf en niet omgekeerd. Wat we voor u bouwen, wordt uw eigendom. Ook daarna kunt u op ons rekenen, als servicepartner die zowel uw processen als de technologie kent.',
     "Op de volgende pagina's vindt u een overzicht van uw keuzes, onze richtprijs en hoe het nu verder gaat. Alles is nog aanpasbaar naar uw wensen.",
@@ -185,7 +185,7 @@ const en: QuoteCopy = {
   page: 'Page {a} of {b}',
   thanks: 'Thank you for your request and your interest in SEMANU',
   intro: [
-    'We are SEMANU and we build custom 3D configurators and business software. We do this because we believe small and medium-sized companies should own their software.',
+    'We are SEMANU and build custom 3D configurators and business software. We do this because we believe small and medium-sized companies should own their software.',
     'Many companies still have to choose between standard software that never quite fits and custom work that costs too much or takes too long. To us that choice is no longer necessary. We do not want any company to fall behind because custom software is out of reach.',
     'Every company works in its own way and that is always our starting point. We build our software around it, so that it serves your company and not the other way around. What we build for you becomes your property. After that you can still count on us, as a service partner who knows both your processes and the technology.',
     'On the following pages you will find an overview of your choices, our indicative price and what happens next. Everything can still be adapted to your wishes.',
@@ -263,7 +263,7 @@ const de: QuoteCopy = {
   page: 'Seite {a} von {b}',
   thanks: 'Vielen Dank für Ihre Anfrage und Ihr Interesse an SEMANU',
   intro: [
-    'Wir sind SEMANU und wir bauen 3D-Konfiguratoren und Unternehmenssoftware nach Maß. Wir machen das, weil wir finden, dass kleinen und mittleren Unternehmen ihre Software selbst gehören sollte.',
+    'Wir sind SEMANU und bauen 3D-Konfiguratoren und Unternehmenssoftware nach Maß. Wir machen das, weil wir finden, dass kleinen und mittleren Unternehmen ihre Software selbst gehören sollte.',
     'Viele Unternehmen müssen heute wählen zwischen Standardsoftware, die nie ganz passt, und Maßarbeit, die zu teuer ist oder zu lange dauert. Diese Wahl ist für uns nicht mehr nötig. Wir möchten, dass kein Unternehmen zurückbleibt, weil Software nach Maß unerreichbar ist.',
     'Jedes Unternehmen arbeitet auf seine eigene Weise und das ist immer unser Ausgangspunkt. Darum herum bauen wir unsere Software, damit sie Ihrem Unternehmen dient und nicht umgekehrt. Was wir für Sie bauen, wird Ihr Eigentum. Auch danach können Sie auf uns zählen, als Servicepartner, der Ihre Prozesse und die Technologie kennt.',
     'Auf den folgenden Seiten finden Sie eine Übersicht Ihrer Auswahl, unseren Richtpreis und die nächsten Schritte. Alles lässt sich noch an Ihre Wünsche anpassen.',
@@ -341,7 +341,7 @@ const fr: QuoteCopy = {
   page: 'Page {a} sur {b}',
   thanks: 'Merci pour votre demande et votre intérêt pour SEMANU',
   intro: [
-    'Nous sommes SEMANU et nous développons des configurateurs 3D et des logiciels d’entreprise sur mesure. Nous le faisons parce que nous pensons que les petites et moyennes entreprises doivent être propriétaires de leur logiciel.',
+    'Nous sommes SEMANU et développons des configurateurs 3D et des logiciels d’entreprise sur mesure. Nous le faisons parce que nous pensons que les petites et moyennes entreprises doivent être propriétaires de leur logiciel.',
     'Beaucoup d’entreprises doivent encore choisir entre un logiciel standard qui ne convient jamais tout à fait et du sur-mesure trop cher ou trop long. Pour nous, ce choix n’est plus nécessaire. Nous ne voulons pas qu’une entreprise prenne du retard parce que le sur-mesure est hors de portée.',
     'Chaque entreprise travaille à sa façon et c’est toujours notre point de départ. Nous construisons notre logiciel autour de cela, pour qu’il soit au service de votre entreprise et non l’inverse. Ce que nous développons pour vous devient votre propriété. Ensuite, vous pouvez toujours compter sur nous, comme partenaire de service qui connaît vos processus et la technologie.',
     'Dans les pages suivantes, vous trouverez un aperçu de vos choix, notre prix indicatif et la suite des étapes. Tout peut encore être adapté à vos souhaits.',

@@ -74,11 +74,11 @@ export function quotePdf(input: QuoteInput, amounts: QuoteAmounts, meta: QuoteMe
   );
 
   start(copy.chosen, 60);
-  builtGroups(k, groups, copy.onRequest);
   const totalText = erp && !offer ? erp.totalText : onRequest.length ? copy.onRequestTotal : copy.totalText;
   const price = quoteAmountText(amounts.once, input);
   const priceW = oneLine(price, { size: 14, bold: true }) + 12;
   const totalH = 20 + heightOf(copy.total, { size: 12, bold: true }) + heightOf(totalText, { size: 10, width: CW - 36 - priceW });
+  builtGroups(k, groups, copy.onRequest, totalH + 14);
   need(totalH + 14);
   k.y += 14;
   box(X, k.y, CW, totalH, WASH);

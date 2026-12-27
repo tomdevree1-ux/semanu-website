@@ -19,31 +19,40 @@ function body(k: Kit, r: Row, x: number, at: number, w: number, onRequest: strin
   return h;
 }
 
-/** What we build: the group on the left, its parts with a description on the right. */
-export function builtGroups(k: Kit, groups: Group[], onRequest: string) {
+/** The last rows stay with what comes under the table, so the total never stands alone on a page. */
+const WITH_TOTAL = 2;
+
+/**
+ * What we build: the group on the left, its parts with a description on the right.
+ * `tail` is the height of the total under it.
+ */
+export function builtGroups(k: Kit, groups: Group[], onRequest: string, tail = 0) {
   const left = 40 * MM;
   const w = CW - left;
-  groups.forEach((g, gi) => {
-    let shown = false;
-    g.rows.forEach((r, i) => {
-      const nh = k.heightOf(r.name, { size: 11.5, bold: true, width: w });
-      const h = nh + body(k, r, 0, 0, w, onRequest, false) + 17;
-      // A group never starts with its first row alone at the bottom.
-      const next = !i && g.rows[1] ? k.heightOf(g.rows[1].name, { size: 11.5, bold: true, width: w }) + body(k, g.rows[1], 0, 0, w, onRequest, false) + 17 : 0;
-      const before = k.y;
-      k.need(h + next);
-      if (k.y < before) shown = false;
-      if (!i && gi && k.y > TOP) {
-        k.doc.save().lineWidth(1).strokeColor('#C9D3E0').moveTo(X, k.y + 3).lineTo(X + CW, k.y + 3).stroke().restore();
-        k.y += 7;
-      }
-      if (!shown && g.title) {
-        k.put(g.title, X, k.y + 6, { size: 12.5, bold: true, color: DEEP, width: left - 14 });
-        shown = true;
-      } else if (i) k.dotted(X + left, k.y, w);
-      k.put(r.name, X + left, k.y + 7, { size: 11.5, bold: true, width: w });
-      body(k, r, X + left, k.y + 9 + nh, w, onRequest, true);
-      k.y += h;
-    });
+  const name = { size: 11.5, bold: true, width: w };
+  const rows = groups.flatMap((g, gi) => g.rows.map((r, i) => {
+    const nh = k.heightOf(r.name, name);
+    return { g, gi, i, r, nh, h: nh + body(k, r, 0, 0, w, onRequest, false) + 17, line: !i && gi ? 7 : 0 };
+  }));
+  const sum = (from: number, to: number) => rows.slice(from, to).reduce((n, x) => n + x.h + x.line, 0);
+  let shown = false;
+  rows.forEach(({ g, i, r, nh, h, line }, n) => {
+    if (!i) shown = false;
+    const before = k.y;
+    // A group never starts with its first row alone at the bottom.
+    const pair = !i && g.rows.length > 1 ? 2 : 1;
+    k.need(n >= rows.length - WITH_TOTAL ? sum(n, rows.length) + tail : sum(n, n + pair));
+    if (k.y < before) shown = false;
+    if (line && k.y > TOP) {
+      k.doc.save().lineWidth(1).strokeColor('#C9D3E0').moveTo(X, k.y + 3).lineTo(X + CW, k.y + 3).stroke().restore();
+      k.y += line;
+    }
+    if (!shown && g.title) {
+      k.put(g.title, X, k.y + 6, { size: 12.5, bold: true, color: DEEP, width: left - 14 });
+      shown = true;
+    } else if (i) k.dotted(X + left, k.y, w);
+    k.put(r.name, X + left, k.y + 7, name);
+    body(k, r, X + left, k.y + 9 + nh, w, onRequest, true);
+    k.y += h;
   });
 }
