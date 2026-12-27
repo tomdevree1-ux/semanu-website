@@ -100,9 +100,9 @@ export const SOFA: ProductPage = {
         { title: 'Bekijken in de woonkamer', text: 'Met AR zet uw klant de sofa via zijn smartphone op ware grootte in de kamer.' },
       ],
       custom: {
-        title: 'Een configurator op maat',
+        title: 'Bereken uw configurator op maat',
         text: 'Wij bouwen uw configurator rond uw collectie, uw prijsregels en uw huisstijl. Wilt u een functie die hier niet staat, zoals een keuze voor poten en kussens, een eigen kortingsregel of een prijslijst per dealer? Dan maken we ze voor u.',
-        cta: 'Bespreek uw wens',
+        cta: 'Bereken uw richtprijs',
       },
       integrationTitle: 'Past in uw webshop en uw ERP',
       integrationText:

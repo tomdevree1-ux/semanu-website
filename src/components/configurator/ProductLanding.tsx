@@ -145,7 +145,7 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
               <h3 className={`${CARD_H2} !text-white`}>{c.custom.title}</h3>
               <p className="mt-3 max-w-[72ch] text-[clamp(17px,1.2vw,19px)] leading-[1.6] text-paper/85">{c.custom.text}</p>
             </div>
-            <TrackedLink href={CTA_HREF} className="btn btn-spark justify-self-start" {...cta('custom')}>
+            <TrackedLink href={`${CONFIGURATORS_PATH}#builder`} className="btn btn-spark justify-self-start" {...cta('custom')}>
               {c.custom.cta} <Arrow />
             </TrackedLink>
           </div>
