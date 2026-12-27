@@ -44,8 +44,20 @@ export type ProductPageCopy = {
   integrationSystems: string[];
   ownerTitle: string;
   ownerText: string;
-  /** 7. How we built the demo on this page, for as long as there is no client of this trade to show. The text says it is ours. */
-  ownCase?: { title: string; text: string; steps: { title: string; text: string; image: { src: string; alt: string } }[]; link: string; href: string };
+  /**
+   * 7. What the configurator brings the company, shown with the demo on this page, for as long
+   * as there is no client of this trade to show. The text says it is an example of ours. No
+   * figures that we cannot prove.
+   */
+  ownCase?: {
+    title: string;
+    text: string;
+    before: { title: string; quote: string; rows: string[]; result: string };
+    after: { title: string; rows: { name: string; value: string }[]; result: string };
+    steps: { title: string; text: string; image: { src: string; alt: string } }[];
+    link: string;
+    href: string;
+  };
   /** 7. Case, only a real one: takes the place of ownCase. */
   caseStudy?: { title: string; text: string; quote?: { text: string; author: string; role: string }; link: string; href: string };
   /** 8. Questions about this product only */

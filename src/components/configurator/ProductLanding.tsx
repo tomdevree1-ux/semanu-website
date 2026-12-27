@@ -173,13 +173,37 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
         </div>
       </section>
 
-      {/* 7. Case: a client, or how we built the demo */}
+      {/* 7. Case: a client, or what the demo on this page would bring */}
       {c.ownCase && !c.caseStudy && (
         <section className={SECTION}>
           <div className="container-site">
             <h2 className={H2}>{c.ownCase.title}</h2>
             <p className={LEAD}>{c.ownCase.text}</p>
-            <ol className={`${GRID} md:grid-cols-3`}>
+            <div className={`${GRID} lg:grid-cols-2`}>
+              <div className={`${CARD} flex flex-col`}>
+                <h3 className={CARD_TITLE}>{c.ownCase.before.title}</h3>
+                <p className="mt-5 rounded-[16px] bg-paper px-5 py-4 text-[clamp(16px,1.15vw,18px)] leading-relaxed text-navy">“{c.ownCase.before.quote}”</p>
+                <ul className="mb-6 mt-5 grid gap-x-6 gap-y-3 text-[clamp(16px,1.15vw,18px)] text-ink-soft sm:grid-cols-2">
+                  {c.ownCase.before.rows.map((r) => (
+                    <li key={r} className="flex gap-3"><span aria-hidden className="font-semibold text-mint-deep">?</span>{r}</li>
+                  ))}
+                </ul>
+                <p className="mt-auto text-[clamp(17px,1.3vw,20px)] font-semibold leading-snug text-navy">{c.ownCase.before.result}</p>
+              </div>
+              <div className={`flex flex-col rounded-[24px] bg-navy text-white ${PAD}`}>
+                <h3 className={`${CARD_TITLE} !text-white`}>{c.ownCase.after.title}</h3>
+                <dl className="mb-6 mt-5 grid gap-y-3 text-[clamp(16px,1.15vw,18px)]">
+                  {c.ownCase.after.rows.map((r) => (
+                    <div key={r.name} className="flex items-baseline justify-between gap-6">
+                      <dt className="text-paper/75">{r.name}</dt>
+                      <dd className="text-right font-semibold">{r.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-auto text-[clamp(17px,1.3vw,20px)] font-semibold leading-snug text-mint">{c.ownCase.after.result}</p>
+              </div>
+            </div>
+            <ul className="mt-5 grid gap-5 md:grid-cols-3">
               {c.ownCase.steps.map((s) => (
                 <li key={s.title} className="overflow-hidden rounded-[24px] border border-[var(--line)] bg-white">
                   <div className="relative aspect-[16/10]">
@@ -191,7 +215,7 @@ export function ProductLanding({ page, copy: c }: { page: ProductPage; copy: Pro
                   </div>
                 </li>
               ))}
-            </ol>
+            </ul>
             <TrackedLink href={c.ownCase.href} className="mt-7 inline-block text-[17px] font-semibold text-mint-deep underline underline-offset-4" {...cta('own_case')}>
               {c.ownCase.link}
             </TrackedLink>

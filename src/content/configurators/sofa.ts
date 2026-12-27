@@ -107,26 +107,42 @@ export const SOFA: ProductPage = {
       ownerTitle: 'De sofaconfigurator is van u',
       ownerText:
         'De configurator die wij voor u bouwen is van u, met de volledige broncode. U host hem zelf of laat de hosting en het onderhoud aan semanu over.',
-      // Our own demo, said so in the text: no sofa client to show yet. Seven glb files in
+      // What it brings the company, with our own demo as example: no sofa client to show yet. Seven glb files in
       // semanu-ops/configurators/sofa/src/assets; a new fabric adds eight sofas (five shapes, three left and right).
       ownCase: {
-        title: 'Zo bouwden we deze sofaconfigurator',
-        text: 'De demo op deze pagina maakten we zelf. Het is een voorbeeld en geen klant, zodat u kunt zien wat er achter zo’n configurator zit. Voor uw collectie volgen we dezelfde drie stappen.',
+        title: 'Wat levert een sofaconfigurator u op?',
+        text: 'Dezelfde klant wil dezelfde sofa. Links vraagt hij ze per mail, rechts stelt hij ze eerst zelf samen. Het voorbeeld komt uit onze eigen demo op deze pagina, met voorbeeldprijzen.',
+        before: {
+          title: 'Aanvraag per mail',
+          quote: 'Dag, hebben jullie die grote sofa ook in een ruwe witte stof? En wat kost ze dan?',
+          rows: ['Welke sofa bedoelt hij?', 'Longchair links of rechts?', 'Hoe groot mag ze zijn?', 'Welke stof is dat precies?'],
+          result: 'Uw verkoper stelt eerst vier vragen en zoekt dan de prijs op.',
+        },
+        after: {
+          title: 'Aanvraag uit de configurator',
+          rows: [
+            { name: 'Opstelling', value: 'Longchair rechts' },
+            { name: 'Stof', value: 'Bouclé' },
+            { name: 'Afmetingen', value: '320 x 190 cm' },
+            { name: 'Richtprijs', value: '€4.296' },
+          ],
+          result: 'Uw verkoper kan meteen een offerte maken.',
+        },
         steps: [
           {
-            title: 'Zeven elementen',
-            text: 'De sofa bestaat uit zeven losse 3D-elementen: zitelementen, hoeken en longchairs. Daarmee leggen we vijf opstellingen, drie ervan zowel links als rechts.',
+            title: 'Verkoop: meer tijd voor advies',
+            text: 'Uw klant kent de richtprijs al voor hij contact opneemt. Uw verkoper praat dus over zitcomfort en levering in plaats van over maten en prijslijsten.',
+            image: { src: '/configurators/sofa/poster.jpg', alt: 'De sofaconfigurator met opstellingen, stoffen, afmetingen en richtprijs' },
+          },
+          {
+            title: 'Atelier: maken wat verkocht is',
+            text: 'Een sofa die u niet maakt, kan niemand samenstellen. De gekozen elementen gaan naar de stuklijst. Niemand typt ze nog over uit een mail.',
             image: { src: '/configurators/sofa/elements.jpg', alt: 'De zeven losse 3D-elementen van de sofa: twee hoeken, drie zitelementen en twee longchairs' },
           },
           {
-            title: 'Vijf stoffen',
-            text: 'Elke stof is één textuur die op alle elementen past. Komt er een stof bij, dan hebt u meteen acht nieuwe sofa’s.',
+            title: 'Collectie: nieuwe stof zonder fotoshoot',
+            text: 'In de demo vormen zeven elementen en vijf stoffen samen veertig sofa’s. Eén scan van een nieuwe stof voegt er meteen acht toe.',
             image: { src: '/configurators/sofa/swatches.jpg', alt: 'Vijf stofstalen naast elkaar: wol, fluweel, linnen, bouclé en chenille' },
-          },
-          {
-            title: 'Veertig sofa’s',
-            text: 'De configurator combineert alles en toont bij elke keuze de afmetingen en de richtprijs. Zonder fotoshoot en zonder rekenblad.',
-            image: { src: '/configurators/sofa/poster.jpg', alt: 'De afgewerkte sofaconfigurator met opstellingen, stoffen, afmetingen en richtprijs' },
           },
         ],
         link: 'Bekijk wat we voor klanten bouwden',
