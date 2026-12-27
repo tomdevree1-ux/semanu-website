@@ -79,7 +79,7 @@ describe('offer', () => {
     expect(made.html).not.toMatch(/\{\w+\}/);
   });
   it('an ERP offer no longer sells the business analysis as the next step', async () => {
-    const made = (await makeQuote(parse({ doc: 'offer', choices: erp('premium'), terms: { ...terms, showPrices: true } }), meta))!;
+    const made = (await makeQuote(parse({ doc: 'offer', choices: erp('premium'), terms: { ...terms, subject: 'ERP op maat', planning: [], showPrices: true } }), meta))!;
     keep('offer-erp', made.pdf);
     expect(made.html).not.toContain('Business analyse');
   });
