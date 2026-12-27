@@ -8,7 +8,7 @@ import { orderTerms } from '@/content/order/orderTerms';
 import { resetRates } from '@/lib/pricing/markets';
 import { quoteContent } from './content';
 import { makeOrder, makeQuote, quoteAmounts } from './engine';
-import { QUOTE_LANGS, quoteInputSchema, type QuoteInput } from './input';
+import { confChoices, erpChoices, QUOTE_LANGS, quoteInputSchema, type QuoteInput } from './input';
 import { installments } from './pdfTerms';
 
 const customer = { company: 'Voorbeeld NV', name: 'Jan Peeters', email: 'jan@voorbeeld.be', vat: 'BE 0123.456.789', vatStatus: 'valid', street: 'Voorbeeldstraat 1', postcode: '9000', city: 'Gent', country: 'BE' };
@@ -67,6 +67,31 @@ describe('own product families and article lines', () => {
     const custom = parse({ choices: { kind: 'custom', hosting: 'essential' }, families: [own] });
     expect((await quoteAmounts(custom))!.amounts).toEqual({ once: 750.5, monthly: 5 });
     expect(quoteInputSchema.safeParse({ ...custom, families: [] }).success).toBe(false);
+  });
+});
+
+describe('what the client typed himself', () => {
+  // As the calculators on the website hold it: a typed part is a name the module does not know.
+  const typed = { ...CONF_START, size: 'fixed' as const, models: 'no' as const, families: 2, parts: ['quote', 'bom', 'cutlist', 'dealers'] as const, own: [{ group: 'documents' as const, text: 'Montagehandleiding' }, { group: 'sales' as const, text: 'Bestelling via WhatsApp' }] };
+  const siteConf = { ...typed, parts: [...typed.parts] };
+  const selection = { crm: [modules.find((m) => m.id === 'crm')!.parts[0], 'Klantenkaart met punten'], stock: [modules.find((m) => m.id === 'stock')!.parts[0], 'Tellen met een drone'], configurator: [] };
+  const cases = {
+    configurator: { choices: confChoices(siteConf, true), names: ['Montagehandleiding', 'Bestelling via WhatsApp'] },
+    erp: { choices: erpChoices(modules, selection, siteConf, 'essential'), names: ['Klantenkaart met punten', 'Tellen met een drone', 'Montagehandleiding', 'Bestelling via WhatsApp'] },
+  };
+  it.each(['configurator', 'erp'] as const)('stands under not included in every document: %s', async (kind) => {
+    const { choices, names } = cases[kind];
+    for (const lang of QUOTE_LANGS) for (const doc of ['estimate', 'offer']) {
+      const input = parse({ lang, doc, choices, terms: { ...terms, subject: '', planning: [] } });
+      const open = quoteContent(input).onRequest.map((r) => r.name).join('\n');
+      const made = (await makeQuote(input, meta))!;
+      for (const name of names) {
+        expect(open, `${lang} ${doc}`).toContain(name);
+        expect(made.html, `mail ${lang} ${doc}`).toContain(name);
+      }
+      if (lang === 'nl') keep(`typed-${kind}-${doc}`, made.pdf);
+    }
+    keep(`typed-${kind}-order`, (await makeOrder(parse({ doc: 'offer', choices, terms: { ...terms, subject: '', planning: [] } }), { number: '2026-000', issued: '2026-12-27' }))!.pdf);
   });
 });
 
