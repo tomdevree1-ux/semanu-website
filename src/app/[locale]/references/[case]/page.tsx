@@ -6,7 +6,8 @@ import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteShell } from '@/components/SiteShell';
 import { FinalCTA } from '@/components/services/blocks';
-import { CASE_STUDIES, type CaseLocale } from '@/content/caseStudies';
+import { CASE_STUDIES, READ_REVIEW, type CaseLocale } from '@/content/caseStudies';
+import { CASE_TEMPLATE } from '@/content/caseTemplate';
 import { REFERENCES } from '@/content/references';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
@@ -19,13 +20,17 @@ const SECTION = 'bg-paper py-[clamp(36px,4.6vw,68px)] text-ink';
 const H2 = 'max-w-[24ch] text-balance font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(28px,3.2vw,48px)]';
 const TEXT = 'max-w-[62ch] text-[clamp(17px,1.3vw,20px)] leading-[1.65] text-ink-soft';
 
+// The template is there to look at, on staging only.
+const CASES = env.isProduction ? CASE_STUDIES : [...CASE_STUDIES, CASE_TEMPLATE];
+
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => CASE_STUDIES.map((c) => ({ locale, case: c.slug })));
+  return routing.locales.flatMap((locale) => CASES.filter((c) => c.copy[locale as CaseLocale]).map((c) => ({ locale, case: c.slug })));
 }
 
 const find = (slug: string, locale: string) => {
-  const study = CASE_STUDIES.find((c) => c.slug === slug);
-  return study && { study, copy: study.copy[locale as CaseLocale] };
+  const study = CASES.find((c) => c.slug === slug);
+  const copy = study?.copy[locale as CaseLocale];
+  return study && copy && { study, copy };
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -102,9 +107,18 @@ export default async function CasePage({ params }: Props) {
         <div className="container-site">
           <h2 className={H2}>{c.resultTitle}</h2>
           {c.result.map((p) => <p key={p} className={`mt-5 ${TEXT}`}>{p}</p>)}
+          {c.quote && (
+            <figure className="mt-[clamp(28px,3vw,44px)] max-w-[900px] rounded-[24px] bg-white p-[clamp(24px,2.8vw,44px)]">
+              <blockquote className="text-[clamp(19px,1.6vw,24px)] font-medium leading-snug text-navy">“{c.quote.text}”</blockquote>
+              <figcaption className="mt-4 text-[16px] text-ink-soft">
+                <strong className="font-semibold text-navy">{c.quote.author}</strong>, {c.quote.role}
+                {study.reviewUrl && <> - <a href={study.reviewUrl} target="_blank" rel="noopener noreferrer" className="text-mint-deep underline underline-offset-4">{READ_REVIEW[locale as CaseLocale]}</a></>}
+              </figcaption>
+            </figure>
+          )}
           <p className={`mt-8 ${TEXT}`}>
             {c.serviceText}{' '}
-            <Link href="/services/business-software" className="font-semibold text-mint-deep underline underline-offset-4">{c.serviceLink}</Link>
+            <Link href={study.service} className="font-semibold text-mint-deep underline underline-offset-4">{c.serviceLink}</Link>
           </p>
         </div>
       </section>

@@ -6,6 +6,7 @@ import { Instrument_Sans, Archivo } from 'next/font/google';
 import { OG_LOCALE, routing, type Locale } from '@/i18n/routing';
 import { CookieBanner } from '@/components/CookieBanner';
 import { Analytics } from '@/components/Analytics';
+import { RegionalWords } from '@/components/RegionalWords';
 import { VisitBeacon } from '@/components/VisitBeacon';
 import { JsonLd } from '@/components/JsonLd';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
@@ -200,6 +201,7 @@ export default async function LocaleLayout({
           <CookieBanner />
           <Analytics />
           <VisitBeacon />
+          <RegionalWords locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

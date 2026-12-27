@@ -1,4 +1,5 @@
 import 'server-only';
+import { regionalDeep, regionOf } from '@/lib/regional';
 import { CONF_GROUPS, CONF_PART_IDS, type ConfGroup, type ConfPart } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY } from '@/content/configuratorCopy';
 import { CONFIGURATOR, partsInConfigurator } from '@/content/erpBuilder';
@@ -145,7 +146,7 @@ const ownRows = (families: QuoteFamily[], lang: QuoteLang): Row[] =>
     return { name: f.name, text: [f.text && names.length ? `${f.text.replace(/[.:]$/, '')}.` : f.text, names.length ? sentence(names, lang) : ''].filter(Boolean).join(' ') };
   });
 
-export function quoteContent(input: Pick<QuoteInput, 'choices' | 'lang'> & Partial<Pick<QuoteInput, 'doc' | 'families' | 'terms'>>): QuoteContent {
+export function quoteContent(input: Pick<QuoteInput, 'choices' | 'lang'> & Partial<Pick<QuoteInput, 'doc' | 'families' | 'terms' | 'customer'>>): QuoteContent {
   const { choices, families = [] } = input;
   const { lang } = input;
   const offer = input.doc === 'offer' ? OFFER_COPY[lang] : null;
@@ -159,7 +160,8 @@ export function quoteContent(input: Pick<QuoteInput, 'choices' | 'lang'> & Parti
     : { product: extra.customTitle, erp: null, modules: 0, groups: [] as Group[], onRequest: [] as OnRequest[] };
   const own = ownRows(families, lang);
   if (own.length) made.groups.push({ title: choices.kind === 'custom' ? '' : extra.ownGroup, rows: own });
-  return { lang, copy, extra, ...made, product: input.terms?.subject || made.product, modules: made.modules + (choices.kind === 'erp' ? own.length : 0), onRequest: open(made.onRequest, families) };
+  // In the words of the client's country. `wish` stays as typed: OPS finds the wish by it.
+  return regionalDeep({ lang, copy, extra, ...made, product: input.terms?.subject || made.product, modules: made.modules + (choices.kind === 'erp' ? own.length : 0), onRequest: open(made.onRequest, families) }, regionOf(input.customer?.country, lang), ['wish']);
 }
 
 export function customerLines(c: QuoteInput['customer'], lang: QuoteLang = 'nl'): string[] {

@@ -1,15 +1,16 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { browserRegion, regionalDeep } from '@/lib/regional';
 import type { CabinetHandle } from './cabinet/engine';
 
 /** Currency of the visitor's country for the demo prices; euro when the server does not answer in time. */
-async function demoCurrency(): Promise<{ currency: string; fx: number; numbers: string | null }> {
+async function demoCurrency(): Promise<{ currency: string; fx: number; numbers: string | null; vat: number }> {
   try {
     const res = await fetch('/api/demo-currency', { signal: AbortSignal.timeout(4000) });
     if (res.ok) return await res.json();
   } catch {}
-  return { currency: 'EUR', fx: 1, numbers: null };
+  return { currency: 'EUR', fx: 1, numbers: null, vat: 0.21 };
 }
 
 /**
@@ -40,7 +41,7 @@ export function CabinetConfigurator({ locale }: { locale: string }) {
       ]);
       if (gone) return;
       cabinet = mountCabinet(el.shadowRoot ?? el.attachShadow({ mode: 'open' }), {
-        TX: CABINET_STRINGS[locale] ?? CABINET_STRINGS.en,
+        TX: regionalDeep(CABINET_STRINGS[locale] ?? CABINET_STRINGS.en, browserRegion(locale)),
         css: CABINET_CSS,
         contactHref: `/${locale}/contact`,
         money,

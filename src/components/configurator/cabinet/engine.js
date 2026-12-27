@@ -50,7 +50,7 @@ const BRAND = {
 };
 
 const CONFIG = {
-  locale:TX.intl, currency:cash.currency, vat:0.21, fx:cash.fx,
+  locale:TX.intl, currency:cash.currency, vat:cash.vat, fx:cash.fx,
 
   palette:['eiklicht','eik','eikgrijs','noten','wenge'],
 leadWeeks:5, woodExtraWeeks:1,
