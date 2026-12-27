@@ -106,6 +106,12 @@ export function Footer() {
             <h5 className={headingCls}>{t('contactTitle')}</h5>
             <ul className="mt-4 space-y-2 text-sm text-paper/80">
               <li>
+                <span className="block">SEMANU BV</span>
+                {t('location').split(', ').map((line, i) => (
+                  <span key={i} className="block">{line}</span>
+                ))}
+              </li>
+              <li>
                 <a href="mailto:hello@semanu.eu" className="transition-colors hover:text-white">
                   hello@semanu.eu
                 </a>
@@ -114,11 +120,6 @@ export function Footer() {
                 <a href={PHONE_TEL_HREF} className="transition-colors hover:text-white">
                   {PHONE_DISPLAY}
                 </a>
-              </li>
-              <li>
-                {t('location').split(', ').map((line, i) => (
-                  <span key={i} className="block">{line}</span>
-                ))}
               </li>
             </ul>
           </div>
