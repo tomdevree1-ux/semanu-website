@@ -8,6 +8,7 @@
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { BrandText } from '@/components/BrandText';
+import { PageNav } from '@/components/PageNav';
 import { TrackedLink } from '@/components/TrackedLink';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { ConfiguratorBuilder } from '@/components/ConfiguratorBuilder';
@@ -19,6 +20,7 @@ import { PriceExamples } from './PriceExamples';
 import { ReadNext } from './ReadNext';
 import { UseCaseGrid } from './UseCaseGrid';
 import { productTiles } from '@/content/configurators';
+import { pageNav } from '@/content/pageNav';
 import type { Service, ServicesContent } from '@/content/services';
 import type { ServiceDetail } from '@/content/serviceDetail';
 
@@ -41,6 +43,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
   const confCopy = getConfCopy(locale);
   return (
     <>
+      {isConfigurator && <PageNav {...pageNav('configurators', locale)} />}
       {/* ── HERO ────────────────────────────────────────────────────
           3D-configurators: full-bleed hero like the homepage — the background
           image runs up behind the sticky transparent header (-mt-[72px]), with
@@ -144,7 +147,8 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
         <div className="container-site">
           {isConfigurator ? (
             <div
-              className="relative overflow-hidden rounded-[32px] bg-navy p-[clamp(32px,5vw,72px)] text-white sm:rounded-[40px]"
+              id="what"
+              className="relative scroll-mt-24 overflow-hidden rounded-[32px] bg-navy p-[clamp(32px,5vw,72px)] text-white sm:rounded-[40px]"
               style={{
                 backgroundImage:
                   'radial-gradient(120% 140% at 88% 8%, rgba(147,230,190,0.20), rgba(147,230,190,0) 55%), radial-gradient(90% 120% at 0% 100%, rgba(147,230,190,0.10), rgba(147,230,190,0) 50%)',
@@ -237,7 +241,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       {/* ── EXPORT DOCUMENTS — showcase under the flow tiles (configurator):
           intro + three document cards (quote / drawing / parts list). ── */}
       {detail.exports && (
-        <section className="bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
+        <section id="documents" className="scroll-mt-16 bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
           <div className="container-site">
             <h2 className="whitespace-pre-line font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,54px)]">
               <BrandText>{detail.exports.title}</BrandText>
@@ -278,7 +282,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
 
       {/* ── INTEGRATIONS — band listing the systems a configurator connects to ── */}
       {detail.integrations && (
-        <section className="border-t border-white/10 bg-navy py-[clamp(64px,7vw,104px)] text-white">
+        <section id="integrations" className="scroll-mt-[72px] border-t border-white/10 bg-navy py-[clamp(64px,7vw,104px)] text-white">
           <div className="container-site grid gap-x-16 gap-y-[clamp(32px,4vw,56px)] lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 className="whitespace-pre-line font-display font-semibold leading-[1.12] tracking-[-0.03em] text-white text-[clamp(30px,3.4vw,52px)]">
@@ -385,10 +389,12 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       </section>
 
       {/* ── USE CASES: numbered rows; a product with its own landing page links to it ── */}
+      <div id="products" className="scroll-mt-16">
       <UseCaseGrid
         title={detail.useCasesTitle}
         items={isConfigurator ? productTiles(locale, detail.useCases) : detail.useCases.slice(0, 3)}
       />
+      </div>
 
       {/* Final CTA */}
       <FinalCTA

@@ -1,8 +1,10 @@
 import Image from 'next/image';
 import { BrandText } from '@/components/BrandText';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { PageNav } from '@/components/PageNav';
 import { TrackedLink } from '@/components/TrackedLink';
 import { CONFIGURATORS_PATH } from '@/content/configurators';
+import { pageNav } from '@/content/pageNav';
 import type { Feature, ProductPage, ProductPageCopy } from '@/content/configurators/types';
 import { ProductDemo } from './ProductDemo';
 
@@ -47,6 +49,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
   const cta = (from: string) => ({ event: 'service_cta_clicked', eventParams: { service: `configurator_${page.slug}`, from } });
   return (
     <>
+      <PageNav {...pageNav('product', locale)} />
       {/* 1. Hero */}
       <section className="bg-paper pb-[clamp(36px,4.6vw,68px)] pt-[clamp(32px,4.6vw,72px)] text-ink">
         <div className="container-site grid items-center gap-x-14 gap-y-12 lg:grid-cols-12">
@@ -113,7 +116,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
       )}
 
       {/* 4. Pain points and the answer */}
-      <section className={SECTION}>
+      <section id="why" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site">
           <h2 className={H2}>{c.painTitle}</h2>
           <div className={`${GRID} md:grid-cols-2`}>
@@ -132,7 +135,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
       </section>
 
       {/* 5. Features */}
-      <section className={SECTION}>
+      <section id="features" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site">
           <h2 className={H2}>{c.featuresTitle}</h2>
           <p className={LEAD}>{c.featuresText}</p>
@@ -154,7 +157,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
       </section>
 
       {/* 6. Integrations and ownership */}
-      <section className={SECTION}>
+      <section id="integrations" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site grid gap-5 lg:grid-cols-3">
           <div className={`${CARD} lg:col-span-2`}>
             <h2 className={CARD_H2}>{c.integrationTitle}</h2>
@@ -174,7 +177,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
 
       {/* 7. Case: a client, or what the demo on this page would bring */}
       {c.ownCase && !c.caseStudy && (
-        <section className={SECTION}>
+        <section id="result" className={`${SECTION} scroll-mt-16`}>
           <div className="container-site">
             <h2 className={H2}>{c.ownCase.title}</h2>
             <p className={LEAD}>{c.ownCase.text}</p>
@@ -222,7 +225,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
         </section>
       )}
       {c.caseStudy && (
-        <section className={SECTION}>
+        <section id="result" className={`${SECTION} scroll-mt-16`}>
           <div className="container-site">
             <div className={`${CARD} grid gap-x-14 gap-y-5 lg:grid-cols-2`}>
               <h2 className={H2}>{c.caseStudy.title}</h2>
@@ -244,7 +247,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
       )}
 
       {/* 8. Questions */}
-      <section className={SECTION}>
+      <section id="faq" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site">
           <h2 className={H2}>{c.faqTitle}</h2>
           <FaqAccordion items={c.faq} />

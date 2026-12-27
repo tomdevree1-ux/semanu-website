@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { PageNav } from '@/components/PageNav';
 import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
@@ -17,6 +18,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import { env } from '@/lib/env';
 import { AREA_SERVED } from '@/lib/seo/area-served';
 import { getBusinessSoftware } from '@/content/businessSoftware';
+import { pageNav } from '@/content/pageNav';
 import { CUSTOM_ERP_PATH, customErpLocales, getCustomErp } from '@/content/customErp';
 
 // Custom ERP landing page. Same visual language as the business-software page.
@@ -93,6 +95,7 @@ export default async function CustomErpPage({ params }: Props) {
 
   return (
     <SiteShell>
+      <PageNav {...pageNav('erp', locale)} />
       <JsonLd data={structuredData} />
 
       {/* Hero */}
@@ -132,7 +135,7 @@ export default async function CustomErpPage({ params }: Props) {
       </section>
 
       {/* The problem: one order, typed over four times */}
-      <section className={SECTION}>
+      <section id="why" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site">
           <h2 className={H2}>{c.painTitle}</h2>
           <p className={`${LEAD} whitespace-pre-line`}>{c.painText}</p>
@@ -151,7 +154,7 @@ export default async function CustomErpPage({ params }: Props) {
       </section>
 
       {/* Case, right after the builder: proof next to the offer */}
-      <section className={SECTION}>
+      <section id="example" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site">
           <div className="grid overflow-hidden rounded-[24px] border border-[var(--line)] bg-white lg:grid-cols-12">
             <div className="relative aspect-[3/2] lg:col-span-7">
@@ -230,7 +233,7 @@ export default async function CustomErpPage({ params }: Props) {
       </section>
 
       {/* Steps */}
-      <section className={SECTION}>
+      <section id="approach" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site">
           <h2 className={H2}>{c.stepsTitle}</h2>
           <StepLine steps={c.steps} />
@@ -238,7 +241,7 @@ export default async function CustomErpPage({ params }: Props) {
       </section>
 
       {/* FAQ */}
-      <section className={SECTION}>
+      <section id="faq" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site">
           <h2 className={`${H2} max-w-[22ch]`}>
             <BrandText>{c.faqTitle}</BrandText>
