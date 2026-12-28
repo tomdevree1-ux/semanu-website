@@ -377,7 +377,16 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
         </section>
       )}
 
-      {/* ── Q&A — title on top, big equal-size cards below (mirror FAQPage) ── */}
+      {/* ── USE CASES: numbered rows; a product with its own landing page links to it ── */}
+      <div id="products" className="scroll-mt-16">
+      <UseCaseGrid
+        title={detail.useCasesTitle}
+        items={isConfigurator ? productTiles(locale, detail.useCases) : detail.useCases.slice(0, 3)}
+      />
+      </div>
+
+      {/* ── Q&A — title on top, big equal-size cards below (mirror FAQPage). Always the last
+          section before the final CTA, on every page ── */}
       <section id="faq" className="scroll-mt-20 bg-paper py-[clamp(36px,4.6vw,68px)] text-ink">
         <div className="container-site">
           <h2 className="font-display font-semibold leading-[1.12] tracking-[-0.03em] text-navy text-[clamp(30px,3.6vw,52px)] max-w-[22ch]">
@@ -387,14 +396,6 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
           {isConfigurator && <ReadNext locale={locale} slugs={['3d-configurator-cost', 'configurator-to-production']} />}
         </div>
       </section>
-
-      {/* ── USE CASES: numbered rows; a product with its own landing page links to it ── */}
-      <div id="products" className="scroll-mt-16">
-      <UseCaseGrid
-        title={detail.useCasesTitle}
-        items={isConfigurator ? productTiles(locale, detail.useCases) : detail.useCases.slice(0, 3)}
-      />
-      </div>
 
       {/* Final CTA */}
       <FinalCTA

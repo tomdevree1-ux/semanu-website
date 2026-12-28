@@ -23,7 +23,7 @@ const L = {
 } satisfies Record<string, Labels>;
 
 const PAGES = {
-  configurators: [['what', L.what], ['live-demo', L.try], ['builder', L.price], ['documents', L.documents], ['integrations', L.integrations], ['faq', L.questions], ['products', L.products]],
+  configurators: [['what', L.what], ['live-demo', L.try], ['builder', L.price], ['documents', L.documents], ['integrations', L.integrations], ['products', L.products], ['faq', L.questions]],
   erp: [['why', L.problem], ['builder', L.price], ['example', L.example], ['compare', L.compare], ['approach', L.approach], ['faq', L.questions]],
   product: [['demo', L.try], ['why', L.problem], ['features', L.features], ['integrations', L.integrations], ['result', L.result], ['faq', L.questions]],
 } satisfies Record<string, [string, Labels][]>;
