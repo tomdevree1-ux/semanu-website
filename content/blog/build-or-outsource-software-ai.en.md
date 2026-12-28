@@ -180,7 +180,7 @@ The evidence does not point to one answer but to a choice per application. The m
 | Integrations between several systems | Partner | Interdependence raises transaction costs and risk |
 | Company with its own developer | Build it yourself with AI, with review and tests | AI strengthens those who can judge code; gains largest for juniors under supervision |
 
-**A hybrid model scores best on the evidence.** The company keeps ownership of the code and the knowledge and so keeps the strategic control that the make or buy literature recommends. A partner provides the expertise that AI does not replace: architecture, security, review and maintenance. The company can make small changes itself with AI, within the boundaries the partner safeguards.
+**A hybrid model fits the evidence best.** The company keeps ownership of the code and the knowledge and so keeps the strategic control that the make or buy literature recommends. A partner provides the expertise that AI does not replace: architecture, security, review and maintenance. The company can make small changes itself with AI, within the boundaries the partner safeguards.
 
 **Conditions for successful outsourcing:** clear communication, knowledge sharing, a contract with clear agreements on ownership and maintenance and someone on the client side who actively steers the collaboration.
 

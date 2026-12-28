@@ -180,7 +180,7 @@ Het bewijs wijst niet naar één antwoord maar naar een keuze per toepassing. Ho
 | Koppelingen tussen meerdere systemen | Partner | Verwevenheid verhoogt transactiekosten en risico |
 | Bedrijf met eigen ontwikkelaar | Zelf bouwen met AI, met review en tests | AI versterkt wie code kan beoordelen; winst het grootst bij juniors onder begeleiding |
 
-**Een hybride model scoort het best op het bewijs.** Het bedrijf blijft eigenaar van de code en de kennis en houdt zo de strategische controle die de make or buy literatuur aanraadt. Een partner levert de expertise die AI niet vervangt: architectuur, beveiliging, review en onderhoud. Het bedrijf kan zelf kleine aanpassingen met AI doen, binnen de kaders die de partner bewaakt.
+**Een hybride model sluit het best aan bij het bewijs.** Het bedrijf blijft eigenaar van de code en de kennis en houdt zo de strategische controle die de make or buy literatuur aanraadt. Een partner levert de expertise die AI niet vervangt: architectuur, beveiliging, review en onderhoud. Het bedrijf kan zelf kleine aanpassingen met AI doen, binnen de kaders die de partner bewaakt.
 
 **Voorwaarden om uitbesteden te laten slagen:** duidelijke communicatie, kennisdeling, een contract met heldere afspraken over eigendom en onderhoud en iemand aan klantzijde die de samenwerking actief stuurt.
 

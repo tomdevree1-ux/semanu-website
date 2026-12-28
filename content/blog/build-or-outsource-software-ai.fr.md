@@ -180,7 +180,7 @@ Les preuves ne désignent pas une seule réponse mais un choix par application. 
 | Intégrations entre plusieurs systèmes | Partenaire | L'imbrication augmente les coûts de transaction et le risque |
 | Entreprise avec son propre développeur | Développer soi-même avec l'IA, avec revue et tests | L'IA renforce ceux qui savent juger du code ; gain maximal chez les juniors encadrés |
 
-**Un modèle hybride obtient le meilleur score selon les preuves.** L'entreprise reste propriétaire du code et des connaissances et garde ainsi le contrôle stratégique que recommande la littérature sur le make or buy. Un partenaire apporte l'expertise que l'IA ne remplace pas : architecture, sécurité, revue et maintenance. L'entreprise peut faire elle-même de petites modifications avec l'IA, dans le cadre que le partenaire garantit.
+**Un modèle hybride correspond le mieux aux preuves.** L'entreprise reste propriétaire du code et des connaissances et garde ainsi le contrôle stratégique que recommande la littérature sur le make or buy. Un partenaire apporte l'expertise que l'IA ne remplace pas : architecture, sécurité, revue et maintenance. L'entreprise peut faire elle-même de petites modifications avec l'IA, dans le cadre que le partenaire garantit.
 
 **Conditions d'une externalisation réussie :** une communication claire, le partage des connaissances, un contrat avec des accords clairs sur la propriété et la maintenance et quelqu'un côté client qui pilote activement la collaboration.
 

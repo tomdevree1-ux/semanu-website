@@ -180,7 +180,7 @@ La evidencia no señala una única respuesta sino una elección por aplicación.
 | Integraciones entre varios sistemas | Socio | La interdependencia aumenta los costes de transacción y el riesgo |
 | Empresa con desarrollador propio | Desarrollar por tu cuenta con IA, con revisión y pruebas | La IA potencia a quien sabe evaluar código; mayor ganancia en perfiles junior supervisados |
 
-**Un modelo híbrido es el que mejor resulta según la evidencia.** La empresa sigue siendo propietaria del código y del conocimiento y mantiene así el control estratégico que recomienda la literatura sobre make or buy. Un socio aporta la experiencia que la IA no sustituye: arquitectura, seguridad, revisión y mantenimiento. La empresa puede hacer pequeños cambios por su cuenta con IA, dentro del marco que el socio garantiza.
+**Un modelo híbrido es el que mejor encaja con la evidencia.** La empresa sigue siendo propietaria del código y del conocimiento y mantiene así el control estratégico que recomienda la literatura sobre make or buy. Un socio aporta la experiencia que la IA no sustituye: arquitectura, seguridad, revisión y mantenimiento. La empresa puede hacer pequeños cambios por su cuenta con IA, dentro del marco que el socio garantiza.
 
 **Condiciones para que externalizar funcione:** comunicación clara, intercambio de conocimiento, un contrato con acuerdos claros sobre propiedad y mantenimiento y alguien en el lado del cliente que dirija activamente la colaboración.
 

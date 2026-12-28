@@ -180,7 +180,7 @@ Die Evidenz zeigt nicht auf eine einzige Antwort, sondern auf eine Wahl je Anwen
 | Schnittstellen zwischen mehreren Systemen | Partner | Verflechtung erhöht Transaktionskosten und Risiko |
 | Unternehmen mit eigenem Entwickler | Selbst mit KI bauen, mit Review und Tests | KI stärkt, wer Code beurteilen kann; Gewinn am größten bei Junioren unter Anleitung |
 
-**Ein hybrides Modell schneidet laut Evidenz am besten ab.** Das Unternehmen bleibt Eigentümer von Code und Wissen und behält so die strategische Kontrolle, die die Make or Buy Literatur empfiehlt. Ein Partner liefert die Expertise, die KI nicht ersetzt: Architektur, Sicherheit, Review und Wartung. Kleine Anpassungen kann das Unternehmen selbst mit KI vornehmen, innerhalb des Rahmens, den der Partner absichert.
+**Ein hybrides Modell passt am besten zur Evidenz.** Das Unternehmen bleibt Eigentümer von Code und Wissen und behält so die strategische Kontrolle, die die Make or Buy Literatur empfiehlt. Ein Partner liefert die Expertise, die KI nicht ersetzt: Architektur, Sicherheit, Review und Wartung. Kleine Anpassungen kann das Unternehmen selbst mit KI vornehmen, innerhalb des Rahmens, den der Partner absichert.
 
 **Voraussetzungen für erfolgreiches Outsourcing:** klare Kommunikation, Wissensaustausch, ein Vertrag mit klaren Vereinbarungen zu Eigentum und Wartung und jemand auf Kundenseite, der die Zusammenarbeit aktiv steuert.
 
