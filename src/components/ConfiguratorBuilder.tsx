@@ -1,35 +1,34 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
-import { QuoteForm, QuoteSent } from '@/components/ErpQuoteForm';
+import { QuoteForm } from '@/components/ErpQuoteForm';
+import { QuoteDialog } from '@/components/QuoteDialog';
+import { useEstimate } from '@/components/useEstimate';
 import { ConfiguratorWizard, type ConfHosting } from '@/components/ConfiguratorWizard';
-import { CONF_START, confNote, confOnRequest, type ConfChoice } from '@/content/configuratorBuilder';
+import { CONF_START, confLines, confNote, confOnRequest, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY, type ConfCopy } from '@/content/configuratorCopy';
 import { confRequest } from '@/lib/pricing/request';
 import { confChoices } from '@/lib/quote/input';
 
-/** Price builder on the 3D configurator page: the wizard and the quote form. */
+/** Price builder on the 3D configurator page: the wizard and the quote form in its window. */
 export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; children: React.ReactNode }) {
   const locale = useLocale();
   const [choice, setChoice] = useState<ConfChoice>(CONF_START);
   const [hosting, setHosting] = useState<ConfHosting>('');
   const [formOpen, setFormOpen] = useState(false);
+  // From the first time on the form stays mounted, so closing the window loses nothing.
+  const [asked, setAsked] = useState(false);
   const [sent, setSent] = useState(false);
-  const formRef = useRef<HTMLDivElement>(null);
 
   const request = confRequest(choice);
-  const scroll = (el: Element | null | undefined) =>
-    el?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  const { price } = useEstimate(asked ? request : null);
 
   function openForm(step: number) {
-    if (!formOpen) track('configurator_builder_form_opened', { step });
+    if (!asked) track('configurator_builder_form_opened', { step });
+    setAsked(true);
     setFormOpen(true);
-    requestAnimationFrame(() => {
-      scroll(formRef.current);
-      formRef.current?.querySelector<HTMLInputElement>('input[name="firstname"]')?.focus({ preventScroll: true });
-    });
   }
 
   const nl = CONFIGURATOR_COPY.nl;
@@ -49,12 +48,28 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
         {children}
       </ConfiguratorWizard>
 
-      <div ref={formRef} className="scroll-mt-24">
-        {sent ? (
-          <QuoteSent title={copy.okTitle} text={copy.okText} />
-        ) : formOpen ? (
+      <QuoteDialog
+        open={formOpen}
+        onClose={() => setFormOpen(false)}
+        title={copy.formTitle}
+        sent={sent}
+        okTitle={copy.okTitle}
+        okText={copy.okText}
+        summary={{
+          title: copy.summaryTitle,
+          lines: confLines(choice, copy).map((l) => l.text),
+          priceLabel: copy.priceLabel,
+          price: price?.once,
+          priceNote: copy.priceVat,
+          extra: [
+            ...(needsModels(choice) ? [{ text: copy.priceModels }] : []),
+            ...(price && hosting === 'yes' ? [{ text: copy.priceHosting.replace('{price}', price.monthly), mint: true }] : []),
+          ],
+        }}
+      >
+        {asked && (
           <QuoteForm
-            copy={{ formTitle: copy.formTitle, formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
+            copy={{ formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
             interest="3d-configurators"
             estimate={request && { ...request, hosted: hosting === 'yes' }}
             quote={confChoices(choice, hosting === 'yes')}
@@ -72,8 +87,8 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
               })
             }
           />
-        ) : null}
-      </div>
+        )}
+      </QuoteDialog>
     </div>
   );
 }

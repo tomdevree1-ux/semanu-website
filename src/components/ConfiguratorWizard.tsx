@@ -122,6 +122,7 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
           )}
           {/* On a navy card: a light red reads, the form red does not */}
           {problem && <p role="alert" className="mt-4 text-[16px] font-semibold text-[#ffb4ab]">{problem}</p>}
+          {finished && <p className="mt-5 text-[17px] font-semibold text-mint">{copy.okTitle}</p>}
           <Reveal open={productAnswered(choice) && !finished}>
             <StepButtons back={step > 1 ? () => goTo(step - 1) : undefined} backLabel={copy.back} next={step < last ? () => goTo(step + 1) : () => onFinish(step)} nextLabel={step < last ? copy.next : finishLabel} />
           </Reveal>

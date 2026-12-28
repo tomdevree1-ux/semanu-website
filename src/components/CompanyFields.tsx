@@ -179,7 +179,10 @@ export function CompanyFields() {
                 } else if (e.key === 'Enter' && active >= 0) {
                   e.preventDefault();
                   pick(streets[active]);
-                } else if (e.key === 'Escape') setStreets([]);
+                } else if (e.key === 'Escape') {
+                  e.preventDefault(); // closes the list, not the window around the form
+                  setStreets([]);
+                }
               }}
               className={fieldClass(false)}
             />

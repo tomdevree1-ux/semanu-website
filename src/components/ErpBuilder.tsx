@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
-import { QuoteForm, QuoteSent } from '@/components/ErpQuoteForm';
+import { QuoteForm } from '@/components/ErpQuoteForm';
+import { QuoteDialog } from '@/components/QuoteDialog';
 import { BaseList, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
 import { ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
@@ -32,8 +33,8 @@ const ADDED_MS = 1000;
  * `children` is the title, shown on the same card.
  *
  * ERP builder in three steps: modules, their parts, hosting. The summary shows
- * the system and an indicative price that sharpens along the way; the quote
- * form can be opened from any step. All steps are in the server HTML (hidden
+ * the system and an indicative price that sharpens along the way; the last
+ * button opens the quote form in a window. All steps are in the server HTML (hidden
  * ones too), so search engines read the full list.
  */
 export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children: React.ReactNode }) {
@@ -48,8 +49,9 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   // The visitor tried to move on while a choice was missing: point it out.
   const [tried, setTried] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+  // From the first time on the form stays mounted, so closing the window loses nothing.
+  const [asked, setAsked] = useState(false);
   const [sent, setSent] = useState(false);
-  const formRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   // Modules on their way to their slot: chosen, but the slot fills on arrival.
   const [flying, setFlying] = useState<string[]>([]);
@@ -84,6 +86,13 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   // The price only shows from step 2 on, so step 1 asks for nothing.
   const { price, busy } = useEstimate(step > 1 ? request : null);
   const priceText = price?.once ?? '...';
+  // Under the price, on the page and in the window of the quote form.
+  const remarks: { text: string; mint?: boolean }[] = [
+    ...(own > 0 ? [{ text: own === 1 ? copy.ownPriceOne : copy.ownPriceMany.replace('{count}', String(own)) }] : []),
+    ...chosen.filter((m) => m.onRequest).map((m) => ({ text: copy.modulePrice.replace('{module}', m.name) })),
+    ...(selection.configurator && needsModels(conf) ? [{ text: confCopy.priceModels }] : []),
+    ...(price && (hosting === 'essential' || hosting === 'premium') ? [{ text: copy.priceHosting.replace('{price}', (hosting === 'premium' && price.premium) || price.monthly), mint: true }] : []),
+  ];
   const hostingName = ERP_BUILDER_NL.hostingOptions.find((o) => o.id === hosting)?.name;
   const dutch = inDutch(modules, selection);
 
@@ -204,14 +213,9 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   }
 
   function openForm() {
-    if (!formOpen) {
-      setFormOpen(true);
-      track('erp_builder_form_opened', { modules: chosen.length, step });
-    }
-    requestAnimationFrame(() => {
-      formRef.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
-      formRef.current?.querySelector<HTMLInputElement>('input[name="firstname"]')?.focus({ preventScroll: true });
-    });
+    if (!asked) track('erp_builder_form_opened', { modules: chosen.length, step });
+    setAsked(true);
+    setFormOpen(true);
   }
 
   function forward() {
@@ -288,14 +292,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
               <p className="text-[16px] text-paper/85">{copy.priceLabel}</p>
               <p className="font-display text-[clamp(24px,1.9vw,29px)] font-semibold leading-tight tracking-[-0.02em] text-white">{priceText}</p>
               <p className="mt-1 text-[16px] text-paper/85">{copy.priceOnce}</p>
-              {own > 0 && <p className="mt-1 text-[16px] text-paper/85">{own === 1 ? copy.ownPriceOne : copy.ownPriceMany.replace('{count}', String(own))}</p>}
-              {chosen.filter((m) => m.onRequest).map((m) => (
-                <p key={m.id} className="mt-1 text-[16px] text-paper/85">{copy.modulePrice.replace('{module}', m.name)}</p>
-              ))}
-              {selection.configurator && needsModels(conf) && <p className="mt-1 text-[16px] text-paper/85">{confCopy.priceModels}</p>}
-              {price && (hosting === 'essential' || hosting === 'premium') && (
-                <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', (hosting === 'premium' && price.premium) || price.monthly)}</p>
-              )}
+              {remarks.map((r) => <p key={r.text} className={`mt-1 text-[16px] ${r.mint ? 'text-mint' : 'text-paper/85'}`}>{r.text}</p>)}
               {price && <p className="mt-4 text-[16px] leading-relaxed text-paper/85" data-erp-analysis>{copy.priceAnalysis}</p>}
             </div>
           ) : (
@@ -305,6 +302,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           <div aria-live="polite" data-erp-problem>
             {tried && problem && <p className="mt-4 text-[16px] font-semibold text-[#ffb4ab]">{problem}</p>}
           </div>
+          {sent && <p className="mt-5 text-[17px] font-semibold text-mint">{copy.okTitle}</p>}
           {chosen.length > 0 && !sent && <StepButtons back={step > 1 ? goBack : undefined} backLabel={copy.back} next={forward} nextLabel={forwardLabel} />}
         </div>
       </div>
@@ -312,17 +310,27 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
       </div>
 
       {/* Quote request */}
-      <div ref={formRef} className="scroll-mt-24">
-        {sent ? (
-          <QuoteSent title={copy.okTitle} text={copy.okText} />
-        ) : formOpen ? (
+      <QuoteDialog
+        open={formOpen}
+        onClose={() => setFormOpen(false)}
+        title={copy.formTitle}
+        sent={sent}
+        okTitle={copy.okTitle}
+        okText={copy.okText}
+        summary={{ title: copy.summaryTitle, lines: order.map((m) => m.name), priceLabel: copy.priceLabel, price: price?.once, priceNote: copy.priceOnce, extra: remarks }}
+      >
+        {asked && (
           <QuoteForm
             copy={copy}
             interest="custom-erp"
             estimate={request?.kind === 'erp' ? { ...request, hosted: !!hosting && hosting !== 'self', premium: hosting === 'premium' } : null}
             quote={erpChoices(modules, selection, conf, hosting)}
             ready={chosen.length > 0}
-            blocked={() => blocked(4)}
+            blocked={() => {
+              const missing = blocked(4);
+              if (missing) setFormOpen(false); // the choice is on the page behind the window
+              return missing;
+            }}
             onRequest={erpOnRequest(ERP_BUILDER_NL.phases.flatMap((p) => p.modules), dutch, conf)}
             note={(answers) => erpNote(ERP_BUILDER_NL, dutch, { ...answers, users: ERP_BUILDER_NL.userOptions[copy.userOptions.indexOf(answers.users)] ?? answers.users, hosting: hostingName }, conf)}
             onSent={() => {
@@ -330,8 +338,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
               track('erp_quote_requested', { modules: chosen.length });
             }}
           />
-        ) : null}
-      </div>
+        )}
+      </QuoteDialog>
 
       {/* What every module can have */}
       <div className="mt-8">

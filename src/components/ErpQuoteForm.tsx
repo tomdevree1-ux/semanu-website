@@ -39,7 +39,6 @@ function ChipChoice({ id, label, options, value, onChange }: {
 }
 
 export type QuoteFormCopy = {
-  formTitle: string;
   formText: string;
   /** Chip question, only in the ERP builder. */
   users?: string;
@@ -52,20 +51,8 @@ export type QuoteFormCopy = {
   needModule?: string;
 };
 
-/** In place of the form once it is sent. The page just got shorter, so bring it into view. */
-export function QuoteSent({ title, text }: { title: string; text: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => ref.current?.scrollIntoView?.({ block: 'center' }), []);
-  return (
-    <div ref={ref} role="status" className="mt-6 rounded-[24px] border border-[var(--line)] bg-white p-[clamp(24px,2.4vw,36px)]">
-      <h3 className="h3 text-ok">{title}</h3>
-      <p className="mt-2 text-[17px] text-ink-soft">{text}</p>
-    </div>
-  );
-}
-
 /**
- * Last part of the ERP builder and of the configurator price builder. Goes through
+ * Last part of the ERP builder and of the configurator price builder, in QuoteDialog. Goes through
  * /api/leads like the contact form, with its own interest, so it lands on the OPS
  * leads board as the right kind of lead with every choice in the note.
  */
@@ -167,9 +154,8 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="mt-6 rounded-[24px] border border-[var(--line)] bg-white p-[clamp(20px,2.4vw,36px)]">
-      <h3 className="font-display leading-tight text-[clamp(22px,2vw,30px)] font-semibold tracking-[-0.02em] text-navy">{copy.formTitle}</h3>
-      <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-ink-soft">{copy.formText}</p>
+    <form noValidate onSubmit={onSubmit} className="min-w-0">
+      <p className="max-w-[60ch] text-[17px] leading-relaxed text-ink-soft">{copy.formText}</p>
       <div className="mt-6 grid gap-x-4 gap-y-4 sm:grid-cols-6">
         <Field label={t('firstname')} name="firstname" required error={errors.firstname} className="sm:col-span-3" />
         <Field label={t('lastname')} name="lastname" required error={errors.lastname} className="sm:col-span-3" />
