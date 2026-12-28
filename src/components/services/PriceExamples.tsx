@@ -30,7 +30,7 @@ export function PriceExamples({ locale, copy, prices: euro }: { locale: string; 
               {[...(conf.families === 1 ? [c.oneFamily] : []), ...confLines(conf, copy).map((l) => l.text)].map((t) => <li key={t}>{t}</li>)}
             </ul>
             <div className="mt-auto pt-6">
-              <p className="text-ink-soft"><strong className="font-display text-[clamp(26px,2.2vw,34px)] font-semibold tracking-[-0.02em] text-navy">{prices[i].once}</strong> {c.once}, {copy.priceVat}</p>
+              <p className="text-ink-soft"><strong className="block font-display text-[clamp(26px,2.2vw,34px)] font-semibold tracking-[-0.02em] text-navy">{prices[i].once}</strong> {c.once}, {copy.priceVat}</p>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{c.optional.replace('{price}', prices[i].monthly)}</p>
             </div>
           </div>
