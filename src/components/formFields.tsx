@@ -9,7 +9,7 @@ export function fieldClass(hasError: boolean) {
   return [
     'w-full rounded-2xl border bg-mist px-4 py-3 text-[16px] text-ink outline-none transition',
     'placeholder:text-ink-soft/70 focus:bg-white focus:ring-4 focus:ring-navy/10',
-    hasError ? 'border-red' : 'border-transparent focus:border-navy/40',
+    hasError ? 'border-danger' : 'border-transparent focus:border-navy/40',
   ].join(' ');
 }
 
