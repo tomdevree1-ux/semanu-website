@@ -26,7 +26,7 @@ export function FeatureCard({ feature }: { feature: Feature }) {
   return (
     <div className="grid overflow-hidden rounded-[24px] border border-[var(--line)] bg-white md:grid-cols-2 lg:col-span-2">
       <div className={PAD}>{text}</div>
-      <div className={`relative aspect-[3/2] md:aspect-auto ${feature.image.device ? 'md:min-h-[clamp(250px,24vw,440px)]' : 'md:min-h-[300px]'}`}>
+      <div className={`relative aspect-[3/2] md:aspect-auto ${feature.image.device ? 'md:min-h-[clamp(240px,21.5vw,312px)]' : 'md:min-h-[300px]'}`}>
         <Image src={feature.image.src} alt={feature.image.alt} fill sizes="(min-width:1024px) 34vw, (min-width:768px) 50vw, 100vw" className="object-cover" />
       </div>
     </div>
