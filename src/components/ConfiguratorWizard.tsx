@@ -87,18 +87,14 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
               <OptionCard on={hosting === 'no'} name={copy.hostNo.name} text={copy.hostNo.text} foot={copy.noMonthly} onClick={() => onHosting('no')} />
             </div>
           </div>}
-          {/* Below the answers: the visitor ends up here after the last question */}
-          {problem && <p role="alert" className="mt-6 text-right text-[16px] font-semibold text-danger">{problem}</p>}
-          <Reveal open={productAnswered(choice) && !finished}>
-            <StepButtons onLight back={step > 1 ? () => goTo(step - 1) : undefined} backLabel={copy.back} next={step < last ? () => goTo(step + 1) : () => onFinish(step)} nextLabel={step < last ? copy.next : finishLabel} />
-          </Reveal>
         </div>
 
         <div className={`rounded-[20px] bg-navy-soft p-[clamp(18px,1.7vw,24px)] text-white lg:sticky lg:self-start ${inErp ? 'lg:top-5' : 'lg:top-24'}`}>
           <h3 className="font-display leading-tight text-[clamp(22px,1.8vw,28px)] font-semibold tracking-[-0.02em] text-white">{copy.summaryTitle}</h3>
           {choice.size ? (
             <>
-              <ul className="mt-4 space-y-2 text-[16px] text-paper/90">
+              {/* A long list scrolls, so the price and the buttons stay in view */}
+              <ul className="mt-4 space-y-2 text-[16px] text-paper/90 lg:max-h-[max(180px,calc(100dvh-460px))] lg:overflow-y-auto lg:overscroll-contain lg:pr-2">
                 {lines.map((l, i) => (
                   <li key={l.text} className="flex gap-2.5">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-1 h-4 w-4 shrink-0 text-mint"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
@@ -124,6 +120,11 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
           ) : (
             <p className="mt-4 text-[17px] leading-relaxed text-paper/85">{copy.start}</p>
           )}
+          {/* On a navy card: a light red reads, the form red does not */}
+          {problem && <p role="alert" className="mt-4 text-[16px] font-semibold text-[#ffb4ab]">{problem}</p>}
+          <Reveal open={productAnswered(choice) && !finished}>
+            <StepButtons back={step > 1 ? () => goTo(step - 1) : undefined} backLabel={copy.back} next={step < last ? () => goTo(step + 1) : () => onFinish(step)} nextLabel={step < last ? copy.next : finishLabel} />
+          </Reveal>
         </div>
       </div>
     </div>
