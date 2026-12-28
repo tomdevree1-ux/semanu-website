@@ -6,6 +6,7 @@ import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteShell } from '@/components/SiteShell';
 import { CARD, CARD_H2, CARD_TEXT, CARD_TITLE, DARK_GRADIENT, FeatureCard, GRID, H2, LEAD, PAD, SECTION } from '@/components/configurator/landingParts';
+import { FlowLine } from '@/components/services/FlowLine';
 import { TrackedLink } from '@/components/TrackedLink';
 import { CASE_STUDIES, REVIEW_COPY, type CaseLocale, type CaseReview } from '@/content/caseStudies';
 import { CASE_TEMPLATE } from '@/content/caseTemplate';
@@ -113,15 +114,7 @@ export default async function CasePage({ params }: Props) {
               <h2 className={`${H2} !text-white`}>{c.flowTitle}</h2>
               <p className="max-w-[60ch] text-[clamp(17px,1.2vw,19px)] leading-[1.6] text-paper/85">{c.flowText}</p>
             </div>
-            <ol className="mt-[clamp(28px,3vw,48px)] flex flex-col gap-5 rounded-[16px] bg-white/[0.07] px-5 py-[clamp(24px,2.6vw,40px)] lg:flex-row lg:gap-0">
-              {c.flow.map((step, i) => (
-                <li key={step} className="relative flex flex-1 items-center gap-4 lg:flex-col lg:gap-4 lg:text-center">
-                  {i > 0 && <span aria-hidden className="absolute -top-5 left-[23px] h-5 w-0.5 bg-mint/40 lg:left-[calc(-50%+24px)] lg:right-[calc(50%+24px)] lg:top-[23px] lg:h-0.5 lg:w-auto" />}
-                  <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mint text-[18px] font-semibold text-navy">{i + 1}</span>
-                  <span className="text-[17px] font-semibold leading-snug">{step}</span>
-                </li>
-              ))}
-            </ol>
+            <FlowLine steps={c.flow} />
           </div>
         </div>
       </section>

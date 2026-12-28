@@ -1,12 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useStepRun } from './useStepRun';
 
 type Step = { title: string; text: string };
-
-/** Time the dot takes from one step to the next, and how long it rests on the last one. */
-const PACE = 1100;
-const REST = 2400;
 
 /**
  * Steps on one continuous line. Once in view, a dot travels along it and each
@@ -18,47 +14,10 @@ const REST = 2400;
  */
 export function StepLine({ steps }: { steps: Step[] }) {
   const last = steps.length - 1;
-  const [at, setAt] = useState(last);
-  const [playing, setPlaying] = useState(false);
-  const [held, setHeld] = useState(0);
-  const list = useRef<HTMLOListElement>(null);
-
-  useEffect(() => {
-    const el = list.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setAt((cur) => (cur === last ? 0 : cur));
-        setPlaying(entry.isIntersecting);
-      },
-      { threshold: 0.35 },
-    );
-    seen.observe(el);
-    return () => seen.disconnect();
-  }, [last]);
-
-  useEffect(() => {
-    if (!playing || held) return;
-    const next = setTimeout(() => setAt(at >= last ? 0 : at + 1), at >= last ? REST : PACE);
-    return () => clearTimeout(next);
-  }, [playing, held, at, last]);
-
-  // A mouse that just lies on the line never stops the dot for good.
-  useEffect(() => {
-    if (!held) return;
-    const release = setTimeout(() => setHeld(0), REST);
-    return () => clearTimeout(release);
-  }, [held]);
-
-  function pointAt(i: number) {
-    if (held && i === at) return;
-    setHeld(Date.now());
-    setAt(i);
-  }
-
+  const { list, at, pointAt, release } = useStepRun(steps.length);
   const share = 100 / steps.length;
   return (
-    <ol ref={list} onPointerLeave={() => setHeld(0)} className="relative mt-[clamp(28px,3vw,48px)] lg:grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+    <ol ref={list} onPointerLeave={release} className="relative mt-[clamp(28px,3vw,48px)] lg:grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
       {/* The line, from the first number to the last, and the dot on it. */}
       <li aria-hidden role="presentation" className="pointer-events-none absolute inset-x-0 top-0 hidden h-12 lg:block">
         <span className="absolute left-6 top-[23px] h-[3px] rounded-full bg-[var(--line-strong)]" style={{ width: `${share * last}%` }} />

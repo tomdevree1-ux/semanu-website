@@ -9,9 +9,9 @@ cover: "/blog/seo-geo-smb-checklist-cover.jpg"
 coverAlt: "Getekende appelboom met een lage tak vol appels boven een mand, terwijl er bovenaan bijna niets hangt"
 ---
 
-In december namen we onze eigen website onder handen. Wij bouwen software, dus je zou denken dat alles in orde was. Dat viel tegen: 12 Nederlandse pagina's waren 4 weken lang geen enkele keer in Google verschenen, enkele titels zaten elkaar in de weg en sommige pagina's kannibaliseerden elkaar.
+In december namen we onze eigen website onder handen. Wij bouwen software dus je zou denken dat dan alles wel in orde is. Dat viel tegen: 12 Nederlandse pagina's waren 4 weken lang geen enkele keer in Google verschenen, enkele titels zaten elkaar in de weg en sommige pagina's kannibaliseerden elkaar.
 
-Niets daarvan was moeilijk op te lossen. Je moet alleen weten waar je moet kijken.
+Niets daarvan was moeilijk op te lossen, je moet alleen weten waar je moet kijken.
 
 Toch zien we veel bedrijven die klaarstaan om te investeren in (AI-)software, zonder ooit af te wegen [of die haar belofte waarmaakt](/nl/blog/build-or-outsource-software-ai). Het laaghangend fruit op hun eigen website hebben ze dan nog niet bekeken.
 
@@ -27,7 +27,7 @@ Maak meteen een gratis account aan in Google Search Console. Daar zie je op welk
 
 ## 2. Heeft elke pagina een eigen titel?
 
-De titel is de blauwe regel in Google. Hou hem korter dan ongeveer 60 tekens, anders wordt hij vaak afgekapt. Zet vooraan wat iemand zou intypen en niet je bedrijfsnaam.
+De titel is de blauwe regel in Google. Hou hem korter dan ongeveer 60 tekens anders wordt hij vaak afgekapt. Zet vooraan wat iemand zou intypen en niet je bedrijfsnaam.
 
 "Welkom bij Janssens BV" zoekt niemand. "Houten tuinhuis op maat" wel.
 

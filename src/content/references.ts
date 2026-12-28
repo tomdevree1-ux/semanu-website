@@ -96,7 +96,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         href: '/references/poortland',
         tag: 'Individuelles ERP',
         summary:
-          'Poortland arbeitete mit einem Altsystem, losen Tabellen und eigener Software für die Preise. semanu entwickelte eine Plattform für Büro, Werkstatt und Baustelle: von Anfrage, Preis und Angebot bis zu Planung, Montage und Rechnung.',
+          'Poortland arbeitete mit einem Altsystem, losen Tabellen und eigener Software für die Preisberechnung. semanu entwickelte eine Plattform für Büro, Werkstatt und Baustelle: von Anfrage, Preis und Angebot bis zu Planung, Montage und Rechnung.',
         status: 'live',
         company:
           'Poortland entwirft, fertigt und montiert architektonische Tore und Überdachungen für Wohnhäuser, bei denen Ausstrahlung, Sicherheit und Verarbeitung zusammenkommen.',
@@ -188,7 +188,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         href: '/references/poortland',
         tag: 'ERP sur mesure',
         summary:
-          'Poortland travaillait avec un ancien système, des tableurs épars et un logiciel séparé pour les prix. semanu a créé une seule plateforme pour le bureau, l’atelier et le chantier : de la demande, du prix et du devis au planning, à la pose et à la facture.',
+          'Poortland travaillait avec un ancien système, des tableurs épars et un logiciel séparé pour le calcul des prix. semanu a créé une seule plateforme pour le bureau, l’atelier et le chantier : de la demande, du prix et du devis au planning, à la pose et à la facture.',
         status: 'live',
         company:
           'Poortland conçoit, fabrique et pose des portails et des couvertures architecturaux pour des habitations où allure, sécurité et finition se rejoignent.',
@@ -280,7 +280,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         href: '/references/poortland',
         tag: 'Custom ERP',
         summary:
-          'Poortland worked with a legacy system, loose spreadsheets and separate software for prices. semanu built one platform for office, workshop and site: from enquiry, price and quote to planning, installation and invoice.',
+          'Poortland worked with a legacy system, loose spreadsheets and separate software for price calculation. semanu built one platform for office, workshop and site: from enquiry, price and quote to planning, installation and invoice.',
         status: 'live',
         company:
           'Poortland designs, builds and installs architectural gates and canopies for homes where looks, security and finish come together.',
@@ -372,7 +372,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         href: '/references/poortland',
         tag: 'ERP a medida',
         summary:
-          'Poortland trabajaba con un sistema heredado, hojas de cálculo sueltas y un software aparte para los precios. semanu creó una sola plataforma para oficina, taller y obra: desde la solicitud, el precio y el presupuesto hasta la planificación, la instalación y la factura.',
+          'Poortland trabajaba con un sistema heredado, hojas de cálculo sueltas y un software aparte para el cálculo de precios. semanu creó una sola plataforma para oficina, taller y obra: desde la solicitud, el precio y el presupuesto hasta la planificación, la instalación y la factura.',
         status: 'live',
         company:
           'Poortland diseña, fabrica e instala portones y cubiertas arquitectónicas para viviendas donde estética, seguridad y acabado se encuentran.',
@@ -463,7 +463,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
         href: '/references/poortland',
         tag: 'ERP op maat',
         summary:
-          'Poortland werkte met een legacy systeem, losse spreadsheets en aparte software voor de prijzen. semanu bouwde één platform voor kantoor, atelier en werf: van aanvraag, prijs en offerte tot planning, plaatsing en factuur.',
+          'Poortland werkte met een legacy systeem, losse spreadsheets en aparte software voor de prijsberekening. semanu bouwde één platform voor kantoor, atelier en werf: van aanvraag, prijs en offerte tot planning, plaatsing en factuur.',
         status: 'live',
         company:
           'Poortland ontwerpt, maakt en plaatst architecturale poorten en overkappingen voor woningen waar uitstraling, veiligheid en afwerking samenkomen.',
