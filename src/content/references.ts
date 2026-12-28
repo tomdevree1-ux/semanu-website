@@ -59,7 +59,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     description:
       'Echte Fälle statt Portfolio: was das Unternehmen macht, wo es hakte und wie semanu half. Mit Poortland und einem Kiosk mit 3D-Konfigurator.',
     eyebrow: 'Referenzen',
-    h1: 'Wie wir Hersteller voranbringen',
+    h1: 'Wie wir Hersteller vorangebracht haben',
     stats: [
       { n: '4', l: 'Fälle im Detail' },
       { n: 'CH', l: 'Hosting und Support' },
@@ -151,7 +151,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     description:
       'Des cas réels plutôt qu’un portfolio : ce que fait l’entreprise, où ça coinçait et comment semanu a aidé. Avec Poortland et une borne 3D.',
     eyebrow: 'Références',
-    h1: 'Comment nous faisons avancer les fabricants',
+    h1: 'Comment nous avons fait avancer des fabricants',
     stats: [
       { n: '4', l: 'Cas en détail' },
       { n: 'CH', l: 'Hébergement et support' },
@@ -243,7 +243,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     description:
       'Real cases instead of a portfolio: what the company does, where it got stuck and how semanu helped. With Poortland and a 3D configurator kiosk.',
     eyebrow: 'Client stories',
-    h1: 'How we help manufacturers move forward',
+    h1: 'How we helped manufacturers move forward',
     stats: [
       { n: '4', l: 'Cases in detail' },
       { n: 'CH', l: 'Hosting and support' },
@@ -427,7 +427,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     description:
       'Echte cases in plaats van een portfolio: wat het bedrijf doet, waar het vastliep en hoe semanu hielp. Met Poortland en een kiosk met 3D-configurator.',
     eyebrow: 'Referenties',
-    h1: 'Hoe we maakbedrijven vooruithelpen',
+    h1: 'Hoe we maakbedrijven vooruithielpen',
     stats: [
       { n: '4', l: 'Cases in detail' },
       { n: 'CH', l: 'Hosting en support' },
