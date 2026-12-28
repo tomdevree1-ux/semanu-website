@@ -102,6 +102,16 @@
 # Live: canonical host.
 www.semanu.eu {
 	import common semanu-eu-live
+	# Private real estate platform (Tom, December 2026): own service and password, never linked or indexed.
+	@realestate path /realestate /realestate/*
+	handle @realestate {
+		header X-Robots-Tag "noindex, nofollow, noarchive"
+		reverse_proxy 127.0.0.1:3200 {
+			header_up X-Real-IP {remote_host}
+			# The admin session of the plate configurator never reaches this service.
+			header_up Cookie "msc_session=[^;]*;? ?" ""
+		}
+	}
 	import metalsheet 3100
 	import preview
 	import demos www.semanu.eu www.semanu.be
