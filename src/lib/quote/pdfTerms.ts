@@ -47,7 +47,8 @@ export function offerTerms(k: Kit, input: QuoteInput, content: QuoteContent, amo
   k.start(extra.planning, 90);
   table(k, [{ width: CW * 0.4 }, { width: CW * 0.6 }], null, planning.map((p) => [p.name, p.when]));
   if (amounts.once > 0) {
-    k.start(extra.payment, 50);
+    // The instalments and their total stay together on one page.
+    k.start(extra.payment, t.schedule.length * 27 + 50);
     table(k, [{ width: 48 }, { width: CW - 148 }, { width: 100, align: 'right' }], null, installments(amounts.once, t.schedule).map((s) => [
       `${s.pct}%`,
       `${s.label || fill(extra.trigger[s.trigger], { date: s.date ? longDate(s.date, lang) : '' })}, ${fill(extra.due, { n: s.due_days ?? 30 })}`,
