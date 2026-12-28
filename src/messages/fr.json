@@ -111,6 +111,8 @@
     "consent": "J’accepte le traitement de mes données conformément à la <link>politique de confidentialité</link>.",
     "send": "Envoyer le message",
     "sending": "Envoi …",
+    "stepContact": "Vos coordonnées",
+    "stepProject": "Votre projet",
     "errRequired": "Ce champ est obligatoire.",
     "errEmail": "Veuillez saisir une adresse e-mail valide.",
     "errPhone": "Entrez un numéro de téléphone valide.",

@@ -13,6 +13,19 @@ export function fieldClass(hasError: boolean) {
   ].join(' ');
 }
 
+/** Brings the first field with an error into view, with the cursor in it. False when no field on the form has one. */
+export function showFirstError(form: HTMLFormElement | null, names: string[]): boolean {
+  const field = Array.from(form?.elements ?? []).find((el): el is HTMLInputElement => names.includes((el as HTMLInputElement).name));
+  if (!field) return false;
+  // After the errors, and the step they are on, are drawn.
+  requestAnimationFrame(() => {
+    field.focus({ preventScroll: true });
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (field.closest('[data-field]') ?? field).scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  });
+  return true;
+}
+
 export function FieldError({ msg }: { msg: string }) {
   return <span className="mt-1 block text-xs font-semibold text-danger">{msg}</span>;
 }
@@ -33,11 +46,11 @@ export function Field({
   className?: string;
 }) {
   return (
-    <div className={className}>
+    <div data-field className={className}>
       <label htmlFor={name} className="mb-1.5 block text-[14px] font-semibold text-navy">
         {label} {required && <span className="text-red">*</span>}
       </label>
-      <input id={name} name={name} type={type} className={fieldClass(!!error)} />
+      <input id={name} name={name} type={type} aria-invalid={!!error} className={fieldClass(!!error)} />
       {error && <FieldError msg={error} />}
     </div>
   );
@@ -47,7 +60,7 @@ export function Field({
 export function ConsentField({ error }: { error?: string }) {
   const t = useTranslations('form');
   return (
-    <label className="flex items-start gap-3 text-sm text-ink-soft sm:max-w-[60%]">
+    <label data-field className="flex items-start gap-3 text-sm text-ink-soft sm:max-w-[60%]">
       <span className="relative mt-0.5 inline-flex h-5 w-5 shrink-0">
         <input
           type="checkbox"

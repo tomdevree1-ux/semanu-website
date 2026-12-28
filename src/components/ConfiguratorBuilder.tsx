@@ -69,7 +69,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
       >
         {asked && (
           <QuoteForm
-            copy={{ formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
+            copy={{ next: copy.next, back: copy.back, formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
             interest="3d-configurators"
             estimate={request && { ...request, hosted: hosting === 'yes' }}
             quote={confChoices(choice, hosting === 'yes')}

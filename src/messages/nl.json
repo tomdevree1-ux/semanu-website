@@ -111,6 +111,8 @@
     "consent": "Ik ga akkoord met de verwerking van mijn gegevens volgens de <link>privacyverklaring</link>.",
     "send": "Bericht versturen",
     "sending": "Versturen …",
+    "stepContact": "Uw gegevens",
+    "stepProject": "Uw project",
     "errRequired": "Dit veld is verplicht.",
     "errEmail": "Voer een geldig Email adres in.",
     "errPhone": "Voer een geldig telefoonnummer in.",

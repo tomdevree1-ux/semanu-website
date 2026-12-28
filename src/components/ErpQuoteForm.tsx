@@ -11,7 +11,7 @@ import { CONTACT_EMAIL } from '@/lib/contact';
 import { CompanyFields } from '@/components/CompanyFields';
 import { Turnstile } from '@/components/Turnstile';
 import { CHIP, CHIP_OFF, CHIP_ON } from '@/components/ErpSteps';
-import { ConsentField, Field, fieldClass } from '@/components/formFields';
+import { ConsentField, Field, fieldClass, showFirstError } from '@/components/formFields';
 import { ERP_EXTRA_LENGTH, type ErpAnswers } from '@/content/erpBuilder';
 
 type Status = 'idle' | 'submitting' | 'error' | 'rateLimited';
@@ -38,7 +38,12 @@ function ChipChoice({ id, label, options, value, onChange }: {
   );
 }
 
+/** Fields of the first step; the rest of the form is the second one. */
+const FIRST_STEP = ['firstname', 'lastname', 'company', 'phone', 'email', 'vat', 'country', 'postalCode', 'city', 'street'];
+
 export type QuoteFormCopy = {
+  next: string;
+  back: string;
   formText: string;
   /** Chip question, only in the ERP builder. */
   users?: string;
@@ -54,7 +59,8 @@ export type QuoteFormCopy = {
 /**
  * Last part of the ERP builder and of the configurator price builder, in QuoteDialog. Goes through
  * /api/leads like the contact form, with its own interest, so it lands on the OPS
- * leads board as the right kind of lead with every choice in the note.
+ * leads board as the right kind of lead with every choice in the note. Two short steps, so
+ * neither has to scroll far: who asks, then the project (Tom, 28 December 2026).
  */
 export function QuoteForm({ copy, interest, estimate, quote, ready = true, blocked, onRequest, note, onSent }: {
   copy: QuoteFormCopy;
@@ -75,6 +81,8 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
   const t = useTranslations('form');
   const locale = useLocale();
   const [users, setUsers] = useState('');
+  const [step, setStep] = useState(1);
+  const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [captchaToken, setCaptchaToken] = useState('');
@@ -91,9 +99,18 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
     return t('errRequired');
   }
 
+  function goTo(n: number) {
+    setStep(n);
+    requestAnimationFrame(() => {
+      formRef.current?.closest('dialog')?.scrollTo(0, 0);
+      formRef.current?.querySelector<HTMLElement>(`[data-quote-step="${n}"]`)?.focus({ preventScroll: true });
+    });
+  }
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErrors({});
+    setStatus('idle');
     if (!ready) {
       setErrors({ modules: copy.needModule });
       return;
@@ -132,9 +149,17 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
         const field = String(issue.path[0] ?? 'form');
         if (!next[field]) next[field] = messageFor(issue.message);
       }
-      setErrors(next);
+      const wrong = Object.keys(next);
+      const early = wrong.filter((f) => FIRST_STEP.includes(f));
+      if (step === 1 && !early.length) return goTo(2);
+      const shown = early.length ? early : wrong;
+      setErrors(Object.fromEntries(shown.map((f) => [f, next[f]])));
+      setStep(early.length ? 1 : 2);
+      // Nothing on the form to point at: say that it went wrong, never stay silent.
+      if (!showFirstError(formRef.current, shown)) setStatus('error');
       return;
     }
+    if (step === 1) return goTo(2);
     setStatus('submitting');
     try {
       const res = await fetch('/api/leads', {
@@ -154,27 +179,53 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="min-w-0">
-      <p className="max-w-[60ch] text-[17px] leading-relaxed text-ink-soft">{copy.formText}</p>
-      <div className="mt-6 grid gap-x-4 gap-y-4 sm:grid-cols-6">
-        <Field label={t('firstname')} name="firstname" required error={errors.firstname} className="sm:col-span-3" />
-        <Field label={t('lastname')} name="lastname" required error={errors.lastname} className="sm:col-span-3" />
-        <Field label={t('company')} name="company" required error={errors.company} className="sm:col-span-3 md:col-span-2" />
-        <Field label={t('phone')} name="phone" type="tel" required error={errors.phone} className="sm:col-span-3 md:col-span-2" />
-        <Field label={t('email')} name="email" type="email" required error={errors.email} className="sm:col-span-6 md:col-span-2" />
-        <CompanyFields />
-        {copy.users && copy.userOptions && (
-          <div className="sm:col-span-6">
-            <ChipChoice id="erp-users" label={copy.users} options={copy.userOptions} value={users} onChange={setUsers} />
-          </div>
-        )}
-        <div className="sm:col-span-6">
-          <label htmlFor="software" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.software}</label>
-          <input id="software" name="software" type="text" maxLength={200} placeholder={copy.softwarePlaceholder} className={fieldClass(false)} />
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={onSubmit}
+      onInput={(e) => {
+        const { name } = e.target as HTMLInputElement;
+        if (errors[name]) setErrors((cur) => ({ ...cur, [name]: undefined }));
+      }}
+      className="min-w-0"
+    >
+      <ol className="flex flex-wrap gap-x-6 gap-y-2">
+        {[t('stepContact'), t('stepProject')].map((name, i) => {
+          const now = step === i + 1;
+          const past = step > i + 1;
+          return (
+            <li key={name} aria-current={now ? 'step' : undefined} className={`flex items-center gap-2.5 text-[17px] font-semibold ${now ? 'text-navy' : 'text-ink-soft'}`}>
+              <span aria-hidden className={`flex h-8 w-8 items-center justify-center rounded-full text-[15px] ${now ? 'bg-navy text-white' : past ? 'bg-mint text-navy' : 'bg-mist text-ink-soft'}`}>
+                {past ? <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg> : i + 1}
+              </span>
+              {name}
+            </li>
+          );
+        })}
+      </ol>
+      <div data-quote-step={1} tabIndex={-1} hidden={step !== 1} className="outline-none">
+        <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-ink-soft">{copy.formText}</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-6">
+          <Field label={t('firstname')} name="firstname" required error={errors.firstname} className="sm:col-span-3" />
+          <Field label={t('lastname')} name="lastname" required error={errors.lastname} className="sm:col-span-3" />
+          <Field label={t('company')} name="company" required error={errors.company} className="sm:col-span-3 md:col-span-2" />
+          <Field label={t('phone')} name="phone" type="tel" required error={errors.phone} className="sm:col-span-3 md:col-span-2" />
+          <Field label={t('email')} name="email" type="email" required error={errors.email} className="sm:col-span-6 md:col-span-2" />
+          <CompanyFields />
         </div>
-        <div className="sm:col-span-6">
-          <label htmlFor="extra" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.extra}</label>
-          <textarea id="extra" name="extra" rows={2} maxLength={ERP_EXTRA_LENGTH} placeholder={copy.extraPlaceholder} className={fieldClass(false)} />
+      </div>
+      <div data-quote-step={2} tabIndex={-1} hidden={step !== 2} className="outline-none">
+        <div className="mt-6 grid gap-5">
+          {copy.users && copy.userOptions && <ChipChoice id="erp-users" label={copy.users} options={copy.userOptions} value={users} onChange={setUsers} />}
+          <div>
+            <label htmlFor="software" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.software}</label>
+            <input id="software" name="software" type="text" maxLength={200} placeholder={copy.softwarePlaceholder} className={fieldClass(false)} />
+          </div>
+          <div>
+            <label htmlFor="extra" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.extra}</label>
+            <textarea id="extra" name="extra" rows={4} maxLength={ERP_EXTRA_LENGTH} placeholder={copy.extraPlaceholder} className={fieldClass(false)} />
+          </div>
+          <ConsentField error={errors.consent} />
         </div>
       </div>
       {/* Honeypot: hidden from users, catches bots. */}
@@ -184,10 +235,15 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <ConsentField error={errors.consent} />
-        <button type="submit" disabled={status === 'submitting'} className="btn btn-onink min-h-[54px] w-full shrink-0 justify-center text-[16px] disabled:opacity-60 sm:w-auto sm:px-8">
-          {status === 'submitting' ? t('sending') : copy.submit}
+      <div className="mt-6 flex items-stretch justify-end gap-3">
+        {step === 2 && (
+          <button type="button" onClick={() => goTo(1)} disabled={status === 'submitting'} className="btn btn-ghost-ink min-h-[54px] !px-5">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-4 w-4"><path d="M10 3L5 8l5 5" /></svg>
+            {copy.back}
+          </button>
+        )}
+        <button key={step} type="submit" disabled={status === 'submitting'} className="btn btn-onink min-h-[54px] justify-center text-[16px] disabled:opacity-60 max-sm:flex-1 sm:px-8">
+          {step === 1 ? <>{copy.next} <span aria-hidden className="btn-arrow" /></> : status === 'submitting' ? t('sending') : copy.submit}
         </button>
       </div>
       <div aria-live="polite" className="text-[15px] text-danger">

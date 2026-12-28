@@ -111,6 +111,8 @@
     "consent": "I agree to the processing of my data in accordance with the <link>privacy policy</link>.",
     "send": "Send message",
     "sending": "Sending …",
+    "stepContact": "Your details",
+    "stepProject": "Your project",
     "errRequired": "This field is required.",
     "errEmail": "Please enter a valid email address.",
     "errPhone": "Please enter a valid phone number.",

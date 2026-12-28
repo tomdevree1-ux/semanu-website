@@ -19,7 +19,7 @@ describe('ERP builder', () => {
   it('writes the selection as a readable note', () => {
     const note = erpNote(copy, { stock: ['Scannen'], crm: [] }, { users: '6 tot 20', software: ' Excel ', extra: ' Tekeningen op de telefoon. ' });
     expect(note).toBe(
-      'Offerteaanvraag ERP op maat, gekozen modules (2)\n- CRM\n- Voorraad: Scannen\n\nAantal gebruikers: 6 tot 20\nHuidige software: Excel\n\nWat het systeem zeker moet kunnen:\nTekeningen op de telefoon.',
+      'Offerteaanvraag ERP op maat, gekozen modules (2)\n- CRM\n- Voorraad: Scannen\n\nAantal medewerkers: 6 tot 20\nHuidige software: Excel\n\nWat het systeem zeker moet kunnen:\nTekeningen op de telefoon.',
     );
   });
 

@@ -111,6 +111,8 @@
     "consent": "Ich stimme der Verarbeitung meiner Daten gemäß <link>Datenschutzerklärung</link> zu.",
     "send": "Nachricht senden",
     "sending": "Senden …",
+    "stepContact": "Ihre Daten",
+    "stepProject": "Ihr Projekt",
     "errRequired": "Dieses Feld ist erforderlich.",
     "errEmail": "Bitte geben Sie eine gültige Email Adresse ein.",
     "errPhone": "Bitte geben Sie eine gültige Telefonnummer ein.",

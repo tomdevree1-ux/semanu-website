@@ -9,7 +9,7 @@ import { CustomSelect } from '@/components/CustomSelect';
 import { track } from '@/lib/analytics';
 import { Turnstile } from '@/components/Turnstile';
 import { CONTACT_EMAIL } from '@/lib/contact';
-import { ConsentField, Field, FieldError, fieldClass } from '@/components/formFields';
+import { ConsentField, Field, FieldError, fieldClass, showFirstError } from '@/components/formFields';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error' | 'rateLimited';
 type Errors = Partial<Record<string, string>>;
@@ -119,6 +119,7 @@ export function ContactForm() {
         if (!next[field]) next[field] = messageFor(issue.message);
       }
       setErrors(next);
+      if (!showFirstError(form, Object.keys(next))) setStatus('error');
       return;
     }
 
