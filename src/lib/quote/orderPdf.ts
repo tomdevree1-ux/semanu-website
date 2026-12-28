@@ -71,7 +71,7 @@ function fees(k: Kit, input: QuoteInput, c: OrderCopy, lang: OrderLang, amounts:
     k.y += 10;
     k.need(50);
     k.y += k.put(c.installments, X, k.y) + 2;
-    const when = { signed: { nl: 'Bij ondertekening', en: 'When signed' }, delivered: { nl: 'Bij de oplevering', en: 'On delivery' }, date: { nl: 'Op', en: 'On' } };
+    const when = { signed: { nl: 'Bij ondertekening', en: 'When signed' }, phase1: { nl: 'Bij de eerste testversie', en: 'On the first test version' }, phase2: { nl: 'Bij de testversie van fase 2', en: 'On the test version of phase 2' }, phase3: { nl: 'Bij de testversie van fase 3', en: 'On the test version of phase 3' }, delivered: { nl: 'Bij de oplevering', en: 'On delivery' }, date: { nl: 'Op', en: 'On' } };
     table(k, [{ width: 48 }, { width: CW - 148 }, { width: 100, align: 'right' }], null, installments(amounts.once, t.schedule).map((s) => [
       `${s.pct}%`, fill(c.installmentText, { when: s.label || `${when[s.trigger][lang]}${s.date ? ` ${longDate(s.date, lang)}` : ''}`, n: s.due_days ?? 30 }), money(s.amount),
     ]));

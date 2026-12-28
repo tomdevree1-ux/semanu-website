@@ -83,7 +83,7 @@ export type QuoteFamily = z.infer<typeof familySchema>;
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 /** Same rules as validSchedule() in SEMANU OPS: the invoices are made from it. */
 const scheduleSchema = z
-  .array(z.object({ pct: z.number().gt(0).max(100), trigger: z.enum(['signed', 'delivered', 'date']), date: day.nullish(), due_days: count(0, 365).nullish(), label: z.string().trim().max(120).nullish() }))
+  .array(z.object({ pct: z.number().gt(0).max(100), trigger: z.enum(['signed', 'phase1', 'phase2', 'phase3', 'delivered', 'date']), date: day.nullish(), due_days: count(0, 365).nullish(), label: z.string().trim().max(120).nullish() }))
   .min(1)
   .max(12)
   .refine((s) => Math.abs(s.reduce((n, i) => n + i.pct, 0) - 100) < 0.001 && s.every((i) => i.trigger !== 'date' || !!i.date));

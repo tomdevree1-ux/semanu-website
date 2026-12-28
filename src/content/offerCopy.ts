@@ -14,7 +14,7 @@ export type ExtraCopy = {
   /** Milestones of an offer without a planning of its own. Dates only where the terms fix them. {n}: working days to test. */
   milestones: { name: string; when: string }[];
   payment: string;
-  trigger: { signed: string; delivered: string; date: string };
+  trigger: { signed: string; phase1: string; phase2: string; phase3: string; delivered: string; date: string };
   due: string;
   terms: string;
   start: { signed: string; delivered: string };
@@ -37,7 +37,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     base: 'Basis',
     planning: 'Voorziene planning', milestones: [{ name: 'Aanlevering van uw informatie', when: 'Door u, vóór de start van de bouw' }, { name: 'Start van de bouw', when: 'Na uw eerste betaling, zodra alle informatie er is' }, { name: 'Eerste testversie', when: 'De datum leggen we samen vast bij de start' }, { name: 'Testen en aanpassen', when: 'U test {n} werkdagen, wij passen aan' }, { name: 'Livegang', when: 'Na uw goedkeuring, op een dag die u past' }],
     payment: 'Betaling',
-    trigger: { signed: 'Bij ondertekening van de opdrachtbon', delivered: 'Bij de oplevering', date: 'Op {date}' }, due: 'te betalen binnen {n} dagen',
+    trigger: { signed: 'Bij ondertekening van de opdrachtbon', phase1: 'Bij de eerste testversie', phase2: 'Bij de testversie van fase 2', phase3: 'Bij de testversie van fase 3', delivered: 'Bij de oplevering', date: 'Op {date}' }, due: 'te betalen binnen {n} dagen',
     terms: 'Voorwaarden',
     start: { signed: 'Hosting en SLA starten bij de ondertekening.', delivered: 'Hosting en SLA starten pas bij de livegang.' },
     noTerm: 'Er is geen minimale looptijd voor hosting en SLA. U kunt opzeggen met een termijn van {notice}.',
@@ -53,7 +53,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     base: 'Base',
     planning: 'Planning', milestones: [{ name: 'Delivery of your information', when: 'By you, before the build starts' }, { name: 'Start of the build', when: 'After your first payment, once all information is in' }, { name: 'First test version', when: 'We set the date together at the start' }, { name: 'Testing and adjusting', when: 'You test for {n} working days, we adjust' }, { name: 'Go-live', when: 'After your approval, on a day that suits you' }],
     payment: 'Payment',
-    trigger: { signed: 'When the order form is signed', delivered: 'On delivery', date: 'On {date}' }, due: 'payable within {n} days',
+    trigger: { signed: 'When the order form is signed', phase1: 'On the first test version', phase2: 'On the test version of phase 2', phase3: 'On the test version of phase 3', delivered: 'On delivery', date: 'On {date}' }, due: 'payable within {n} days',
     terms: 'Terms',
     start: { signed: 'Hosting and SLA start when the order form is signed.', delivered: 'Hosting and SLA only start at go-live.' },
     noTerm: 'There is no minimum term for hosting and SLA. You can cancel with {notice} notice.',
@@ -69,7 +69,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     base: 'Basis',
     planning: 'Zeitplan', milestones: [{ name: 'Lieferung Ihrer Informationen', when: 'Durch Sie, vor dem Beginn der Entwicklung' }, { name: 'Beginn der Entwicklung', when: 'Nach Ihrer ersten Zahlung, sobald alle Informationen da sind' }, { name: 'Erste Testversion', when: 'Das Datum legen wir beim Start gemeinsam fest' }, { name: 'Testen und anpassen', when: 'Sie testen {n} Werktage, wir passen an' }, { name: 'Livegang', when: 'Nach Ihrer Freigabe, an einem Tag Ihrer Wahl' }],
     payment: 'Zahlung',
-    trigger: { signed: 'Bei Unterzeichnung des Auftrags', delivered: 'Bei der Lieferung', date: 'Am {date}' }, due: 'zahlbar innerhalb von {n} Tagen',
+    trigger: { signed: 'Bei Unterzeichnung des Auftrags', phase1: 'Bei der ersten Testversion', phase2: 'Bei der Testversion von Phase 2', phase3: 'Bei der Testversion von Phase 3', delivered: 'Bei der Lieferung', date: 'Am {date}' }, due: 'zahlbar innerhalb von {n} Tagen',
     terms: 'Bedingungen',
     start: { signed: 'Hosting und SLA beginnen mit der Unterzeichnung.', delivered: 'Hosting und SLA beginnen erst mit dem Livegang.' },
     noTerm: 'Für Hosting und SLA gibt es keine Mindestlaufzeit. Sie können mit einer Frist von {notice} kündigen.',
@@ -85,7 +85,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     base: 'Base',
     planning: 'Planning', milestones: [{ name: 'Remise de vos informations', when: 'Par vous, avant le début du développement' }, { name: 'Début du développement', when: 'Après votre premier paiement, dès que tout est reçu' }, { name: 'Première version de test', when: 'Nous fixons la date ensemble au démarrage' }, { name: 'Tests et adaptations', when: 'Vous testez pendant {n} jours ouvrables, nous adaptons' }, { name: 'Mise en ligne', when: 'Après votre accord, à la date qui vous convient' }],
     payment: 'Paiement',
-    trigger: { signed: 'À la signature du bon de commande', delivered: 'À la livraison', date: 'Le {date}' }, due: 'à payer sous {n} jours',
+    trigger: { signed: 'À la signature du bon de commande', phase1: 'À la première version de test', phase2: 'À la version de test de la phase 2', phase3: 'À la version de test de la phase 3', delivered: 'À la livraison', date: 'Le {date}' }, due: 'à payer sous {n} jours',
     terms: 'Conditions',
     start: { signed: 'L’hébergement et le SLA commencent à la signature.', delivered: 'L’hébergement et le SLA ne commencent qu’à la mise en ligne.' },
     noTerm: 'Il n’y a pas de durée minimale pour l’hébergement et le SLA. Vous pouvez résilier avec un préavis de {notice}.',
@@ -101,7 +101,7 @@ export const EXTRA_COPY: Record<QuoteLang, ExtraCopy> = {
     base: 'Base',
     planning: 'Planificación', milestones: [{ name: 'Entrega de su información', when: 'Por su parte, antes de iniciar el desarrollo' }, { name: 'Inicio del desarrollo', when: 'Tras su primer pago, cuando tengamos toda la información' }, { name: 'Primera versión de prueba', when: 'Fijamos la fecha juntos al inicio' }, { name: 'Pruebas y ajustes', when: 'Usted prueba durante {n} días laborables, nosotros ajustamos' }, { name: 'Puesta en marcha', when: 'Tras su aprobación, el día que le convenga' }],
     payment: 'Pago',
-    trigger: { signed: 'Al firmar el pedido', delivered: 'A la entrega', date: 'El {date}' }, due: 'a pagar en {n} días',
+    trigger: { signed: 'Al firmar el pedido', phase1: 'Con la primera versión de prueba', phase2: 'Con la versión de prueba de la fase 2', phase3: 'Con la versión de prueba de la fase 3', delivered: 'A la entrega', date: 'El {date}' }, due: 'a pagar en {n} días',
     terms: 'Condiciones',
     start: { signed: 'El alojamiento y el SLA empiezan con la firma.', delivered: 'El alojamiento y el SLA no empiezan hasta la puesta en línea.' },
     noTerm: 'No hay duración mínima para el alojamiento y el SLA. Puede cancelar con un preaviso de {notice}.',

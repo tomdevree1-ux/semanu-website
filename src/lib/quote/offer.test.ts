@@ -141,6 +141,14 @@ describe('offer', () => {
   it('splits the total in whole cents', () => {
     expect(installments(100.01, [{ pct: 33.33 }, { pct: 33.33 }, { pct: 33.34 }]).map((i) => i.amount)).toEqual([33.33, 33.33, 33.35]);
   });
+  it('names the phases of a larger project in every language', async () => {
+    const schedule = (['signed', 'phase1', 'phase2', 'phase3', 'delivered'] as const).map((trigger) => ({ pct: 20, trigger }));
+    for (const lang of QUOTE_LANGS) {
+      const made = (await makeQuote(parse({ lang, doc: 'offer', choices: erp(), terms: { ...terms, schedule } }), meta))!;
+      keep(`offer-phases-${lang}`, made.pdf);
+      expect(new Set(Object.values(EXTRA_COPY[lang].trigger)).size).toBe(6);
+    }
+  });
   it('refuses instalments that are not 100%', () => {
     expect(quoteInputSchema.safeParse({ ...parse(), terms: { ...terms, schedule: [{ pct: 50, trigger: 'signed' }] } }).success).toBe(false);
   });

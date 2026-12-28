@@ -170,7 +170,7 @@ export function customerLines(c: QuoteInput['customer'], lang: QuoteLang = 'nl')
   return [c.name, c.vatStatus === 'valid' || c.vatStatus === 'unchecked' ? c.vat : '', c.street, [place, place && country].filter(Boolean).join(', ')].filter(Boolean);
 }
 
-const TRIGGER = { signed: 'bij ondertekening', delivered: 'bij oplevering', date: 'op' };
+const TRIGGER = { signed: 'bij ondertekening', phase1: 'bij de eerste testversie', phase2: 'bij de testversie van fase 2', phase3: 'bij de testversie van fase 3', delivered: 'bij oplevering', date: 'op' };
 function termFacts({ terms: t }: QuoteInput): string[] {
   return [
     ...(t.subject ? [`Onderwerp: ${t.subject}`] : []),
