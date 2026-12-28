@@ -75,8 +75,8 @@ export const confMonthly = (c: ConfEstimate): number => sumLines(confLines(c)).m
 // (SHARED_PARTS in erpBuilder.ts) and takes its price from there.
 type Amount = [once: number, monthly: number];
 const SHARED = null;
-/** SLA Premium: this many times the monthly amount of Essential (configurator: Tom, 27 December 2026). */
-const PREMIUM = { erp: 1.2, configurator: 1.25 };
+/** SLA Premium: this many times the monthly amount of Essential (Tom, 27 and 28 December 2026). */
+const PREMIUM = { erp: 1.5, configurator: 1.25 };
 export const premiumMonthly = (monthly: number, kind: keyof typeof PREMIUM) => Math.round(monthly * PREMIUM[kind]);
 /** Every ERP: set-up, hosting, back-ups, maintenance and SLA. */
 const ERP_BASE: Amount = [1000, 99];

@@ -11,8 +11,8 @@
 /** What goes wrong today and what the configurator does about it. */
 export type Pain = { title: string; today: string; solution: string };
 
-/** With an image the card takes two of the three columns. A cutout is a device without background: whole in view, or cut off at the bottom. */
-export type Feature = { title: string; text: string; image?: { src: string; alt: string; cutout?: 'whole' | 'top' } };
+/** With an image the card takes two of the three columns. A device needs room: its photo keeps the 7:5 it was cut to. */
+export type Feature = { title: string; text: string; image?: { src: string; alt: string; device?: boolean } };
 
 export type ProductPageCopy = {
   /** Hero picture and video with the texts of this language in it; without it those of the page. */
