@@ -160,7 +160,7 @@ export default async function LocaleLayout({
       '3D Product Configurators',
       'Custom Business Software',
     ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
-    sameAs: ['https://www.linkedin.com/company/semanu', 'https://www.semanu.be'],
+    sameAs: ['https://www.linkedin.com/company/semanu', 'https://www.wikidata.org/wiki/Q140278066', 'https://www.semanu.be'],
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Kattendijkdok-Oostkaai 9 bus 201',
