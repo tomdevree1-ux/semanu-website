@@ -302,7 +302,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
           <div aria-live="polite" data-erp-problem>
             {tried && problem && <p className="mt-4 text-[16px] font-semibold text-[#ffb4ab]">{problem}</p>}
           </div>
-          {sent && <p className="mt-5 text-[17px] font-semibold text-mint">{copy.okTitle}</p>}
+          {sent && <p className="mt-5 text-[16px] leading-relaxed text-paper/85"><strong className="block text-[17px] font-semibold text-mint">{copy.okTitle}</strong> {copy.okText}</p>}
           {chosen.length > 0 && !sent && <StepButtons back={step > 1 ? goBack : undefined} backLabel={copy.back} next={forward} nextLabel={forwardLabel} />}
         </div>
       </div>

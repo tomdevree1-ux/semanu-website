@@ -174,7 +174,7 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
         </div>
         <div className="sm:col-span-6">
           <label htmlFor="extra" className="mb-1.5 block text-[14px] font-semibold text-navy">{copy.extra}</label>
-          <textarea id="extra" name="extra" rows={3} maxLength={ERP_EXTRA_LENGTH} placeholder={copy.extraPlaceholder} className={fieldClass(false)} />
+          <textarea id="extra" name="extra" rows={2} maxLength={ERP_EXTRA_LENGTH} placeholder={copy.extraPlaceholder} className={fieldClass(false)} />
         </div>
       </div>
       {/* Honeypot: hidden from users, catches bots. */}
