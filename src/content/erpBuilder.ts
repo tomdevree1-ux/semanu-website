@@ -371,7 +371,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   next: 'Volgende',
   back: 'Vorige',
   priceLabel: 'Richtprijs',
-  priceOnce: 'eenmalig, exclusief btw',
+  priceOnce: 'eenmalig, excl. btw',
   priceHosting: 'plus {price} per maand voor hosting en SLA',
   priceAnalysis: 'Inclusief business analyse, de eerste stap na de kennismaking. Exclusief de migratie van gegevens uit uw huidige systeem, prijs op aanvraag.',
   removeLabel: '{module} weglaten',
