@@ -15,8 +15,9 @@ const ARIA: Record<string, string> = {
   en: 'Chat with semanu on WhatsApp',
 };
 
-// On a phone the button would cover the controls of an interactive demo (see useDemoInView).
-const STEP_ASIDE = 'max-sm:[[data-demo-in-view]_&]:invisible max-sm:[[data-demo-in-view]_&]:opacity-0';
+// On a phone the button would cover the controls of an interactive demo (see useDemoInView),
+// and on most screens the next button of a price builder (see StepButtons).
+const STEP_ASIDE = 'max-sm:[[data-demo-in-view]_&]:invisible max-sm:[[data-demo-in-view]_&]:opacity-0 max-[1759px]:[[data-steps-in-view]_&]:invisible max-[1759px]:[[data-steps-in-view]_&]:opacity-0';
 
 function Glyph({ size = 24 }: { size?: number }) {
   return (

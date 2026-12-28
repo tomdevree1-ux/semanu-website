@@ -72,7 +72,7 @@ export default async function ReferenzenPage({
       {/* A large title without a photo, then the cases: the same opening as the blog. */}
       <section className="bg-paper pt-[clamp(32px,3.8vw,56px)] text-ink">
         <div className="container-site">
-          <h1 className="max-w-[16ch] text-balance font-display text-[clamp(44px,6.6vw,96px)] font-semibold leading-[0.98] tracking-[-0.045em] text-navy"><BrandText>{c.h1}</BrandText></h1>
+          <h1 className="max-w-[16ch] text-balance font-display text-[clamp(40px,6.6vw,96px)] font-semibold leading-[0.98] tracking-[-0.045em] text-navy"><BrandText>{c.h1}</BrandText></h1>
           <p className="mt-[clamp(28px,2.8vw,42px)] max-w-[54ch] text-[clamp(17px,1.35vw,20px)] leading-[1.55] text-ink-soft"><BrandText>{c.intro}</BrandText></p>
         </div>
       </section>

@@ -59,7 +59,7 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
     description:
       'Echte Fälle statt Portfolio: was das Unternehmen macht, wo es hakte und wie semanu half. Mit Poortland und einem Kiosk mit 3D-Konfigurator.',
     eyebrow: 'Referenzen',
-    h1: 'Wie wir Fertigungsbetriebe voranbringen',
+    h1: 'Wie wir Hersteller voranbringen',
     stats: [
       { n: '4', l: 'Fälle im Detail' },
       { n: 'CH', l: 'Hosting und Support' },
