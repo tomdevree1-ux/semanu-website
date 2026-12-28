@@ -87,20 +87,20 @@ export const ERP_MODULES: Record<string, { base: Amount; parts: (Amount | typeof
   dealers: { base: [4500, 10], parts: [[755, 8], [1000, 10], [1250, 10], [650, 10], [955, 10]] },
   articles: { base: [2500, 10], parts: [[1220, 10], [750, 10], [455, 10], [455, 10], [550, 10]] },
   documents: { base: [2500, 10], parts: [SHARED, [1355, 12], [975, 12], [955, 12], [955, 12], SHARED, [655, 10], [855, 8]] },
-  // From here on Tom still has to fill in the sheet: the earlier one-off prices, no monthly amount yet.
-  drawings: { base: [4800, 0], parts: [[1368, 0], SHARED, SHARED, SHARED, SHARED, [1368, 0]] },
-  purchasing: { base: [3000, 0], parts: [[456, 0], [456, 0], [456, 0], [1368, 0], [456, 0], [3250, 0]] },
-  stock: { base: [3000, 0], parts: [[456, 0], [456, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
-  production: { base: [4800, 0], parts: [[456, 0], [1368, 0], [1368, 0], [456, 0], [456, 0], [456, 0], [456, 0]] },
-  planning: { base: [4800, 0], parts: [[456, 0], [456, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
-  delivery: { base: [3000, 0], parts: [[1368, 0], [1368, 0], [456, 0], [456, 0], [1368, 0], [456, 0], [456, 0]] },
-  installation: { base: [4800, 0], parts: [[1368, 0], [456, 0], [456, 0], [456, 0], [456, 0], [456, 0]] },
-  service: { base: [3000, 0], parts: [[456, 0], [456, 0], [456, 0], [456, 0], [456, 0]] },
-  portal: { base: [3000, 0], parts: [[456, 0], [456, 0], [456, 0], [456, 0], [456, 0], [456, 0]] },
-  quality: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [1368, 0], [456, 0], [456, 0], [456, 0]] },
-  time: { base: [3000, 0], parts: [[456, 0], [456, 0], [1368, 0], [456, 0], [456, 0], [456, 0], [1368, 0]] },
+  // From here on: € 10 per module and € 8 per part a month (Tom, 28 December 2026).
+  drawings: { base: [4800, 10], parts: [[1368, 8], SHARED, SHARED, SHARED, SHARED, [1368, 8]] },
+  purchasing: { base: [3000, 10], parts: [[456, 8], [456, 8], [456, 8], [1368, 8], [456, 8], [3250, 8]] },
+  stock: { base: [3000, 10], parts: [[456, 8], [456, 8], [456, 8], [1368, 8], [456, 8], [456, 8], [456, 8]] },
+  production: { base: [4800, 10], parts: [[456, 8], [1368, 8], [1368, 8], [456, 8], [456, 8], [456, 8], [456, 8]] },
+  planning: { base: [4800, 10], parts: [[456, 8], [456, 8], [456, 8], [1368, 8], [456, 8], [456, 8], [456, 8]] },
+  delivery: { base: [3000, 10], parts: [[1368, 8], [1368, 8], [456, 8], [456, 8], [1368, 8], [456, 8], [456, 8]] },
+  installation: { base: [4800, 10], parts: [[1368, 8], [456, 8], [456, 8], [456, 8], [456, 8], [456, 8]] },
+  service: { base: [3000, 10], parts: [[456, 8], [456, 8], [456, 8], [456, 8], [456, 8]] },
+  portal: { base: [3000, 10], parts: [[456, 8], [456, 8], [456, 8], [456, 8], [456, 8], [456, 8]] },
+  quality: { base: [3000, 10], parts: [[456, 8], [456, 8], [1368, 8], [1368, 8], [456, 8], [456, 8], [456, 8]] },
+  time: { base: [3000, 10], parts: [[456, 8], [456, 8], [1368, 8], [456, 8], [456, 8], [456, 8], [1368, 8]] },
   // One fixed price: runs on an existing invoicing package.
-  invoicing: { base: [4500, 0], parts: [] },
+  invoicing: { base: [4500, 10], parts: [] },
   // Quoted separately (onRequest in erpBuilder.ts).
   reporting: { base: [0, 0], parts: [] },
 };
