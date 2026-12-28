@@ -99,9 +99,9 @@ Drei Prinzipien, die wir in jedem Projekt anwenden:
 - **Planen Sie einen Puffer von 25 bis 40% ein.** Selbst mit guter Dokumentation bleibt ein ERP ein komplexes Projekt. Der Puffer ist keine Versicherung gegen schlechte Planung. Er erkennt an, dass Sie die Zukunft nicht vollständig kennen.
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Software, die wirklich zu Ihrem ERP passt?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> entwickelt maßgeschneiderte Unternehmenssoftware mit KI als Motor: Anbindungen an Ihr ERP und CRM, Portale und Workflows. Erzählen Sie uns, wo Sie stehen. Gemeinsam klären wir den ersten Schritt.</p>
-  <a href="/de/contact"><strong>Kontakt aufnehmen →</strong></a>
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Was würde ein maßgeschneidertes ERP Sie kosten?</strong>
+  <p style="margin:0 0 1rem;color:#5B667C">Wählen Sie die Module, die Sie brauchen. Sie sehen sofort einen Richtpreis. Die Businessanalyse ist inbegriffen.</p>
+  <a href="/de/services/custom-erp#builder"><strong>Richtpreis berechnen →</strong></a>
 </div>
 
 ## Häufige Fragen

@@ -99,9 +99,9 @@ Drie principes die we in elk traject toepassen:
 - **Reken met een buffer van 25 tot 40%.** Zelfs met goede documentatie blijft een ERP een complex traject. De buffer is geen verzekering tegen slechte planning. Hij erkent dat je de toekomst niet volledig kent.
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Software die echt rond je ERP past?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> bouwt bedrijfssoftware op maat met AI als motor: koppelingen met je ERP en CRM, portalen en workflows. Vertel ons waar je staat. Samen bepalen we de eerste stap.</p>
-  <a href="/nl/contact"><strong>Neem contact op →</strong></a>
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Wat zou een ERP op maat jou kosten?</strong>
+  <p style="margin:0 0 1rem;color:#5B667C">Kies de modules die je nodig hebt en zie meteen een richtprijs. De businessanalyse is inbegrepen.</p>
+  <a href="/nl/services/custom-erp#builder"><strong>Bereken je richtprijs →</strong></a>
 </div>
 
 ## Veelgestelde vragen

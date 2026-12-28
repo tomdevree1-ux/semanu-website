@@ -99,9 +99,9 @@ Three principles we apply in every project:
 - **Plan a buffer of 25 to 40%.** Even with good documentation an ERP remains a complex project. The buffer is not insurance against bad planning. It acknowledges that you cannot fully know the future.
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">Software that truly fits around your ERP?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> builds custom business software with AI as the engine: integrations with your ERP and CRM, portals and workflows. Tell us where you stand. Together we work out the first step.</p>
-  <a href="/en/contact"><strong>Get in touch →</strong></a>
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">What would a custom ERP cost you?</strong>
+  <p style="margin:0 0 1rem;color:#5B667C">Choose the modules you need and see an indicative price straight away. The business analysis is included.</p>
+  <a href="/en/services/custom-erp#builder"><strong>Calculate your indicative price →</strong></a>
 </div>
 
 ## Frequently asked questions

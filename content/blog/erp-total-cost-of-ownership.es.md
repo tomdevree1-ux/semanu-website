@@ -99,9 +99,9 @@ Tres principios que aplicamos en cada proyecto:
 - **Prevea un margen del 25 al 40%.** Incluso con buena documentación, un ERP sigue siendo un proyecto complejo. El margen no es un seguro contra una mala planificación. Reconoce que nadie conoce el futuro por completo.
 
 <div style="margin:2.5rem 0;padding:1.5rem 1.75rem;border-radius:0.75rem;background:#E9F3EE;border:1px solid #C7EBD8">
-  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">¿Software que encaje de verdad con su ERP?</strong>
-  <p style="margin:0 0 1rem;color:#5B667C"><span class="brand-mark">semanu</span> desarrolla software empresarial a medida impulsado por la IA: integraciones con su ERP y su CRM, portales y flujos de trabajo. Cuéntenos en qué punto está. Juntos definimos el primer paso.</p>
-  <a href="/es/contact"><strong>Póngase en contacto →</strong></a>
+  <strong style="display:block;font-size:1.15rem;color:#16233D;margin-bottom:0.4rem">¿Cuánto le costaría un ERP a medida?</strong>
+  <p style="margin:0 0 1rem;color:#5B667C">Elija los módulos que necesita y vea enseguida un precio orientativo. El análisis de negocio está incluido.</p>
+  <a href="/es/services/custom-erp#builder"><strong>Calcule su precio orientativo →</strong></a>
 </div>
 
 ## Preguntas frecuentes
