@@ -108,9 +108,8 @@ const DEMOS: Demo[] = [
   },
 ];
 
-/** Address of a demo in the language of the page. The demos in their own folder start in Dutch. */
-export const demoHref = (src: string, locale: string) =>
-  src.includes('[locale]') ? src.replace('[locale]', locale) : locale === 'nl' ? src : `${src}?locale=${locale}`;
+/** Address of a demo in the language of the page, always spelled out: without it a demo follows the browser. */
+export const demoHref = (src: string, locale: string) => (src.includes('[locale]') ? src.replace('[locale]', locale) : `${src}?locale=${locale}`);
 
 export type DemoCard = { id: string; href: string; image: string; name: string; text: string; more?: string };
 

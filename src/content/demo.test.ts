@@ -25,7 +25,7 @@ describe('row of demo configurators', () => {
 
   it('opens every demo in the language of the page', () => {
     expect(demoHref('/[locale]/demo/cabinets', 'fr')).toBe('/fr/demo/cabinets');
-    expect(demoHref('/sofa/', 'nl')).toBe('/sofa/');
+    expect(demoHref('/sofa/', 'nl')).toBe('/sofa/?locale=nl');
     expect(demoHref('/sofa/', 'de')).toBe('/sofa/?locale=de');
   });
 });
