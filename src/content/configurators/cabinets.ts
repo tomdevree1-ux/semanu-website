@@ -40,8 +40,8 @@ const nl: ProductPageCopy = {
     },
     {
       title: 'De zolder is nooit recht',
-      today: 'Een schuin dak, een lage knie of een muur die niet haaks staat: standaard planners haken daar af.',
-      solution: 'Kniehoogte en schuin deel zijn gewone maten in de configurator. De kast volgt het dak.',
+      today: 'Een schuin dak, een lage zijmuur of een muur die niet haaks staat: standaard planners haken daar af.',
+      solution: 'De lage kant en het schuine deel zijn gewone maten in de configurator. De kast volgt het dak.',
     },
     {
       title: 'Wat komt er vanbinnen?',
@@ -54,7 +54,7 @@ const nl: ProductPageCopy = {
       solution: 'Een richtprijs op uw website zegt vooraf waar het over gaat. Wie daarna belt, weet dat al.',
     },
   ],
-  featuresTitle: 'Een kast die klopt van knie tot plint',
+  featuresTitle: 'Een kast die klopt van dak tot plint',
   featuresText: 'De regels van uw atelier zitten achter elke knop. Uw klant merkt daar niets van, behalve dat het past.',
   features: [
     {
@@ -94,14 +94,14 @@ const nl: ProductPageCopy = {
     before: {
       title: 'Aan de telefoon: een ruwe schets',
       quote: 'We zoeken een kast voor onze zolder. Ze is een dikke drie meter breed, aan één kant loopt het dak schuin.',
-      rows: ['Hoe hoog is de knie?', 'Waar begint de schuinte?', 'Hoeveel hangruimte?', 'Welk hout en welk budget?'],
+      rows: ['Hoe hoog is de lage kant?', 'Waar begint de schuinte?', 'Hoeveel hangruimte?', 'Welk hout en welk budget?'],
       result: 'U plant een bezoek in en tekent een eerste voorstel, zonder te weten of het budget klopt.',
     },
     after: {
       title: 'Configurator: uitgewerkt ontwerp',
       rows: [
         { name: 'Wand', value: '320 cm breed' },
-        { name: 'Plafond en knie', value: '250 en 120 cm' },
+        { name: 'Plafond en lage kant', value: '250 en 120 cm' },
         { name: 'Schuin deel', value: '110 cm' },
         { name: 'Inhoud', value: '18 planken, 3 laden' },
         { name: 'Deuren', value: '5 in lichte eik' },
@@ -132,7 +132,7 @@ const nl: ProductPageCopy = {
   faq: [
     {
       q: 'Kan een klant zijn schuine dak wel juist opmeten?',
-      a: 'Meestal wel, want hij heeft maar vier maten nodig: de breedte, het plafond, de kniehoogte en waar de schuinte begint. De tekening op het scherm toont waar elke maat zit. Voor de offerte volstaat dat. De juiste maten neemt u zelf op voor u gaat zagen.',
+      a: 'Meestal wel, want hij heeft maar vier maten nodig: de breedte, het plafond, de hoogte aan de lage kant en waar de schuinte begint. De tekening op het scherm toont waar elke maat zit. Voor de offerte volstaat dat. De juiste maten neemt u zelf op voor u gaat zagen.',
     },
     {
       q: 'Hoe breed en hoe hoog mag een kast zijn?',
