@@ -23,9 +23,9 @@ const LOCKED = '[filter:grayscale(.85)_brightness(.5)_blur(3px)] transition-[fil
  */
 export function ProductDemo({ src, posters, button, openLink, product }: Props) {
   return (
-    <div className="group relative h-[420px] overflow-hidden rounded-[20px] md:h-[600px] lg:h-[clamp(500px,calc(100svh-260px),860px)]">
+    <div className="group relative h-[340px] overflow-hidden rounded-[20px] md:h-[480px] lg:h-[clamp(400px,calc((100svh-260px)*0.8),690px)]">
       <Image src={posters.phone} alt="" fill sizes="100vw" className={`${LOCKED} object-cover object-top md:hidden`} />
-      <Image src={posters.wide} alt="" fill sizes="(min-width:1440px) 1296px, 100vw" className={`${LOCKED} hidden object-contain md:block`} />
+      <Image src={posters.wide} alt="" fill sizes="(min-width:1440px) 1040px, (min-width:1024px) 80vw, 100vw" className={`${LOCKED} hidden object-contain md:block`} />
       <div className="absolute inset-0 flex items-center justify-center">
         <a
           href={src}

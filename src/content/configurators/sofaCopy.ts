@@ -39,7 +39,7 @@ export const SOFA_TRANSLATIONS: Record<'en' | 'de' | 'fr' | 'es', ProductPageCop
     demo: {
       title: 'Put a sofa together yourself',
       text: 'Choose a layout, place the chaise or the corner on the left or right and switch fabrics. The dimensions in centimetres and the indicative price follow at once. This is an unbranded demo with example prices.',
-      button: 'Start the demo',
+      button: 'Try it yourself',
       openLink: 'Open the demo in a new tab',
     },
     painTitle: 'Why selling sofas takes so much explaining',
@@ -125,7 +125,7 @@ export const SOFA_TRANSLATIONS: Record<'en' | 'de' | 'fr' | 'es', ProductPageCop
     demo: {
       title: 'Stellen Sie selbst ein Sofa zusammen',
       text: 'Wählen Sie eine Form, setzen Sie Longchair oder Ecke links oder rechts und wechseln Sie den Stoff. Maße in Zentimetern und Richtpreis passen sich sofort an. Es ist eine Demo ohne Marke, mit Beispielpreisen.',
-      button: 'Demo starten',
+      button: 'Selbst ausprobieren',
       openLink: 'Demo in neuem Tab öffnen',
     },
     painTitle: 'Warum der Verkauf von Sofas so viel Erklärung braucht',
@@ -211,7 +211,7 @@ export const SOFA_TRANSLATIONS: Record<'en' | 'de' | 'fr' | 'es', ProductPageCop
     demo: {
       title: 'Composez vous\u2011même un canapé',
       text: 'Choisissez une disposition, placez la méridienne ou l’angle à gauche ou à droite et changez de tissu. Les dimensions et le prix indicatif s’adaptent aussitôt. C’est une démo sans marque, avec des prix d’exemple.',
-      button: 'Lancer la démo',
+      button: 'Essayez-le',
       openLink: 'Ouvrir la démo dans un nouvel onglet',
     },
     painTitle: 'Pourquoi vendre un canapé demande tant d’explications',
@@ -297,7 +297,7 @@ export const SOFA_TRANSLATIONS: Record<'en' | 'de' | 'fr' | 'es', ProductPageCop
     demo: {
       title: 'Componga usted mismo un sofá',
       text: 'Elija una forma, coloque la chaise longue o la esquina a la izquierda o a la derecha y cambie de tejido. Las medidas y el precio orientativo se adaptan al instante. Es una demo sin marca, con precios de ejemplo.',
-      button: 'Iniciar la demo',
+      button: 'Pruébelo',
       openLink: 'Abrir la demo en una pestaña nueva',
     },
     painTitle: 'Por qué vender sofás exige tantas explicaciones',

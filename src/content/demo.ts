@@ -25,27 +25,27 @@ export const DEMO_ROW: Record<string, { title: string; text: string; button: str
   nl: {
     title: 'Probeer onze 3D\u2011configurators zelf',
     text: 'Kies een product en stel het samen: alles past zich meteen aan. Elke demo opent in een nieuw tabblad en verstuurt niets.',
-    button: 'Start de demo', tab: 'opent in een nieuw tabblad', more: 'Meer uitleg', prev: 'Vorige demo', next: 'Volgende demo', pause: 'Beweging stoppen', play: 'Beweging starten',
+    button: 'Probeer het zelf', tab: 'opent in een nieuw tabblad', more: 'Meer uitleg', prev: 'Vorige demo', next: 'Volgende demo', pause: 'Beweging stoppen', play: 'Beweging starten',
   },
   en: {
     title: 'Try our 3D configurators yourself',
     text: 'Pick a product and put it together: everything updates as you go. Every demo opens in a new tab and sends nothing.',
-    button: 'Start the demo', tab: 'opens in a new tab', more: 'Learn more', prev: 'Previous demo', next: 'Next demo', pause: 'Stop the movement', play: 'Start the movement',
+    button: 'Try it yourself', tab: 'opens in a new tab', more: 'Learn more', prev: 'Previous demo', next: 'Next demo', pause: 'Stop the movement', play: 'Start the movement',
   },
   de: {
     title: 'Testen Sie unsere 3D\u2011Konfiguratoren selbst',
     text: 'Wählen Sie ein Produkt und stellen Sie es zusammen: alles passt sich sofort an. Jede Demo öffnet sich in einem neuen Tab und versendet nichts.',
-    button: 'Demo starten', tab: 'öffnet sich in einem neuen Tab', more: 'Mehr erfahren', prev: 'Vorherige Demo', next: 'Nächste Demo', pause: 'Bewegung anhalten', play: 'Bewegung starten',
+    button: 'Selbst ausprobieren', tab: 'öffnet sich in einem neuen Tab', more: 'Mehr erfahren', prev: 'Vorherige Demo', next: 'Nächste Demo', pause: 'Bewegung anhalten', play: 'Bewegung starten',
   },
   fr: {
     title: 'Essayez vous-même nos configurateurs 3D',
     text: 'Choisissez un produit et composez-le : tout s’adapte aussitôt. Chaque démo s’ouvre dans un nouvel onglet et n’envoie rien.',
-    button: 'Lancer la démo', tab: 's’ouvre dans un nouvel onglet', more: 'En savoir plus', prev: 'Démo précédente', next: 'Démo suivante', pause: 'Arrêter le défilement', play: 'Lancer le défilement',
+    button: 'Essayez-le', tab: 's’ouvre dans un nouvel onglet', more: 'En savoir plus', prev: 'Démo précédente', next: 'Démo suivante', pause: 'Arrêter le défilement', play: 'Lancer le défilement',
   },
   es: {
     title: 'Pruebe usted mismo nuestros configuradores 3D',
     text: 'Elija un producto y configúrelo: todo se adapta al instante. Cada demo se abre en una pestaña nueva y no envía nada.',
-    button: 'Iniciar la demo', tab: 'se abre en una pestaña nueva', more: 'Más información', prev: 'Demo anterior', next: 'Demo siguiente', pause: 'Detener el movimiento', play: 'Iniciar el movimiento',
+    button: 'Pruébelo', tab: 'se abre en una pestaña nueva', more: 'Más información', prev: 'Demo anterior', next: 'Demo siguiente', pause: 'Detener el movimiento', play: 'Iniciar el movimiento',
   },
 };
 

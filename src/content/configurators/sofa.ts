@@ -50,7 +50,7 @@ export const SOFA: ProductPage = {
       demo: {
         title: 'Stel zelf een sofa samen',
         text: 'Kies een opstelling, zet de longchair of de hoek links of rechts en wissel van stof. De afmetingen in centimeter en de richtprijs passen zich meteen aan. Het is een demo zonder merk, met voorbeeldprijzen.',
-        button: 'Start de demo',
+        button: 'Probeer het zelf',
         openLink: 'Open de demo in een nieuw tabblad',
       },
       painTitle: 'Waarom sofa’s verkopen zoveel uitleg vraagt',

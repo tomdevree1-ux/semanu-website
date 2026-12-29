@@ -81,10 +81,10 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
       {page.demo && (
         <section id="demo" className={`${SECTION} scroll-mt-10`}>
           <div className="container-site">
-            <div className="rounded-[24px] bg-navy py-[clamp(24px,2.2vw,32px)] text-white sm:px-[clamp(14px,1.1vw,16px)]" style={{ backgroundImage: DARK_GRADIENT }}>
+            <div className="mx-auto rounded-[24px] bg-navy py-[clamp(20px,1.8vw,26px)] text-white sm:px-[clamp(14px,1.1vw,16px)] lg:max-w-[80%]" style={{ backgroundImage: DARK_GRADIENT }}>
               <div className="grid gap-x-12 gap-y-4 px-5 pb-[clamp(14px,1.4vw,22px)] sm:px-[clamp(12px,1.6vw,24px)] lg:grid-cols-2 lg:items-end">
-                <h2 className={`${H2} !text-white`}>{c.demo.title}</h2>
-                <p className="max-w-[60ch] text-[clamp(17px,1.2vw,19px)] leading-[1.6] text-paper/85">{c.demo.text}</p>
+                <h2 className={`${CARD_H2} max-w-[24ch] text-balance !text-white`}>{c.demo.title}</h2>
+                <p className="max-w-[60ch] text-[clamp(16px,1.1vw,17px)] leading-[1.6] text-paper/85">{c.demo.text}</p>
               </div>
               <ProductDemo {...page.demo} src={demoHref(page.demo.src, locale)} button={c.demo.button} openLink={c.demo.openLink} product={page.slug} />
             </div>

@@ -28,7 +28,7 @@ const nl: ProductPageCopy = {
   demo: {
     title: 'Van dagmaat naar rolluik in zes stappen',
     text: 'Kies een gevel, geef breedte en hoogte in en vergelijk een rolluik met een zip screen. Snijd de muur door om te zien waar de kast zit. Dit is onze eigen demo, zonder prijzen.',
-    button: 'Start de demo',
+    button: 'Probeer het zelf',
     openLink: 'Open de demo in een nieuw tabblad',
   },
   painTitle: 'Waar het misloopt tussen aanvraag en plaatsing',
@@ -178,7 +178,7 @@ const en: ProductPageCopy = {
   demo: {
     title: 'From opening to roller shutter in six steps',
     text: 'Pick a facade, enter width and height and compare a shutter with a zip screen. Cut through the wall to see where the box sits. This is our own demo, without prices.',
-    button: 'Start the demo',
+    button: 'Try it yourself',
     openLink: 'Open the demo in a new tab',
   },
   painTitle: 'Where things go wrong between enquiry and installation',

@@ -28,7 +28,7 @@ const nl: ProductPageCopy = {
   demo: {
     title: 'Teken een kast onder een schuin dak',
     text: 'Kies vrijstaand, tegen een muur of tussen twee muren en zet het plafond schuin. Vul de kast met laden, planken of een kledinglift en vergelijk vijf houtsoorten. De prijzen zijn een voorbeeld.',
-    button: 'Start de demo',
+    button: 'Probeer het zelf',
     openLink: 'Open de demo in een nieuw tabblad',
   },
   painTitle: 'Waarom een maatkast zoveel tekenwerk vraagt',
@@ -178,7 +178,7 @@ const en: ProductPageCopy = {
   demo: {
     title: 'Draw a wardrobe under a sloped ceiling',
     text: 'Choose freestanding, against one wall or between two walls and slope the ceiling. Fill the wardrobe with drawers, shelves or a wardrobe lift and compare five woods. The prices are an example.',
-    button: 'Start the demo',
+    button: 'Try it yourself',
     openLink: 'Open the demo in a new tab',
   },
   painTitle: 'Why a fitted wardrobe takes so much drawing',
