@@ -91,7 +91,7 @@ const nl: ProductPageCopy = {
     'Aftrekmaten, grenzen en prijzen zijn de kennis van uw bedrijf. Daarom wordt u eigenaar van uw configurator en krijgt u de volledige broncode. Kies zelf of semanu hem host of uw eigen IT partner.',
   ownCase: {
     title: 'Eén raam, twee aanvragen',
-    text: 'Een raam van 180 op 160 cm in een renovatie. Links de mail die u vandaag krijgt, rechts wat onze demo ervan maakt. De maten zijn echt berekend, met richtwaarden in plaats van de fiche van uw leverancier.',
+    text: 'Een raam van 180 op 160 cm in een renovatie. Eerst de mail die u vandaag krijgt, daarna wat onze demo ervan maakt. De maten zijn echt berekend, met richtwaarden in plaats van de fiche van uw leverancier.',
     before: {
       title: 'Zoals het nu binnenkomt',
       quote: 'Hallo, wat kost een rolluik voor een raam van ongeveer 1m80? We zijn aan het renoveren.',
@@ -241,7 +241,7 @@ const en: ProductPageCopy = {
     'Deductions, limits and prices are what your company knows best. That is why you become the owner of your configurator and receive the complete source code. You choose whether semanu hosts it or your own IT partner.',
   ownCase: {
     title: 'One window, two enquiries',
-    text: 'A window of 180 by 160 cm in a renovation. On the left the email you get today, on the right what our demo makes of it. The sizes are really calculated, with guide values instead of your supplier’s data sheet.',
+    text: 'A window of 180 by 160 cm in a renovation. First the email you get today, then what our demo makes of it. The sizes are really calculated, with guide values instead of your supplier’s data sheet.',
     before: {
       title: 'The way it arrives now',
       quote: 'Hello, how much is a roller shutter for a window of about 1.80 m? We are renovating.',
