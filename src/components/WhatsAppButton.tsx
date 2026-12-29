@@ -16,8 +16,8 @@ const ARIA: Record<string, string> = {
 };
 
 // On a phone the button would cover the controls of an interactive demo (see useDemoInView),
-// and on most screens the next button of a price builder (see StepButtons).
-const STEP_ASIDE = 'max-sm:[[data-demo-in-view]_&]:invisible max-sm:[[data-demo-in-view]_&]:opacity-0 max-[1759px]:[[data-steps-in-view]_&]:invisible max-[1759px]:[[data-steps-in-view]_&]:opacity-0';
+// and on most screens the next button of a price builder (see StepButtons). A demo on its own page never shows it.
+const STEP_ASIDE = '[body:has([data-demo-page])_&]:hidden max-sm:[[data-demo-in-view]_&]:invisible max-sm:[[data-demo-in-view]_&]:opacity-0 max-[1759px]:[[data-steps-in-view]_&]:invisible max-[1759px]:[[data-steps-in-view]_&]:opacity-0';
 
 function Glyph({ size = 24 }: { size?: number }) {
   return (

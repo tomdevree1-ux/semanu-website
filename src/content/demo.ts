@@ -30,3 +30,12 @@ export const TRY_ME: Record<ConfLocale, { title: string; text: string; button: s
     button: 'Pruébelo',
   },
 };
+
+/** Tab title of the cabinet demo page (/demo/cabinets). */
+export const DEMO_TITLE: Record<string, string> = {
+  nl: 'Demo: stel een kast op maat samen in 3D',
+  en: 'Demo: design a made to measure cabinet in 3D',
+  de: 'Demo: Schrank nach Maß in 3D gestalten',
+  fr: 'Démo : composer une armoire sur mesure en 3D',
+  es: 'Demo: diseñe un armario a medida en 3D',
+};
