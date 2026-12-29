@@ -28,9 +28,8 @@ const nl: ProductPageCopy = {
   demo: {
     title: 'Van dagmaat naar rolluik in zes stappen',
     text: 'Kies een gevel, geef breedte en hoogte in en vergelijk een rolluik met een zip screen. Snijd de muur door om te zien waar de kast zit. Dit is onze eigen demo, zonder prijzen.',
-    button: 'Open de configurator',
-    frameTitle: 'Demo van de configurator voor rolluiken en screens',
-    openLink: 'Bekijk de demo op volledig scherm',
+    button: 'Start de demo',
+    openLink: 'Open de demo in een nieuw tabblad',
   },
   painTitle: 'Waar het misloopt tussen aanvraag en plaatsing',
   pains: [
@@ -179,9 +178,8 @@ const en: ProductPageCopy = {
   demo: {
     title: 'From opening to roller shutter in six steps',
     text: 'Pick a facade, enter width and height and compare a shutter with a zip screen. Cut through the wall to see where the box sits. This is our own demo, without prices.',
-    button: 'Open the configurator',
-    frameTitle: 'Demo of the configurator for roller shutters and screens',
-    openLink: 'View the demo full screen',
+    button: 'Start the demo',
+    openLink: 'Open the demo in a new tab',
   },
   painTitle: 'Where things go wrong between enquiry and installation',
   pains: [
@@ -321,6 +319,6 @@ export const SHUTTERS: ProductPage = {
   approved: false, // on staging only until Tom approves; planned for 18 January 2027
   media: { video: `${dir}/loop.mp4`, poster: img('poster') },
   // Our own demo without a brand (semanu-ops/configurators/shutters builds semanu-ops/www/rolluikconfigurator-418).
-  demo: { src: '/rolluikconfigurator-418/', marker: '#stage', posters: { wide: `${dir}/demo.webp`, phone: `${dir}/demo-phone.webp` } },
+  demo: { src: '/rolluikconfigurator-418/', posters: { wide: `${dir}/demo.webp`, phone: `${dir}/demo-phone.webp` } },
   copy: { nl, en },
 };

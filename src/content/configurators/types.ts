@@ -30,7 +30,7 @@ export type ProductPageCopy = {
   /** 2. Figures, only when they can be proven */
   facts?: { title: string; items: { value: string; label: string }[]; /** What each figure is based on, with a link to it. */ notes: { text: string; label: string; href: string }[] };
   /** 3. Live demo: the text says what can be changed, since a crawler cannot read the 3D */
-  demo: { title: string; text: string; button: string; frameTitle: string; openLink: string };
+  demo: { title: string; text: string; button: string; /** Tooltip of the button */ openLink: string };
   /** 4. Pain points of this trade */
   painTitle: string;
   pains: Pain[];
@@ -87,12 +87,12 @@ export type ProductPage = {
   approved: boolean;
   media: { video: string; poster: string };
   /**
-   * Live configurator, `marker` is an element that proves it loaded. Demos live in
+   * Live configurator, opened in its own tab. Demos live in
    * semanu-ops/www/<folder> (built there with a domain lock and shared files with
    * a hash) and the web server passes them through on acc and live. Never put a
    * local build without a lock here. Without a demo the section and its button stay away.
    */
-  demo?: { src: string; marker: string; posters: { wide: string; phone: string } };
+  demo?: { src: string; posters: { wide: string; phone: string } };
   /** A language is published once its copy is here. */
   copy: Partial<Record<string, ProductPageCopy>>;
 };

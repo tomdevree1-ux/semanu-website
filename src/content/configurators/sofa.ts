@@ -16,7 +16,6 @@ export const SOFA: ProductPage = {
   // Our own demo without a brand (semanu-ops/www/zetelconfigurator-765).
   demo: {
     src: '/zetelconfigurator-765/',
-    marker: '#app',
     posters: { wide: '/configurators/sofa/demo.webp', phone: '/configurators/sofa/demo-phone.webp' },
   },
   copy: {
@@ -52,7 +51,6 @@ export const SOFA: ProductPage = {
         title: 'Stel zelf een sofa samen',
         text: 'Kies een opstelling, zet de longchair of de hoek links of rechts en wissel van stof. De afmetingen in centimeter en de richtprijs passen zich meteen aan. Het is een demo zonder merk, met voorbeeldprijzen.',
         button: 'Start de demo',
-        frameTitle: 'Demo van de 3D-configurator voor sofa’s',
         openLink: 'Open de demo in een nieuw tabblad',
       },
       painTitle: 'Waarom sofa’s verkopen zoveel uitleg vraagt',
