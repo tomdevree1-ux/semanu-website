@@ -90,17 +90,18 @@ const nl: ProductPageCopy = {
   ownerText:
     'Aftrekmaten, grenzen en prijzen zijn de kennis van uw bedrijf. Daarom wordt u eigenaar van uw configurator en krijgt u de volledige broncode. Kies zelf of semanu hem host of uw eigen IT partner.',
   ownCase: {
-    title: 'Eén raam, twee aanvragen',
-    text: 'Een raam van 180 op 160 cm in een renovatie. Eerst de mail die u vandaag krijgt, daarna wat onze demo ervan maakt. De maten zijn echt berekend, met richtwaarden in plaats van de fiche van uw leverancier.',
+    title: 'Van vage mail naar volledige aanvraag',
+    text: 'Een klant zoekt een rolluik voor een raam van 180 op 160 cm. U ziet wat u weet na zijn mail en wat u weet na onze demo. Die rekent met richtwaarden, uw versie met de fiche van uw leverancier.',
     before: {
-      title: 'Zoals het nu binnenkomt',
+      title: 'Per mail: vier open vragen',
       quote: 'Hallo, wat kost een rolluik voor een raam van ongeveer 1m80? We zijn aan het renoveren.',
       rows: ['Hoe hoog is het raam?', 'Kast op de gevel of in de muur?', 'Aluminium of pvc?', 'Is er stroom in de buurt?'],
       result: 'Uw verkoper belt terug of rijdt langs voor hij kan beginnen te rekenen.',
     },
     after: {
-      title: 'Zoals het kan',
+      title: 'Via de configurator: alles berekend',
       rows: [
+        { name: 'Dagmaat', value: '1.800 x 1.600 mm' },
         { name: 'Systeem', value: 'Voorzetrolluik' },
         { name: 'Kast', value: '165 mm' },
         { name: 'Lamellen', value: '42 x 1.834 mm' },
@@ -120,7 +121,7 @@ const nl: ProductPageCopy = {
         image: { src: img('cutting-list-nl'), alt: 'Zaaglijst van een project met kast, geleiders, as en eindlat per staaf van 6.000 mm en de rest per staaf' },
       },
       {
-        title: 'Toonzaal: een screen uitleggen in tien seconden',
+        title: 'Digitale toonzaal: een screen uitleggen in tien seconden',
         text: 'Draai het beeld een kwartslag en uw klant ziet hoe het doek in de kast rolt. Dat lukt op een tablet ook bij hem thuis.',
         image: { src: img('zip-nl'), alt: 'Doorsnede van een zip screen met kast en opgerold doek tegen de gevel' },
       },
@@ -240,17 +241,18 @@ const en: ProductPageCopy = {
   ownerText:
     'Deductions, limits and prices are what your company knows best. That is why you become the owner of your configurator and receive the complete source code. You choose whether semanu hosts it or your own IT partner.',
   ownCase: {
-    title: 'One window, two enquiries',
-    text: 'A window of 180 by 160 cm in a renovation. First the email you get today, then what our demo makes of it. The sizes are really calculated, with guide values instead of your supplier’s data sheet.',
+    title: 'From a vague email to a complete enquiry',
+    text: 'A customer needs a roller shutter for a window of 180 by 160 cm. Here is what you know after his email and what you know after our demo. It works with guide values, your version with your supplier’s data sheet.',
     before: {
-      title: 'The way it arrives now',
+      title: 'By email: four open questions',
       quote: 'Hello, how much is a roller shutter for a window of about 1.80 m? We are renovating.',
       rows: ['How high is the window?', 'Box on the wall or inside it?', 'Aluminium or PVC?', 'Is there power nearby?'],
       result: 'Your salesperson calls back or drives over before the maths can even start.',
     },
     after: {
-      title: 'The way it can be',
+      title: 'Through the configurator: all worked out',
       rows: [
+        { name: 'Opening', value: '1,800 x 1,600 mm' },
         { name: 'System', value: 'Surface mounted' },
         { name: 'Box', value: '165 mm' },
         { name: 'Slats', value: '42 x 1,834 mm' },
@@ -270,7 +272,7 @@ const en: ProductPageCopy = {
         image: { src: img('cutting-list-en'), alt: 'Cutting list of a project with box, guide rails, shaft and bottom slat per 6,000 mm bar and what is left' },
       },
       {
-        title: 'Showroom: explaining a screen in ten seconds',
+        title: 'Digital showroom: explaining a screen in ten seconds',
         text: 'Turn the view a quarter and the customer sees how the fabric rolls into the box. On a tablet that works at their home as well.',
         image: { src: img('zip-en'), alt: 'Section of a zip screen with box and rolled up fabric against the facade' },
       },

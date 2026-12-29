@@ -13,6 +13,11 @@ import { ProductDemo } from './ProductDemo';
 // titles, little text. Copy and media come from src/content/configurators.
 
 const CTA_HREF = '/contact?interest=3d-configurators';
+// The two cards that compare an enquiry: big conclusion, highlighted start, equal rows, result under a line.
+const COMPARE_TITLE = 'text-[clamp(24px,2.3vw,34px)] font-semibold leading-[1.15] tracking-[-0.025em] text-navy';
+const COMPARE_LEAD = 'mt-6 rounded-[16px] px-5 py-4 text-[clamp(18px,1.4vw,21px)] leading-snug lg:min-h-[6.5rem]';
+const COMPARE_ROWS = 'mb-7 mt-3 divide-y text-[clamp(16px,1.15vw,18px)]';
+const COMPARE_RESULT = 'mt-auto border-t-2 pt-5 text-[clamp(17px,1.3vw,20px)] font-semibold leading-snug';
 const Arrow = () => <span aria-hidden className="btn-arrow" />;
 
 export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; copy: ProductPageCopy; locale: string }) {
@@ -154,26 +159,35 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
             <p className={LEAD}>{c.ownCase.text}</p>
             <div className={`${GRID} lg:grid-cols-2`}>
               <div className={`${CARD} flex flex-col`}>
-                <h3 className={CARD_TITLE}>{c.ownCase.before.title}</h3>
-                <p className="mt-5 rounded-[16px] bg-paper px-5 py-4 text-[clamp(16px,1.15vw,18px)] leading-relaxed text-navy">“{c.ownCase.before.quote}”</p>
-                <ul className="mb-6 mt-5 grid gap-x-6 gap-y-3 text-[clamp(16px,1.15vw,18px)] text-ink-soft sm:grid-cols-2">
+                <h3 className={COMPARE_TITLE}>{c.ownCase.before.title}</h3>
+                <p className={`${COMPARE_LEAD} bg-paper font-medium text-navy`}>“{c.ownCase.before.quote}”</p>
+                <ul className={`${COMPARE_ROWS} divide-[var(--line)] text-ink-soft`}>
                   {c.ownCase.before.rows.map((r) => (
-                    <li key={r} className="flex gap-3"><span aria-hidden className="font-semibold text-mint-deep">?</span>{r}</li>
+                    <li key={r} className="flex gap-3 py-3"><span aria-hidden className="font-semibold text-mint-deep">?</span>{r}</li>
                   ))}
                 </ul>
-                <p className="mt-auto text-[clamp(17px,1.3vw,20px)] font-semibold leading-snug text-navy">{c.ownCase.before.result}</p>
+                <p className={`${COMPARE_RESULT} border-navy text-navy`}>{c.ownCase.before.result}</p>
               </div>
               <div className={`flex flex-col rounded-[24px] bg-navy text-white ${PAD}`}>
-                <h3 className={`${CARD_TITLE} !text-white`}>{c.ownCase.after.title}</h3>
-                <dl className="mb-6 mt-5 grid gap-y-3 text-[clamp(16px,1.15vw,18px)]">
-                  {c.ownCase.after.rows.map((r) => (
-                    <div key={r.name} className="flex items-baseline justify-between gap-6">
+                <h3 className={`${COMPARE_TITLE} !text-white`}>{c.ownCase.after.title}</h3>
+                {/* The first row is what the customer entered, the rows below it follow from that. */}
+                <dl className="flex grow flex-col">
+                  {c.ownCase.after.rows.slice(0, 1).map((r) => (
+                    <div key={r.name} className={`${COMPARE_LEAD} flex flex-wrap items-center justify-between gap-x-6 bg-navy-soft`}>
                       <dt className="text-paper/75">{r.name}</dt>
-                      <dd className="text-right font-semibold">{r.value}</dd>
+                      <dd className="font-semibold text-white">{r.value}</dd>
                     </div>
                   ))}
+                  <div className={`${COMPARE_ROWS} divide-white/15`}>
+                    {c.ownCase.after.rows.slice(1).map((r) => (
+                      <div key={r.name} className="flex items-baseline justify-between gap-6 py-3">
+                        <dt className="text-paper/75">{r.name}</dt>
+                        <dd className="text-right font-semibold">{r.value}</dd>
+                      </div>
+                    ))}
+                  </div>
                 </dl>
-                <p className="mt-auto text-[clamp(17px,1.3vw,20px)] font-semibold leading-snug text-mint">{c.ownCase.after.result}</p>
+                <p className={`${COMPARE_RESULT} border-mint text-mint`}>{c.ownCase.after.result}</p>
               </div>
             </div>
             <ul className="mt-5 grid gap-5 md:grid-cols-3">
