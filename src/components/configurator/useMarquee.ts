@@ -39,6 +39,7 @@ export function useMarquee(track: RefObject<HTMLUListElement | null>, count: num
     const place = () => {
       if (!set) return;
       x = ((x % set) + set) % set;
+      if (set - x < 0.5) x = 0; // a rounding error must not send the real cards a full lap away
       el.style.transform = `translate3d(${-set - x}px,0,0)`;
     };
     const measure = () => {
