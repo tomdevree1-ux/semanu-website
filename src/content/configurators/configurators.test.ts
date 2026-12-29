@@ -119,7 +119,9 @@ describe('where the configurator pages show', () => {
     for (const { copy, locale } of pages) {
       const tiles = productTiles(locale, groups(locale));
       expect(tiles.map((t) => t.title)).toContain(copy.tile.title);
-      if (copy.leavesGroup) expect(tiles.find((t) => t.title === copy.leavesGroup!.title)?.text).toBe(copy.leavesGroup.text);
+      if (!copy.leavesGroup) continue;
+      const last = pages.filter((p) => p.locale === locale && p.copy.leavesGroup?.title === copy.leavesGroup!.title).at(-1)!;
+      expect(tiles.find((t) => t.title === copy.leavesGroup!.title)?.text).toBe(last.copy.leavesGroup!.text);
     }
   });
 

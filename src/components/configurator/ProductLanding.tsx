@@ -4,6 +4,7 @@ import { FaqAccordion } from '@/components/FaqAccordion';
 import { PageNav } from '@/components/PageNav';
 import { TrackedLink } from '@/components/TrackedLink';
 import { CONFIGURATORS_PATH } from '@/content/configurators';
+import { demoHref } from '@/content/demo';
 import { pageNav } from '@/content/pageNav';
 import type { ProductPage, ProductPageCopy } from '@/content/configurators/types';
 import { CARD, CARD_H2, CARD_TEXT, CARD_TITLE, DARK_GRADIENT, FeatureCard, GRID, H2, LEAD, PAD, SECTION } from './landingParts';
@@ -85,7 +86,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
                 <h2 className={`${H2} !text-white`}>{c.demo.title}</h2>
                 <p className="max-w-[60ch] text-[clamp(17px,1.2vw,19px)] leading-[1.6] text-paper/85">{c.demo.text}</p>
               </div>
-              <ProductDemo {...page.demo} src={locale === 'nl' ? page.demo.src : `${page.demo.src}?locale=${locale}`} button={c.demo.button} openLink={c.demo.openLink} product={page.slug} />
+              <ProductDemo {...page.demo} src={demoHref(page.demo.src, locale)} button={c.demo.button} openLink={c.demo.openLink} product={page.slug} />
             </div>
           </div>
         </section>

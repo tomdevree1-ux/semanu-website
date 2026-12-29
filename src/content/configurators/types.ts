@@ -91,6 +91,7 @@ export type ProductPage = {
    * semanu-ops/www/<folder> (built there with a domain lock and shared files with
    * a hash) and the web server passes them through on acc and live. Never put a
    * local build without a lock here. Without a demo the section and its button stay away.
+   * `[locale]` in the address stands for the language of the page (a demo of this site itself).
    */
   demo?: { src: string; posters: { wide: string; phone: string } };
   /** A language is published once its copy is here. */

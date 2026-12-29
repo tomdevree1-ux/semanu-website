@@ -1,11 +1,12 @@
 import { env } from '@/lib/env';
+import { CABINETS } from './cabinets';
 import { SHUTTERS } from './shutters';
 import { SOFA } from './sofa';
 import type { ProductPage, ProductPageCopy } from './types';
 
 // Registry of the configurator landing pages. New product: add its content file
 // here; the route, sitemap, footer and product grid follow from this list.
-export const PRODUCT_PAGES: ProductPage[] = [SOFA, SHUTTERS];
+export const PRODUCT_PAGES: ProductPage[] = [SOFA, SHUTTERS, CABINETS];
 
 export const CONFIGURATORS_PATH = '/services/3d-configurators';
 export const productPath = (slug: string) => `${CONFIGURATORS_PATH}/${slug}`;
@@ -28,7 +29,8 @@ export type ProductTile = { title: string; text: string; href?: string };
 export function productTiles(locale: string, groups: ProductTile[]): ProductTile[] {
   const live = PRODUCT_PAGES.flatMap((p) => getProductPage(p.slug, locale) ?? []);
   const rest = groups.map((g) => {
-    const left = live.find((l) => l.copy.leavesGroup?.title === g.title)?.copy.leavesGroup;
+    // Several products can leave one group: the text of the last one leaves them all out.
+    const left = live.filter((l) => l.copy.leavesGroup?.title === g.title).at(-1)?.copy.leavesGroup;
     return left ? { ...g, text: left.text } : g;
   });
   return [...live.map(({ page, copy }) => ({ ...copy.tile, href: productPath(page.slug) })), ...rest];

@@ -26,6 +26,9 @@ export async function GET(): Promise<Response> {
   const shutters = getProductPage('roller-shutters-screens', 'en')
     ? `\n- 3D roller shutter and screen configurator for manufacturers, with a live demo: ${base}/en${productPath('roller-shutters-screens')}`
     : '';
+  const wardrobes = getProductPage('fitted-wardrobes', 'en')
+    ? `\n- 3D configurator for fitted wardrobes, for cabinet makers, with a live demo: ${base}/en${productPath('fitted-wardrobes')}`
+    : '';
   // Research articles, listed once they are published (scheduled posts stay out).
   const research = isPostPublished('en', 'build-or-outsource-software-ai')
     ? `\n## Research\n- Build with AI yourself or outsource? A literature review of 21 sources (randomised trials, systematic reviews and twenty years of IT outsourcing research) on speed, security, maintenance and make or buy: ${base}/en/blog/build-or-outsource-software-ai\n`
@@ -48,7 +51,7 @@ ${caseLines}
 ## Key pages
 - Home: ${base}/en
 - 3D configurators: ${base}/en/services/3d-configurators
-- 3D sofa configurator, with a live demo: ${base}/en/services/3d-configurators/sofa${shutters}
+- 3D sofa configurator, with a live demo: ${base}/en/services/3d-configurators/sofa${shutters}${wardrobes}
 - Business software: ${base}/en/services/business-software
 - Custom ERP, with a price calculator per module: ${base}/en/services/custom-erp
 - Client stories: ${base}/en/references

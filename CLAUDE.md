@@ -27,7 +27,7 @@ eigen database. Het contactformulier gaat server side naar de bestaande SEMANU-b
   taalprefix verschilt): `/contact`, `/references`, `/about`, `/faq`, `/blog/<engelse-slug>`, `/privacy`,
   `/legal-notice`, `/services/3d-configurators`, `/services/business-software`. De losse
   configuratorpagina's (`/configurator/<type>`) zijn sinds oktober 2026 weg en 301'en naar `/services/3d-configurators`,
-  waar de live kastconfigurator staat (`#live-demo`). Oude Duitse slugs 301'en rechtstreeks naar het eindadres
+  waar de rij met democonfigurators staat (`#live-demo`). Oude Duitse slugs 301'en rechtstreeks naar het eindadres
   (`src/lib/legacy-redirects.mjs`); oude URL's zonder taalprefix bereiken het eindadres ook in één hop
   (`src/middleware.ts`). Nieuwe pagina's en blogs krijgen meteen een Engelse slug.
 - **Geen algemene voorwaarden op de site (beslissing oktober 2026):** `/terms` en `/agb` 301'en naar
@@ -46,9 +46,9 @@ eigen database. Het contactformulier gaat server side naar de bestaande SEMANU-b
   bijvoeglijk naamwoord ("een AI-first bedrijf", "ein AI-first Unternehmen", "une entreprise AI-first",
   "una empresa AI-first"). Betekenis: AI bij elke stap voorop, de controle blijft bij mensen. Interne ids als
   `ai-native` (dienst-id, interessewaarde in het formulier) blijven ongewijzigd.
-- **Democonfigurators:** elke ingebouwde demo meldt dat aanvragen en bestellingen er niet verwerkt worden: via
-  `DemoNotice` (`src/components/configurator/DemoNotice.tsx`) of, bij de grote live kastconfigurator op de 3D-dienstpagina,
-  via de activatielaag `TryMeEmbed` (eerst "Probeer het zelf" klikken). Teksten in `src/content/demo.ts`.
+- **Democonfigurators:** de homepage en de 3D-dienstpagina tonen één horizontaal scrollende rij demo's (`DemoRow`, lijst en
+  teksten in `src/content/demo.ts`). Elke demo opent in een eigen tabblad en verstuurt niets. Een nieuwe demo met productpagina krijgt
+  daar één regel (`hidden: true` zolang de pagina niet goedgekeurd is). De kast draait op `/<taal>/demo/cabinets` (noindex).
 - **Prijzen:** nergens bedragen op de site; overal "op aanvraag" (per taal). Valuta EUR, excl. btw.
 - **Doelgroep (beslissing oktober 2026):** Europees en landneutraal ("KMU in Europa", "SMEs in Europe" waar een
   regio helpt, anders gewoon "KMU/SMEs/kmo's"). Locatie alleen waar ze hoort: bedrijfsgegevens (Antwerpen, België)

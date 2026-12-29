@@ -1,35 +1,131 @@
-// Copy for embedded demo configurators: the title above it (TryMeSection)
-// and the try-me activation layer (TryMeEmbed).
+import { getProductPage, productPath } from './configurators';
+import { CABINETS } from './configurators/cabinets';
+import { SHUTTERS } from './configurators/shutters';
+import { SOFA } from './configurators/sofa';
+import type { ProductPage } from './configurators/types';
+import { env } from '@/lib/env';
 
-export type ConfLocale = 'de' | 'fr' | 'en' | 'es' | 'nl';
+// The row of demo configurators on the homepage and the configurator page (DemoRow).
+// Every demo opens in its own tab (Tom, 29 December 2026).
 
-export const TRY_ME: Record<ConfLocale, { title: string; text: string; button: string }> = {
+type Text = Record<'nl' | 'en' | 'de' | 'fr' | 'es', string>;
+type Demo = {
+  id: string;
+  /** Where the demo runs; `[locale]` is the language of the page. */
+  src: string;
+  image: string;
+  name: Text;
+  text: Text;
+  /** Landing page of this product. With `hidden`, the demo itself waits for that page as well. */
+  page?: ProductPage;
+  hidden?: boolean;
+};
+
+export const DEMO_ROW: Record<string, { title: string; text: string; button: string; tab: string; more: string; prev: string; next: string }> = {
   nl: {
-    title: 'Probeer hieronder zelf onze 3D\u2011configurator',
-    text: 'Stel een product samen en draai het rond: alles past zich meteen aan.',
-    button: 'Probeer het zelf',
+    title: 'Probeer onze 3D\u2011configurators zelf',
+    text: 'Kies een product en stel het samen: alles past zich meteen aan. Elke demo opent in een nieuw tabblad en verstuurt niets.',
+    button: 'Start de demo', tab: 'opent in een nieuw tabblad', more: 'Meer uitleg', prev: 'Vorige demo', next: 'Volgende demo',
   },
   en: {
-    title: 'Try our 3D configurator yourself below',
-    text: 'Put a product together and turn it around: everything updates as you go.',
-    button: 'Try me',
+    title: 'Try our 3D configurators yourself',
+    text: 'Pick a product and put it together: everything updates as you go. Every demo opens in a new tab and sends nothing.',
+    button: 'Start the demo', tab: 'opens in a new tab', more: 'Learn more', prev: 'Previous demo', next: 'Next demo',
   },
   de: {
-    title: 'Testen Sie unseren 3D\u2011Konfigurator gleich hier',
-    text: 'Stellen Sie ein Produkt zusammen und drehen Sie es: alles passt sich sofort an.',
-    button: 'Selbst ausprobieren',
+    title: 'Testen Sie unsere 3D\u2011Konfiguratoren selbst',
+    text: 'Wählen Sie ein Produkt und stellen Sie es zusammen: alles passt sich sofort an. Jede Demo öffnet sich in einem neuen Tab und versendet nichts.',
+    button: 'Demo starten', tab: 'öffnet sich in einem neuen Tab', more: 'Mehr erfahren', prev: 'Vorherige Demo', next: 'Nächste Demo',
   },
   fr: {
-    title: 'Essayez vous-même notre configurateur 3D ci-dessous',
-    text: 'Composez un produit et faites-le pivoter : tout s’adapte aussitôt.',
-    button: 'Essayez-le',
+    title: 'Essayez vous-même nos configurateurs 3D',
+    text: 'Choisissez un produit et composez-le : tout s’adapte aussitôt. Chaque démo s’ouvre dans un nouvel onglet et n’envoie rien.',
+    button: 'Lancer la démo', tab: 's’ouvre dans un nouvel onglet', more: 'En savoir plus', prev: 'Démo précédente', next: 'Démo suivante',
   },
   es: {
-    title: 'Pruebe usted mismo nuestro configurador 3D aquí abajo',
-    text: 'Configure un producto y gírelo: todo se adapta al instante.',
-    button: 'Pruébelo',
+    title: 'Pruebe usted mismo nuestros configuradores 3D',
+    text: 'Elija un producto y configúrelo: todo se adapta al instante. Cada demo se abre en una pestaña nueva y no envía nada.',
+    button: 'Iniciar la demo', tab: 'se abre en una pestaña nueva', more: 'Más información', prev: 'Demo anterior', next: 'Demo siguiente',
   },
 };
+
+const DEMOS: Demo[] = [
+  {
+    id: 'cabinets',
+    src: CABINETS.demo!.src,
+    image: '/configurators/tiles/cabinets.jpg',
+    name: { nl: 'Maatkasten', en: 'Fitted wardrobes', de: 'Schränke nach Maß', fr: 'Armoires sur mesure', es: 'Armarios a medida' },
+    text: {
+      nl: 'Ook onder een schuin dak, met indeling per module.',
+      en: 'Under a sloped ceiling too, with an interior per module.',
+      de: 'Auch unter der Dachschräge, mit Einteilung pro Modul.',
+      fr: 'Même sous une pente de toit, avec un aménagement par module.',
+      es: 'También bajo un techo inclinado, con interior por módulo.',
+    },
+    page: CABINETS,
+  },
+  {
+    id: 'sofa',
+    src: SOFA.demo!.src,
+    image: '/configurators/tiles/sofa.jpg',
+    name: { nl: 'Sofa’s', en: 'Sofas', de: 'Sofas', fr: 'Canapés', es: 'Sofás' },
+    text: {
+      nl: 'Vijf opstellingen en vijf stoffen, met richtprijs.',
+      en: 'Five layouts and five fabrics, with an indicative price.',
+      de: 'Fünf Formen und fünf Stoffe, mit Richtpreis.',
+      fr: 'Cinq compositions et cinq tissus, avec un prix indicatif.',
+      es: 'Cinco composiciones y cinco telas, con precio orientativo.',
+    },
+    page: SOFA,
+  },
+  {
+    id: 'shutters',
+    src: SHUTTERS.demo!.src,
+    image: '/configurators/tiles/shutters.jpg',
+    name: { nl: 'Rolluiken en screens', en: 'Roller shutters and screens', de: 'Rollläden und Screens', fr: 'Volets roulants et screens', es: 'Persianas y screens' },
+    text: {
+      nl: 'Van dagmaat tot stuklijst, met doorsnede van de muur.',
+      en: 'From opening to parts list, with a section of the wall.',
+      de: 'Vom Öffnungsmaß zur Stückliste, mit Schnitt durch die Wand.',
+      fr: 'De la baie à la nomenclature, avec une coupe du mur.',
+      es: 'Del hueco a la lista de piezas, con una sección del muro.',
+    },
+    page: SHUTTERS,
+    hidden: true,
+  },
+  {
+    id: 'table',
+    src: '/configurator-tafel/index.html',
+    image: '/configurators/tiles/table.jpg',
+    name: { nl: 'Tafels', en: 'Tables', de: 'Tische', fr: 'Tables', es: 'Mesas' },
+    text: {
+      nl: 'Vorm, tafelblad en kleur van het onderstel.',
+      en: 'Shape, table top and colour of the base.',
+      de: 'Form, Tischplatte und Farbe des Gestells.',
+      fr: 'Forme, plateau et couleur du piètement.',
+      es: 'Forma, tablero y color de la base.',
+    },
+  },
+];
+
+/** Address of a demo in the language of the page. The demos in their own folder start in Dutch. */
+export const demoHref = (src: string, locale: string) =>
+  src.includes('[locale]') ? src.replace('[locale]', locale) : locale === 'nl' ? src : `${src}?locale=${locale}`;
+
+export type DemoCard = { id: string; href: string; image: string; name: string; text: string; more?: string };
+
+/** The demos a visitor may see now, with a link to the landing page where that one exists. */
+export function demoCards(locale: string): DemoCard[] {
+  const l = (locale in DEMO_ROW ? locale : 'en') as keyof Text;
+  return DEMOS.filter((d) => !d.hidden || d.page?.approved || !env.isProduction).map((d) => ({
+    id: d.id,
+    href: demoHref(d.src, l),
+    image: d.image,
+    name: d.name[l],
+    text: d.text[l],
+    more: d.page && getProductPage(d.page.slug, l) ? productPath(d.page.slug) : undefined,
+  }));
+}
 
 /** Tab title of the cabinet demo page (/demo/cabinets). */
 export const DEMO_TITLE: Record<string, string> = {
