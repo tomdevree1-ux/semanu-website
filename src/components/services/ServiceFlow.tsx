@@ -224,7 +224,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
       )}
 
       {/* ── LIVE DEMO, the same block as on the homepage ── */}
-      {isConfigurator && <TryMeSection locale={locale} id="live-demo" />}
+      {isConfigurator && <TryMeSection locale={locale} id="live-demo" besideMenu />}
 
       {/* ── PRICE BUILDER: the visitor answers, sees an indicative price and asks for a quote ── */}
       {isConfigurator && (

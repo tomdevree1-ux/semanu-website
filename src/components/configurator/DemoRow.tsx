@@ -13,6 +13,10 @@ type Texts = (typeof DEMO_ROW)[string];
 const EDGE = 'max(clamp(20px, 4vw, 56px), calc((100vw - var(--container-site)) / 2 + 56px))';
 const CARD = 'min(82vw, 600px)';
 const GAP = 20;
+// Beside the page menu (PageNav: marks from 1200 px, names from 1760 px) the band starts to the
+// right of it and dissolves there, so no card ever slides underneath the menu.
+const BESIDE_MENU =
+  'min-[1200px]:[--menu:48px] min-[1760px]:[--menu:200px] min-[1200px]:[mask-image:linear-gradient(to_right,transparent,#000_36px)]';
 
 const Chevron = ({ back = false }: { back?: boolean }) => (
   <svg aria-hidden viewBox="0 0 14 20" className={`h-4 w-3 ${back ? 'rotate-180' : ''}`} fill="none">
@@ -57,7 +61,7 @@ function Card({ card: c, t, copy }: { card: DemoCard; t: Texts; copy: boolean })
 }
 
 /** Endless band of cards, one per demo configurator, drifting from right to left (Tom, 29 December 2026). */
-export function DemoRow({ cards, t, children }: { cards: DemoCard[]; t: Texts; children: ReactNode }) {
+export function DemoRow({ cards, t, besideMenu, children }: { cards: DemoCard[]; t: Texts; besideMenu: boolean; children: ReactNode }) {
   const band = useRef<HTMLUListElement>(null);
   const [paused, setPaused] = useState(false);
   // One set in front, the real one, and enough behind it to fill the widest screen.
@@ -90,11 +94,14 @@ export function DemoRow({ cards, t, children }: { cards: DemoCard[]; t: Texts; c
           <button type="button" className={round} onClick={() => step(1)} aria-label={t.next}><Chevron /></button>
         </div>
       </div>
-      <div className="mt-10 cursor-grab touch-pan-y select-none overflow-hidden data-[dragging]:cursor-grabbing data-[dragging]:[&_a]:pointer-events-none">
+      <div
+        className={`mt-10 cursor-grab touch-pan-y select-none overflow-hidden data-[dragging]:cursor-grabbing data-[dragging]:[&_a]:pointer-events-none ${besideMenu ? BESIDE_MENU : ''}`}
+        style={{ marginLeft: 'var(--menu, 0px)' }}
+      >
         <ul
           ref={band}
           className="flex w-max will-change-transform"
-          style={{ gap: GAP, marginLeft: EDGE, transform: `translate3d(calc(${-cards.length} * (${CARD} + ${GAP}px)), 0, 0)` }}
+          style={{ gap: GAP, marginLeft: `calc(${EDGE} - var(--menu, 0px))`, transform: `translate3d(calc(${-cards.length} * (${CARD} + ${GAP}px)), 0, 0)` }}
         >
           {Array.from({ length: sets }, (_, s) => cards.map((c) => <Card key={`${s}-${c.id}`} card={c} t={t} copy={s !== 1} />))}
         </ul>
