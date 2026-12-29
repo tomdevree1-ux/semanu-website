@@ -12,7 +12,7 @@ import type { ConfEstimate, ErpEstimate } from './request';
 const FREE_FACTOR = 3;
 const BASE = 1000;
 const PRICE_LOGIC = 1000; // scaled
-const EXTRA_FAMILY = 2500;
+const EXTRA_FAMILY = 1900;
 /** Per extra family and per export file: every document or plan also has to be made for that product.
  * Only for what is chosen in the configurator, not for the parts of an ERP module. */
 const EXTRA_FAMILY_FILE = 350;

@@ -40,14 +40,14 @@ describe('configurator price', () => {
     expect(confPrice(conf({ size: 'free', parts: ['quote', 'bom', 'foundation'] }))).toBe(4000 + 1497 + 2997 + 2500);
   });
 
-  it('adds 2,500 per extra family', () => {
-    expect(confPrice(conf({ families: 2 }))).toBe(2000 + 2500);
+  it('adds 1,900 per extra family', () => {
+    expect(confPrice(conf({ families: 2 }))).toBe(2000 + 1900);
   });
 
   it('adds 350 per extra family for every export file, not for the sales options', () => {
     const files = { parts: ['quote', 'bom', 'siteplan', 'ar'] as ConfPart[] };
-    expect(confPrice(conf({ ...files, families: 4 })) - confPrice(conf(files))).toBe(3 * 2500 + 3 * 3 * 350);
-    expect(confPrice(conf({ ...files, size: 'free', families: 2 })) - confPrice(conf({ ...files, size: 'free' }))).toBe(2500 + 3 * 350);
+    expect(confPrice(conf({ ...files, families: 4 })) - confPrice(conf(files))).toBe(3 * 1900 + 3 * 3 * 350);
+    expect(confPrice(conf({ ...files, size: 'free', families: 2 })) - confPrice(conf({ ...files, size: 'free' }))).toBe(1900 + 3 * 350);
     // Only in the configurator: a file picked in an ERP module keeps its own price.
     const c: ConfChoice = { ...CONF_START, size: 'fixed', families: 3, parts: ['quote'] };
     expect(erp({ configurator: [], documents: ['Zaaglijst'] }, c)!.once - erp({ configurator: [], documents: [] }, c)!.once).toBe(999);
