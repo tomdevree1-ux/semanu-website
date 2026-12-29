@@ -85,7 +85,7 @@ const nl: ProductPageCopy = {
   integrationText:
     'Elke kast bestaat achter de schermen uit losse onderdelen met een maat. Daar maken we op vraag een stuklijst en een zaaglijst van. Bestelling en klant kunnen door naar uw eigen pakket, zodra dat gegevens van buitenaf aanvaardt.',
   integrationSystems: SYSTEMS,
-  ownerTitle: 'Uw vakkennis blijft bij u',
+  ownerTitle: 'U houdt uw vakkennis',
   ownerText:
     'Hoe u een kast opbouwt en wat u ervoor rekent, hoort niet bij een platform waar ook uw concurrent op zit. Uw configurator is uw eigendom, broncode inbegrepen. Hosting en onderhoud doet semanu of een partner die u zelf kiest.',
   ownCase: {
@@ -98,7 +98,7 @@ const nl: ProductPageCopy = {
       result: 'U plant een bezoek in en tekent een eerste voorstel, zonder te weten of het budget klopt.',
     },
     after: {
-      title: 'In de configurator: een uitgewerkt ontwerp',
+      title: 'Configurator: uitgewerkt ontwerp',
       rows: [
         { name: 'Wand', value: '320 cm breed' },
         { name: 'Plafond en knie', value: '250 en 120 cm' },
