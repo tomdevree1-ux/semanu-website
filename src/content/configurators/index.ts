@@ -1,10 +1,11 @@
 import { env } from '@/lib/env';
+import { SHUTTERS } from './shutters';
 import { SOFA } from './sofa';
 import type { ProductPage, ProductPageCopy } from './types';
 
 // Registry of the configurator landing pages. New product: add its content file
 // here; the route, sitemap, footer and product grid follow from this list.
-export const PRODUCT_PAGES: ProductPage[] = [SOFA];
+export const PRODUCT_PAGES: ProductPage[] = [SOFA, SHUTTERS];
 
 export const CONFIGURATORS_PATH = '/services/3d-configurators';
 export const productPath = (slug: string) => `${CONFIGURATORS_PATH}/${slug}`;

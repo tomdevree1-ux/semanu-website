@@ -1,6 +1,7 @@
 import { CONTACT_EMAIL, PHONE_DISPLAY } from '@/lib/contact';
 import { env } from '@/lib/env';
 import { isPostPublished } from '@/lib/blog';
+import { getProductPage, productPath } from '@/content/configurators';
 
 /**
  * llms.txt: the file AI assistants (ChatGPT, Claude, Perplexity, Copilot) read
@@ -21,6 +22,10 @@ export const dynamic = 'force-static';
 export async function GET(): Promise<Response> {
   const base = env.siteUrl;
   const caseLines = CASES.join('\n');
+  // Product pages that wait for approval stay out until they are live.
+  const shutters = getProductPage('roller-shutters-screens', 'en')
+    ? `\n- 3D roller shutter and screen configurator for manufacturers, with a live demo: ${base}/en${productPath('roller-shutters-screens')}`
+    : '';
   // Research articles, listed once they are published (scheduled posts stay out).
   const research = isPostPublished('en', 'build-or-outsource-software-ai')
     ? `\n## Research\n- Build with AI yourself or outsource? A literature review of 21 sources (randomised trials, systematic reviews and twenty years of IT outsourcing research) on speed, security, maintenance and make or buy: ${base}/en/blog/build-or-outsource-software-ai\n`
@@ -43,7 +48,7 @@ ${caseLines}
 ## Key pages
 - Home: ${base}/en
 - 3D configurators: ${base}/en/services/3d-configurators
-- 3D sofa configurator, with a live demo: ${base}/en/services/3d-configurators/sofa
+- 3D sofa configurator, with a live demo: ${base}/en/services/3d-configurators/sofa${shutters}
 - Business software: ${base}/en/services/business-software
 - Custom ERP, with a price calculator per module: ${base}/en/services/custom-erp
 - Client stories: ${base}/en/references
