@@ -250,7 +250,7 @@ const en: ProductPageCopy = {
       result: 'Your salesperson calls back or drives over before the maths can even start.',
     },
     after: {
-      title: 'Through the configurator: all worked out',
+      title: 'Configurator: everything calculated',
       rows: [
         { name: 'Opening', value: '1,800 x 1,600 mm' },
         { name: 'System', value: 'Surface mounted' },
