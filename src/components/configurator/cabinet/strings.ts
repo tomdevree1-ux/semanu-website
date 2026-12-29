@@ -120,7 +120,7 @@ const nl: CabinetStrings = {
   ceiling: 'Plafond',
   flatPart: 'Recht deel',
   slantedPart: 'Schuin deel',
-  knee: 'Knie',
+  knee: 'Lage kant',
   slanted: (cm) => `schuin ${cm} cm`,
   roomTitle: 'Waar komt je kast?',
   types: { vrij: 'Vrijstaand', half: 'Tegen 1 muur', ingebouwd: 'Tussen 2 muren' },
