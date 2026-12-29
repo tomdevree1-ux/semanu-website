@@ -46,7 +46,7 @@ eigen database. Het contactformulier gaat server side naar de bestaande SEMANU-b
   bijvoeglijk naamwoord ("een AI-first bedrijf", "ein AI-first Unternehmen", "une entreprise AI-first",
   "una empresa AI-first"). Betekenis: AI bij elke stap voorop, de controle blijft bij mensen. Interne ids als
   `ai-native` (dienst-id, interessewaarde in het formulier) blijven ongewijzigd.
-- **Democonfigurators:** de homepage en de 3D-dienstpagina tonen één horizontaal scrollende rij demo's (`DemoRow`, lijst en
+- **Democonfigurators:** de homepage en de 3D-dienstpagina tonen één doorlopende band demo's van rechts naar links (`DemoRow`, `useMarquee`, lijst en
   teksten in `src/content/demo.ts`). Elke demo opent in een eigen tabblad en verstuurt niets. Een nieuwe demo met productpagina krijgt
   daar één regel (`hidden: true` zolang de pagina niet goedgekeurd is). De kast draait op `/<taal>/demo/cabinets` (noindex).
 - **Prijzen:** nergens bedragen op de site; overal "op aanvraag" (per taal). Valuta EUR, excl. btw.
