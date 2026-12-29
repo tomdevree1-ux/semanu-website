@@ -228,6 +228,8 @@
   .btn-ghost-ink:hover { background: var(--color-navy); color: var(--color-white); }
   /* Long German labels may wrap on very small phones instead of running off screen. */
   @media (max-width: 400px) { .btn { white-space: normal; text-align: center; } }
+  /* A transform shrinks a click area that is stretched over a card (after:inset-0) to the button itself
+     while pressing, so the click is lost: such a button needs active:!transform-none. */
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 

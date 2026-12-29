@@ -40,7 +40,7 @@ function Card({ card: c, t, copy }: { card: DemoCard; t: Texts; copy: boolean })
             tabIndex={tabIndex}
             aria-label={`${t.button}: ${c.name} (${t.tab})`}
             onClick={() => track('configurator_demo_started', { product: c.id, from: 'demo_row' })}
-            className="btn btn-primary after:absolute after:inset-0"
+            className="btn btn-primary active:!transform-none after:absolute after:inset-0"
           >
             <svg aria-hidden viewBox="0 0 14 16" className="h-3.5 w-3" fill="currentColor"><path d="M0 1.2v13.6a1 1 0 0 0 1.5.86l11.7-6.8a1 1 0 0 0 0-1.72L1.5.34A1 1 0 0 0 0 1.2z" /></svg>
             {t.button}
