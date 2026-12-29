@@ -440,7 +440,7 @@ export default async function HomePage({
             }}
           >
             <div className="relative">
-              <h2 className="font-mono text-[clamp(34px,4.5vw,58px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+              <h2 className="h2">
                 AI-first
               </h2>
               <p className="mt-5 text-[clamp(17px,1.6vw,20px)] leading-relaxed text-paper/80">{h.aiFirst.body}</p>

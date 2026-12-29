@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 
-const SPEED = 38; // px per second, calm enough to read a card
+const SPEED = 42; // px per second, calm enough to read a card
 const SETTLE = 0.45; // seconds in which the band slows down or gets going again
 const FRICTION = 0.5; // seconds a thrown band keeps gliding
 const CLICK_SLOP = 6; // px a pointer may move and still be a click

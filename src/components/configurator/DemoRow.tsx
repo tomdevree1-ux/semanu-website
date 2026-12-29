@@ -11,12 +11,14 @@ type Texts = (typeof DEMO_ROW)[string];
 
 // The first card starts at the page margin; the band itself runs from edge to edge.
 const EDGE = 'max(clamp(20px, 4vw, 56px), calc((100vw - var(--container-site)) / 2 + 56px))';
-const CARD = 'min(82vw, 600px)';
-const GAP = 20;
+const CARD_VW = 74;
+const CARD_MAX = 480;
+const CARD = `min(${CARD_VW}vw, ${CARD_MAX}px)`;
+const GAP = 16;
 // Beside the page menu (PageNav: marks from 1200 px, names from 1760 px) the band starts to the
 // right of it and dissolves there, so no card ever slides underneath the menu.
 const BESIDE_MENU =
-  'min-[1200px]:[--menu:48px] min-[1760px]:[--menu:200px] min-[1200px]:[mask-image:linear-gradient(to_right,transparent,#000_36px)]';
+  'min-[1200px]:[--menu:48px] min-[1760px]:[--menu:200px] min-[1200px]:[mask-image:linear-gradient(to_right,transparent,#000_16px)] min-[1760px]:[mask-image:linear-gradient(to_right,transparent,#000_36px)]';
 
 const Chevron = ({ back = false }: { back?: boolean }) => (
   <svg aria-hidden viewBox="0 0 14 20" className={`h-4 w-3 ${back ? 'rotate-180' : ''}`} fill="none">
@@ -28,14 +30,14 @@ const Chevron = ({ back = false }: { back?: boolean }) => (
 function Card({ card: c, t, copy }: { card: DemoCard; t: Texts; copy: boolean }) {
   const tabIndex = copy ? -1 : undefined;
   return (
-    <li aria-hidden={copy || undefined} style={{ width: CARD }} className="group relative flex shrink-0 flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-white">
+    <li aria-hidden={copy || undefined} style={{ width: CARD }} className="group relative flex shrink-0 flex-col overflow-hidden rounded-[20px] border border-[var(--line)] bg-white">
       <div className="relative aspect-[16/10] overflow-hidden">
-        <Image src={c.image} alt="" fill draggable={false} sizes="(min-width:740px) 600px, 82vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
+        <Image src={c.image} alt="" fill draggable={false} sizes="(min-width:650px) 480px, 74vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
       </div>
-      <div className="flex grow flex-col p-[clamp(20px,2vw,30px)]">
-        <h3 className="font-display text-[clamp(22px,1.9vw,28px)] font-semibold leading-tight tracking-[-0.02em] text-navy">{c.name}</h3>
-        <p className="mt-2 text-[clamp(16px,1.15vw,18px)] leading-relaxed text-ink-soft">{c.text}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
+      <div className="flex grow flex-col p-[clamp(18px,1.6vw,24px)]">
+        <h3 className="font-display text-[clamp(20px,1.5vw,23px)] font-semibold leading-tight tracking-[-0.02em] text-navy">{c.name}</h3>
+        <p className="mt-1.5 text-[16px] leading-relaxed text-ink-soft">{c.text}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
           {/* The whole card starts the demo; the link to the landing page lies on top of it. */}
           <a
             href={c.href}
@@ -70,7 +72,7 @@ export function DemoRow({ cards, t, besideMenu, children }: { cards: DemoCard[];
 
   useEffect(() => {
     const fill = () => {
-      const set = cards.length * (Math.min(window.innerWidth * 0.82, 600) + GAP);
+      const set = cards.length * (Math.min((window.innerWidth * CARD_VW) / 100, CARD_MAX) + GAP);
       setSets(2 + Math.ceil(window.innerWidth / set));
     };
     fill();
