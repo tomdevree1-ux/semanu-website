@@ -86,6 +86,7 @@ Controle na wijzigingen: `npx tsc --noEmit`, `npm test`, pariteit van de vijf be
   botsing. Rolverdeling: dienstpagina's winnen "X laten bouwen", landingspagina's per product winnen
   "configurator voor (product)", blogs de informatieve vragen ("wat kost", "hoe werkt"). Een product krijgt óf een
   landingspagina óf een blog "Een configurator voor (product)", nooit allebei.
+- **Tijdlijnen volgen nooit de cursor (Tom, 30 december 2026):** een lijn met stappen loopt vanzelf, de muis verandert er niets aan.
 - **Demo's op productpagina's openen altijd in een apart tabblad (Tom, 29 december 2026):** beeld met de knop "Probeer het zelf", nooit een iframe.
 - **Productpagina's zijn nooit kopieën (Tom, 27 december 2026):** elke pagina onder `/services/3d-configurators/<product>` heeft
   een eigen demo, eigen titels, eigen vragen en eigen beelden. Nooit een bestaande pagina kopiëren en het product vervangen, ook

@@ -8,16 +8,15 @@ type Step = { title: string; text: string };
  * Steps on one continuous line. Once in view, a dot travels along it and each
  * number lights up as the dot arrives; after the last step the line goes on
  * dashed and the dot starts over, for as long as the steps are in view.
- * Moving the mouse over a step sends the dot there; it moves on after a rest.
  * Vertical on small screens.
  * Without motion (or script) every step simply is lit.
  */
 export function StepLine({ steps }: { steps: Step[] }) {
   const last = steps.length - 1;
-  const { list, at, pointAt, release } = useStepRun(steps.length);
+  const { list, at } = useStepRun(steps.length);
   const share = 100 / steps.length;
   return (
-    <ol ref={list} onPointerLeave={release} className="relative mt-[clamp(28px,3vw,48px)] lg:grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+    <ol ref={list} className="relative mt-[clamp(28px,3vw,48px)] lg:grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
       {/* The line, from the first number to the last, and the dot on it. */}
       <li aria-hidden role="presentation" className="pointer-events-none absolute inset-x-0 top-0 hidden h-12 lg:block">
         <span className="absolute left-6 top-[23px] h-[3px] rounded-full bg-[var(--line-strong)]" style={{ width: `${share * last}%` }} />
@@ -28,7 +27,7 @@ export function StepLine({ steps }: { steps: Step[] }) {
       {steps.map((s, i) => {
         const lit = i <= at;
         return (
-          <li key={s.title} onPointerMove={(e) => e.pointerType === 'mouse' && pointAt(i)} className="relative flex gap-5 pb-9 last:pb-0 lg:block lg:pb-0 lg:pr-6">
+          <li key={s.title} className="relative flex gap-5 pb-9 last:pb-0 lg:block lg:pb-0 lg:pr-6">
             {i < last && (
               <span aria-hidden className="absolute bottom-0 left-[22.5px] top-12 w-[3px] bg-[var(--line-strong)] lg:hidden">
                 <span className={`absolute inset-0 origin-top bg-mint-deep transition-transform duration-500 ease-in-out motion-reduce:transition-none ${i < at ? 'scale-y-100' : 'scale-y-0'}`} />

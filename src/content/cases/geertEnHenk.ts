@@ -4,6 +4,9 @@ import type { CaseCopy, CaseStudy } from '../caseStudies';
 // before the configurator, results and a quote are left out until the client confirms them.
 // The amounts and the bank details in the pictures are blurred on purpose (Tom, 30 December 2026).
 
+// Combinations, counted with the product rules of the configurator (prijs.js, 30 December 2026): 4 models, 2 widths, 2 depths,
+// 9 fronts, 7 rear walls, end walls and partitions, 9 colours, 3 roofs, gutter, Texas storage and side wall. One box 273,672, two
+// boxes 153,425,664. Not counted: accessories, delivery and the 4.0 m size, which is not on sale yet.
 const dir = '/references/geert-en-henk';
 const docs = (names: [string, string, string], alts: [string, string, string]) => [
   { name: names[0], src: `${dir}/quote.jpg`, full: `${dir}/quote-full.webp`, alt: alts[0] },
@@ -22,12 +25,12 @@ const nl: CaseCopy = {
   problem: [
     { title: 'Veel keuzes per box', today: 'Elke box heeft een eigen voorwand, achterwand en tussenwand.', solution: 'De klant kiest per box en ziet elke keuze meteen in 3D.' },
     { title: 'De prijs is meer dan de stal', today: 'De btw verschilt per land en het transport hangt af van het adres.', solution: 'De configurator rekent btw, transport en montage zelf mee.' },
-    { title: 'Een foto zegt te weinig', today: 'Een beeld van een andere stal toont niet hoe de eigen stal eruitziet.', solution: 'De klant draait rond zijn eigen stal en haalt het dak eraf.' },
+    { title: 'Een foto zegt te weinig', today: 'Een beeld van een andere stal toont niet hoe de eigen stal eruitziet.', solution: 'De klant zoomt en draait zijn eigen stal en kan het dak eraf halen om de indeling te plannen.' },
   ],
   factsTitle: 'De configurator in cijfers',
   facts: [
     { value: '4', label: 'modellen: schuilstal, lessenaarsdak, puntdak en Texas' },
-    { value: '6', label: 'boxen in één stal, elk apart in te richten' },
+    { value: '270.000+', label: 'unieke combinaties met één box, ruim 150 miljoen met twee boxen' },
     { value: '5', label: 'talen: Nederlands, Frans, Duits, Engels en Spaans' },
   ],
   flowTitle: 'Van eerste keuze tot productie',
@@ -71,12 +74,12 @@ const en: CaseCopy = {
   problem: [
     { title: 'Many choices per box', today: 'Every box has its own front, back and partition wall.', solution: 'The customer chooses box by box and sees every choice in 3D.' },
     { title: 'The price is more than the stable', today: 'VAT differs by country and transport depends on the address.', solution: 'The configurator works out VAT, transport and assembly itself.' },
-    { title: 'A photo says too little', today: 'A picture of another stable does not show what your own will look like.', solution: 'The customer walks around the stable and takes off the roof.' },
+    { title: 'A photo says too little', today: 'A picture of another stable does not show what your own will look like.', solution: 'The customer zooms and turns the stable and can take off the roof to plan the layout.' },
   ],
   factsTitle: 'The configurator in figures',
   facts: [
     { value: '4', label: 'models: field shelter, lean-to roof, gable roof and Texas' },
-    { value: '6', label: 'boxes in one stable, each with its own layout' },
+    { value: '270,000+', label: 'unique combinations with one box, over 150 million with two boxes' },
     { value: '5', label: 'languages: Dutch, French, German, English and Spanish' },
   ],
   flowTitle: 'From first choice to production',
@@ -120,12 +123,12 @@ const de: CaseCopy = {
   problem: [
     { title: 'Viele Optionen pro Box', today: 'Jede Box hat eine eigene Vorderwand, Rückwand und Trennwand.', solution: 'Der Kunde wählt Box für Box und sieht jede Auswahl sofort in 3D.' },
     { title: 'Der Preis ist mehr als der Stall', today: 'Die MwSt. ist je Land verschieden und der Transport hängt von der Adresse ab.', solution: 'Der Konfigurator rechnet MwSt., Transport und Montage selbst ein.' },
-    { title: 'Ein Foto sagt zu wenig', today: 'Das Bild eines anderen Stalls zeigt nicht, wie der eigene aussehen wird.', solution: 'Der Kunde dreht seinen Stall und nimmt das Dach ab.' },
+    { title: 'Ein Foto sagt zu wenig', today: 'Das Bild eines anderen Stalls zeigt nicht, wie der eigene aussehen wird.', solution: 'Der Kunde zoomt und dreht seinen Stall und kann das Dach abnehmen, um die Aufteilung zu planen.' },
   ],
   factsTitle: 'Der Konfigurator in Zahlen',
   facts: [
     { value: '4', label: 'Modelle: Weidehütte, Pultdach, Satteldach und Texas' },
-    { value: '6', label: 'Boxen in einem Stall, jede einzeln ausgestattet' },
+    { value: '270.000+', label: 'Kombinationen mit einer Box, über 150 Millionen mit zwei Boxen' },
     { value: '5', label: 'Sprachen: Niederländisch, Französisch, Deutsch, Englisch und Spanisch' },
   ],
   flowTitle: 'Von der ersten Auswahl bis zur Fertigung',
@@ -169,12 +172,12 @@ const fr: CaseCopy = {
   problem: [
     { title: 'Beaucoup de choix par box', today: 'Chaque box a sa propre façade, son mur arrière et sa cloison.', solution: 'Le client choisit box par box et voit chaque choix en 3D.' },
     { title: 'Le prix dépasse l’écurie', today: 'La TVA varie selon le pays et le transport dépend de l’adresse.', solution: 'Le configurateur calcule lui-même TVA, transport et montage.' },
-    { title: 'Une photo en dit trop peu', today: 'L’image d’une autre écurie ne montre pas à quoi ressemblera la sienne.', solution: 'Le client fait tourner son écurie et retire le toit.' },
+    { title: 'Une photo en dit trop peu', today: 'L’image d’une autre écurie ne montre pas à quoi ressemblera la sienne.', solution: 'Le client zoome, fait tourner son écurie et peut retirer le toit pour planifier l’aménagement.' },
   ],
   factsTitle: 'Le configurateur en chiffres',
   facts: [
     { value: '4', label: 'modèles : abri, toit monopente, toit à deux pans et Texas' },
-    { value: '6', label: 'boxes dans une écurie, chacun aménagé à part' },
+    { value: '270 000+', label: 'combinaisons avec un box, plus de 150 millions avec deux boxes' },
     { value: '5', label: 'langues : néerlandais, français, allemand, anglais et espagnol' },
   ],
   flowTitle: 'Du premier choix à la production',
@@ -218,12 +221,12 @@ const es: CaseCopy = {
   problem: [
     { title: 'Muchas opciones por box', today: 'Cada box tiene su propio frente, pared trasera y tabique.', solution: 'El cliente elige box por box y ve cada elección en 3D.' },
     { title: 'El precio es más que la cuadra', today: 'El IVA varía según el país y el transporte depende de la dirección.', solution: 'El configurador calcula por sí mismo IVA, transporte y montaje.' },
-    { title: 'Una foto dice poco', today: 'La imagen de otra cuadra no muestra cómo será la propia.', solution: 'El cliente gira su cuadra y le quita el techo.' },
+    { title: 'Una foto dice poco', today: 'La imagen de otra cuadra no muestra cómo será la propia.', solution: 'El cliente amplía y gira su cuadra y puede quitar el techo para planificar la distribución.' },
   ],
   factsTitle: 'El configurador en cifras',
   facts: [
     { value: '4', label: 'modelos: refugio, techo a un agua, techo a dos aguas y Texas' },
-    { value: '6', label: 'boxes en una cuadra, cada uno con su distribución' },
+    { value: '270.000+', label: 'combinaciones con un box, más de 150 millones con dos boxes' },
     { value: '5', label: 'idiomas: neerlandés, francés, alemán, inglés y español' },
   ],
   flowTitle: 'De la primera elección a la producción',
