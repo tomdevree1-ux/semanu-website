@@ -69,7 +69,6 @@ h1,h2,h3{margin:0;color:var(--navy);font-weight:600;text-wrap:balance}
 .tool:hover{border-color:var(--navy)}
 .tool[aria-pressed="true"]{border-color:var(--mint-deep);background:var(--mint-soft)}
 .tool svg{width:16px;height:16px}
-.hint{position:absolute;right:44px;bottom:40px;font-size:13.5px;color:var(--faint);pointer-events:none;transition:opacity .4s}
 .dim{position:absolute;transform:translate(-50%,-50%);background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1px 8px;font-size:13.5px;font-weight:500;color:var(--navy);white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
 
 /* disclaimer, wegklikbaar */
@@ -215,7 +214,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--r
   .stage-head p{display:none}
   .stage-tools{left:20px;bottom:12px}
   .tool{padding:0 12px;font-size:13.5px}
-  .hint{display:none}
   .disc{position:relative;right:auto;top:auto;width:auto;margin:22px 20px 0;padding:12px 48px 12px 12px}
   .panel{border-left:0;padding-bottom:96px}
   .scroll{overflow:visible}
@@ -286,7 +284,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:var(--r
       <button class="tool" id="tExt" aria-pressed="false" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8H1m0 0l2.5-2.5M1 8l2.5 2.5M10 8h5m0 0l-2.5-2.5M15 8l-2.5 2.5"/></svg><span>Schuif uit</span></button>
       <button class="tool" id="tReset"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2 2v3h3"/></svg><span data-t="view">View</span></button>
     </div>
-    <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h10M7 12l3-3M7 12l3 3M17 12l-3-3M17 12l-3 3"/></svg><span data-t="hint">Drag to rotate, tap the options to customise</span></div>
   </section>
 
   <aside class="panel">
@@ -732,14 +729,14 @@ function applyCam(){
   camera.position.set(t.x+cam.r*Math.sin(cam.ph)*Math.sin(cam.th),t.y+cam.r*Math.cos(cam.ph),t.z+cam.r*Math.sin(cam.ph)*Math.cos(cam.th));camera.lookAt(t);
 }
 function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();fit(false);dirty=true;}
-function camView(m){auto=false;try{$('#hint').style.opacity=0;}catch(e){}
+function camView(m){auto=false;
   fit(false);
   if(m==='top'){cam.tph=0.30;cam.ty=0.52;}
   else if(m==='base'){cam.tph=1.40;cam.ty=0.26;cam.tr=clamp(cam.tr*1.12,3.4,16);}
   else{cam.tph=1.33;cam.ty=0.4;}
   dirty=true;}
 var ptrs={},pinch=0;
-canvas.addEventListener('pointerdown',function(e){canvas.setPointerCapture(e.pointerId);ptrs[e.pointerId]=[e.clientX,e.clientY];auto=false;$('#hint').style.opacity=0;});
+canvas.addEventListener('pointerdown',function(e){canvas.setPointerCapture(e.pointerId);ptrs[e.pointerId]=[e.clientX,e.clientY];auto=false;});
 canvas.addEventListener('pointermove',function(e){
   if(!ptrs[e.pointerId])return;var ids=Object.keys(ptrs),prev=ptrs[e.pointerId];ptrs[e.pointerId]=[e.clientX,e.clientY];
   if(ids.length===1){cam.tth-=(e.clientX-prev[0])*.006;cam.tph=clamp(cam.tph-(e.clientY-prev[1])*.005,.25,1.5);}
@@ -869,11 +866,11 @@ function demoMessage(){
 }
 /* Texts of the embedded view, in the language of the page. */
 var UI_TEXT={
- nl:{s1h:'Vorm',s2h:'Tafelblad',s3h:'Kleur van het onderstel',hint:'Sleep om te draaien, tik op een optie om aan te passen',view:'Beginstand',sizes:'Maten',stage:'3D-voorbeeld van je tafel',names:['Ovaal','Rechthoek','Rond','Eik','Notelaar','Linoleum']},
- en:{s1h:'Shape',s2h:'Tabletop',s3h:'Base colour',hint:'Drag to rotate, tap an option to customise',view:'Reset view',sizes:'Sizes',stage:'3D preview of your table',names:['Oval','Rectangle','Round','Oak','Walnut','Linoleum']},
- de:{s1h:'Form',s2h:'Tischplatte',s3h:'Farbe des Gestells',hint:'Zum Drehen ziehen, zum Anpassen eine Option antippen',view:'Ausgangsansicht',sizes:'Maße',stage:'3D-Vorschau Ihres Tisches',names:['Oval','Rechteck','Rund','Eiche','Nussbaum','Linoleum']},
- fr:{s1h:'Forme',s2h:'Plateau',s3h:'Couleur du piètement',hint:'Glissez pour tourner, touchez une option pour personnaliser',view:'Vue initiale',sizes:'Dimensions',stage:'Aperçu 3D de votre table',names:['Ovale','Rectangle','Ronde','Chêne','Noyer','Linoléum']},
- es:{s1h:'Forma',s2h:'Tablero',s3h:'Color de la base',hint:'Arrastre para girar, toque una opción para personalizar',view:'Vista inicial',sizes:'Medidas',stage:'Vista 3D de su mesa',names:['Ovalada','Rectangular','Redonda','Roble','Nogal','Linóleo']}
+ nl:{s1h:'Vorm',s2h:'Tafelblad',s3h:'Kleur van het onderstel',view:'Beginstand',sizes:'Maten',stage:'3D-voorbeeld van je tafel',names:['Ovaal','Rechthoek','Rond','Eik','Notelaar','Linoleum']},
+ en:{s1h:'Shape',s2h:'Tabletop',s3h:'Base colour',view:'Reset view',sizes:'Sizes',stage:'3D preview of your table',names:['Oval','Rectangle','Round','Oak','Walnut','Linoleum']},
+ de:{s1h:'Form',s2h:'Tischplatte',s3h:'Farbe des Gestells',view:'Ausgangsansicht',sizes:'Maße',stage:'3D-Vorschau Ihres Tisches',names:['Oval','Rechteck','Rund','Eiche','Nussbaum','Linoleum']},
+ fr:{s1h:'Forme',s2h:'Plateau',s3h:'Couleur du piètement',view:'Vue initiale',sizes:'Dimensions',stage:'Aperçu 3D de votre table',names:['Ovale','Rectangle','Ronde','Chêne','Noyer','Linoléum']},
+ es:{s1h:'Forma',s2h:'Tablero',s3h:'Color de la base',view:'Vista inicial',sizes:'Medidas',stage:'Vista 3D de su mesa',names:['Ovalada','Rectangular','Redonda','Roble','Nogal','Linóleo']}
 };
 function translate(){
   var loc=demoLocale(),t=UI_TEXT[loc]||UI_TEXT.en;
@@ -926,13 +923,6 @@ tick();
   /* keep only Shape / Tabletop / Base colour */
   #s1,#s5,.bar,.breakdown,#topSub,#shapeNote,#s2 #ranges,#s2 .rows,#s4 .sub,#s4 .field,#ralInfo,.stage-head p{display:none!important}
   .step-h p,.note{display:none!important}
-  /* premium interaction hint */
-  .hint{right:auto!important;left:50%!important;top:auto!important;bottom:18px!important;transform:translateX(-50%);
-    display:inline-flex!important;align-items:center;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
-    border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;color:var(--navy)!important;
-    box-shadow:0 12px 30px -18px rgba(16,35,61,.45);animation:semanuBob 2.6s ease-in-out infinite;pointer-events:none}
-  .hint svg{width:16px;height:16px;color:var(--mint-deep)}
-  @keyframes semanuBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
   /* one-time nudge on the option controls so visitors notice they can customise */
   #s2 .shapes{border-radius:6px;animation:semanuGuide 2.4s ease-out 1s 2}
   @keyframes semanuGuide{0%{box-shadow:0 0 0 0 rgba(10,115,89,0)}35%{box-shadow:0 0 0 5px rgba(10,115,89,.16)}100%{box-shadow:0 0 0 0 rgba(10,115,89,0)}}
@@ -946,14 +936,10 @@ tick();
     .panel{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;border-right:0}
     .step{padding:24px 20px!important}
     #tDims{top:12px!important}
-    /* reset view: the icon alone, so the hint fits beside it */
+    /* reset view: the icon alone, so it leaves the sizes free */
     #tReset{width:40px;height:40px;padding:0!important;font-size:0!important;gap:0!important;justify-content:center;border-radius:999px!important}
-    .hint{left:72px!important;right:20px!important;bottom:12px!important;transform:none!important;min-height:40px;padding:6px 14px!important;
-      font-size:12.5px!important;line-height:1.35;border-radius:20px!important;animation:semanuHintAway .5s ease 6s forwards!important}
-    .hint svg{flex:none}
   }
-  @keyframes semanuHintAway{to{opacity:0;visibility:hidden}}
-  @media (prefers-reduced-motion:reduce){.hint,#s2 .shapes{animation:none!important}}
+  @media (prefers-reduced-motion:reduce){#s2 .shapes{animation:none!important}}
 </style>
 <script>
   /* Reveal once the embed styles are applied and the scene has painted a frame,
