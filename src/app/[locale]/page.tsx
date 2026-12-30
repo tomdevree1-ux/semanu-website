@@ -6,10 +6,12 @@ import { Link } from '@/i18n/navigation';
 import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
 import { ServicesPuzzle } from '@/components/ServicesPuzzle';
+import { HomeCases } from '@/components/HomeCases';
 import { HomeFacts } from '@/components/HomeFacts';
 import { TryMeSection } from '@/components/configurator/TryMeSection';
 import { JsonLd } from '@/components/JsonLd';
 import { serviceLinks, type ServicesLocale } from '@/content/services';
+import { CASE_STUDIES } from '@/content/caseStudies';
 import { env } from '@/lib/env';
 
 export async function generateMetadata({
@@ -37,9 +39,11 @@ export async function generateMetadata({
   return pageMetadata({ title, description: descriptions[locale] ?? descriptions.nl, path: '', locale });
 }
 
-// Shared, locale-independent media for the two featured cases.
+// Every case we have, in the order of `cases` in each language (Tom, 30 December 2026: all of them take turns).
+// A case that is still a draft stays away on the live site.
 const CASE_MEDIA = [
-  { img: '/portfolio/poortland-mockup.jpg', href: '/references' },
+  { img: '/portfolio/poortland-mockup.jpg', href: '/references/poortland' },
+  { img: '/portfolio/geert-en-henk-laptop.jpg', href: '/references/geert-en-henk' },
   { img: '/portfolio/kastenconfigurator-kiosk.jpg', href: '/references' },
 ];
 
@@ -94,6 +98,11 @@ const en: HomeContent = {
       alt: 'Poortland on tablet and phone: the website and the lead overview in their custom platform',
     },
     {
+      client: 'Geert en Henk 3D Configurator',
+      text: 'Customers put together their outdoor stable in 3D and see the price at once, transport and assembly included.',
+      alt: 'Laptop on a wooden workbench in a horse stable, showing the 3D configurator of Geert en Henk',
+    },
+    {
       client: 'SEMANU 3D Configurator Kiosk',
       text: 'Customers configure their products themselves on an immersive interactive kiosk, live in 3D and with the right price straight away.',
       alt: 'Interactive kiosk with a 3D wardrobe configurator in a showroom',
@@ -137,6 +146,11 @@ const de: HomeContent = {
       client: 'Poortland ERP',
       text: 'Vom ersten Kundenkontakt bis zur Montage: Angebot, Produktion und Planung verbunden in einem digitalen Ablauf.',
       alt: 'Poortland auf Tablet und Smartphone: die Website und die Lead-Übersicht in ihrer maßgeschneiderten Plattform',
+    },
+    {
+      client: 'Geert en Henk 3D Configurator',
+      text: 'Kunden stellen ihren Pferdestall in 3D zusammen und sehen sofort den Preis samt Transport und Montage.',
+      alt: 'Laptop auf einer Werkbank aus Holz in einem Pferdestall mit dem 3D-Konfigurator von Geert en Henk',
     },
     {
       client: 'SEMANU 3D Configurator Kiosk',
@@ -184,6 +198,11 @@ const fr: HomeContent = {
       alt: 'Poortland sur tablette et smartphone : le site web et la vue des leads dans leur plateforme sur mesure',
     },
     {
+      client: 'Geert en Henk 3D Configurator',
+      text: 'Les clients composent leur écurie en 3D et voient aussitôt le prix, transport et montage compris.',
+      alt: 'Ordinateur portable sur un établi en bois dans une écurie, avec le configurateur 3D de Geert en Henk',
+    },
+    {
       client: 'SEMANU 3D Configurator Kiosk',
       text: 'Les clients configurent leurs produits sur une borne interactive immersive, en direct en 3D et avec le bon prix tout de suite.',
       alt: 'Borne interactive avec un configurateur 3D d’armoires dans un showroom',
@@ -227,6 +246,11 @@ const es: HomeContent = {
       client: 'Poortland ERP',
       text: 'Del primer contacto con el cliente a la instalación: presupuesto, producción y planificación conectados en un único flujo digital.',
       alt: 'Poortland en tableta y móvil: la web y el resumen de leads en su plataforma a medida',
+    },
+    {
+      client: 'Geert en Henk 3D Configurator',
+      text: 'Los clientes componen su cuadra en 3D y ven al momento el precio con transporte y montaje.',
+      alt: 'Portátil sobre un banco de madera en una cuadra, con el configurador 3D de Geert en Henk',
     },
     {
       client: 'SEMANU 3D Configurator Kiosk',
@@ -274,6 +298,11 @@ const nl: HomeContent = {
       alt: 'Poortland op tablet en smartphone: de website en het leadoverzicht in hun platform op maat',
     },
     {
+      client: 'Geert en Henk 3D Configurator',
+      text: 'Klanten stellen hun buitenstal samen in 3D en zien meteen de prijs, inclusief transport en montage.',
+      alt: 'Laptop op een houten werkbank in een paardenstal, met de 3D-configurator van Geert en Henk op het scherm',
+    },
+    {
       client: 'SEMANU 3D Configurator Kiosk',
       text: 'Klanten stellen immersief hun producten zelf samen op een interactieve kiosk, live in 3D en met meteen de juiste prijs.',
       alt: 'Interactieve kiosk met een 3D-kastenconfigurator in een showroom',
@@ -313,7 +342,8 @@ export default async function HomePage({
   // The two services: 3D configurators and business software.
   const services = serviceLinks(loc);
   const h = HOME[loc];
-  const cases = h.cases.map((c, i) => ({ ...CASE_MEDIA[i], ...c }));
+  const drafts = new Set(env.isProduction ? CASE_STUDIES.filter((c) => c.draft).map((c) => `/references/${c.slug}`) : []);
+  const cases = h.cases.map((c, i) => ({ ...CASE_MEDIA[i], ...c })).filter((c) => !drafts.has(c.href));
 
   const webPageLd = {
     '@context': 'https://schema.org',
@@ -386,37 +416,7 @@ export default async function HomePage({
             <BrandText>{h.refIntro}</BrandText>
           </p>
 
-          <div className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2">
-            {cases.map((c) => (
-              <Link key={c.client} href={c.href} aria-label={c.client} className="group block">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-paper-2">
-                  <Image
-                    src={c.img}
-                    alt={c.alt}
-                    fill
-                    sizes="(min-width: 768px) 46vw, 100vw"
-                    className="object-cover object-center transition-transform duration-500 ease-out"
-                  />
-                </div>
-                <div className="mt-6 flex items-start justify-between gap-6 border-t border-[var(--line)] pt-5">
-                  <div className="min-w-0">
-                    <h3 className="font-mono text-[22px] font-extrabold leading-tight tracking-[-0.015em] text-navy sm:text-[26px]">
-                      {c.client}
-                    </h3>
-                    <p className="mt-2 max-w-[44ch] text-[clamp(17px,1.6vw,20px)] text-ink-soft">{c.text}</p>
-                  </div>
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 14 20"
-                    className="mt-1.5 h-5 w-3.5 shrink-0 text-mint-deep transition-transform duration-200 ease-out group-hover:translate-x-1"
-                    fill="none"
-                  >
-                    <path d="M2.2 2.2L11.8 10L2.2 17.8" stroke="currentColor" strokeWidth="4.4" strokeLinejoin="miter" strokeLinecap="butt" />
-                  </svg>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <HomeCases cases={cases} locale={locale} />
         </div>
       </section>
 
