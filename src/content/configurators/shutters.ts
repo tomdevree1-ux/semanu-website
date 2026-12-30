@@ -67,12 +67,12 @@ const nl: ProductPageCopy = {
     {
       title: 'Kleur op de eigen gevel',
       text: 'Baksteen, crepi of hout: de kast en de lamellen verschijnen op een gevel die op die van uw klant lijkt. Zo kiest hij sneller tussen antraciet en wit.',
-      image: { src: img('facades'), alt: 'Vier rolluiken in wit, antraciet, zwart en brons op gele baksteen, crepi, hout en donkere baksteen' },
+      image: { src: img('facades-2'), alt: 'Vier rolluiken in wit, antraciet, zwart en brons op rode baksteen, crepi, hout en donkere baksteen' },
     },
     {
       title: 'Technische tekening met maatlijnen',
       text: 'Vooraanzicht en zijdoorsnede staan klaar op basis van de dagmaat. Uw technieker kijkt na in plaats van te tekenen.',
-      image: { src: img('drawing-nl'), alt: 'Technische tekening van een voorzetrolluik met een dagmaat van 1.800 bij 1.600 mm en een kast van 165 mm' },
+      image: { src: img('drawing-2-nl'), alt: 'Technische tekening van een voorzetrolluik met een dagmaat van 1.800 bij 1.600 mm en een kast van 165 mm' },
     },
     { title: 'Insectenhor en zonnepaneel', text: 'Opties die uw klant vaak te laat vraagt, komen vanzelf aan bod. U beslist bij welk systeem ze mogelijk zijn.' },
   ],
@@ -217,12 +217,12 @@ const en: ProductPageCopy = {
     {
       title: 'Colour on their own facade',
       text: 'Brick, render or timber: box and slats appear on a wall that looks like the customer’s own. That makes choosing between anthracite and white a lot faster.',
-      image: { src: img('facades'), alt: 'Four roller shutters in white, anthracite, black and bronze on yellow brick, render, timber and dark brick' },
+      image: { src: img('facades-2'), alt: 'Four roller shutters in white, anthracite, black and bronze on red brick, render, timber and dark brick' },
     },
     {
       title: 'Technical drawing with dimensions',
       text: 'Front view and side section are ready, based on the opening. Your technician checks instead of draws.',
-      image: { src: img('drawing-en'), alt: 'Technical drawing of a surface mounted shutter for an opening of 1,800 by 1,600 mm with a 165 mm box' },
+      image: { src: img('drawing-2-en'), alt: 'Technical drawing of a surface mounted shutter for an opening of 1,800 by 1,600 mm with a 165 mm box' },
     },
     { title: 'Insect screen and solar panel', text: 'Options that customers often ask for too late now come up by themselves. You decide for which system they are possible.' },
   ],
