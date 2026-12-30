@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { PageNav } from '@/components/PageNav';
+import { shortHeading } from '@/lib/shortHeading';
 import { SiteShell } from '@/components/SiteShell';
 import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
@@ -111,6 +113,7 @@ export default async function BlogPostPage({
   return (
     <SiteShell>
       <JsonLd data={[articleLd, breadcrumbLd]} />
+      {post.headings.length > 2 && <PageNav title={t('toc')} items={post.headings.map((h) => ({ id: h.id, label: shortHeading(h.text) }))} long />}
       <article className="bg-paper text-ink">
         <div className="container-site pt-14">
           <Link
@@ -165,8 +168,8 @@ export default async function BlogPostPage({
             </div>
           </div>
 
-          <div className="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
-          <div className="min-w-0 max-w-[820px]">
+          <div className="mt-10">
+          <div className="min-w-0 max-w-[880px]">
           <div
             className="blog-body space-y-4 [&_h2]:scroll-mt-28 leading-relaxed text-ink-soft [&_a]:text-red [&_a]:underline [&_h2]:mt-9 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1 [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-ink [&_blockquote]:border-l-4 [&_blockquote]:border-[var(--line)] [&_blockquote]:pl-4"
             dangerouslySetInnerHTML={{ __html: post.html }}
@@ -206,22 +209,6 @@ export default async function BlogPostPage({
             </div>
           </div>
           </div>
-          {post.headings.length > 2 ? (
-            <aside className="hidden lg:block">
-              <nav aria-label={t('toc')} className="sticky top-28 rounded-lg border border-[var(--line)] bg-white p-6">
-                <p className="text-sm text-ink-soft">{t('toc')}</p>
-                <ol className="mt-4 space-y-2.5 text-sm leading-snug">
-                  {post.headings.map((h) => (
-                    <li key={h.id}>
-                      <a href={`#${h.id}`} className="text-ink-soft hover:text-ink hover:underline">
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </aside>
-          ) : null}
           </div>
         </div>
       </article>

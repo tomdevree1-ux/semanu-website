@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SiteShell } from '@/components/SiteShell';
@@ -106,12 +107,15 @@ export default async function BlogIndexPage({
                 <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col">
                   <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] border border-[var(--line)] bg-paper-2">
                     {post.cover ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={post.cover}
                         alt={post.coverAlt || post.title}
-                        loading={i < 3 ? 'eager' : 'lazy'}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500"
+                        fill
+                        priority={i < 3}
+                        unoptimized={post.cover.endsWith('.svg')}
+                        sizes="(min-width:1024px) 32vw, (min-width:640px) 48vw, 92vw"
+                        className="object-cover"
+                        style={post.coverZoom > 1 ? { transform: `scale(${post.coverZoom})`, transformOrigin: '50% 38%' } : undefined}
                       />
                     ) : null}
                   </div>

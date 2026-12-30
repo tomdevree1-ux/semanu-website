@@ -6,6 +6,7 @@ updated: "2027-01-28"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/sell-custom-products-online-cover-2.jpg"
+coverZoom: 1.35
 coverAlt: "Laptop op een houten werkbank in een paardenstal, met de 3D-configurator van Geert en Henk op het scherm"
 ---
 

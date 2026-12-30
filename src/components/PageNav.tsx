@@ -10,7 +10,7 @@ export type PageNavItem = { id: string; label: string };
  * keyboard focus. Smaller screens go without. It appears after the first screen and
  * leaves again at the footer.
  */
-export function PageNav({ title, items }: { title: string; items: PageNavItem[] }) {
+export function PageNav({ title, items, long = false }: { title: string; items: PageNavItem[]; /** Chapter titles: they may take two lines and the list scrolls when it is taller than the screen. */ long?: boolean }) {
   const [active, setActive] = useState('');
   const [shown, setShown] = useState(false);
 
@@ -45,7 +45,7 @@ export function PageNav({ title, items }: { title: string; items: PageNavItem[] 
       aria-label={title}
       className={`group/nav fixed left-2.5 top-1/2 z-40 hidden -translate-y-1/2 rounded-[16px] border border-[var(--line)] bg-white p-1 transition-[opacity,visibility] duration-200 min-[1200px]:block min-[1760px]:left-5 min-[1760px]:p-2 ${shown ? 'visible opacity-100' : 'invisible opacity-0'}`}
     >
-      <ul className="flex flex-col">
+      <ul className={`flex flex-col ${long ? 'max-h-[calc(100vh-200px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : ''}`}>
         {items.map(({ id, label }) => {
           const on = id === active;
           return (
@@ -53,10 +53,11 @@ export function PageNav({ title, items }: { title: string; items: PageNavItem[] 
               <a
                 href={`#${id}`}
                 aria-current={on ? 'location' : undefined}
-                className={`flex h-9 items-center rounded-[10px] px-2 text-[15px] transition-colors hover:bg-mint-wash ${on ? 'font-semibold text-navy min-[1760px]:bg-hero-wash' : 'font-medium text-ink-soft hover:text-navy'}`}
+                title={long ? label : undefined}
+                className={`flex ${long ? 'min-h-9 min-[1760px]:py-1.5' : 'h-9'} items-center rounded-[10px] px-2 text-[15px] transition-colors hover:bg-mint-wash ${on ? 'font-semibold text-navy min-[1760px]:bg-hero-wash' : 'font-medium text-ink-soft hover:text-navy'}`}
               >
                 <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${on ? 'bg-mint-deep' : 'bg-steel-mid'}`} />
-                <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-[max-width,opacity,margin] duration-200 group-focus-within/nav:ml-2.5 group-focus-within/nav:max-w-[200px] group-focus-within/nav:opacity-100 group-hover/nav:ml-2.5 group-hover/nav:max-w-[200px] group-hover/nav:opacity-100 min-[1760px]:ml-2.5 min-[1760px]:max-w-[200px] min-[1760px]:pr-2 min-[1760px]:opacity-100">
+                <span className={`max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-[max-width,opacity,margin] duration-200 group-focus-within/nav:ml-2.5 group-focus-within/nav:max-w-[200px] group-focus-within/nav:opacity-100 group-hover/nav:ml-2.5 group-hover/nav:max-w-[200px] group-hover/nav:opacity-100 min-[1760px]:ml-2.5 min-[1760px]:max-w-[200px] min-[1760px]:pr-2 min-[1760px]:opacity-100 ${long ? 'text-ellipsis leading-snug group-hover/nav:!max-w-[320px] group-focus-within/nav:!max-w-[320px] min-[1760px]:!max-w-[150px] min-[1760px]:line-clamp-2 min-[1760px]:whitespace-normal' : ''}`}>
                   {label}
                 </span>
               </a>

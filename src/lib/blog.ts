@@ -30,6 +30,8 @@ export type PostMeta = {
   coverAlt: string;
   /** Show the cover in a taller 16:9 frame, for a picture that may not be cropped (frontmatter `coverTall`). */
   coverTall: boolean;
+  /** Zooms in on the middle of the cover in the overview only, for a picture with a small subject (frontmatter `coverZoom`, 1.3 = 30% closer). */
+  coverZoom: number;
   /** Optional extra schema.org type next to BlogPosting (frontmatter `articleType`). */
   articleType: string;
   /** Optional shorter title for search results (frontmatter `seoTitle`); the H1 keeps `title`. */
@@ -68,6 +70,7 @@ function toMeta(slug: string, locale: string, data: Record<string, unknown>, con
     cover: String(data.cover ?? ''),
     coverAlt: String(data.coverAlt ?? ''),
     coverTall: data.coverTall === true,
+    coverZoom: Number(data.coverZoom) || 1,
     articleType: String(data.articleType ?? ''),
     seoTitle: String(data.seoTitle ?? ''),
     citations: Array.isArray(data.citations) ? data.citations.map(String) : [],
