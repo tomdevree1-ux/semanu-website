@@ -15,7 +15,7 @@ export type Pain = { title: string; today: string; solution: string };
 export type ExportDoc = { name: string; src: string; alt: string; full?: string; /** Shows the whole page small in the frame instead of the cut: for a quote. */ wholePage?: boolean };
 
 /** With an image the card takes two of the three columns. A device needs room: its photo keeps the 7:5 it was cut to. */
-export type Feature = { title: string; text: string; image?: { src: string; alt: string; device?: boolean }; /** Exported documents in place of the image, also two columns. */ docs?: ExportDoc[] };
+export type Feature = { title: string; text: string; image?: { src: string; alt: string; device?: boolean; /** A screenshot with a light edge: set in a tinted panel, so it never runs into the white card. */ framed?: boolean }; /** Exported documents in place of the image, also two columns. */ docs?: ExportDoc[] };
 
 export type ProductPageCopy = {
   /** Hero picture and video with the texts of this language in it; without it those of the page. */

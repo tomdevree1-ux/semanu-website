@@ -132,7 +132,7 @@ export default async function CasePage({ params }: Props) {
           <div className={`${GRID} md:grid-cols-3`}>
             {c.facts.map((f, i) => (
               <div key={i} className={CARD}>
-                <p className="font-display text-[clamp(56px,6vw,96px)] font-semibold leading-none tracking-[-0.04em] text-mint-deep">{f.value}</p>
+                <p className={`font-display font-semibold leading-none tracking-[-0.04em] text-mint-deep ${c.facts.some((x) => x.value.length > 6) ? 'text-[56px] md:text-[clamp(32px,4.4vw,72px)]' : 'text-[clamp(56px,6vw,96px)]'}`}>{f.value}</p>
                 <p className="mt-4 text-[clamp(17px,1.3vw,20px)] leading-snug text-navy">{f.label}</p>
               </div>
             ))}
@@ -153,7 +153,7 @@ export default async function CasePage({ params }: Props) {
               </ul>
             </div>
             <div className={`rounded-[24px] bg-mint/20 ${PAD}`}>
-              <h3 className={CARD_H2}>{c.focusAside.title}</h3>
+              <h3 className="text-balance font-display text-[clamp(22px,2.1vw,32px)] font-semibold leading-tight tracking-[-0.03em] text-navy">{c.focusAside.title}</h3>
               <p className={CARD_TEXT}>{c.focusAside.text}</p>
             </div>
           </div>

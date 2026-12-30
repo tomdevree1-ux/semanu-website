@@ -20,7 +20,7 @@ function Card({ c }: { c: HomeCase }) {
       <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-paper-2">
         <Image src={c.img} alt={c.alt} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover object-center" />
       </div>
-      <div className="mt-6 flex items-start justify-between gap-6 border-t border-[var(--line)] pt-5">
+      <div className="mt-6 flex items-start justify-between gap-6 border-t border-[var(--line)] pr-2 pt-5">
         <div className="min-w-0">
           <h3 className="font-mono text-[22px] font-extrabold leading-tight tracking-[-0.015em] text-navy sm:text-[26px]">{c.client}</h3>
           <p className="mt-2 max-w-[44ch] text-[clamp(17px,1.6vw,20px)] text-ink-soft">{c.text}</p>
