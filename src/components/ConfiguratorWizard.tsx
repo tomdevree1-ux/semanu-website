@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
 import { Reveal } from '@/components/Reveal';
@@ -9,6 +9,7 @@ import { PartQuestions } from '@/components/ConfiguratorParts';
 import { StepButtons } from '@/components/StepButtons';
 import { confLines, needsModels, productAnswered, type ConfChoice, type ConfLine } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
+import { useCalcLog } from '@/components/useCalcMeasure';
 import { useEstimate } from '@/components/useEstimate';
 import { confRequest } from '@/lib/pricing/request';
 
@@ -20,7 +21,7 @@ export type ConfHosting = 'yes' | 'no' | '';
  * so a configurator costs the same in both. The ERP asks about hosting itself and
  * leaves out `onHosting`. Every step is in the server HTML, for search engines.
  */
-export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting = '', onHosting, finishLabel, onFinish, finished = false, problem, children }: {
+export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting = '', onHosting, finishLabel, onFinish, finished = false, problem, onStep, onBand, children }: {
   copy: ConfCopy;
   choice: ConfChoice;
   set: SetChoice;
@@ -33,6 +34,9 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
   /** Hides the buttons, once the request is sent. */
   finished?: boolean;
   problem?: string;
+  /** For the statistics: the step on screen and the range of the price. */
+  onStep?: (name: string) => void;
+  onBand?: (band: string | undefined) => void;
   /** The title. */
   children: React.ReactNode;
 }) {
@@ -41,11 +45,17 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
   const { price, busy } = useEstimate(confRequest(choice));
   const monthly = price ? copy.perMonth.replace('{price}', price.monthly) : '\u00a0';
   const last = onHosting ? 3 : 2;
+  const log = useCalcLog();
+  const stepName = (n: number) => (inErp ? 'configurator_' : '') + ['product', 'parts', 'hosting'][n - 1];
+  const band = price?.band;
+  useEffect(() => onBand?.(band), [band, onBand]);
   const lines = confLines(choice, copy);
   const title = 'font-display text-[clamp(22px,1.9vw,30px)] font-semibold tracking-[-0.02em] text-navy outline-none';
 
   function goTo(n: number) {
     setStep(n);
+    onStep?.(stepName(n));
+    log(n > step ? 'step' : 'back', { step: stepName(n) });
     track('configurator_builder_step', { step: n });
     requestAnimationFrame(() => {
       rootRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });

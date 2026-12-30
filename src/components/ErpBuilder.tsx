@@ -22,12 +22,16 @@ import {
 import { CONF_START, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
 import { getConfCopy } from '@/content/configuratorCopy';
 import { StepButtons } from '@/components/StepButtons';
+import { CalcLogProvider, useCalcMeasure } from '@/components/useCalcMeasure';
 import { useEstimate } from '@/components/useEstimate';
+import { erpItems, HOSTING } from '@/lib/calc-measure';
 import { erpRequest } from '@/lib/pricing/request';
 import { erpChoices } from '@/lib/quote/input';
 
 /** How long a card says "Added" before the module name is back. */
 const ADDED_MS = 1000;
+/** Names of the steps in the statistics. */
+const ERP_STEPS = ['modules', 'parts', 'hosting'];
 
 /**
  * `children` is the title, shown on the same card.
@@ -95,6 +99,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   ];
   const hostingName = ERP_BUILDER_NL.hostingOptions.find((o) => o.id === hosting)?.name;
   const dutch = inDutch(modules, selection);
+  const log = useCalcMeasure({ tool: 'erp', root: rootRef, step: ERP_STEPS[step - 1], items: erpItems(modules, selection, conf, hosting), band: step > 1 ? price?.band : undefined });
 
   function pickModule(id: string, pointer: boolean) {
     if (added.includes(id)) return; // second half of a double click
@@ -190,7 +195,10 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
     if (n > 1 && !chosen.length) return;
     setTried(false);
     setWanted(n);
-    if (n !== step) track('erp_builder_step', { step: n, modules: chosen.length });
+    if (n !== step) {
+      track('erp_builder_step', { step: n, modules: chosen.length });
+      log(n > step ? 'step' : 'back', { step: ERP_STEPS[n - 1] });
+    }
     requestAnimationFrame(() => {
       rootRef.current?.querySelector(`[data-erp-step="${n}"]`)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
       rootRef.current?.querySelector<HTMLElement>(`[data-erp-step="${n}"] [tabindex="-1"]`)?.focus({ preventScroll: true });
@@ -201,6 +209,8 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   function blocked(target: number): boolean {
     const at = target > 2 && withoutPart.length ? 2 : target > 3 && !hosting ? 3 : 0;
     if (!at) return false;
+    if (at === 2) withoutPart.forEach((id) => log('blocked', { step: ERP_STEPS[1], code: id, module: ERP_BUILDER_NL.phases.flatMap((p) => p.modules).find((m) => m.id === id)?.name ?? id }));
+    else log('blocked', { step: ERP_STEPS[2], code: 'hosting', module: HOSTING });
     setWanted(at);
     setTried(true);
     requestAnimationFrame(() => {
@@ -214,6 +224,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
 
   function openForm() {
     if (!asked) track('erp_builder_form_opened', { modules: chosen.length, step });
+    log('form_open', { step: 'contact' });
     setAsked(true);
     setFormOpen(true);
   }
@@ -228,6 +239,7 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
   const goBack = () => goTo(step - 1);
 
   return (
+    <CalcLogProvider value={log}>
     <div ref={rootRef}>
       <div className="rounded-[24px] bg-navy p-[clamp(12px,1.75vw,28px)] pt-[clamp(20px,2.2vw,34px)]">
       <div className="px-2">{children}</div>
@@ -312,7 +324,10 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
       {/* Quote request */}
       <QuoteDialog
         open={formOpen}
-        onClose={() => setFormOpen(false)}
+        onClose={() => {
+          setFormOpen(false);
+          if (!sent) log('form_close', { step: ERP_STEPS[step - 1] });
+        }}
         title={copy.formTitle}
         sent={sent}
         okTitle={copy.okTitle}
@@ -347,5 +362,6 @@ export function ErpBuilder({ copy, children }: { copy: ErpBuilderCopy; children:
       </div>
 
     </div>
+    </CalcLogProvider>
   );
 }

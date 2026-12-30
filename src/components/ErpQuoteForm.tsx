@@ -10,6 +10,7 @@ import { track } from '@/lib/analytics';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { CompanyFields } from '@/components/CompanyFields';
 import { Turnstile } from '@/components/Turnstile';
+import { useCalcLog } from '@/components/useCalcMeasure';
 import { CHIP, CHIP_OFF, CHIP_ON } from '@/components/ErpSteps';
 import { ConsentField, Field, fieldClass, showFirstError } from '@/components/formFields';
 import { ERP_EXTRA_LENGTH, type ErpAnswers } from '@/content/erpBuilder';
@@ -88,6 +89,8 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
   const [captchaToken, setCaptchaToken] = useState('');
   // The time trap in submit-contact drops anything older than an hour.
   const openedAt = useRef(0);
+  const log = useCalcLog();
+  const touched = useRef(false);
   useEffect(() => {
     openedAt.current = Date.now();
   }, []);
@@ -101,6 +104,7 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
 
   function goTo(n: number) {
     setStep(n);
+    log(n > step ? 'step' : 'back', { step: n === 1 ? 'contact' : 'project' });
     requestAnimationFrame(() => {
       formRef.current?.closest('dialog')?.scrollTo(0, 0);
       formRef.current?.querySelector<HTMLElement>(`[data-quote-step="${n}"]`)?.focus({ preventScroll: true });
@@ -154,6 +158,8 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
       if (step === 1 && !early.length) return goTo(2);
       const shown = early.length ? early : wrong;
       setErrors(Object.fromEntries(shown.map((f) => [f, next[f]])));
+      // Which field, never what was typed in it.
+      shown.forEach((f) => log('form_error', { step: early.length ? 'contact' : 'project', code: f }));
       setStep(early.length ? 1 : 2);
       // Nothing on the form to point at: say that it went wrong, never stay silent.
       if (!showFirstError(formRef.current, shown)) setStatus('error');
@@ -161,6 +167,7 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
     }
     if (step === 1) return goTo(2);
     setStatus('submitting');
+    log('send');
     try {
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -169,12 +176,15 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
       });
       if (res.status === 429) {
         setStatus('rateLimited');
+        log('send_failed', { code: 'rate_limited' });
         return;
       }
       if (!res.ok) throw new Error('request failed');
+      log('sent', { step: 'sent' });
       onSent();
     } catch {
       setStatus('error');
+      log('send_failed', { code: 'error' });
     }
   }
 
@@ -185,6 +195,10 @@ export function QuoteForm({ copy, interest, estimate, quote, ready = true, block
       onSubmit={onSubmit}
       onInput={(e) => {
         const { name } = e.target as HTMLInputElement;
+        if (!touched.current) {
+          touched.current = true;
+          log('form_start');
+        }
         if (errors[name]) setErrors((cur) => ({ ...cur, [name]: undefined }));
       }}
       className="min-w-0"

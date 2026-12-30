@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import { QuoteForm } from '@/components/ErpQuoteForm';
 import { QuoteDialog } from '@/components/QuoteDialog';
+import { CalcLogProvider, useCalcMeasure } from '@/components/useCalcMeasure';
 import { useEstimate } from '@/components/useEstimate';
+import { confItems } from '@/lib/calc-measure';
 import { ConfiguratorWizard, type ConfHosting } from '@/components/ConfiguratorWizard';
 import { CONF_START, confLines, confNote, confOnRequest, needsModels, type ConfChoice } from '@/content/configuratorBuilder';
 import { CONFIGURATOR_COPY, type ConfCopy } from '@/content/configuratorCopy';
@@ -24,9 +26,14 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
 
   const request = confRequest(choice);
   const { price } = useEstimate(asked ? request : null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState('product');
+  const [band, setBand] = useState<string>();
+  const log = useCalcMeasure({ tool: 'configurator', root: rootRef, step, items: confItems(choice, hosting), band });
 
   function openForm(step: number) {
     if (!asked) track('configurator_builder_form_opened', { step });
+    log('form_open', { step: 'contact' });
     setAsked(true);
     setFormOpen(true);
   }
@@ -34,8 +41,11 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
   const nl = CONFIGURATOR_COPY.nl;
 
   return (
-    <div>
+    <CalcLogProvider value={log}>
+    <div ref={rootRef}>
       <ConfiguratorWizard
+        onStep={setStep}
+        onBand={setBand}
         copy={copy}
         choice={choice}
         set={(change) => setChoice((cur) => ({ ...cur, ...change }))}
@@ -50,7 +60,10 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
 
       <QuoteDialog
         open={formOpen}
-        onClose={() => setFormOpen(false)}
+        onClose={() => {
+          setFormOpen(false);
+          if (!sent) log('form_close', { step });
+        }}
         title={copy.formTitle}
         sent={sent}
         okTitle={copy.okTitle}
@@ -90,5 +103,6 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
         )}
       </QuoteDialog>
     </div>
+    </CalcLogProvider>
   );
 }

@@ -124,7 +124,7 @@ describe('ERP price', () => {
     for (const c of choices) {
       const choice = { ...CONF_START, size: 'fixed' as const, ...c };
       const alone = (await estimate(confRequest(choice)!, 'CH', 'nl'))!;
-      expect((await estimate(erpRequest(modules, { configurator: [], crm: [] }, choice)!, 'CH', 'nl'))!.conf).toEqual(alone);
+      expect(alone).toMatchObject((await estimate(erpRequest(modules, { configurator: [], crm: [] }, choice)!, 'CH', 'nl'))!.conf!);
       const without = erp({ crm: [] })!;
       expect(erp({ crm: [], configurator: [] }, choice)).toEqual({ once: without.once + confPrice(conf(c)), monthly: without.monthly + confMonthly(conf(c)) });
     }
@@ -187,7 +187,7 @@ describe('currencies', () => {
 
   it('shows one market price and tells OPS the price in euro too', async () => {
     const r = confRequest({ ...CONF_START, size: 'fixed' })!;
-    expect(await estimate(r, 'CH', 'nl')).toEqual({ once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126' });
+    expect(await estimate(r, 'CH', 'nl')).toEqual({ band: '0-10k', once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126' });
     expect(await estimateNote({ ...r, hosted: true }, 'CH')).toBe('Getoonde richtprijs: CHF\u00a02’030 (€2.000) exclusief btw\nHosting en SLA via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
     expect(await estimateNote({ ...r, hosted: false }, null)).toBe('Getoonde richtprijs: €2.000 exclusief btw');
   });
@@ -196,7 +196,7 @@ describe('currencies', () => {
 describe('SLA of the ERP', () => {
   it('asks 1.5 times as much for Premium, and tells OPS the level', async () => {
     const r = erpRequest(modules, { crm: [] }, CONF_START)!;
-    expect(await estimate(r, null, 'nl')).toEqual({ once: '€2.500', monthly: '€109', premium: '€164' });
+    expect(await estimate(r, null, 'nl')).toEqual({ band: '0-10k', once: '€2.500', monthly: '€109', premium: '€164' });
     expect(await estimateNote({ ...r, hosted: true }, null)).toContain('Hosting en SLA Essential via SEMANU: €109 per maand');
     expect(await estimateNote({ ...r, hosted: true, premium: true } as typeof r, null)).toContain('Hosting en SLA Premium via SEMANU: €164 per maand');
   });
@@ -209,7 +209,7 @@ describe('/api/estimate', () => {
 
   it('answers with finished amounts and nothing else', async () => {
     const res = await ask({ locale: 'en', choices });
-    expect(await res.json()).toEqual({ once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126' });
+    expect(await res.json()).toEqual({ band: '0-10k', once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126' });
     expect((await ask({ locale: 'en', choices: { kind: 'configurator', conf: { size: 'huge' } } })).status).toBe(422);
   });
 

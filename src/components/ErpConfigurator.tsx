@@ -6,6 +6,7 @@ import { ConfiguratorWizard } from '@/components/ConfiguratorWizard';
 import { CONF_START, confLines, type ConfChoice } from '@/content/configuratorBuilder';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import type { ErpBuilderCopy } from '@/content/erpBuilder';
+import { useCalcLog } from '@/components/useCalcMeasure';
 
 /**
  * The configurator module in the ERP builder: opens the wizard of the configurator
@@ -26,6 +27,8 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
   const unlock = () => void document.documentElement.style.removeProperty('overflow');
   useEffect(() => unlock, []);
 
+  const log = useCalcLog();
+  const finished = useRef(false);
   const empty = !draft.parts.length && !draft.own.length;
 
   function open() {
@@ -33,6 +36,8 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
     setTried(false);
     setOpened((n) => n + 1); // the wizard starts at its first step again
     dialog.current?.showModal();
+    finished.current = false;
+    log('step', { step: 'configurator_product' });
     dialog.current?.scrollTo(0, 0);
     document.documentElement.style.overflow = 'hidden';
   }
@@ -40,8 +45,10 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
   function finish() {
     if (empty) {
       setTried(true);
+      log('blocked', { step: 'configurator_parts', code: 'configurator', module: '3D-configurator' });
       return;
     }
+    finished.current = true;
     onDone(draft);
     dialog.current?.close();
   }
@@ -72,7 +79,10 @@ export function ErpConfigurator({ copy, confCopy, value, price, onDone }: {
       <dialog
         ref={dialog}
         aria-label={confCopy.title}
-        onClose={unlock}
+        onClose={() => {
+          unlock();
+          log(finished.current ? 'step' : 'back', { step: 'parts' });
+        }}
         className="m-auto max-h-[calc(100dvh-20px)] w-[min(1240px,calc(100vw-20px))] max-w-none overflow-y-auto overscroll-contain rounded-[24px] bg-navy p-0 text-left backdrop:bg-navy/60"
       >
         <ConfiguratorWizard

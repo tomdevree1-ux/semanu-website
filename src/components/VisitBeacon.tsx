@@ -2,38 +2,13 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { ACTIONS, optedOut, postVisit as post, VISIT_URL } from '@/lib/visit-client';
 import { GOAL_EVENT, IDLE_AFTER, linkMark, scrollDepth } from '@/lib/visit-measure';
 
 // Cookieless visitor count for the SEMANU OPS dashboard (Statistiek, Websitebezoek).
 // A message on arrival and one on leaving (reading time, scroll depth, source; December 2026) to the
 // record-visit edge function, which hashes IP + browser with a daily salt and stores no raw IP and
-// no cookie. next.config.mjs picks the address: live to production, acc to the staging database.
-// Skipped for the owner (?notrack=1, same flag as Analytics) and with Global Privacy Control.
-const VISIT_URL = process.env.VISIT_ENDPOINT ?? '';
-const NOTRACK_KEY = 'semanu-notrack';
-const ACTIONS = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
-
-function optedOut(): boolean {
-  try {
-    const mark = new URLSearchParams(location.search).get('notrack');
-    if (mark === '1' || (mark !== '0' && localStorage.getItem(NOTRACK_KEY) === '1')) return true;
-  } catch {
-    /* storage blocked: count normally */
-  }
-  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-}
-
-function post(message: object) {
-  const body = JSON.stringify(message);
-  try {
-    if (!navigator.sendBeacon?.(VISIT_URL, new Blob([body], { type: 'text/plain' }))) {
-      void fetch(VISIT_URL, { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } });
-    }
-  } catch {
-    /* statistics must never break the page */
-  }
-}
-
+// no cookie. See visit-client.ts for the address and who is skipped.
 /** What the browser says about itself: a time zone for the country, and signs of a program. */
 function browserFacts() {
   let zone = '';

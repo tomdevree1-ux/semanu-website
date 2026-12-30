@@ -10,6 +10,13 @@ function euros(r: EstimateRequest): { once: number; monthly: number } | null {
   return erpPrice(r);
 }
 
+/** Rough range of the amount in euro: enough to see at which prices visitors stop. */
+export function priceBand(euro: number): string {
+  const edges = [10, 20, 35, 50, 75, 100];
+  const at = edges.findIndex((k) => euro < k * 1000);
+  return at < 0 ? '100k+' : `${at ? edges[at - 1] : 0}-${edges[at]}k`;
+}
+
 /** Market of a request. On staging ?land=CH on the page shows another country. */
 export function requestMarket(req: Pick<Request, 'headers'>): Market | null {
   if (!env.isProduction) {
@@ -27,8 +34,9 @@ export async function estimate(r: EstimateRequest, market: Market | null, locale
     once: await localAmount(a.once, currency, 10, locale),
     monthly: await localAmount(a.monthly, currency, 1, locale),
   });
-  if (r.kind !== 'erp') return show(e);
-  const total = { ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly, 'erp'), currency, 1, locale) };
+  const band = priceBand(e.once);
+  if (r.kind !== 'erp') return { band, ...(await show(e)) };
+  const total = { band, ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly, 'erp'), currency, 1, locale) };
   return r.modules.configurator ? { ...total, conf: await show({ once: confPrice(r.conf), monthly: confMonthly(r.conf) }) } : total;
 }
 
