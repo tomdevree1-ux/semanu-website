@@ -86,7 +86,7 @@ const nl: ProductPageCopy = {
     title: 'Vier documenten uit één ontwerp',
     text: 'Dit is een vrijstaande kast in notelaar van 320 cm breed uit onze eigen demo. Prijs, onderdelen en zaagmaten komen uit hetzelfde model, dus ze spreken elkaar niet tegen. Op uw documenten staan uw logo, uw platen en uw beslag.',
     items: [
-      { name: 'Offerte', src: img('doc-quote-nl'), full: `${dir}/doc-quote-full-nl.webp`, alt: 'Voorbeeld van een offerte voor een kast op maat in notelaar met beeld, maten en een totaal van 1.737 euro' },
+      { name: 'Offerte', src: img('doc-quote-nl'), full: `${dir}/doc-quote-full-nl.webp`, alt: 'Voorbeeld van een offerte voor een kast op maat in notelaar met klantgegevens, onderdelen, bedragen en een totaal van 1.737 euro' },
       { name: 'Technische tekening', src: img('doc-drawing-nl'), full: `${dir}/doc-drawing-full-nl.webp`, alt: 'Technische tekening van een kast van 3.200 mm breed met vooraanzicht, doorsnede en bovenaanzicht' },
       { name: 'Stuklijst', src: img('doc-parts-nl'), full: `${dir}/doc-parts-full-nl.webp`, alt: 'Stuklijst van een maatkast met positie, aantal, lengte, breedte en dikte van elk paneel' },
       { name: 'Zaaglijst', src: img('doc-cutting-nl'), full: `${dir}/doc-cutting-full-nl.webp`, alt: 'Zaagplan van een plaat van 2.800 bij 2.070 mm met genummerde kastonderdelen, 86% benut' },
@@ -248,7 +248,7 @@ const en: ProductPageCopy = {
     title: 'Four documents from one design',
     text: 'This is a freestanding walnut wardrobe, 320 cm wide, from our own demo. Price, parts and cutting sizes come from the same model, so they never contradict each other. Your documents carry your logo, your boards and your hardware.',
     items: [
-      { name: 'Quote', src: img('doc-quote-en'), full: `${dir}/doc-quote-full-en.webp`, alt: 'Example quote for a made to measure walnut wardrobe with picture, sizes and a total of 1,737 euro' },
+      { name: 'Quote', src: img('doc-quote-en'), full: `${dir}/doc-quote-full-en.webp`, alt: 'Example quote for a made to measure walnut wardrobe with customer details, parts, amounts and a total of 1,737 euro' },
       { name: 'Technical drawing', src: img('doc-drawing-en'), full: `${dir}/doc-drawing-full-en.webp`, alt: 'Technical drawing of a wardrobe of 3,200 mm wide with front view, section and plan view' },
       { name: 'Parts list', src: img('doc-parts-en'), full: `${dir}/doc-parts-full-en.webp`, alt: 'Parts list of a fitted wardrobe with number, quantity, length, width and thickness of every panel' },
       { name: 'Cutting list', src: img('doc-cutting-en'), full: `${dir}/doc-cutting-full-en.webp`, alt: 'Cutting plan of a 2,800 by 2,070 mm board with numbered wardrobe parts, 86% used' },
