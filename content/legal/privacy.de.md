@@ -1,7 +1,7 @@
 ---
 title: "Datenschutzerklärung"
 updated: "2026-12-30"
-version: "2.4"
+version: "2.5"
 ---
 
 Diese Erklärung beschreibt, wie SEMANU personenbezogene Daten auf semanu.eu, semanu.be, im Kundenportal und in unseren geschäftlichen Kontakten verarbeitet. Sie folgt der Datenschutz-Grundverordnung (DSGVO) und dem belgischen Datenschutzrecht.
@@ -46,7 +46,7 @@ Wir verarbeiten nur die Daten, die wir für die unten genannten Zwecke benötige
 
 Keiner der beiden Dienste erhält von uns Ihren Namen, Ihre E-Mail-Adresse oder Ihre IP-Adresse. Sie können auch alles selbst ausfüllen. Grundlage: vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b).
 
-**3.10 Besuche auf unserer Website und in Demos.** Wir zählen die Besuche auf semanu.eu selbst und ohne Cookies: die Seite, wie lange und wie weit sie gelesen wird, die Art der Website, von der der Besuch kommt, das Land nach der Zeitzone des Geräts, den Gerätetyp, den Browser und einen Code, der sich täglich ändert. Wir halten auch fest, ob es sich um ein Programm zu handeln scheint und ob eine Anfrage folgte, ohne zu speichern, von wem. Er wird unter anderem aus der IP-Adresse berechnet, die wir nicht speichern. Haben wir Ihrem Unternehmen einen eigenen Link zu einer Demo oder zu unserer Website gesendet, sehen wir, wann und wie oft er geöffnet wird, aus welchem Land und auf welchem Gerätetyp. Wir wissen nicht, welche Person zusieht. So erkennen wir, ob ein Vorschlag auf Interesse stößt und ob wir nachfassen. Grundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f). Sie können dem jederzeit widersprechen.
+**3.10 Besuche auf unserer Website und in Demos.** Wir zählen die Besuche auf semanu.eu selbst und ohne Cookies: die Seite, wie lange und wie weit sie gelesen wird, die Art der Website, von der der Besuch kommt, das Land nach der Zeitzone des Geräts, den Gerätetyp, den Browser und einen Code, der sich täglich ändert. Wir halten auch fest, ob es sich um ein Programm zu handeln scheint und ob eine Anfrage folgte, ohne zu speichern, von wem. Der Code wird unter anderem aus der IP-Adresse berechnet, die wir nicht speichern. Nutzen Sie eine Preisberechnung auf unserer Website, messen wir, welche Schritte und Auswahlen getroffen werden, die Preisspanne und wo jemand aufhört. Wir speichern nie, was Sie eingeben, und verknüpfen diese Messung nicht mit einer Anfrage. Haben wir Ihrem Unternehmen einen eigenen Link zu einer Demo oder zu unserer Website gesendet, sehen wir, wann und wie oft er geöffnet wird, aus welchem Land und auf welchem Gerätetyp. Wir wissen nicht, welche Person zusieht. So erkennen wir, ob ein Vorschlag auf Interesse stößt und ob wir nachfassen. Grundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f). Sie können dem jederzeit widersprechen.
 
 ## 4. Auftragsverarbeiter
 
@@ -98,4 +98,4 @@ Wir schützen Daten mit HTTPS, Hosting in der EU mit Firewall, Zugriffskontrolle
 
 Wir passen diese Erklärung an, wenn sich unsere Arbeitsweise ändert. Das Datum oben zeigt die aktuelle Fassung.
 
-*Version 2.4, zuletzt aktualisiert: 30. Dezember 2026. Änderungshistorie: 30. Dezember 2026 (2.4) Lesezeit, Land und Herkunft der Besuche in 3.10 und Speicherdauer ergänzt. 27. Dezember 2026 (2.3) Abschnitte Preis berechnen (3.9) und Besuche auf Website und in Demos (3.10) ergänzt. 23. Dezember 2026 (2.2) Kalender von Calendly in 3.6. 30. November 2026 (2.1) Abschnitt Secrets sicher teilen (3.8) ergänzt. 16. November 2026 (2.0) Erklärungen von semanu.eu und semanu.be zusammengeführt, Abschnitt geschäftliche Akquise (3.4) ergänzt, Widerspruchsrecht verdeutlicht. 16. Oktober 2026 (semanu.eu) und August 2026 (semanu.be): frühere Fassungen.*
+*Version 2.5, zuletzt aktualisiert: 30. Dezember 2026. Änderungshistorie: 30. Dezember 2026 (2.5) Nutzung der Preisberechnung in 3.10 ergänzt. 30. Dezember 2026 (2.4) Lesezeit, Land und Herkunft der Besuche in 3.10 und Speicherdauer ergänzt. 27. Dezember 2026 (2.3) Abschnitte Preis berechnen (3.9) und Besuche auf Website und in Demos (3.10) ergänzt. 23. Dezember 2026 (2.2) Kalender von Calendly in 3.6. 30. November 2026 (2.1) Abschnitt Secrets sicher teilen (3.8) ergänzt. 16. November 2026 (2.0) Erklärungen von semanu.eu und semanu.be zusammengeführt, Abschnitt geschäftliche Akquise (3.4) ergänzt, Widerspruchsrecht verdeutlicht. 16. Oktober 2026 (semanu.eu) und August 2026 (semanu.be): frühere Fassungen.*

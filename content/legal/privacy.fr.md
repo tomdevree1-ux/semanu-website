@@ -1,7 +1,7 @@
 ---
 title: "Politique de confidentialité"
 updated: "2026-12-30"
-version: "2.4"
+version: "2.5"
 ---
 
 Cette politique explique comment SEMANU traite les données personnelles sur semanu.eu, semanu.be, dans le portail client et dans nos contacts professionnels. Elle suit le Règlement général sur la protection des données (RGPD) et la législation belge sur la vie privée.
@@ -46,7 +46,7 @@ Nous ne traitons que les données nécessaires aux finalités ci-dessous. Nous n
 
 Aucun des deux ne reçoit de notre part votre nom, votre adresse e-mail ou votre adresse IP. Vous pouvez aussi tout remplir vous-même. Base : mesures précontractuelles (art. 6.1.b).
 
-**3.10 Visites de notre site et de nos démos.** Nous comptons nous-mêmes les visites de semanu.eu, sans cookies : la page, la durée et la profondeur de lecture, le type de site d'où vient la visite, le pays selon le fuseau horaire de l'appareil, le type d'appareil, le navigateur et un code qui change chaque jour. Nous notons aussi si la visite semble provenir d'un programme et si une demande a suivi, sans conserver de qui. Il est calculé notamment à partir de l'adresse IP, que nous ne conservons pas. Si nous avons envoyé à votre entreprise son propre lien vers une démo ou vers notre site, nous voyons quand et combien de fois il est ouvert, depuis quel pays et sur quel type d'appareil. Nous ne savons pas quelle personne regarde. Nous savons ainsi si une proposition suscite de l'intérêt et s'il faut y donner suite. Base : intérêt légitime (art. 6.1.f). Vous pouvez vous y opposer à tout moment.
+**3.10 Visites de notre site et de nos démos.** Nous comptons nous-mêmes les visites de semanu.eu, sans cookies : la page, la durée et la profondeur de lecture, le type de site d'où vient la visite, le pays selon le fuseau horaire de l'appareil, le type d'appareil, le navigateur et un code qui change chaque jour. Nous notons aussi si la visite semble provenir d'un programme et si une demande a suivi, sans conserver de qui. Le code est calculé notamment à partir de l'adresse IP, que nous ne conservons pas. Si vous utilisez un calcul de prix sur notre site, nous mesurons les étapes et les choix effectués, la fourchette de prix et l'endroit où l'on s'arrête. Nous ne conservons jamais ce que vous saisissez et nous ne relions pas cette mesure à une demande. Si nous avons envoyé à votre entreprise son propre lien vers une démo ou vers notre site, nous voyons quand et combien de fois il est ouvert, depuis quel pays et sur quel type d'appareil. Nous ne savons pas quelle personne regarde. Nous savons ainsi si une proposition suscite de l'intérêt et s'il faut y donner suite. Base : intérêt légitime (art. 6.1.f). Vous pouvez vous y opposer à tout moment.
 
 ## 4. Sous-traitants
 
@@ -98,4 +98,4 @@ Nous protégeons les données grâce au HTTPS, à un hébergement dans l'UE avec
 
 Nous adaptons cette politique lorsque notre façon de travailler change. La date en haut indique la dernière version.
 
-*Version 2.4, dernière mise à jour : 30 décembre 2026. Historique des modifications : 30 décembre 2026 (2.4) temps de lecture, pays et origine des visites ajoutés au point 3.10, avec la durée de conservation. 27 décembre 2026 (2.3) sections calcul de prix (3.9) et visites du site et des démos (3.10) ajoutées. 23 décembre 2026 (2.2) agenda de Calendly au point 3.6. 30 novembre 2026 (2.1) section partage sécurisé de secrets (3.8) ajoutée. 16 novembre 2026 (2.0) politiques de semanu.eu et semanu.be fusionnées, section prospection commerciale (3.4) ajoutée, droit d'opposition précisé. 16 octobre 2026 (semanu.eu) et août 2026 (semanu.be) : versions précédentes.*
+*Version 2.5, dernière mise à jour : 30 décembre 2026. Historique des modifications : 30 décembre 2026 (2.5) utilisation du calcul de prix ajoutée au point 3.10. 30 décembre 2026 (2.4) temps de lecture, pays et origine des visites ajoutés au point 3.10, avec la durée de conservation. 27 décembre 2026 (2.3) sections calcul de prix (3.9) et visites du site et des démos (3.10) ajoutées. 23 décembre 2026 (2.2) agenda de Calendly au point 3.6. 30 novembre 2026 (2.1) section partage sécurisé de secrets (3.8) ajoutée. 16 novembre 2026 (2.0) politiques de semanu.eu et semanu.be fusionnées, section prospection commerciale (3.4) ajoutée, droit d'opposition précisé. 16 octobre 2026 (semanu.eu) et août 2026 (semanu.be) : versions précédentes.*

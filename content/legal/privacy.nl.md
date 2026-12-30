@@ -1,7 +1,7 @@
 ---
 title: "Privacyverklaring"
 updated: "2026-12-30"
-version: "2.4"
+version: "2.5"
 ---
 
 Deze verklaring legt uit hoe SEMANU persoonsgegevens verwerkt op semanu.eu, semanu.be, in het klantenportaal en in onze zakelijke contacten. Ze volgt de Algemene Verordening Gegevensbescherming (AVG) en de Belgische privacywetgeving.
@@ -46,7 +46,7 @@ We verwerken enkel de gegevens die we nodig hebben voor het doel hieronder. We v
 
 Geen van beide ontvangt van ons uw naam, e-mailadres of IP-adres. U kunt alles ook zelf invullen. Grond: precontractuele stappen (art. 6.1.b).
 
-**3.10 Bezoeken aan onze website en demo's.** We tellen de bezoeken aan semanu.eu zelf en zonder cookies: de pagina, hoelang en hoever die gelezen wordt, het soort website waar het bezoek vandaan komt, het land volgens de tijdzone van het toestel, het type toestel, de browser en een code die elke dag verandert. We noteren ook of het om een programma lijkt te gaan en of er een aanvraag volgde, zonder te bewaren van wie. Ze wordt berekend uit onder meer het IP-adres, dat we niet bewaren. Stuurden we uw bedrijf een eigen link naar een demo of naar onze website, dan zien we wanneer en hoe vaak die geopend wordt, uit welk land en op welk type toestel. We weten niet welke persoon kijkt. Zo weten we of een voorstel interesse wekt en of we het opvolgen. Grond: gerechtvaardigd belang (art. 6.1.f). U kunt hiertegen altijd bezwaar maken.
+**3.10 Bezoeken aan onze website en demo's.** We tellen de bezoeken aan semanu.eu zelf en zonder cookies: de pagina, hoelang en hoever die gelezen wordt, het soort website waar het bezoek vandaan komt, het land volgens de tijdzone van het toestel, het type toestel, de browser en een code die elke dag verandert. We noteren ook of het om een programma lijkt te gaan en of er een aanvraag volgde, zonder te bewaren van wie. De code wordt berekend uit onder meer het IP-adres, dat we niet bewaren. Gebruikt u een prijsberekening op onze website, dan meten we welke stappen en keuzes gezet worden, het prijsbereik en waar iemand stopt. We bewaren nooit wat u typt en we koppelen die meting niet aan een aanvraag. Stuurden we uw bedrijf een eigen link naar een demo of naar onze website, dan zien we wanneer en hoe vaak die geopend wordt, uit welk land en op welk type toestel. We weten niet welke persoon kijkt. Zo weten we of een voorstel interesse wekt en of we het opvolgen. Grond: gerechtvaardigd belang (art. 6.1.f). U kunt hiertegen altijd bezwaar maken.
 
 ## 4. Verwerkers
 
@@ -98,4 +98,4 @@ We beschermen gegevens met HTTPS, hosting in de EU met firewall, toegangscontrol
 
 We passen deze verklaring aan wanneer onze werkwijze verandert. De datum bovenaan toont de laatste versie.
 
-*Versie 2.4, laatst bijgewerkt: 30 december 2026. Wijzigingshistoriek: 30 december 2026 (2.4) leestijd, land en herkomst van bezoeken in 3.10 en bewaartermijn toegevoegd. 27 december 2026 (2.3) onderdelen prijs berekenen (3.9) en bezoeken aan website en demo's (3.10) toegevoegd. 23 december 2026 (2.2) agenda van Calendly in 3.6. 30 november 2026 (2.1) onderdeel veilig secrets delen (3.8) toegevoegd. 16 november 2026 (2.0) verklaringen van semanu.eu en semanu.be samengevoegd, onderdeel zakelijke prospectie (3.4) toegevoegd, recht van bezwaar verduidelijkt. 16 oktober 2026 (semanu.eu) en augustus 2026 (semanu.be): vorige versies.*
+*Versie 2.5, laatst bijgewerkt: 30 december 2026. Wijzigingshistoriek: 30 december 2026 (2.5) gebruik van de prijsberekening toegevoegd in 3.10. 30 december 2026 (2.4) leestijd, land en herkomst van bezoeken in 3.10 en bewaartermijn toegevoegd. 27 december 2026 (2.3) onderdelen prijs berekenen (3.9) en bezoeken aan website en demo's (3.10) toegevoegd. 23 december 2026 (2.2) agenda van Calendly in 3.6. 30 november 2026 (2.1) onderdeel veilig secrets delen (3.8) toegevoegd. 16 november 2026 (2.0) verklaringen van semanu.eu en semanu.be samengevoegd, onderdeel zakelijke prospectie (3.4) toegevoegd, recht van bezwaar verduidelijkt. 16 oktober 2026 (semanu.eu) en augustus 2026 (semanu.be): vorige versies.*
