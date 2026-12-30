@@ -1,8 +1,9 @@
 // @vitest-environment node
 // Runs the real browser script of /secrets in jsdom against an in-memory fake
 // of the edge function: encrypt in the create page, open in the open page.
+/* eslint-disable @typescript-eslint/no-explicit-any -- the jsdom window has no useful types here */
 import { describe, it, expect } from 'vitest';
-// @ts-ignore jsdom ships without type declarations in this project
+// @ts-expect-error jsdom ships without type declarations in this project
 import { JSDOM } from 'jsdom';
 import { webcrypto } from 'node:crypto';
 import { renderSecretsPage } from './page';

@@ -64,7 +64,7 @@ Next.js 15 (App Router, TypeScript, `output: 'standalone'`) · next-intl (nl, en
 `localePrefix: 'always'`, standaardtaal en) · Tailwind CSS v4 (tokens in `src/app/globals.css`
 `@theme`, Marine + Mint: niet aanpassen) · zod · vitest.
 
-Controle na wijzigingen: `npx tsc --noEmit`, `npm test`, pariteit van de vijf berichtbestanden.
+Controle na wijzigingen: `npx tsc --noEmit`, `npm run lint` (fouten laten de CI op GitHub falen), `npm test`, pariteit van de vijf berichtbestanden.
 
 ## Huisregels voor teksten (elke taal)
 
