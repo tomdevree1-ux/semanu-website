@@ -45,7 +45,7 @@ const nl: ProductPageCopy = {
     },
     {
       title: 'Te breed voor de lamel',
-      today: 'Een verkoper belooft pvc over een breedte waar het doorbuigt. Dat wordt een klacht of een dure omruiling.',
+      today: 'Een verkoper belooft pvc maar de gekozen breedte geeft doorbuiging. Dat wordt een klacht of een dure omruiling.',
       solution: 'Uw grenzen per lamel, doek en bediening zitten in de configurator. In de demo stopt pvc bij 170 cm.',
     },
     {
@@ -195,7 +195,7 @@ const en: ProductPageCopy = {
     },
     {
       title: 'Too wide for the slat',
-      today: 'A salesperson promises PVC over a width where it sags. That becomes a complaint or an expensive replacement.',
+      today: 'A salesperson promises PVC but it sags at the chosen width. That becomes a complaint or an expensive replacement.',
       solution: 'Your limits per slat, fabric and control are built in. In the demo, PVC stops at 170 cm.',
     },
     {
