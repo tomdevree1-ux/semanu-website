@@ -48,7 +48,6 @@ export type CaseStudy = {
   copy: Record<CaseLocale, CaseCopy>;
 };
 
-/** Words around a review on Google. */
 /** The link to the client's own configurator, below the buttons at the top. */
 export const TRY_CONFIGURATOR: Record<CaseLocale, string> = {
   nl: 'Probeer de configurator van {client}',
@@ -58,6 +57,7 @@ export const TRY_CONFIGURATOR: Record<CaseLocale, string> = {
   es: 'Probar el configurador de {client}',
 };
 
+/** Words around a review on Google. */
 export const REVIEW_COPY: Record<CaseLocale, { stars: string; link: string }> = {
   nl: { stars: '{n}/5 op Google', link: 'Bekijk de originele review op Google' },
   en: { stars: '{n}/5 on Google', link: 'See the original review on Google' },

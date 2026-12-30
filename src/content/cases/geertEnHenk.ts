@@ -21,7 +21,7 @@ const nl: CaseCopy = {
   intro: 'Geert en Henk maakt buitenstallen voor paarden in Mill, Nederland. semanu bouwde een 3D-configurator waarin klanten hun eigen stal samenstellen en meteen de prijs zien, tot en met het transport.',
   imageAlt: 'Configurator van Geert en Henk met een buitenstal van vier boxen in 3D en de keuzes voor het aantal boxen, de diepte en de breedte',
   problemTitle: 'Geen twee stallen zijn gelijk',
-  problemText: 'Een buitenstal is modulair, dus elke klant wil iets anders. Dat maakt de prijs, de tekening en de bestelling voor de productie telkens opnieuw werk.',
+  problemText: 'Een buitenstal is maatwerk, dus elke klant wil iets anders. Dat maakt de prijs, de tekening en de bestelling voor de productie telkens opnieuw werk.',
   problem: [
     { title: 'Veel keuzes per box', today: 'Elke box heeft een eigen voorwand, achterwand en tussenwand.', solution: 'De klant kiest per box en ziet elke keuze meteen in 3D.' },
     { title: 'De prijs is meer dan de stal', today: 'De btw verschilt per land en het transport hangt af van het adres.', solution: 'De configurator rekent btw, transport en montage zelf mee.' },
@@ -69,7 +69,7 @@ const en: CaseCopy = {
   intro: 'Geert en Henk makes outdoor stables for horses in Mill, the Netherlands. semanu built a 3D configurator in which customers put together their own stable and see the price at once, transport included.',
   imageAlt: 'Configurator of Geert en Henk with an outdoor stable of four boxes in 3D and the choices for number of boxes, depth and width',
   problemTitle: 'No two stables are the same',
-  problemText: 'An outdoor stable is modular, so every customer wants something different. That makes the price, the drawing and the production order new work every time.',
+  problemText: 'An outdoor stable is custom made, so every customer wants something different. That makes the price, the drawing and the production order new work every time.',
   problem: [
     { title: 'Many choices per box', today: 'Every box has its own front, back and partition wall.', solution: 'The customer chooses box by box and sees every choice in 3D.' },
     { title: 'The price is more than the stable', today: 'VAT differs by country and transport depends on the address.', solution: 'The configurator works out VAT, transport and assembly itself.' },
@@ -117,7 +117,7 @@ const de: CaseCopy = {
   intro: 'Geert en Henk baut Außenställe für Pferde in Mill in den Niederlanden. semanu entwickelte einen 3D-Konfigurator, in dem Kunden ihren eigenen Stall zusammenstellen und sofort den Preis samt Transport sehen.',
   imageAlt: 'Konfigurator von Geert en Henk mit einem Außenstall mit vier Boxen in 3D und der Auswahl von Boxenzahl, Tiefe und Breite',
   problemTitle: 'Kein Stall gleicht dem anderen',
-  problemText: 'Ein Außenstall ist modular, deshalb will jeder Kunde etwas anderes. Preis, Zeichnung und Fertigungsauftrag sind dadurch jedes Mal neue Arbeit.',
+  problemText: 'Ein Außenstall ist Maßarbeit, deshalb will jeder Kunde etwas anderes. Preis, Zeichnung und Fertigungsauftrag sind dadurch jedes Mal neue Arbeit.',
   problem: [
     { title: 'Viele Optionen pro Box', today: 'Jede Box hat eine eigene Vorderwand, Rückwand und Trennwand.', solution: 'Der Kunde wählt Box für Box und sieht jede Auswahl sofort in 3D.' },
     { title: 'Der Preis ist mehr als der Stall', today: 'Die MwSt. ist je Land verschieden und der Transport hängt von der Adresse ab.', solution: 'Der Konfigurator rechnet MwSt., Transport und Montage selbst ein.' },
@@ -165,7 +165,7 @@ const fr: CaseCopy = {
   intro: 'Geert en Henk fabrique des boxes extérieurs pour chevaux à Mill, aux Pays-Bas. semanu a créé un configurateur 3D dans lequel les clients composent leur propre écurie et voient aussitôt le prix, transport compris.',
   imageAlt: 'Configurateur de Geert en Henk avec une écurie de quatre boxes en 3D et le choix du nombre de boxes, de la profondeur et de la largeur',
   problemTitle: 'Aucune écurie ne ressemble à une autre',
-  problemText: 'Une écurie extérieure est modulaire et chaque client veut autre chose. Le prix, le dessin et la commande pour la production sont donc à refaire à chaque fois.',
+  problemText: 'Une écurie extérieure se fait sur mesure et chaque client veut autre chose. Le prix, le dessin et la commande pour la production sont donc à refaire à chaque fois.',
   problem: [
     { title: 'Beaucoup de choix par box', today: 'Chaque box a sa propre façade, son mur arrière et sa cloison.', solution: 'Le client choisit box par box et voit chaque choix en 3D.' },
     { title: 'Le prix dépasse l’écurie', today: 'La TVA varie selon le pays et le transport dépend de l’adresse.', solution: 'Le configurateur calcule lui-même TVA, transport et montage.' },
@@ -213,7 +213,7 @@ const es: CaseCopy = {
   intro: 'Geert en Henk fabrica cuadras exteriores para caballos en Mill, Países Bajos. semanu creó un configurador 3D en el que los clientes componen su propia cuadra y ven al momento el precio, con el transporte incluido.',
   imageAlt: 'Configurador de Geert en Henk con una cuadra exterior de cuatro boxes en 3D y la elección del número de boxes, la profundidad y el ancho',
   problemTitle: 'No hay dos cuadras iguales',
-  problemText: 'Una cuadra exterior es modular y cada cliente quiere algo distinto. El precio, el plano y el pedido para producción son trabajo nuevo cada vez.',
+  problemText: 'Una cuadra exterior se hace a medida y cada cliente quiere algo distinto. El precio, el plano y el pedido para producción son trabajo nuevo cada vez.',
   problem: [
     { title: 'Muchas opciones por box', today: 'Cada box tiene su propio frente, pared trasera y tabique.', solution: 'El cliente elige box por box y ve cada elección en 3D.' },
     { title: 'El precio es más que la cuadra', today: 'El IVA varía según el país y el transporte depende de la dirección.', solution: 'El configurador calcula por sí mismo IVA, transporte y montaje.' },
