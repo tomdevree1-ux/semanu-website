@@ -27,8 +27,6 @@ export type ProductPageCopy = {
   /** 1. Hero */
   h1: string;
   heroSub: string;
-  heroCta: string;
-  heroDemoCta: string;
   heroImageAlt: string;
   /** 2. Figures, only when they can be proven */
   facts?: { title: string; items: { value: string; label: string }[]; /** What each figure is based on, with a link to it. */ notes: { text: string; label: string; href: string }[] };
@@ -74,7 +72,6 @@ export type ProductPageCopy = {
   /** 9. Closing card */
   finalTitle: string;
   finalText: string;
-  finalCta: string;
   finalSecondary: string;
   /** Tile in the product grid of the general configurator page. */
   tile: { title: string; text: string };

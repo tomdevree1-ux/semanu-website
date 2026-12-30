@@ -27,8 +27,6 @@ export const SOFA: ProductPage = {
       h1: '3D\u2011configurator voor sofa’s',
       heroSub:
         'Met een 3D-configurator voor sofa’s stelt uw klant op uw website zelf zijn zitbank samen en ziet hij meteen een richtprijs. Als meubelmerk, fabrikant of retailer krijgt u aanvragen waarin opstelling, stof en afmetingen al vastliggen.',
-      heroCta: 'Plan een demo',
-      heroDemoCta: 'Probeer hem zelf',
       heroImageAlt: '3D-configurator voor sofa’s met vijf opstellingen, vijf stoffen, afmetingen en een richtprijs',
       // 62%: median share of phone sessions of 85 home and furniture shops, Littledata, 21 Sep to 19 Dec 2026.
       // Not our own clients' numbers: our terms (article 18) keep those for the client.
@@ -184,7 +182,6 @@ export const SOFA: ProductPage = {
       ],
       finalTitle: 'Begin met één sofa uit uw collectie',
       finalText: 'Toon ons één model en de stoffen die erbij horen. In een gesprek van 30 minuten bekijken we wat uw configurator moet kunnen.',
-      finalCta: 'Plan een demo',
       finalSecondary: 'Bereken uw richtprijs',
       tile: { title: 'Sofa’s', text: 'Laat klanten opstelling, stof en longchair kiezen en toon meteen de afmetingen en de richtprijs.' },
       leavesGroup: {

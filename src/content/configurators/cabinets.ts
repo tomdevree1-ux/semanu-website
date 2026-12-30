@@ -22,8 +22,6 @@ const nl: ProductPageCopy = {
   h1: 'Configurator voor maatkasten',
   heroSub:
     'Uw klant tekent zijn kast tussen twee muren of onder een schuin dak, deelt ze vanbinnen in en ziet meteen wat ze kost. U begint als kastenmaker of interieurbouwer aan een ontwerp dat past in plaats van aan een ruwe schets op papier.',
-  heroCta: 'Toon ons uw kasten',
-  heroDemoCta: 'Teken zelf een kast',
   heroImageAlt: 'Configurator voor maatkasten met een kast in lichte eik onder een schuin dak, met maten en prijs',
   demo: {
     title: 'Teken een kast onder een schuin dak',
@@ -170,7 +168,6 @@ const nl: ProductPageCopy = {
   ],
   finalTitle: 'Welke kast maakt u het vaakst?',
   finalText: 'Bezorg ons de tekening en de prijs van één kast die u al plaatste. We overlopen samen hoe ze er als configurator uitziet en wat er nodig is.',
-  finalCta: 'Leg het ons voor',
   finalSecondary: 'Zelf de prijs berekenen',
   tile: { title: 'Maatkasten en dressings', text: 'Kasten tussen muren of onder een schuin dak, met indeling per module, houtsoort en prijsopbouw.' },
   leavesGroup: { title: 'Meubel en interieur', text: 'Configureer tafels, bureaus en volledige interieurs op model, materiaal, kleur en afmetingen.' },
@@ -185,8 +182,6 @@ const en: ProductPageCopy = {
   h1: 'Configurator for fitted wardrobes',
   heroSub:
     'Your customer draws a wardrobe between two walls or under a sloped ceiling, plans the inside and sees at once what it costs. As a cabinet maker or interior builder you start from a design that fits instead of a rough sketch on paper.',
-  heroCta: 'Show us your wardrobes',
-  heroDemoCta: 'Draw one yourself',
   heroImageAlt: 'Fitted wardrobe configurator with a light oak wardrobe under a sloped ceiling, with sizes and price',
   demo: {
     title: 'Draw a wardrobe under a sloped ceiling',
@@ -332,7 +327,6 @@ const en: ProductPageCopy = {
   ],
   finalTitle: 'Which wardrobe do you make most often?',
   finalText: 'Send us the drawing and the price of one wardrobe you have already fitted. Together we go through what it would look like as a configurator and what that takes.',
-  finalCta: 'Put it to us',
   finalSecondary: 'Work out the price yourself',
   tile: { title: 'Fitted wardrobes', text: 'Wardrobes between walls or under a sloped ceiling, with interior per module, wood and price breakdown.' },
   leavesGroup: { title: 'Furniture and interior', text: 'Configure tables, desks and complete interiors by model, material, colour and dimensions.' },

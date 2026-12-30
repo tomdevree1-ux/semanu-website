@@ -22,9 +22,18 @@ const COMPARE_TITLE = 'text-[clamp(24px,2.3vw,34px)] font-semibold leading-[1.15
 const COMPARE_LEAD = 'mt-6 rounded-[16px] px-5 py-4 text-[clamp(18px,1.4vw,21px)] leading-snug lg:min-h-[6.5rem]';
 const COMPARE_ROWS = 'mb-7 mt-3 divide-y text-[clamp(16px,1.15vw,18px)]';
 const COMPARE_RESULT = 'mt-auto border-t-2 pt-5 text-[clamp(17px,1.3vw,20px)] font-semibold leading-snug';
+// The same two buttons on every product page (Tom, 30 December 2026): a meeting, or straight to the price builder.
+const HERO_CTA: Record<string, { demo: string; price: string }> = {
+  nl: { demo: 'Plan een demo', price: 'Bereken uw prijs' },
+  en: { demo: 'Book a demo', price: 'Calculate your price' },
+  de: { demo: 'Demo vereinbaren', price: 'Ihren Preis berechnen' },
+  fr: { demo: 'Planifier une démo', price: 'Calculez votre prix' },
+  es: { demo: 'Reservar una demo', price: 'Calcule su precio' },
+};
 const Arrow = () => <span aria-hidden className="btn-arrow" />;
 
 export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; copy: ProductPageCopy; locale: string }) {
+  const hero = HERO_CTA[locale] ?? HERO_CTA.en;
   const media = c.media ?? page.media;
   const cta = (from: string) => ({ event: 'service_cta_clicked', eventParams: { service: `configurator_${page.slug}`, from } });
   return (
@@ -38,13 +47,11 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
             <p className="mt-[clamp(22px,2.2vw,34px)] max-w-[48ch] text-[clamp(17px,1.3vw,21px)] leading-[1.6] text-ink-soft">{c.heroSub}</p>
             <div className="mt-[clamp(28px,3vw,44px)] flex flex-wrap gap-3">
               <TrackedLink href={CTA_HREF} className="btn btn-primary" {...cta('hero')}>
-                {c.heroCta} <Arrow />
+                {hero.demo} <Arrow />
               </TrackedLink>
-              {page.demo && (
-                <TrackedLink href="#demo" className="btn btn-ghost-ink" {...cta('hero_demo')}>
-                  {c.heroDemoCta}
-                </TrackedLink>
-              )}
+              <TrackedLink href={`${CONFIGURATORS_PATH}#builder`} className="btn btn-ghost-ink" {...cta('hero_price')}>
+                {hero.price}
+              </TrackedLink>
             </div>
           </div>
           <div className="lg:col-span-7">
@@ -270,7 +277,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
             <p className="mt-5 max-w-[56ch] text-[clamp(17px,1.3vw,20px)] leading-[1.6] text-paper/85">{c.finalText}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <TrackedLink href={CTA_HREF} className="btn btn-spark" {...cta('final')}>
-                {c.finalCta} <Arrow />
+                {hero.demo} <Arrow />
               </TrackedLink>
               <TrackedLink href={`${CONFIGURATORS_PATH}#builder`} className="btn btn-ghost" {...cta('final_price')}>
                 {c.finalSecondary}

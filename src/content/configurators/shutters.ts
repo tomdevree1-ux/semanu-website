@@ -22,8 +22,6 @@ const nl: ProductPageCopy = {
   h1: 'Configurator voor rolluiken en screens',
   heroSub:
     'Uw klant of dealer geeft de dagmaat in en ziet zijn voorzetrolluik, inbouwrolluik of zip screen meteen in 3D op de gevel. U krijgt een aanvraag waarin kast, lamellen, doek en motor al berekend zijn.',
-  heroCta: 'Bespreek uw gamma',
-  heroDemoCta: 'Stel er zelf een samen',
   heroImageAlt: 'Configurator voor rolluiken en screens met een wit voorzetrolluik op een bakstenen gevel',
   demo: {
     title: 'Van dagmaat naar rolluik in zes stappen',
@@ -161,7 +159,6 @@ const nl: ProductPageCopy = {
   ],
   finalTitle: 'Stuur ons de fiche van één rolluik',
   finalText: 'Met één technische fiche en uw prijslijst tonen we in een gesprek van een half uur wat uw configurator zou berekenen.',
-  finalCta: 'Kies een moment',
   finalSecondary: 'Naar de rekentool',
   tile: { title: 'Rolluiken en screens', text: 'Van dagmaat tot kast, lamellen, doek en motor, met stuklijst en zaaglijst voor de werkplaats.' },
   leavesGroup: { title: 'Zonwering en buitenleven', text: 'Stel pergola’s, zonneschermen en buitenstructuren samen op maat, stof, kleur en montageoptie.' },
@@ -176,8 +173,6 @@ const en: ProductPageCopy = {
   h1: 'Configurator for roller shutters and screens',
   heroSub:
     'Your customer or dealer enters the size of the opening and sees a surface mounted shutter, a built in shutter or a zip screen on the wall in 3D. You receive an enquiry in which box, slats, fabric and motor are already worked out.',
-  heroCta: 'Discuss your range',
-  heroDemoCta: 'Design one yourself',
   heroImageAlt: 'Configurator for roller shutters and screens with a white surface mounted shutter on a brick wall',
   demo: {
     title: 'From opening to roller shutter in six steps',
@@ -315,7 +310,6 @@ const en: ProductPageCopy = {
   ],
   finalTitle: 'Send us the data sheet of one shutter',
   finalText: 'With one data sheet and your price list we can show you in a half hour call what your configurator would calculate.',
-  finalCta: 'Pick a time',
   finalSecondary: 'To the price calculator',
   tile: { title: 'Roller shutters and screens', text: 'From the opening to box, slats, fabric and motor, with a parts list and cutting list for the workshop.' },
   leavesGroup: { title: 'Sun shading and outdoor living', text: 'Compose pergolas, awnings and outdoor structures by size, fabric, colour and mounting option.' },
