@@ -55,7 +55,8 @@ export type ProductPageCopy = {
     title: string;
     text: string;
     before: { title: string; quote: string; rows: string[]; result: string };
-    after: { title: string; rows: { name: string; value: string }[]; result: string };
+    /** entered: how many of the first rows the customer filled in (default 1). */
+    after: { title: string; entered?: number; rows: { name: string; value: string }[]; result: string };
     steps: { title: string; text: string; image: { src: string; alt: string } }[];
     link: string;
     href: string;

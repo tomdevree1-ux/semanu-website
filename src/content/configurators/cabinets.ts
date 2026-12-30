@@ -92,15 +92,17 @@ const nl: ProductPageCopy = {
     title: 'Eén zolderkamer, twee manieren van werken',
     text: 'Een koppel wil een kast onder het dak van de slaapkamer. Links staat hoe die vraag nu bij u binnenkomt, rechts wat onze eigen demo er na enkele minuten van maakt.',
     before: {
-      title: 'Aan de telefoon: een ruwe schets',
+      title: 'Huidige manier van werken',
       quote: 'We zoeken een kast voor onze zolder. Ze is een dikke drie meter breed, aan één kant loopt het dak schuin.',
       rows: ['Hoe hoog is de lage kant?', 'Waar begint de schuinte?', 'Hoeveel hangruimte?', 'Welk hout en welk budget?'],
       result: 'U plant een bezoek in en tekent een eerste voorstel, zonder te weten of het budget klopt.',
     },
     after: {
-      title: 'Configurator: uitgewerkt ontwerp',
+      title: 'Aanvraag via configurator',
+      entered: 2,
       rows: [
-        { name: 'Wand', value: '320 cm breed' },
+        { name: 'Type kast', value: 'Inbouwkast' },
+        { name: 'Breedte kast', value: '320 cm' },
         { name: 'Plafond en lage kant', value: '250 en 120 cm' },
         { name: 'Schuin deel', value: '110 cm' },
         { name: 'Inhoud', value: '18 planken, 3 laden' },
@@ -242,15 +244,17 @@ const en: ProductPageCopy = {
     title: 'One attic bedroom, two ways of working',
     text: 'A couple wants a wardrobe under the roof of their bedroom. On the left is how that question reaches you now, on the right what our own demo makes of it in a few minutes.',
     before: {
-      title: 'On the phone: a rough sketch',
+      title: 'How you work today',
       quote: 'We need a wardrobe for our attic. It is just over three metres wide and the roof slopes on one side.',
       rows: ['How high is the knee wall?', 'Where does the slope start?', 'How much hanging space?', 'Which wood and what budget?'],
       result: 'You plan a visit and draw a first proposal, without knowing whether the budget is right.',
     },
     after: {
-      title: 'Configurator: a complete design',
+      title: 'Enquiry via the configurator',
+      entered: 2,
       rows: [
-        { name: 'Wall', value: '320 cm wide' },
+        { name: 'Wardrobe type', value: 'Built in' },
+        { name: 'Wardrobe width', value: '320 cm' },
         { name: 'Ceiling and knee', value: '250 and 120 cm' },
         { name: 'Sloped part', value: '110 cm' },
         { name: 'Inside', value: '18 shelves, 3 drawers' },

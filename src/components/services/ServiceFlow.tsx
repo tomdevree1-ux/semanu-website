@@ -310,11 +310,6 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
               {detail.integrations.logos && detail.integrations.logos.length > 0 && (
                 <LogoBand logos={detail.integrations.logos} tone="dark" className="mt-[clamp(32px,4vw,56px)]" />
               )}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </section>

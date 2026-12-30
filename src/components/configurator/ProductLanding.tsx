@@ -159,25 +159,30 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
               <div className={`${CARD} flex flex-col`}>
                 <h3 className={COMPARE_TITLE}>{c.ownCase.before.title}</h3>
                 <p className={`${COMPARE_LEAD} bg-paper font-medium text-navy`}>“{c.ownCase.before.quote}”</p>
-                <ul className={`${COMPARE_ROWS} divide-[var(--line)] text-ink-soft`}>
+                {/* The open questions, jotted down by hand: same pen as the whiteboard on the ERP page. */}
+                <ul className={`${COMPARE_ROWS} divide-[var(--line)] italic`}>
                   {c.ownCase.before.rows.map((r) => (
-                    <li key={r} className="flex gap-3 py-3"><span aria-hidden className="font-semibold text-mint-deep">?</span>{r}</li>
+                    <li key={r} className="py-3">
+                      <span className="inline-block origin-left -rotate-1 text-[clamp(18px,1.35vw,21px)] font-medium leading-[1.3] text-[#2b4a8b]">{r}</span>
+                    </li>
                   ))}
                 </ul>
                 <p className={`${COMPARE_RESULT} border-navy text-navy`}>{c.ownCase.before.result}</p>
               </div>
               <div className={`flex flex-col rounded-[24px] bg-navy text-white ${PAD}`}>
                 <h3 className={`${COMPARE_TITLE} !text-white`}>{c.ownCase.after.title}</h3>
-                {/* The first row is what the customer entered, the rows below it follow from that. */}
+                {/* The rows in the box are what the customer entered, the rows below follow from that. */}
                 <dl className="flex grow flex-col">
-                  {c.ownCase.after.rows.slice(0, 1).map((r) => (
-                    <div key={r.name} className={`${COMPARE_LEAD} flex flex-wrap items-center justify-between gap-x-6 bg-navy-soft`}>
-                      <dt className="text-paper/75">{r.name}</dt>
-                      <dd className="font-semibold text-white">{r.value}</dd>
-                    </div>
-                  ))}
+                  <div className={`${COMPARE_LEAD} flex flex-col justify-center gap-2 bg-navy-soft`}>
+                    {c.ownCase.after.rows.slice(0, c.ownCase.after.entered ?? 1).map((r) => (
+                      <div key={r.name} className="flex flex-wrap items-baseline justify-between gap-x-6">
+                        <dt className="text-paper/75">{r.name}</dt>
+                        <dd className="font-semibold text-white">{r.value}</dd>
+                      </div>
+                    ))}
+                  </div>
                   <div className={`${COMPARE_ROWS} divide-white/15`}>
-                    {c.ownCase.after.rows.slice(1).map((r) => (
+                    {c.ownCase.after.rows.slice(c.ownCase.after.entered ?? 1).map((r) => (
                       <div key={r.name} className="flex items-baseline justify-between gap-6 py-3">
                         <dt className="text-paper/75">{r.name}</dt>
                         <dd className="text-right font-semibold">{r.value}</dd>
