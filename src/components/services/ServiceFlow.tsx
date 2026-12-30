@@ -7,6 +7,7 @@
 
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
+import { LogoBand } from '@/components/LogoBand';
 import { BrandText } from '@/components/BrandText';
 import { PageNav } from '@/components/PageNav';
 import { TrackedLink } from '@/components/TrackedLink';
@@ -307,28 +308,8 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
 
               {/* Continuous logo band of known platforms (soft fade at both edges). */}
               {detail.integrations.logos && detail.integrations.logos.length > 0 && (
-                <div
-                  className="semanu-marquee relative mt-[clamp(32px,4vw,56px)] overflow-hidden"
-                  style={{
-                    maskImage:
-                      'linear-gradient(to right, transparent, var(--color-navy) 10%, var(--color-navy) 90%, transparent)',
-                    WebkitMaskImage:
-                      'linear-gradient(to right, transparent, var(--color-navy) 10%, var(--color-navy) 90%, transparent)',
-                  }}
-                >
-                  <div className="semanu-marquee-track flex w-max items-center gap-[clamp(32px,4vw,64px)] pr-[clamp(32px,4vw,64px)]">
-                    {[...detail.integrations.logos, ...detail.integrations.logos].map((logo, i) => (
-                      <span
-                        key={`${logo.name}-${i}`}
-                        aria-hidden={i >= detail.integrations!.logos!.length}
-                        className="shrink-0 whitespace-nowrap font-display text-[clamp(18px,1.7vw,26px)] font-semibold tracking-[-0.02em] text-white/45 transition-colors duration-200 hover:text-white/80"
-                      >
-                        {logo.src ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={logo.src} alt={logo.name} className="h-[clamp(20px,1.7vw,30px)] w-auto opacity-70" />
-                        ) : (
-                          logo.name
-                        )}
+                <LogoBand logos={detail.integrations.logos} tone="dark" className="mt-[clamp(32px,4vw,56px)]" />
+              )}
                       </span>
                     ))}
                   </div>

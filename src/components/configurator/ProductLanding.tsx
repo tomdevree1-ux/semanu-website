@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { BrandText } from '@/components/BrandText';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { LogoBand } from '@/components/LogoBand';
 import { PageNav } from '@/components/PageNav';
 import { TrackedLink } from '@/components/TrackedLink';
 import { CONFIGURATORS_PATH } from '@/content/configurators';
@@ -136,14 +137,10 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
       {/* 6. Integrations and ownership */}
       <section id="integrations" className={`${SECTION} scroll-mt-16`}>
         <div className="container-site grid gap-5 lg:grid-cols-3">
-          <div className={`${CARD} lg:col-span-2`}>
+          <div className={`${CARD} min-w-0 lg:col-span-2`}>
             <h2 className={CARD_H2}>{c.integrationTitle}</h2>
             <p className={LEAD}>{c.integrationText}</p>
-            <ul className="mt-7 flex flex-wrap gap-2.5">
-              {c.integrationSystems.map((s) => (
-                <li key={s} className="rounded-xl bg-paper px-4 py-2.5 text-[16px] font-semibold text-navy">{s}</li>
-              ))}
-            </ul>
+            <LogoBand logos={c.integrationSystems.map((name) => ({ name }))} tone="light" className="mt-[clamp(28px,3vw,44px)]" />
           </div>
           <div className={`rounded-[24px] bg-mint/20 ${PAD}`}>
             <h2 className={CARD_H2}>{c.ownerTitle}</h2>
