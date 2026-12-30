@@ -132,6 +132,28 @@
    later phases; the demo home page already uses them.
    ============================================================ */
 @layer components {
+  /* Tables in a blog: one rounded white card with lines between the rows, like the tables in the
+     order form (Tom, 30 December 2026). Scrolls sideways inside the card on a small screen. */
+  .blog-body table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block: 28px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .blog-body th, .blog-body td { padding: 13px 20px; text-align: left; vertical-align: top; }
+  .blog-body th { background: var(--color-navy); color: #fff; font-weight: 600; }
+  .blog-body td { border-top: 1px solid var(--line); }
+  .blog-body tbody tr:first-child td { border-top: 0; }
+  .blog-body td:first-child { color: var(--color-navy); font-weight: 500; }
+
   .container-site {
     max-width: var(--container-site);
     margin-inline: auto;

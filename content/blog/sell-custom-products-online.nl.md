@@ -9,7 +9,7 @@ cover: "/blog/sell-custom-products-online-cover-2.jpg"
 coverAlt: "Laptop op een houten werkbank in een paardenstal, met de 3D-configurator van Geert en Henk op het scherm"
 ---
 
-Een schroef of een stoel leg je in een winkelmandje. Een stal, een poort of een kast op maat niet zomaar. De prijs hangt af van de maten, het land en het adres en een fout zie je pas als het product er staat. Toch kan het. In dit artikel lees je wanneer je dat toelaat en wanneer je beter eerst een offerte stuurt.
+Een schroef of een stoel leg je in een winkelmandje. Een stal, een poort of een kast op maat? Not so much! De prijs hangt af van de maten, het land en het adres en een fout zie je pas als het product er staat. Toch kan het. In dit artikel lees je wanneer je dat toelaat en wanneer je beter eerst een offerte stuurt.
 
 **Kort gezegd:** laat een klant meteen bestellen als elke keuze die hij kan maken ook echt gebouwd kan worden en als de prijs volledig is, met btw en levering erbij. Ontbreekt een van die twee, laat hem dan online samenstellen en stuur een offerte. Je kunt ook beide aanbieden en boven een bepaald bedrag altijd een offerte vragen.
 

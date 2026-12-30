@@ -8,7 +8,7 @@ import type { CaseCopy, CaseStudy } from './caseStudies';
 // feature cards. Check every function in the project itself: only what is built and works.
 // Rules (Tom, 30 December 2026): with a configurator the hero shows one nice example per type, taken from the same
 // viewpoint (`moreImages`, a fade every 3.2 seconds without buttons). The exported documents go in `documents` and slide on by themselves,
-// the quote as a whole page (`wholePage`). Blur every amount and bank detail. Say nothing about ownership of the code when the
+// the quote as a whole page (`wholePage`). Blur every amount and bank detail, and the articles in a parts list a little. Say nothing about ownership of the code when the
 // client has a subscription. Leave `moreImages` or `documents` out when there is nothing to show. No Google review: leave `review` out, the section then stays away.
 
 const NL: CaseCopy = {

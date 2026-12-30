@@ -9,7 +9,7 @@ cover: "/blog/sell-custom-products-online-cover-2.jpg"
 coverAlt: "Laptop on a wooden workbench in a horse stable, showing the 3D configurator of Geert en Henk"
 ---
 
-A screw or a chair goes into a shopping basket. A stable, a gate or a fitted wardrobe does not go there so easily. The price depends on the sizes, the country and the address and you only see a mistake once the product is standing there. Still, it can be done. This article explains when to allow it and when to send a quote first.
+A screw or a chair goes into a shopping basket. A stable, a gate or a fitted wardrobe? Not so much! The price depends on the sizes, the country and the address and you only see a mistake once the product is standing there. Still, it can be done. This article explains when to allow it and when to send a quote first.
 
 **In short:** let a customer order right away when every choice on offer can really be built and when the price is complete, with VAT and delivery included. If one of the two is missing, let them design online and send a quote. You can also offer both and always ask for a quote above a certain amount.
 

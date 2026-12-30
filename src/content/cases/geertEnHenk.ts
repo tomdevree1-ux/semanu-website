@@ -11,7 +11,7 @@ const dir = '/references/geert-en-henk';
 const docs = (names: [string, string, string], alts: [string, string, string]) => [
   { name: names[0], src: `${dir}/quote.jpg`, full: `${dir}/quote-full.webp`, wholePage: true, alt: alts[0] },
   { name: names[1], src: `${dir}/drawing.jpg`, full: `${dir}/drawing-full.webp`, alt: alts[1] },
-  { name: names[2], src: `${dir}/parts.jpg`, alt: alts[2] },
+  { name: names[2], src: `${dir}/parts-2.jpg`, alt: alts[2] },
 ];
 
 const nl: CaseCopy = {
@@ -45,7 +45,7 @@ const nl: CaseCopy = {
   ],
   documents: {
     title: 'Drie documenten bij elke aanvraag',
-    text: 'Dit is een Texas met vier boxen van een verzonnen klant. Offerte, tekening en stuklijst komen uit hetzelfde model als het 3D-beeld. De bedragen hebben we onleesbaar gemaakt.',
+    text: 'Dit is een Texas met vier boxen van een verzonnen klant. Offerte, tekening en stuklijst komen uit hetzelfde model als het 3D-beeld. Bedragen en artikels hebben we onleesbaar gemaakt.',
     items: docs(['Offerte', 'Technische tekening', 'Stuklijst'], ['Offerte van Geert en Henk voor een Texas buitenstal met een regel en een foto per box, bedragen onleesbaar gemaakt', 'Technische tekening van een buitenstal van 12,2 meter met aanzichten, doorsnedes en 3D-beelden met en zonder dak', 'Stuklijst van een buitenstal met positie, aantal, artikelnummer, materiaal en gewicht']),
   },
   focus: { title: 'Getekend zoals hij gebouwd wordt', text: 'De modellen vertrekken van de CAD-onderdelen van de engineer van Geert en Henk. Wat de klant op zijn scherm ziet, bestaat uit dezelfde onderdelen als de stuklijst.', tags: ['Model', 'Aantal boxen', 'Maten', 'Voorwand', 'Tussenwand', 'Planken', 'Dak', 'Dakgoot'] },
@@ -93,7 +93,7 @@ const en: CaseCopy = {
   ],
   documents: {
     title: 'Three documents with every request',
-    text: 'This is a Texas with four boxes for a fictional customer, in Dutch. Quote, drawing and parts list come from the same model as the 3D view. We made the amounts unreadable.',
+    text: 'This is a Texas with four boxes for a fictional customer, in Dutch. Quote, drawing and parts list come from the same model as the 3D view. We made the amounts and articles unreadable.',
     items: docs(['Quote', 'Technical drawing', 'Parts list'], ['Quote of Geert en Henk for a Texas outdoor stable with a line and a photo per box, amounts made unreadable', 'Technical drawing of an outdoor stable of 12.2 metres with elevations, sections and 3D views with and without roof', 'Parts list of an outdoor stable with position, quantity, article number, material and weight']),
   },
   focus: { title: 'Drawn the way it is built', text: 'The models start from the CAD parts of the engineer at Geert en Henk. What the customer sees on screen consists of the same parts as the parts list.', tags: ['Model', 'Number of boxes', 'Sizes', 'Front wall', 'Partition', 'Planks', 'Roof', 'Gutter'] },
@@ -141,7 +141,7 @@ const de: CaseCopy = {
   ],
   documents: {
     title: 'Drei Dokumente bei jeder Anfrage',
-    text: 'Das ist ein Texas mit vier Boxen für einen erfundenen Kunden, auf Niederländisch. Angebot, Zeichnung und Stückliste stammen aus demselben Modell wie die 3D-Ansicht. Die Beträge haben wir unkenntlich gemacht.',
+    text: 'Das ist ein Texas mit vier Boxen für einen erfundenen Kunden, auf Niederländisch. Angebot, Zeichnung und Stückliste stammen aus demselben Modell wie die 3D-Ansicht. Beträge und Artikel haben wir unkenntlich gemacht.',
     items: docs(['Angebot', 'Technische Zeichnung', 'Stückliste'], ['Angebot von Geert en Henk für einen Texas Außenstall mit einer Zeile und einem Foto pro Box, Beträge unkenntlich gemacht', 'Technische Zeichnung eines Außenstalls von 12,2 Metern mit Ansichten, Schnitten und 3D-Bildern mit und ohne Dach', 'Stückliste eines Außenstalls mit Position, Menge, Artikelnummer, Material und Gewicht']),
   },
   focus: { title: 'Gezeichnet, wie er gebaut wird', text: 'Die Modelle beruhen auf den CAD-Teilen des Konstrukteurs von Geert en Henk. Was der Kunde am Bildschirm sieht, besteht aus denselben Teilen wie die Stückliste.', tags: ['Modell', 'Anzahl Boxen', 'Maße', 'Vorderwand', 'Trennwand', 'Bretter', 'Dach', 'Dachrinne'] },
@@ -189,7 +189,7 @@ const fr: CaseCopy = {
   ],
   documents: {
     title: 'Trois documents pour chaque demande',
-    text: 'Voici une Texas de quatre boxes pour un client fictif, en néerlandais. Devis, dessin et nomenclature viennent du même modèle que la vue 3D. Nous avons rendu les montants illisibles.',
+    text: 'Voici une Texas de quatre boxes pour un client fictif, en néerlandais. Devis, dessin et nomenclature viennent du même modèle que la vue 3D. Nous avons rendu les montants et les articles illisibles.',
     items: docs(['Devis', 'Dessin technique', 'Nomenclature'], ['Devis de Geert en Henk pour une écurie Texas avec une ligne et une photo par box, montants rendus illisibles', 'Dessin technique d’une écurie de 12,2 mètres avec élévations, coupes et vues 3D avec et sans toit', 'Nomenclature d’une écurie avec position, quantité, référence, matériau et poids']),
   },
   focus: { title: 'Dessinée comme elle est construite', text: 'Les modèles partent des pièces CAO de l’ingénieur de Geert en Henk. Ce que le client voit à l’écran se compose des mêmes pièces que la nomenclature.', tags: ['Modèle', 'Nombre de boxes', 'Dimensions', 'Façade', 'Cloison', 'Planches', 'Toit', 'Gouttière'] },
@@ -237,7 +237,7 @@ const es: CaseCopy = {
   ],
   documents: {
     title: 'Tres documentos con cada solicitud',
-    text: 'Esta es una Texas de cuatro boxes para un cliente ficticio, en neerlandés. Presupuesto, plano y lista de piezas salen del mismo modelo que la vista 3D. Hemos hecho ilegibles los importes.',
+    text: 'Esta es una Texas de cuatro boxes para un cliente ficticio, en neerlandés. Presupuesto, plano y lista de piezas salen del mismo modelo que la vista 3D. Hemos hecho ilegibles los importes y los artículos.',
     items: docs(['Presupuesto', 'Plano técnico', 'Lista de piezas'], ['Presupuesto de Geert en Henk para una cuadra Texas con una línea y una foto por box, importes ilegibles', 'Plano técnico de una cuadra de 12,2 metros con alzados, secciones y vistas 3D con y sin techo', 'Lista de piezas de una cuadra con posición, cantidad, referencia, material y peso']),
   },
   focus: { title: 'Dibujada tal como se construye', text: 'Los modelos parten de las piezas CAD del ingeniero de Geert en Henk. Lo que el cliente ve en pantalla se compone de las mismas piezas que la lista.', tags: ['Modelo', 'Número de boxes', 'Medidas', 'Frente', 'Tabique', 'Tablas', 'Techo', 'Canalón'] },

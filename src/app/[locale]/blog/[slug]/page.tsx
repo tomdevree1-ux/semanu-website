@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -119,17 +120,17 @@ export default async function BlogPostPage({
             ← {t('back')}
           </Link>
           {meta.cover ? (
-            // SVG cover: a raw <img> with explicit dimensions is the right call —
-            // next/image does not optimise SVG and would need dangerouslyAllowSVG.
-            // width/height reserve the 1200×520 box so the cover cannot shift the
-            // layout while it loads (CLS), and a real alt replaces the empty one.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            // Sized for the screen, so it also arrives quickly on a weak connection. An SVG goes through
+            // untouched: next/image does not optimise it.
+            <Image
               src={meta.cover}
               alt={meta.coverAlt || meta.title}
-              width={1200}
-              height={meta.coverTall ? 675 : 520}
-              className={`mt-6 h-auto w-full rounded-lg object-cover ${meta.coverTall ? 'aspect-[16/9]' : 'aspect-[1200/520]'}`}
+              width={1600}
+              height={meta.coverTall ? 900 : 693}
+              priority
+              unoptimized={meta.cover.endsWith('.svg')}
+              sizes="(min-width:1400px) 1300px, 92vw"
+              className={`mt-6 h-auto w-full rounded-lg bg-paper-2 object-cover ${meta.coverTall ? 'aspect-[16/9]' : 'aspect-[1200/520]'}`}
             />
           ) : null}
         </div>
@@ -139,8 +140,7 @@ export default async function BlogPostPage({
 
           <div className="mt-6 flex items-center gap-3">
             {meta.authorImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={meta.authorImage}
                 alt={meta.author}
                 width={44}
@@ -168,14 +168,13 @@ export default async function BlogPostPage({
           <div className="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
           <div className="min-w-0 max-w-[820px]">
           <div
-            className="space-y-4 [&_h2]:scroll-mt-28 leading-relaxed text-ink-soft [&_a]:text-red [&_a]:underline [&_h2]:mt-9 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1 [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-ink [&_blockquote]:border-l-4 [&_blockquote]:border-[var(--line)] [&_blockquote]:pl-4 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:border-collapse [&_table]:text-sm [&_th]:border [&_th]:border-[var(--line)] [&_th]:bg-white [&_th]:p-2 [&_th]:text-left [&_th]:text-ink [&_td]:border [&_td]:border-[var(--line)] [&_td]:p-2 [&_td]:align-top"
+            className="blog-body space-y-4 [&_h2]:scroll-mt-28 leading-relaxed text-ink-soft [&_a]:text-red [&_a]:underline [&_h2]:mt-9 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1 [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-ink [&_blockquote]:border-l-4 [&_blockquote]:border-[var(--line)] [&_blockquote]:pl-4"
             dangerouslySetInnerHTML={{ __html: post.html }}
           />
 
           <div className="mt-14 flex items-start gap-4 rounded-lg border border-[var(--line)] bg-white p-6">
             {meta.authorImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={meta.authorImage}
                 alt={t('authorName')}
                 width={52}
