@@ -14,7 +14,7 @@ const docs = (names: [string, string, string], alts: [string, string, string]) =
 const nl: CaseCopy = {
   metaTitle: 'Case Geert en Henk: 3D-configurator voor buitenstallen',
   metaDescription: 'Hoe klanten van Geert en Henk hun buitenstal samenstellen in 3D, met prijs, btw en transport, offerte, technische tekening en stuklijst.',
-  h1: 'Een buitenstal op maat samenstellen, prijzen en bestellen in 3D',
+  h1: 'Een buitenstal op maat samenstellen in 3D',
   intro: 'Geert en Henk maakt buitenstallen voor paarden in Mill, Nederland. semanu bouwde een 3D-configurator waarin klanten hun eigen stal samenstellen en meteen de prijs zien, tot en met het transport.',
   imageAlt: 'Configurator van Geert en Henk met een buitenstal van vier boxen in 3D en de keuzes voor het aantal boxen, de diepte en de breedte',
   problemTitle: 'Geen twee stallen zijn gelijk',
@@ -63,7 +63,7 @@ const nl: CaseCopy = {
 const en: CaseCopy = {
   metaTitle: 'Case Geert en Henk: 3D configurator for horse stables',
   metaDescription: 'How customers of Geert en Henk design their outdoor stable in 3D, with price, VAT and transport, a quote, a technical drawing and a parts list.',
-  h1: 'Design, price and order a made to measure outdoor stable in 3D',
+  h1: 'Design a made to measure outdoor stable in 3D',
   intro: 'Geert en Henk makes outdoor stables for horses in Mill, the Netherlands. semanu built a 3D configurator in which customers put together their own stable and see the price at once, transport included.',
   imageAlt: 'Configurator of Geert en Henk with an outdoor stable of four boxes in 3D and the choices for number of boxes, depth and width',
   problemTitle: 'No two stables are the same',
@@ -112,7 +112,7 @@ const en: CaseCopy = {
 const de: CaseCopy = {
   metaTitle: 'Case Geert en Henk: 3D-Konfigurator für Außenboxen',
   metaDescription: 'Wie Kunden von Geert en Henk ihren Pferdestall in 3D planen, mit Preis, MwSt. und Transport, Angebot, technischer Zeichnung und Stückliste.',
-  h1: 'Einen Pferdestall nach Maß in 3D planen, berechnen und bestellen',
+  h1: 'Einen Pferdestall nach Maß in 3D planen',
   intro: 'Geert en Henk baut Außenställe für Pferde in Mill in den Niederlanden. semanu entwickelte einen 3D-Konfigurator, in dem Kunden ihren eigenen Stall zusammenstellen und sofort den Preis samt Transport sehen.',
   imageAlt: 'Konfigurator von Geert en Henk mit einem Außenstall mit vier Boxen in 3D und der Auswahl von Boxenzahl, Tiefe und Breite',
   problemTitle: 'Kein Stall gleicht dem anderen',
@@ -161,7 +161,7 @@ const de: CaseCopy = {
 const fr: CaseCopy = {
   metaTitle: 'Cas Geert en Henk : configurateur 3D de boxes à chevaux',
   metaDescription: 'Comment les clients de Geert en Henk composent leur écurie en 3D, avec prix, TVA et transport, devis, dessin technique et nomenclature.',
-  h1: 'Composer, chiffrer et commander une écurie sur mesure en 3D',
+  h1: 'Composer une écurie sur mesure en 3D',
   intro: 'Geert en Henk fabrique des boxes extérieurs pour chevaux à Mill, aux Pays-Bas. semanu a créé un configurateur 3D dans lequel les clients composent leur propre écurie et voient aussitôt le prix, transport compris.',
   imageAlt: 'Configurateur de Geert en Henk avec une écurie de quatre boxes en 3D et le choix du nombre de boxes, de la profondeur et de la largeur',
   problemTitle: 'Aucune écurie ne ressemble à une autre',
@@ -210,7 +210,7 @@ const fr: CaseCopy = {
 const es: CaseCopy = {
   metaTitle: 'Caso Geert en Henk: configurador 3D de cuadras',
   metaDescription: 'Cómo los clientes de Geert en Henk diseñan su cuadra en 3D, con precio, IVA y transporte, presupuesto, plano técnico y lista de piezas.',
-  h1: 'Diseñar, calcular y pedir una cuadra a medida en 3D',
+  h1: 'Diseñar una cuadra a medida en 3D',
   intro: 'Geert en Henk fabrica cuadras exteriores para caballos en Mill, Países Bajos. semanu creó un configurador 3D en el que los clientes componen su propia cuadra y ven al momento el precio, con el transporte incluido.',
   imageAlt: 'Configurador de Geert en Henk con una cuadra exterior de cuatro boxes en 3D y la elección del número de boxes, la profundidad y el ancho',
   problemTitle: 'No hay dos cuadras iguales',
