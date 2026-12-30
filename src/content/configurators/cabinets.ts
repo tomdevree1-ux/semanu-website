@@ -21,7 +21,7 @@ const nl: ProductPageCopy = {
   serviceName: 'Configurator voor maatkasten',
   h1: 'Configurator voor maatkasten',
   heroSub:
-    'Uw klant tekent zijn kast tussen twee muren of onder een schuin dak, deelt ze vanbinnen in en ziet meteen wat ze kost. U begint als kastenmaker of interieurbouwer aan een ontwerp dat past in plaats van aan een schets op een servet.',
+    'Uw klant tekent zijn kast tussen twee muren of onder een schuin dak, deelt ze vanbinnen in en ziet meteen wat ze kost. U begint als kastenmaker of interieurbouwer aan een ontwerp dat past in plaats van aan een ruwe schets op papier.',
   heroCta: 'Toon ons uw kasten',
   heroDemoCta: 'Teken zelf een kast',
   heroImageAlt: 'Configurator voor maatkasten met een kast in lichte eik onder een schuin dak, met maten en prijs',
@@ -171,7 +171,7 @@ const en: ProductPageCopy = {
   serviceName: 'Configurator for fitted wardrobes',
   h1: 'Configurator for fitted wardrobes',
   heroSub:
-    'Your customer draws a wardrobe between two walls or under a sloped ceiling, plans the inside and sees at once what it costs. As a cabinet maker or interior builder you start from a design that fits instead of a sketch on a napkin.',
+    'Your customer draws a wardrobe between two walls or under a sloped ceiling, plans the inside and sees at once what it costs. As a cabinet maker or interior builder you start from a design that fits instead of a rough sketch on paper.',
   heroCta: 'Show us your wardrobes',
   heroDemoCta: 'Draw one yourself',
   heroImageAlt: 'Fitted wardrobe configurator with a light oak wardrobe under a sloped ceiling, with sizes and price',
