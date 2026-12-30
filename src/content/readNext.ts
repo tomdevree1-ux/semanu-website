@@ -8,6 +8,7 @@ const CONFIGURATOR_POSTS = ['3d-configurator-cost', 'configurator-to-production'
 export const READ_NEXT = {
   configurators: CONFIGURATOR_POSTS,
   product: CONFIGURATOR_POSTS,
+  configuratorCase: ['sell-custom-products-online', 'configurator-to-production'],
   businessSoftware: ['erp-integration-mistakes', 'ai-roadmap', 'erp-total-cost-of-ownership'],
   customErp: ['erp-total-cost-of-ownership', 'erp-integration-mistakes', 'build-or-outsource-software-ai'],
 } satisfies Record<string, string[]>;

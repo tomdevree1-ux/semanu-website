@@ -1,3 +1,4 @@
+import { CASE_STUDIES } from '@/content/caseStudies';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -144,10 +145,12 @@ export function isPostPublished(locale: string, slug: string): boolean {
  */
 function unlinkUnpublished(html: string, locale: string): string {
   const published = new Set(getAllPosts(locale).map((p) => p.slug));
+  // A case that is still a draft counts as not published either.
+  const drafts = CASE_STUDIES.filter((c) => env.isProduction && c.draft).map((c) => `/references/${c.slug}"`);
   const link = /<a href="(?:\/[a-z]{2})?\/blog\/([^"#?/]+)"[^>]*>([\s\S]*?)<\/a>/g;
   const pointsAtUnpublished = (fragment: string) =>
     [...fragment.matchAll(link)].some((m) => !published.has(m[1]));
   return html
-    .replace(/<p>[\s\S]*?<\/p>\n?/g, (para) => (pointsAtUnpublished(para) ? '' : para))
+    .replace(/<p>[\s\S]*?<\/p>\n?/g, (para) => (pointsAtUnpublished(para) || drafts.some((d) => para.includes(d)) ? '' : para))
     .replace(link, (match, slug: string, text: string) => (published.has(slug) ? match : text));
 }

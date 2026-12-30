@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { SiteShell } from '@/components/SiteShell';
 import { CARD, CARD_H2, CARD_TEXT, CARD_TITLE, DARK_GRADIENT, FeatureCard, GRID, H2, LEAD, PAD, SECTION } from '@/components/configurator/landingParts';
 import { DocScroll } from '@/components/configurator/DocScroll';
+import { ReadNext } from '@/components/services/ReadNext';
 import { FlowLine } from '@/components/services/FlowLine';
 import { TrackedLink } from '@/components/TrackedLink';
 import { publishedCases, REVIEW_COPY, type CaseLocale, type CaseReview } from '@/content/caseStudies';
@@ -197,6 +198,12 @@ export default async function CasePage({ params }: Props) {
           </dl>
         </div>
       </section>
+
+      {study.service === '/services/3d-configurators' && (
+        <section className={SECTION}>
+          <div className="container-site"><ReadNext locale={locale} page="configuratorCase" /></div>
+        </section>
+      )}
 
       <section className="bg-paper pb-[clamp(56px,7vw,104px)] pt-[clamp(36px,4.6vw,68px)]">
         <div className="container-site">

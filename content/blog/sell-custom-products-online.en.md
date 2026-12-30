@@ -9,7 +9,7 @@ cover: "/blog/sell-custom-products-online-cover.jpg"
 coverAlt: "Outdoor stable of four boxes in a 3D configurator, with the roof taken off and the choices for planks and roofing"
 ---
 
-A screw or a chair goes into a shopping basket. A stable, a gate or a fitted wardrobe does not go there so easily. The price depends on the sizes, the country and the address and you only see a mistake once the product is standing there. Still, customers order for themselves more and more often. This article explains when to allow it and when to send a quote first.
+A screw or a chair goes into a shopping basket. A stable, a gate or a fitted wardrobe does not go there so easily. The price depends on the sizes, the country and the address and you only see a mistake once the product is standing there. Still, it can be done. This article explains when to allow it and when to send a quote first.
 
 **In short:** let a customer order right away when every choice on offer can really be built and when the price is complete, with VAT and delivery included. If one of the two is missing, let them design online and send a quote. You can also offer both and always ask for a quote above a certain amount.
 
@@ -59,7 +59,9 @@ After that there are two ways to go: a quote by email or an order in the online 
 
 ![Technical drawing of the same stable, with elevations, sections and 3D views](/references/geert-en-henk/drawing.jpg)
 
-That last part makes the difference. A shop that passes on an order as one long text only moves the work to your production planning. How to do that better is explained in [from configurator to production](/en/blog/configurator-to-production).
+How that configurator is put together is described in the [Geert en Henk case](/en/references/geert-en-henk).
+
+Those documents make the difference. A shop that passes on an order as one long text only moves the work to your production planning. How to do that better is explained in [from configurator to production](/en/blog/configurator-to-production).
 
 ## How to start
 

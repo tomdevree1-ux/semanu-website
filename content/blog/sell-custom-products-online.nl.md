@@ -9,7 +9,7 @@ cover: "/blog/sell-custom-products-online-cover.jpg"
 coverAlt: "Buitenstal van vier boxen in een 3D-configurator, met het dak eraf en de keuzes voor planken en dakbedekking"
 ---
 
-Een schroef of een stoel leg je in een winkelmandje. Een stal, een poort of een kast op maat niet zomaar. De prijs hangt af van de maten, het land en het adres en een fout zie je pas als het product er staat. Toch bestellen klanten steeds vaker zelf. In dit artikel lees je wanneer je dat toelaat en wanneer je beter eerst een offerte stuurt.
+Een schroef of een stoel leg je in een winkelmandje. Een stal, een poort of een kast op maat niet zomaar. De prijs hangt af van de maten, het land en het adres en een fout zie je pas als het product er staat. Toch kan het. In dit artikel lees je wanneer je dat toelaat en wanneer je beter eerst een offerte stuurt.
 
 **Kort gezegd:** laat een klant meteen bestellen als elke keuze die hij kan maken ook echt gebouwd kan worden en als de prijs volledig is, met btw en levering erbij. Ontbreekt een van die twee, laat hem dan online samenstellen en stuur een offerte. Je kunt ook beide aanbieden en boven een bepaald bedrag altijd een offerte vragen.
 
@@ -59,7 +59,9 @@ Daarna kan hij twee kanten uit: een offerte in zijn mailbox of een bestelling in
 
 ![Technische tekening van dezelfde stal, met aanzichten, doorsnedes en 3D-beelden](/references/geert-en-henk/drawing.jpg)
 
-Dat laatste maakt het verschil. Een webshop die een bestelling doorstuurt als een lange tekst, verplaatst het werk naar je werkvoorbereiding. Hoe dat beter kan, lees je in [van configurator naar productie](/nl/blog/configurator-to-production).
+Hoe die configurator is opgebouwd, lees je in de [case van Geert en Henk](/nl/references/geert-en-henk).
+
+Die documenten maken het verschil. Een webshop die een bestelling doorstuurt als een lange tekst, verplaatst het werk naar je werkvoorbereiding. Hoe dat beter kan, lees je in [van configurator naar productie](/nl/blog/configurator-to-production).
 
 ## Zo begin je
 
