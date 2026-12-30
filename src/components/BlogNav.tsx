@@ -4,15 +4,16 @@ import { useActiveSection, type PageNavItem } from './PageNav';
 
 /**
  * The chapters of a blog in a column of their own, left of the article (Tom, 30 December 2026):
- * always there with the full names, so it never opens over the text. Same look as PageNav.
+ * below the photo with the full names, so it never opens over the text. Same look as PageNav and
+ * the same moment: it appears once the visitor scrolls.
  */
 export function BlogNav({ title, items }: { title: string; items: PageNavItem[] }) {
-  const { active } = useActiveSection(items);
+  const { active, shown } = useActiveSection(items);
 
   return (
     <nav
       aria-label={title}
-      className="sticky top-28 max-h-[calc(100vh-140px)] overflow-y-auto rounded-[16px] border border-[var(--line)] bg-white p-2 [scrollbar-width:thin]"
+      className={`sticky top-28 max-h-[calc(100vh-140px)] overflow-y-auto rounded-[16px] border border-[var(--line)] bg-white p-2 [scrollbar-width:thin] transition-[opacity,visibility] duration-200 ${shown ? 'visible opacity-100' : 'invisible opacity-0'}`}
     >
       <ul className="flex flex-col">
         {items.map(({ id, label }) => {

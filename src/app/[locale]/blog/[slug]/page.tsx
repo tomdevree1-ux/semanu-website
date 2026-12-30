@@ -116,13 +116,7 @@ export default async function BlogPostPage({
     <SiteShell>
       <JsonLd data={[articleLd, breadcrumbLd]} />
       <article className="bg-paper text-ink">
-        <div className={`container-site pb-20 pt-14 ${hasNav ? 'lg:grid lg:grid-cols-[clamp(240px,21vw,300px)_minmax(0,1fr)] lg:gap-x-[clamp(32px,3.4vw,56px)]' : ''}`}>
-          {hasNav && (
-            <aside className="hidden lg:block">
-              <BlogNav title={t('toc')} items={post.headings.map((h) => ({ id: h.id, label: shortHeading(h.text) }))} />
-            </aside>
-          )}
-          <div className="min-w-0">
+        <div className="container-site pt-14">
           <Link
             href="/blog"
             className="text-sm text-red hover:underline"
@@ -139,12 +133,21 @@ export default async function BlogPostPage({
               height={meta.coverTall ? 900 : 693}
               priority
               unoptimized={meta.cover.endsWith('.svg')}
-              sizes="(min-width:1024px) 72vw, 92vw"
+              sizes="(min-width:1400px) 1300px, 92vw"
               className={`mt-6 h-auto w-full rounded-lg bg-paper-2 object-cover ${meta.coverTall ? 'aspect-[16/9]' : 'aspect-[1200/520]'}`}
             />
           ) : null}
+        </div>
 
-          <h1 className="h2 mt-10 max-w-5xl">{meta.title}</h1>
+        {/* The photo over the full width, below it the chapters on the left and the article on the right. */}
+        <div className={`container-site pb-20 pt-10 ${hasNav ? 'lg:grid lg:grid-cols-[clamp(240px,21vw,300px)_minmax(0,1fr)] lg:gap-x-[clamp(32px,3.4vw,56px)]' : ''}`}>
+          {hasNav && (
+            <aside className="hidden lg:block">
+              <BlogNav title={t('toc')} items={post.headings.map((h) => ({ id: h.id, label: shortHeading(h.text) }))} />
+            </aside>
+          )}
+          <div className="min-w-0">
+          <h1 className="h2 max-w-5xl">{meta.title}</h1>
 
           <div className="mt-6 flex items-center gap-3">
             {meta.authorImage ? (
