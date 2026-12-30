@@ -92,6 +92,10 @@ Controle na wijzigingen: `npx tsc --noEmit`, `npm test`, pariteit van de vijf be
   geen vaste titels als "Offerte als pdf" hergebruiken. `src/content/configurators/uniqueness.ts` bewaakt dit in de tests (titels,
   vragen, beelden, hoogstens 15% dezelfde tekst) en het SEO-script weigert bij live gelijke H1's op de hele site en gelijke
   tussentitels op dienst- en productpagina's. Zonder eigen demo geen pagina.
+- **Tempo en nuance (Tom, 30 december 2026):** Claude bepaalt wanneer een productpagina of blog live gaat: hoogstens één nieuwe pagina per week,
+  een productpagina om de drie weken en pas als Google de vorige heeft opgenomen. Eerst nl en en, andere talen als er vertoningen zijn. Elke
+  pagina heeft één eigen zoekvraag, invalshoek en demo. Lijken twee producten te veel op elkaar (terrassen en balkons), dan komt er één
+  pagina. De livegang zelf blijft op "ja live website". Kalender: projectdocument `claude/to-do-tom.md`.
 - **Interne links bij elke blog (Tom, 23 december 2026):** elke nieuwe blog linkt naar minstens één dienstpagina en één
   verwante blog en krijgt zelf een link vanuit minstens twee oudere blogs, telkens op een plaats waar het de lezer helpt en
   met een ankertekst die de bestemming beschrijft. Zet een link naar een geplande blog in een eigen alinea: die alinea blijft
