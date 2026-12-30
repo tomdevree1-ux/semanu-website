@@ -9,7 +9,7 @@ import type { CaseCopy, CaseStudy } from '../caseStudies';
 // boxes 153,425,664. Not counted: accessories, delivery and the 4.0 m size, which is not on sale yet.
 const dir = '/references/geert-en-henk';
 const docs = (names: [string, string, string], alts: [string, string, string]) => [
-  { name: names[0], src: `${dir}/quote.jpg`, full: `${dir}/quote-full.webp`, alt: alts[0] },
+  { name: names[0], src: `${dir}/quote.jpg`, full: `${dir}/quote-full.webp`, wholePage: true, alt: alts[0] },
   { name: names[1], src: `${dir}/drawing.jpg`, full: `${dir}/drawing-full.webp`, alt: alts[1] },
   { name: names[2], src: `${dir}/parts.jpg`, alt: alts[2] },
 ];
