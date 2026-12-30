@@ -72,7 +72,7 @@ const nl: ProductPageCopy = {
     {
       title: 'Technische tekening met maatlijnen',
       text: 'Vooraanzicht en zijdoorsnede staan klaar op basis van de dagmaat. Uw technieker kijkt na in plaats van te tekenen.',
-      image: { src: img('drawing-2-nl'), alt: 'Technische tekening van een voorzetrolluik met een dagmaat van 1.800 bij 1.600 mm en een kast van 165 mm' },
+      image: { src: img('drawing-3-nl'), alt: 'Technische tekening van een voorzetrolluik met een dagmaat van 1.800 bij 1.600 mm en de as en opgerolde lamellen in een kast van 165 mm' },
     },
     { title: 'Insectenhor en zonnepaneel', text: 'Opties die uw klant vaak te laat vraagt, komen vanzelf aan bod. U beslist bij welk systeem ze mogelijk zijn.' },
   ],
@@ -222,7 +222,7 @@ const en: ProductPageCopy = {
     {
       title: 'Technical drawing with dimensions',
       text: 'Front view and side section are ready, based on the opening. Your technician checks instead of draws.',
-      image: { src: img('drawing-2-en'), alt: 'Technical drawing of a surface mounted shutter for an opening of 1,800 by 1,600 mm with a 165 mm box' },
+      image: { src: img('drawing-3-en'), alt: 'Technical drawing of a surface mounted shutter for an opening of 1,800 by 1,600 mm with the shaft and rolled slats in a 165 mm box' },
     },
     { title: 'Insect screen and solar panel', text: 'Options that customers often ask for too late now come up by themselves. You decide for which system they are possible.' },
   ],
