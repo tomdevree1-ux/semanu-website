@@ -1,7 +1,7 @@
 ---
 title: "Política de privacidad"
-updated: "2026-12-27"
-version: "2.3"
+updated: "2026-12-30"
+version: "2.4"
 ---
 
 Esta política explica cómo SEMANU trata los datos personales en semanu.eu, semanu.be, en el portal de clientes y en nuestros contactos profesionales. Sigue el Reglamento General de Protección de Datos (RGPD) y la legislación belga de privacidad.
@@ -46,7 +46,7 @@ Solo tratamos los datos que necesitamos para los fines indicados a continuación
 
 Ninguno de los dos recibe de nosotros su nombre, su correo electrónico ni su dirección IP. También puede rellenarlo todo usted mismo. Base: medidas precontractuales (art. 6.1.b).
 
-**3.10 Visitas a nuestro sitio y a las demos.** Contamos nosotros mismos las visitas a semanu.eu, sin cookies: la página, el sitio de procedencia, el navegador y un código que cambia cada día. Se calcula, entre otros datos, a partir de la dirección IP, que no guardamos. Si enviamos a su empresa un enlace propio a una demo, vemos cuándo y cuántas veces se abre, desde qué país y en qué tipo de dispositivo. No sabemos qué persona la mira. Así sabemos si una propuesta despierta interés y si debemos darle seguimiento. Base: interés legítimo (art. 6.1.f). Puede oponerse en cualquier momento.
+**3.10 Visitas a nuestro sitio y a las demos.** Contamos nosotros mismos las visitas a semanu.eu, sin cookies: la página, cuánto tiempo y hasta dónde se lee, el tipo de sitio del que procede la visita, el país según la zona horaria del dispositivo, el tipo de dispositivo, el navegador y un código que cambia cada día. También anotamos si la visita parece de un programa y si siguió una solicitud, sin guardar de quién. Se calcula, entre otros datos, a partir de la dirección IP, que no guardamos. Si enviamos a su empresa un enlace propio a una demo, vemos cuándo y cuántas veces se abre, desde qué país y en qué tipo de dispositivo. No sabemos qué persona la mira. Así sabemos si una propuesta despierta interés y si debemos darle seguimiento. Base: interés legítimo (art. 6.1.f). Puede oponerse en cualquier momento.
 
 ## 4. Encargados del tratamiento
 
@@ -81,6 +81,7 @@ Algunos proveedores (p. ej. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) p
 - **Registros de acceso al portal de clientes:** 24 meses
 - **Registros del servidor y de seguridad:** unos 90 días
 - **Google Analytics:** 14 meses
+- **Nuestras propias estadísticas de visitas por página:** 13 meses
 - **Estimaciones sin continuidad:** 12 meses después del último contacto
 - **Visitas a demos mediante un enlace propio de la empresa:** 12 meses
 - **Recuento de visitas del sitio:** 25 meses
@@ -97,4 +98,4 @@ Protegemos los datos con HTTPS, alojamiento en la UE con cortafuegos, control de
 
 Adaptamos esta política cuando cambia nuestra forma de trabajar. La fecha de arriba indica la versión más reciente.
 
-*Versión 2.3, última actualización: 27 de diciembre de 2026. Historial de cambios: 27 de diciembre de 2026 (2.3) secciones sobre cálculo de precios (3.9) y visitas al sitio y a las demos (3.10) añadidas. 23 de diciembre de 2026 (2.2) agenda de Calendly en 3.6. 30 de noviembre de 2026 (2.1) sección sobre compartir secretos de forma segura (3.8) añadida. 16 de noviembre de 2026 (2.0) políticas de semanu.eu y semanu.be unificadas, sección de prospección comercial (3.4) añadida, derecho de oposición aclarado. 16 de octubre de 2026 (semanu.eu) y agosto de 2026 (semanu.be): versiones anteriores.*
+*Versión 2.4, última actualización: 30 de diciembre de 2026. Historial de cambios: 30 de diciembre de 2026 (2.4) tiempo de lectura, país y procedencia de las visitas añadidos en 3.10, con el plazo de conservación. 27 de diciembre de 2026 (2.3) secciones sobre cálculo de precios (3.9) y visitas al sitio y a las demos (3.10) añadidas. 23 de diciembre de 2026 (2.2) agenda de Calendly en 3.6. 30 de noviembre de 2026 (2.1) sección sobre compartir secretos de forma segura (3.8) añadida. 16 de noviembre de 2026 (2.0) políticas de semanu.eu y semanu.be unificadas, sección de prospección comercial (3.4) añadida, derecho de oposición aclarado. 16 de octubre de 2026 (semanu.eu) y agosto de 2026 (semanu.be): versiones anteriores.*

@@ -7,6 +7,8 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const isDev = process.env.NODE_ENV !== 'production';
 // Anything other than SITE_ENV=production (acc.semanu.eu, local) is noindex.
 const isLive = process.env.SITE_ENV === 'production';
+// The visit counter (VisitBeacon): the production database on live, the staging one everywhere else.
+const supabaseOrigin = `https://${isLive ? 'bjpcgqejprkdqqohhere' : 'kiiyvctcfvfrivpjsfjo'}.supabase.co`;
 
 // Content Security Policy. Permissive enough for what the site actually uses
 // (self, inline styles, GA, Turnstile, cal.com, Google Fonts, data: images).
@@ -24,7 +26,7 @@ const csp = [
   `font-src 'self' data: https://fonts.gstatic.com`,
   `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cal.com https://*.cal.com`,
-  `connect-src 'self' https://bjpcgqejprkdqqohhere.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://challenges.cloudflare.com https://cal.com https://*.cal.com${isDev ? ' ws:' : ''}`,
+  `connect-src 'self' https://bjpcgqejprkdqqohhere.supabase.co${isLive ? '' : ` ${supabaseOrigin}`} https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://challenges.cloudflare.com https://cal.com https://*.cal.com${isDev ? ' ws:' : ''}`,
   `frame-src 'self' https://challenges.cloudflare.com https://calendly.com https://cal.com https://*.cal.com https://www.semanu.be https://semanu.be`,
   `form-action 'self'`,
   `upgrade-insecure-requests`,
@@ -48,6 +50,7 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  env: { VISIT_ENDPOINT: `${supabaseOrigin}/functions/v1/record-visit` },
   // Self-contained server bundle (.next/standalone) for the Hetzner deploy:
   // rsync it with .next/static and public, then `node server.js`.
   output: 'standalone',

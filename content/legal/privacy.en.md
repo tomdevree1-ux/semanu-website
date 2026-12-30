@@ -1,7 +1,7 @@
 ---
 title: "Privacy Policy"
-updated: "2026-12-27"
-version: "2.3"
+updated: "2026-12-30"
+version: "2.4"
 ---
 
 This policy explains how SEMANU processes personal data on semanu.eu, semanu.be, in the client portal and in our business contacts. It follows the General Data Protection Regulation (GDPR) and Belgian privacy law.
@@ -46,7 +46,7 @@ We only process the data we need for the purposes below. We do not sell personal
 
 Neither of them receives your name, email address or IP address from us. You can also fill in everything yourself. Legal basis: steps prior to a contract (Art. 6.1.b).
 
-**3.10 Visits to our website and demos.** We count visits to semanu.eu ourselves and without cookies: the page, the referring website, the browser and a code that changes every day. It is calculated from the IP address among other things, which we do not store. If we sent your company its own link to a demo, we see when and how often it is opened, from which country and on which type of device. We do not know which person is looking. This tells us whether a proposal is of interest and whether to follow it up. Legal basis: legitimate interest (Art. 6.1.f). You can object to this at any time.
+**3.10 Visits to our website and demos.** We count visits to semanu.eu ourselves and without cookies: the page, how long and how far it is read, the kind of website the visit comes from, the country according to the time zone of the device, the type of device, the browser and a code that changes every day. We also note whether the visit looks like a program and whether a request followed, without storing from whom. It is calculated from the IP address among other things, which we do not store. If we sent your company its own link to a demo, we see when and how often it is opened, from which country and on which type of device. We do not know which person is looking. This tells us whether a proposal is of interest and whether to follow it up. Legal basis: legitimate interest (Art. 6.1.f). You can object to this at any time.
 
 ## 4. Processors
 
@@ -81,6 +81,7 @@ Some providers (e.g. Google, Cloudflare, Stripe, UptimeRobot, LinkedIn) may proc
 - **Client portal access logs:** 24 months
 - **Server and security logs:** about 90 days
 - **Google Analytics:** 14 months
+- **Our own visit statistics per page:** 13 months
 - **Price estimates without follow-up:** 12 months after the last contact
 - **Visits to demos through a company link:** 12 months
 - **Website visit counts:** 25 months
@@ -97,4 +98,4 @@ We protect data with HTTPS, hosting in the EU with a firewall, access control wi
 
 We update this policy when our way of working changes. The date at the top shows the latest version.
 
-*Version 2.3, last updated: 27 December 2026. Change history: 27 December 2026 (2.3) sections on calculating a price (3.9) and visits to the website and demos (3.10) added. 23 December 2026 (2.2) Calendly calendar in 3.6. 30 November 2026 (2.1) section on sharing secrets securely (3.8) added. 16 November 2026 (2.0) policies of semanu.eu and semanu.be merged, section on business prospecting (3.4) added, right to object clarified. 16 October 2026 (semanu.eu) and August 2026 (semanu.be): previous versions.*
+*Version 2.4, last updated: 30 December 2026. Change history: 30 December 2026 (2.4) reading time, country and origin of visits added to 3.10, with the retention period. 27 December 2026 (2.3) sections on calculating a price (3.9) and visits to the website and demos (3.10) added. 23 December 2026 (2.2) Calendly calendar in 3.6. 30 November 2026 (2.1) section on sharing secrets securely (3.8) added. 16 November 2026 (2.0) policies of semanu.eu and semanu.be merged, section on business prospecting (3.4) added, right to object clarified. 16 October 2026 (semanu.eu) and August 2026 (semanu.be): previous versions.*
