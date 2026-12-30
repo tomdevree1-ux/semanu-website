@@ -83,6 +83,8 @@ Is every product you make completely unique, without fixed rules and built up fr
   <p style="margin:0;font-size:0.875rem">Out of respect for our client we do not name names.</p>
 </div>
 
+Would you like customers to pay right away too? First read [when to take online orders for custom products and when not to](/en/blog/sell-custom-products-online).
+
 ## How do you get started?
 
 1. **Is your business flow optimised?** A configurator will question your business flow whether you like it or not. It pays to review it internally beforehand and see where it can be improved.

@@ -3,7 +3,8 @@
 // 27 December 2026): the problem first, then figures, the order flow, what we built and the review.
 // Only facts the client confirmed or that are public already: no figure we cannot prove.
 
-import type { Feature } from './configurators/types';
+import type { ExportDoc, Feature } from './configurators/types';
+import { GEERT_EN_HENK } from './cases/geertEnHenk';
 
 export type CaseReview = { text: string; author: string; role: string };
 export type CaseCopy = {
@@ -22,6 +23,8 @@ export type CaseCopy = {
   /** The part that makes this project special, with the terms that belong to it. */
   focus: { title: string; text: string; tags: string[] };
   focusAside: { title: string; text: string };
+  /** What the software exports, side by side. Client data and amounts are never readable. */
+  documents?: { title: string; text: string; items: ExportDoc[] };
   projectTitle: string; project: { label: string; value: string }[];
   finalTitle: string; finalText: string; finalCta: string;
   /** Label of the button to `service`: names what is on that page. */
@@ -32,6 +35,8 @@ export type CaseStudy = {
   slug: string; image: string;
   /** Page behind the second button. */
   service: string;
+  /** Only on staging until the client is live. */
+  draft?: boolean;
   /** Name of the client, for the structured data. */
   client: string; clientUrl?: string;
   /** Only a review that is on Google: without the link the whole section stays away. */
@@ -251,4 +256,7 @@ const POORTLAND: CaseStudy = {
   },
 };
 
-export const CASE_STUDIES: CaseStudy[] = [POORTLAND];
+export const CASE_STUDIES: CaseStudy[] = [POORTLAND, GEERT_EN_HENK];
+
+/** The cases visitors may see: staging also shows the drafts. */
+export const publishedCases = (isProduction: boolean) => CASE_STUDIES.filter((c) => !isProduction || !c.draft);

@@ -92,6 +92,17 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
           'Kunden stellen ihr Produkt an einem interaktiven Kiosk selbst zusammen, live in 3D und sofort mit dem richtigen Preis.',
       },
       {
+        name: 'Geert en Henk',
+        href: '/references/geert-en-henk',
+        tag: '3D-Konfigurator',
+        summary: 'semanu entwickelte einen 3D-Konfigurator, in dem Kunden ihren Außenstall für Pferde zusammenstellen. Preis, MwSt. und Transport stehen sofort fest, danach folgen Angebot, technische Zeichnung und Stückliste.',
+        status: 'dev',
+        company: 'Geert en Henk baut Außenställe für Pferde in Mill in den Niederlanden.',
+        challenge: 'Jeder Stall ist anders, deshalb sind Preis, Zeichnung und Stückliste jedes Mal neu.',
+        solution: 'Der Kunde stellt seinen Stall in fünf Schritten in 3D zusammen und fordert ein Angebot an oder bestellt.',
+        result: 'Angebot, technische Zeichnung und Stückliste kommen aus demselben 3D-Modell.',
+      },
+      {
         name: 'Poortland',
         href: '/references/poortland',
         tag: 'Individuelles ERP',
@@ -182,6 +193,17 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
           'Une borne interactive où les visiteurs choisissent l’espace, l’aménagement et la finition, voient le tout en direct en 3D et obtiennent aussitôt le prix.',
         result:
           'Les clients composent eux-mêmes leur produit sur une borne interactive, en 3D et en direct, avec le bon prix immédiatement.',
+      },
+      {
+        name: 'Geert en Henk',
+        href: '/references/geert-en-henk',
+        tag: 'Configurateur 3D',
+        summary: 'semanu a créé un configurateur 3D dans lequel les clients composent leur écurie extérieure. Le prix, la TVA et le transport sont connus aussitôt, puis suivent le devis, le dessin technique et la nomenclature.',
+        status: 'dev',
+        company: 'Geert en Henk fabrique des boxes extérieurs pour chevaux à Mill, aux Pays-Bas.',
+        challenge: 'Chaque écurie est différente : le prix, le dessin et la nomenclature sont à refaire à chaque fois.',
+        solution: 'Le client compose son écurie en 3D en cinq étapes et demande un devis ou commande.',
+        result: 'Devis, dessin technique et nomenclature viennent du même modèle 3D.',
       },
       {
         name: 'Poortland',
@@ -276,6 +298,17 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
           'Customers configure their own product on an interactive kiosk, live in 3D and with the right price straight away.',
       },
       {
+        name: 'Geert en Henk',
+        href: '/references/geert-en-henk',
+        tag: '3D configurator',
+        summary: 'semanu built a 3D configurator in which customers put together their outdoor stable. Price, VAT and transport are known at once, followed by the quote, the technical drawing and the parts list.',
+        status: 'dev',
+        company: 'Geert en Henk makes outdoor stables for horses in Mill, the Netherlands.',
+        challenge: 'Every stable is different, so the price, the drawing and the parts list are new every time.',
+        solution: 'The customer puts together the stable in 3D in five steps and asks for a quote or orders.',
+        result: 'Quote, technical drawing and parts list come from the same 3D model.',
+      },
+      {
         name: 'Poortland',
         href: '/references/poortland',
         tag: 'Custom ERP',
@@ -366,6 +399,17 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
           'Un quiosco interactivo en el que los visitantes eligen espacio, distribución y acabado, lo ven en directo en 3D y obtienen el precio al instante.',
         result:
           'Los clientes configuran ellos mismos su producto en un quiosco interactivo, en 3D y en directo, con el precio correcto al instante.',
+      },
+      {
+        name: 'Geert en Henk',
+        href: '/references/geert-en-henk',
+        tag: 'Configurador 3D',
+        summary: 'semanu creó un configurador 3D en el que los clientes componen su cuadra exterior. Precio, IVA y transporte se conocen al momento y después llegan el presupuesto, el plano técnico y la lista de piezas.',
+        status: 'dev',
+        company: 'Geert en Henk fabrica cuadras exteriores para caballos en Mill, Países Bajos.',
+        challenge: 'Cada cuadra es distinta, así que el precio, el plano y la lista de piezas son nuevos cada vez.',
+        solution: 'El cliente compone su cuadra en 3D en cinco pasos y pide un presupuesto o compra.',
+        result: 'Presupuesto, plano técnico y lista de piezas salen del mismo modelo 3D.',
       },
       {
         name: 'Poortland',
@@ -459,6 +503,17 @@ export const REFERENCES: Record<RefLocale, RefContent> = {
           'Klanten stellen immersief hun producten zelf samen op een interactieve kiosk, live in 3D en met meteen de juiste prijs.',
       },
       {
+        name: 'Geert en Henk',
+        href: '/references/geert-en-henk',
+        tag: '3D-configurator',
+        summary: 'semanu bouwde een 3D-configurator waarin klanten hun buitenstal samenstellen. Prijs, btw en transport zijn meteen bekend, daarna volgen de offerte, de technische tekening en de stuklijst.',
+        status: 'dev',
+        company: 'Geert en Henk maakt buitenstallen voor paarden in Mill, Nederland.',
+        challenge: 'Elke stal is anders, dus de prijs, de tekening en de stuklijst zijn telkens nieuw.',
+        solution: 'De klant stelt zijn stal in vijf stappen samen in 3D en vraagt een offerte aan of bestelt.',
+        result: 'Offerte, technische tekening en stuklijst komen uit hetzelfde 3D-model.',
+      },
+      {
         name: 'Poortland',
         href: '/references/poortland',
         tag: 'ERP op maat',
@@ -526,6 +581,7 @@ export type RefImage = { src: string; alt: string | Partial<Record<RefLocale, st
 
 /** Live project screenshots per case (served from /public/portfolio), keyed by case name. */
 export const REF_IMAGES: Record<string, RefImage[]> = {
+  'Geert en Henk': [{ src: '/references/geert-en-henk/configurator.jpg', alt: { nl: 'Configurator van Geert en Henk met een buitenstal van vier boxen in 3D', en: 'Configurator of Geert en Henk with an outdoor stable of four boxes in 3D', de: 'Konfigurator von Geert en Henk mit einem Außenstall mit vier Boxen in 3D', fr: 'Configurateur de Geert en Henk avec une écurie de quatre boxes en 3D', es: 'Configurador de Geert en Henk con una cuadra exterior de cuatro boxes en 3D' } }],
   Poortland: [{ src: '/portfolio/poortland-mockup.jpg', alt: { nl: 'Poortland op tablet en smartphone: de website en het leadoverzicht in hun platform op maat', en: 'Poortland on tablet and phone: the website and the lead overview in their custom platform', de: 'Poortland auf Tablet und Smartphone: die Website und die Lead-Übersicht in ihrer maßgeschneiderten Plattform', fr: 'Poortland sur tablette et smartphone : le site web et la vue des leads dans leur plateforme sur mesure', es: 'Poortland en tableta y móvil: la web y el resumen de leads en su plataforma a medida' } }],
   'semanu interactieve kiosk': [{ src: '/portfolio/kastenconfigurator-kiosk.jpg', alt: { nl: 'Interactieve kiosk met een 3D-kastenconfigurator in een showroom', en: 'Interactive kiosk with a 3D wardrobe configurator in a showroom', de: 'Interaktiver Kiosk mit einem 3D-Schrankkonfigurator in einem Showroom', fr: 'Borne interactive avec un configurateur 3D d’armoires dans un showroom', es: 'Quiosco interactivo con un configurador 3D de armarios en un showroom' } }],
   SEMANU: [{ src: '/portfolio/semanu-website.jpg', alt: 'SEMANU public website, homepage with the business analysis pitch' }],

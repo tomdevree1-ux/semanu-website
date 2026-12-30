@@ -3,7 +3,7 @@ import { routing } from '@/i18n/routing';
 import { env } from '@/lib/env';
 import { getAllPosts } from '@/lib/blog';
 import { SERVICE_SLUGS } from '@/content/services';
-import { CASE_STUDIES } from '@/content/caseStudies';
+import { publishedCases } from '@/content/caseStudies';
 import { getLegalDoc } from '@/lib/legal';
 import { CUSTOM_ERP_PATH, customErpLocales } from '@/content/customErp';
 import { PRODUCT_PAGES, productLocales, productPath } from '@/content/configurators';
@@ -27,7 +27,7 @@ const PATHS = [
   '/privacy',
   '/legal-notice',
   '/references',
-  ...CASE_STUDIES.map((c) => `/references/${c.slug}`),
+  ...publishedCases(env.isProduction).map((c) => `/references/${c.slug}`),
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

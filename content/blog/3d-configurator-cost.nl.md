@@ -91,6 +91,8 @@ Wil je het objectiever maken? Beoordeel je bedrijf dan op vijf onderdelen, telke
 
 Niet de 3D-rendering maar de kwaliteit van je productdata en bedrijfsregels bepaalt het overgrote deel van het succes. Een prachtige 3D-weergave van een product dat niet geproduceerd kan worden, levert teleurgestelde klanten en handmatig herstelwerk op. Daarom begint elk serieus configuratortraject met het expliciet maken van productregels, prijsopbouw en uitzonderingen. Dat is analysewerk, geen renderwerk.
 
+Bestellen en betalen in de configurator vraagt extra werk. In [maatwerk online verkopen](/nl/blog/sell-custom-products-online) lees je wanneer dat loont en wanneer een offerte volstaat.
+
 ## SaaS-software kopen of maatwerk laten maken?
 
 | Criterium | SaaS-platform (bv. Threekit, Expivi) | Maatwerk (eigen applicatie) |

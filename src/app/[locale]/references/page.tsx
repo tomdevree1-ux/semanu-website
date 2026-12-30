@@ -8,7 +8,7 @@ import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { env } from '@/lib/env';
 import { pageMetadata } from '@/lib/seo/metadata';
-import { READ_CASE } from '@/content/caseStudies';
+import { publishedCases, READ_CASE } from '@/content/caseStudies';
 import { REFERENCES, REF_IMAGES, type RefLocale } from '@/content/references';
 
 function pick(locale: string): RefLocale {
@@ -46,13 +46,16 @@ export default async function ReferenzenPage({
   const c = REFERENCES[pick(locale)];
 
   // Manual display order; any case not listed keeps its authored order after these.
-  const ORDER = ['Poortland', 'semanu interactieve kiosk'];
+  const ORDER = ['Poortland', 'Geert en Henk', 'semanu interactieve kiosk'];
   const HIDDEN = ['3D Configurator', 'semanu.eu', 'SEMANU'];
+  // A card follows its case: no card while the case is a draft.
+  const open = new Set(publishedCases(env.isProduction).map((x) => `/references/${x.slug}`));
+  const visible = (href?: string) => !href?.startsWith('/references/') || open.has(href);
   const rank = (name: string) => {
     const i = ORDER.indexOf(name);
     return i === -1 ? ORDER.length : i;
   };
-  const cases = [...c.cases].filter((x) => !HIDDEN.includes(x.name)).sort((a, b) => rank(a.name) - rank(b.name));
+  const cases = [...c.cases].filter((x) => !HIDDEN.includes(x.name) && visible(x.href)).sort((a, b) => rank(a.name) - rank(b.name));
 
   const itemListLd = {
     '@context': 'https://schema.org',

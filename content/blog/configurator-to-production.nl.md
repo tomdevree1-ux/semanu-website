@@ -83,6 +83,8 @@ Maak je elk product volledig uniek, zonder vaste regels en telkens via een nieuw
   <p style="margin:0;font-size:0.875rem">Uit respect voor de klant noemen wij geen namen.</p>
 </div>
 
+Wil je dat klanten ook meteen kunnen betalen? Lees dan eerst [wanneer je maatwerk online laat bestellen en wanneer niet](/nl/blog/sell-custom-products-online).
+
 ## Hoe begin je eraan?
 
 1. **Is je bedrijfsflow geoptimaliseerd?** Een configurator zal je bedrijfsflow in vraag stellen of je het wil of niet. Het loont de moeite om die als interne voorbereiding al eens onder de loep te nemen en te kijken waar optimalisatie mogelijk is.

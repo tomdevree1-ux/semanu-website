@@ -6,9 +6,10 @@ import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteShell } from '@/components/SiteShell';
 import { CARD, CARD_H2, CARD_TEXT, CARD_TITLE, DARK_GRADIENT, FeatureCard, GRID, H2, LEAD, PAD, SECTION } from '@/components/configurator/landingParts';
+import { DocScroll } from '@/components/configurator/DocScroll';
 import { FlowLine } from '@/components/services/FlowLine';
 import { TrackedLink } from '@/components/TrackedLink';
-import { CASE_STUDIES, REVIEW_COPY, type CaseLocale, type CaseReview } from '@/content/caseStudies';
+import { publishedCases, REVIEW_COPY, type CaseLocale, type CaseReview } from '@/content/caseStudies';
 import { CASE_TEMPLATE } from '@/content/caseTemplate';
 import { REFERENCES } from '@/content/references';
 import { Link } from '@/i18n/navigation';
@@ -19,7 +20,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 type Props = { params: Promise<{ locale: string; case: string }> };
 
 // The template is there to look at, on staging only.
-const CASES = env.isProduction ? CASE_STUDIES : [...CASE_STUDIES, CASE_TEMPLATE];
+const CASES = env.isProduction ? publishedCases(true) : [...publishedCases(false), CASE_TEMPLATE];
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => CASES.filter((c) => c.copy[locale as CaseLocale]).map((c) => ({ locale, case: c.slug })));
@@ -152,6 +153,20 @@ export default async function CasePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {c.documents && (
+        <section className={SECTION}>
+          <div className="container-site">
+            <div className={`${CARD} grid items-center gap-x-14 gap-y-8 lg:grid-cols-[2fr_3fr]`}>
+              <div>
+                <h2 className={CARD_H2}>{c.documents.title}</h2>
+                <p className={LEAD}>{c.documents.text}</p>
+              </div>
+              <DocScroll docs={c.documents.items} locale={locale} sizes="(min-width:1024px) 55vw, 92vw" />
+            </div>
+          </div>
+        </section>
+      )}
 
       {study.review && review && (
         <section className={SECTION}>

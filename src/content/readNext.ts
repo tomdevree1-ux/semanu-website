@@ -3,7 +3,7 @@
 // Rule (Tom, 30 December 2026): a new blog is placed here on every page where it
 // helps the reader, or in NO_PAGE with the reason. readNext.test.ts guards this.
 
-const CONFIGURATOR_POSTS = ['3d-configurator-cost', 'configurator-to-production'];
+const CONFIGURATOR_POSTS = ['3d-configurator-cost', 'configurator-to-production', 'sell-custom-products-online'];
 
 export const READ_NEXT = {
   configurators: CONFIGURATOR_POSTS,

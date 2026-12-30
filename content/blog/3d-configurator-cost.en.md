@@ -91,6 +91,8 @@ Want to make it more objective? Score your company on five dimensions, 1 to 5 po
 
 Not the 3D rendering but the quality of your product data and business rules determines the lion's share of success. A beautiful 3D view of a product that cannot be manufactured produces disappointed customers and manual repair work. That is why every serious configurator project starts by making product rules, pricing structure and exceptions explicit. That is analysis work, not rendering work.
 
+Ordering and paying inside the configurator takes extra work. [Selling custom products online](/en/blog/sell-custom-products-online) explains when that pays off and when a quote is enough.
+
 ## Buy SaaS software or have it custom built?
 
 | Criterion | SaaS platform (e.g. Threekit, Expivi) | Custom (your own application) |
