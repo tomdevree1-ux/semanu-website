@@ -37,9 +37,9 @@ Kijk dus niet alleen naar het product. Dezelfde fabrikant kan een kleine bestell
 
 De meeste twijfel ontstaat na de productprijs. Wat kost het om het hier te krijgen? Vier onderdelen bepalen of je een definitieve prijs kunt tonen:
 
-1. **Het product.** Elke keuze heeft een prijs en keuzes die elkaar uitsluiten verschijnen niet samen.
-2. **De btw.** Verkoop je aan consumenten in andere EU-landen, dan geldt boven 10.000 euro omzet per jaar de btw van het land waar de levering aankomt. Aangifte doe je dan via het [eenloketsysteem van de EU](https://vat-one-stop-shop.ec.europa.eu/index_en). Je boekhouder kan nakijken wat voor jou geldt.
-3. **Het transport.** Een vast bedrag is eenvoudig, een bedrag per route is eerlijker bij grote stukken.
+1. **Complex product.** Elke keuze heeft een prijs en keuzes die elkaar uitsluiten verschijnen niet samen.
+2. **De btw.** Verkoop je aan consumenten in andere EU-landen, dan geldt boven 10.000 euro omzet per jaar de btw van het land waar de levering aankomt.
+3. **Het transport.** Een vast bedrag is eenvoudig maar een bedrag per route is eerlijker bij grote stukken.
 4. **De montage.** Die is een aparte keuze, met een eigen prijs of met de melding dat je team contact opneemt.
 
 Kun je een van de vier niet automatisch berekenen? Toon de prijs dan als richtprijs en zeg erbij wat er nog bij komt.
@@ -48,11 +48,11 @@ Kun je een van de vier niet automatisch berekenen? Toon de prijs dan als richtpr
 
 Wie als consument online koopt, heeft normaal veertien dagen bedenktijd. Voor producten die [op bestelling of duidelijk gepersonaliseerd gemaakt](https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm) zijn, geldt een uitzondering.
 
-Let hier goed op. Een product dat je samenstelt uit standaardonderdelen is niet vanzelf maatwerk volgens de wet. Laat je voorwaarden dus nakijken door een jurist voor je de betaalknop aanzet en vertel de klant vóór de betaling wat er geldt.
+Let hier goed op: een product dat je samenstelt uit standaardonderdelen is niet vanzelf maatwerk volgens de wet. Laat je voorwaarden dus nakijken door een jurist voor je de betaalknop aanzet en vertel de klant vóór de betaling wat er geldt.
 
 ## Een voorbeeld: een buitenstal van vier boxen
 
-[Geert en Henk](https://geertenhenk.nl/paarden/buitenstallen/) maakt modulaire buitenstallen voor paarden. Voor hen bouwde <span class="brand-mark">semanu</span> een 3D-configurator. De klant kiest een model, het aantal boxen, de wanden per box, de planken en het dak. Hij vult zijn adres in en ziet de prijs met btw, transport en eventueel montage.
+[Geert en Henk](https://geertenhenk.nl/paarden/buitenstallen/) maakt prachtige buitenstallen op maat voor paarden. Voor hen bouwde <span class="brand-mark">semanu</span> een [3D-configurator](https://configurator.geertenhenk.nl/). De klant kiest een model, het aantal boxen, de wanden per box, de planken en het dak. Hij vult zijn adres in en ziet de prijs met btw, transport en eventueel montage.
 
 ![Een buitenstal van vier boxen in de configurator, met de keuzes per box](/references/geert-en-henk/boxes.jpg)
 

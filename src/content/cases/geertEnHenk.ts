@@ -258,6 +258,7 @@ export const GEERT_EN_HENK: CaseStudy = {
   slug: 'geert-en-henk',
   client: 'Geert en Henk',
   clientUrl: 'https://geertenhenk.nl/paarden/buitenstallen/',
+  configuratorUrl: 'https://configurator.geertenhenk.nl/',
   image: `${dir}/configurator.jpg`,
   moreImages: ['lean-to', 'gable', 'shelter'].map((m) => `${dir}/model-${m}.jpg`),
   service: '/services/3d-configurators',

@@ -37,9 +37,9 @@ So do not look at the product alone. The same manufacturer can take online payme
 
 Most doubt starts after the product price. What does it cost to get it here? Four parts decide whether you can show a final price:
 
-1. **The product.** Every choice has a price and choices that exclude each other never appear together.
-2. **VAT.** If you sell to consumers in other EU countries, above 10,000 euros of turnover a year the VAT of the country of arrival applies. You then file through the [EU One Stop Shop](https://vat-one-stop-shop.ec.europa.eu/index_en). Your accountant can check what applies to you.
-3. **Transport.** A fixed amount is simple, an amount per route is fairer for large pieces.
+1. **Complex product.** Every choice has a price and choices that exclude each other never appear together.
+2. **VAT.** If you sell to consumers in other EU countries, above 10,000 euros of turnover a year the VAT of the country of arrival applies.
+3. **Transport.** A fixed amount is simple but an amount per route is fairer for large pieces.
 4. **Assembly.** This is a separate choice, with its own price or a note that your team will get in touch.
 
 Can one of the four not be worked out automatically? Then show the price as an estimate and say what still comes on top.
@@ -48,11 +48,11 @@ Can one of the four not be worked out automatically? Then show the price as an e
 
 A consumer who buys online normally has fourteen days to change their mind. There is an exception for products that are [made to order or clearly personalised](https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm).
 
-Be careful here. A product put together from standard parts is not automatically custom made in the eyes of the law. Have a lawyer check your terms before you switch on the payment button and tell the customer what applies before they pay.
+Be careful here: a product put together from standard parts is not automatically custom made in the eyes of the law. Have a lawyer check your terms before you switch on the payment button and tell the customer what applies before they pay.
 
 ## An example: an outdoor stable with four boxes
 
-[Geert en Henk](https://geertenhenk.nl/paarden/buitenstallen/) makes modular outdoor stables for horses in the Netherlands. <span class="brand-mark">semanu</span> built a 3D configurator for them. The customer chooses a model, the number of boxes, the walls per box, the planks and the roof. They enter their address and see the price with VAT, transport and assembly if they want it.
+[Geert en Henk](https://geertenhenk.nl/paarden/buitenstallen/) makes beautiful custom outdoor stables for horses in the Netherlands. <span class="brand-mark">semanu</span> built a [3D configurator](https://configurator.geertenhenk.nl/) for them. The customer chooses a model, the number of boxes, the walls per box, the planks and the roof. They enter their address and see the price with VAT, transport and assembly if they want it.
 
 ![An outdoor stable of four boxes in the configurator, with the choices per box](/references/geert-en-henk/boxes.jpg)
 

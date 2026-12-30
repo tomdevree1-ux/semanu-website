@@ -41,6 +41,8 @@ export type CaseStudy = {
   draft?: boolean;
   /** Name of the client, for the structured data. */
   client: string; clientUrl?: string;
+  /** The live configurator of the client: a link below the buttons at the top. */
+  configuratorUrl?: string;
   /** Only a review that is on Google: without the link the whole section stays away. */
   review?: { url: string; stars: number; copy: Record<CaseLocale, CaseReview> };
   copy: Record<CaseLocale, CaseCopy>;
