@@ -12,6 +12,7 @@ describe('measuring a page view', () => {
 
   it('reads the mark in our own links', () => {
     expect(linkMark('?from=mail')).toBe('mail');
+    expect(linkMark('?from=mail.winkon-482')).toBe('mail.winkon-482');
     expect(linkMark('?utm_source=chatgpt.com')).toBe('chatgpt.com');
     expect(linkMark('?utm_source=x&utm_medium=email')).toBe('mail');
     expect(linkMark('?gclid=abc')).toBe('ads');

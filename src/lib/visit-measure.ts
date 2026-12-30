@@ -11,12 +11,12 @@ export function scrollDepth(scrollY: number, viewport: number, page: number): nu
   return Math.max(0, Math.min(100, Math.round(((scrollY + viewport) / page) * 100)));
 }
 
-/** The mark in our own links: ?from=mail, or the usual campaign parameters. */
+/** The mark in our own links: ?from=mail, ?from=signature, ?from=mail.<demo>, or the usual campaign parameters. */
 export function linkMark(search: string): string {
   const q = new URLSearchParams(search);
   if (q.get('gclid')) return 'ads';
   if (/^e?-?mail$/i.test(q.get('utm_medium') ?? '')) return 'mail';
-  return (q.get('from') ?? q.get('utm_source') ?? '').slice(0, 40);
+  return (q.get('from') ?? q.get('utm_source') ?? '').slice(0, 70);
 }
 
 /** Requests that count as a result, by the name analytics.ts gives them. */
