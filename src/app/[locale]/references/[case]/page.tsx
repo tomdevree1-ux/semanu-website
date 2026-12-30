@@ -11,7 +11,7 @@ import { DocScroll } from '@/components/configurator/DocScroll';
 import { ReadNext } from '@/components/services/ReadNext';
 import { FlowLine } from '@/components/services/FlowLine';
 import { TrackedLink } from '@/components/TrackedLink';
-import { publishedCases, REVIEW_COPY, type CaseLocale, type CaseReview } from '@/content/caseStudies';
+import { publishedCases, REVIEW_COPY, TRY_CONFIGURATOR, type CaseLocale, type CaseReview } from '@/content/caseStudies';
 import { CASE_TEMPLATE } from '@/content/caseTemplate';
 import { REFERENCES } from '@/content/references';
 import { Link } from '@/i18n/navigation';
@@ -82,6 +82,11 @@ export default async function CasePage({ params }: Props) {
               <TrackedLink href="/contact" className="btn btn-primary" {...cta('case_hero')}>{c.finalCta} {arrow}</TrackedLink>
               <Link href={study.service} className="btn btn-ghost-ink">{c.serviceLink}</Link>
             </div>
+            {study.configuratorUrl && (
+              <a href={study.configuratorUrl} target="_blank" rel="noopener" className="mt-6 inline-block font-semibold text-mint-deep underline underline-offset-4">
+                {TRY_CONFIGURATOR[locale as CaseLocale].replace('{client}', study.client)}
+              </a>
+            )}
           </div>
           <div className="lg:col-span-7">
             {study.moreImages ? (
