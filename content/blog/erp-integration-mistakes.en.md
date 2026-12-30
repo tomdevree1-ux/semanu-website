@@ -5,8 +5,9 @@ date: "2026-06-11"
 updated: "2026-12-25"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/erp-integration-mistakes-cover.jpg"
-coverAlt: "Server rack full of cables and sticky notes next to a laptop: a messy ERP integration"
+cover: "/blog/erp-integration-mistakes-cover-2.jpg"
+coverTall: true
+coverAlt: "Drawing of an ERP machine with plugs that do not fit, a leaking pipe and a knot of cables: an ERP integration going wrong"
 ---
 
 An ERP integration is rarely a purely technical project. The software usually works. What goes wrong almost always sits in the preparation: processes nobody mapped, integrations that surface too late, data that migrates dirty. Most mistakes are therefore not accidents. They are predictable patterns. Below are the five we see most often, each with a way to prevent it.

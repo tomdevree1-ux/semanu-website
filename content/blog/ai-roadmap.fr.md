@@ -5,8 +5,9 @@ date: "2026-07-17"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/ai-roadmap-cover.jpg"
-coverAlt: "Des passants autour d’un jeu d’échecs géant sur une place : anticiper avant de choisir des outils d’IA"
+cover: "/blog/ai-roadmap-cover-2.jpg"
+coverTall: true
+coverAlt: "Carte illustrée avec une route des objectifs de l’entreprise à l’IA, en passant par CRM, ERP, données, boutique en ligne, planning et finances"
 ---
 
 Beaucoup d'initiatives IA démarrent par une démonstration. Un fournisseur montre une application impressionnante, un collaborateur teste un nouvel outil ou la direction apprend qu'un concurrent travaille déjà avec l'IA. Vient alors la question : comment utiliser cette technologie dans notre entreprise ?

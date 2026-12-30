@@ -5,8 +5,9 @@ date: "2026-07-17"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/ai-roadmap-cover.jpg"
-coverAlt: "Personas alrededor de un ajedrez gigante en una plaza: pensar antes de elegir herramientas de IA"
+cover: "/blog/ai-roadmap-cover-2.jpg"
+coverTall: true
+coverAlt: "Mapa ilustrado con una carretera desde los objetivos de la empresa hasta la IA, pasando por CRM, ERP, datos, tienda en línea, planificación y finanzas"
 ---
 
 Muchas iniciativas de IA empiezan con una demostración. Un proveedor enseña una aplicación impresionante, alguien del equipo prueba una herramienta nueva o la dirección se entera de que un competidor ya trabaja con IA. Entonces llega la pregunta: ¿cómo usamos esta tecnología en nuestra empresa?

@@ -104,7 +104,7 @@ export default async function BlogIndexPage({
             <div className="mt-[clamp(40px,4vw,56px)] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((post, i) => (
                 <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] border border-[var(--line)] bg-paper-2">
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] border border-[var(--line)] bg-paper-2">
                     {post.cover ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img

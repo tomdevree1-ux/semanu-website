@@ -5,8 +5,9 @@ date: "2026-07-17"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/ai-roadmap-cover.jpg"
-coverAlt: "Mensen rond een groot schaakspel op een plein: vooruitdenken voor je AI-tools kiest"
+cover: "/blog/ai-roadmap-cover-2.jpg"
+coverTall: true
+coverAlt: "Getekende landkaart met een weg van bedrijfsdoelen langs CRM, ERP, data, webshop, planning en financiën naar AI"
 ---
 
 Veel AI-initiatieven starten met een demo. Een leverancier toont een indrukwekkende toepassing, iemand op de werkvloer speelt met een nieuwe tool of het management hoort dat een concurrent al met AI aan de slag is. Dan komt de vraag: hoe zetten we die technologie bij ons in?

@@ -5,8 +5,9 @@ date: "2026-07-17"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/ai-roadmap-cover.jpg"
-coverAlt: "People around a giant chess game on a square: thinking ahead before choosing AI tools"
+cover: "/blog/ai-roadmap-cover-2.jpg"
+coverTall: true
+coverAlt: "Illustrated map with a road from business goals past CRM, ERP, data, webshop, planning and finance to AI"
 ---
 
 Most AI initiatives start with a demo. A vendor shows an impressive application, someone on the shop floor plays with a new tool or management hears that a competitor is already working with AI. Then comes the question: how do we use this technology in our own company?

@@ -5,8 +5,9 @@ date: "2026-07-17"
 updated: "2026-10-23"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/ai-roadmap-cover.jpg"
-coverAlt: "Menschen um ein großes Schachspiel auf einem Platz: vorausdenken, bevor man KI-Tools wählt"
+cover: "/blog/ai-roadmap-cover-2.jpg"
+coverTall: true
+coverAlt: "Gezeichnete Landkarte mit einer Straße von den Geschäftszielen über CRM, ERP, Daten, Webshop, Planung und Finanzen bis zur KI"
 ---
 
 Viele KI-Initiativen starten mit einer Demo. Ein Anbieter zeigt eine beeindruckende Anwendung, jemand im Betrieb spielt mit einem neuen Tool oder die Geschäftsleitung hört, dass ein Wettbewerber bereits mit KI arbeitet. Dann kommt die Frage: Wie setzen wir diese Technologie im eigenen Unternehmen ein?

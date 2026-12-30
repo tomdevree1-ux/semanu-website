@@ -5,8 +5,9 @@ date: "2026-06-11"
 updated: "2026-12-25"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/erp-integration-mistakes-cover.jpg"
-coverAlt: "Serverschrank voller Kabel und Notizzettel neben einem Laptop: eine chaotische ERP-Integration"
+cover: "/blog/erp-integration-mistakes-cover-2.jpg"
+coverTall: true
+coverAlt: "Zeichnung einer ERP-Maschine mit unpassenden Steckern, einer undichten Leitung und einem Kabelknäuel: eine ERP-Integration, die schiefläuft"
 ---
 
 Eine ERP-Integration ist selten ein rein technisches Projekt. Die Software funktioniert meist. Was schiefläuft, liegt fast immer in der Vorbereitung: Prozesse, die niemand erfasst hat, Schnittstellen, die zu spät auftauchen, Daten, die verschmutzt migriert werden. Die meisten Fehler sind also keine Unfälle. Es sind vorhersehbare Muster. Im Folgenden die fünf, die wir am häufigsten sehen, jeweils mit einem Weg, sie zu vermeiden.

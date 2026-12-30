@@ -5,8 +5,9 @@ date: "2026-06-11"
 updated: "2026-12-25"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/erp-integration-mistakes-cover.jpg"
-coverAlt: "Serverkast vol kabels en notities naast een laptop: een rommelige ERP-koppeling"
+cover: "/blog/erp-integration-mistakes-cover-2.jpg"
+coverTall: true
+coverAlt: "Tekening van een ERP-machine met stekkers die niet passen, een leiding die lekt en een kluwen kabels: een ERP-integratie die misloopt"
 ---
 
 Een ERP-integratie is zelden een puur technisch project. De software werkt meestal wel. Wat misloopt, zit bijna altijd in de voorbereiding: processen die niemand in kaart bracht, koppelingen die te laat opduiken, data die vervuild migreert. De meeste fouten zijn dus geen ongelukken. Het zijn voorspelbare patronen. Hieronder de vijf die we het vaakst zien, telkens met de manier om ze te voorkomen.
