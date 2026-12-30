@@ -112,18 +112,18 @@ const nl: ProductPageCopy = {
     },
     steps: [
       {
-        title: 'Thuis: de kamer nabouwen',
+        title: 'De klant doet zelf het voorbereidende werk',
         text: 'Vier plafondvormen en drie plaatsingen volstaan voor de meeste kamers. Uw klant heeft enkel een rolmeter nodig.',
         image: { src: img('room-nl'), alt: 'Venster met de vraag waar de kast komt, met keuze tussen twee muren en een schuin plafond rechts' },
       },
       {
-        title: 'Op kantoor: een prijs die u kunt uitleggen',
+        title: 'De prijsofferte en werkvoorbereiding klaar in seconden',
         text: 'Romp, deuren, planken, laden en grepen staan elk op hun eigen lijn. Vraagt iemand waarom het zoveel is, dan ziet u het samen.',
         image: { src: img('price-nl'), alt: 'Prijsopbouw van een kast met aparte bedragen voor kastromp, deuren, legplanken en laden' },
       },
       {
         title: 'In de toonzaal: elke kast die er niet staat',
-        text: 'U toont twee of drie kasten echt en de rest op een scherm. Een nokkamer met twee schuine kanten staat er in een halve minuut.',
+        text: 'U toont twee of drie kasten echt en de rest op een scherm. Een nokkamer met twee schuine kanten staat er in een minuut.',
         image: { src: img('both'), alt: 'Maatkast in notelaar in een kamer met een schuin dak aan beide kanten' },
       },
     ],
@@ -264,18 +264,18 @@ const en: ProductPageCopy = {
     },
     steps: [
       {
-        title: 'At home: rebuilding the room',
+        title: 'The customer does the groundwork',
         text: 'Four ceiling shapes and three positions cover most rooms. All the customer needs is a tape measure.',
         image: { src: img('room-en'), alt: 'Panel asking where the wardrobe goes, with a choice between two walls and a ceiling sloped on the right' },
       },
       {
-        title: 'In the office: a price you can explain',
+        title: 'Quote and work preparation ready in seconds',
         text: 'Carcass, doors, shelves, drawers and handles each have their own line. If somebody asks why it costs that much, you can look at it together.',
         image: { src: img('price-en'), alt: 'Price breakdown of a wardrobe with separate amounts for carcass, doors, shelves and drawers' },
       },
       {
         title: 'In the showroom: every wardrobe you have no room for',
-        text: 'Two or three wardrobes stand there for real and the rest is on a screen. A loft room with two sloped sides takes half a minute.',
+        text: 'Two or three wardrobes stand there for real and the rest is on a screen. A loft room with two sloped sides takes a minute.',
         image: { src: img('both'), alt: 'Walnut wardrobe in a room with a ceiling that slopes on both sides' },
       },
     ],

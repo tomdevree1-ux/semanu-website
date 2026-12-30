@@ -6,6 +6,7 @@ updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover-2.jpg"
+coverTall: true
 coverAlt: "Tablet mit dem 3D-Konfigurator von Outdoor World: Kunden stellen ihre Terrassenüberdachung selbst zusammen und fordern ein Angebot an"
 ---
 

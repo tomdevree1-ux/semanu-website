@@ -128,8 +128,8 @@ export default async function BlogPostPage({
               src={meta.cover}
               alt={meta.coverAlt || meta.title}
               width={1200}
-              height={520}
-              className="mt-6 aspect-[1200/520] h-auto w-full rounded-lg object-cover"
+              height={meta.coverTall ? 675 : 520}
+              className={`mt-6 h-auto w-full rounded-lg object-cover ${meta.coverTall ? 'aspect-[16/9]' : 'aspect-[1200/520]'}`}
             />
           ) : null}
         </div>

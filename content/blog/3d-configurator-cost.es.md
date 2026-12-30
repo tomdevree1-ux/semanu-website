@@ -6,6 +6,7 @@ updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover-2.jpg"
+coverTall: true
 coverAlt: "Tableta con el configurador 3D de Outdoor World: el cliente diseña su propia cubierta de terraza y solicita un presupuesto"
 ---
 

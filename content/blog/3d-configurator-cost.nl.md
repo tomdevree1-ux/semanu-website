@@ -6,6 +6,7 @@ updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover-2.jpg"
+coverTall: true
 coverAlt: "Tablet met de 3D-configurator van Outdoor World: de klant stelt zelf zijn terrasoverkapping samen en vraagt een offerte aan"
 ---
 

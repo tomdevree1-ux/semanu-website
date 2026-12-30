@@ -6,6 +6,7 @@ updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover-2.jpg"
+coverTall: true
 coverAlt: "Tablette avec le configurateur 3D d’Outdoor World : le client compose lui-même sa pergola et demande un devis"
 ---
 

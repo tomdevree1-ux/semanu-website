@@ -6,6 +6,7 @@ updated: "2026-12-26"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
 cover: "/blog/3d-configurator-cost-cover-2.jpg"
+coverTall: true
 coverAlt: "Tablet showing the Outdoor World 3D configurator: customers design their own patio roof and request a quote"
 ---
 
