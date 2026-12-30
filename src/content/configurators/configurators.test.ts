@@ -26,7 +26,7 @@ describe.each(pages)('configurator page $slug in $locale', ({ page, locale, copy
     expect(copy.features.length).toBeGreaterThanOrEqual(4);
     expect(copy.features.length).toBeLessThanOrEqual(6);
     // Cards with an image are two columns wide: the grid of three must fill up.
-    expect(copy.features.reduce((n, f) => n + (f.image ? 2 : 1), 0) % 3).toBe(0);
+    expect(copy.features.reduce((n, f) => n + (f.image || f.docs ? 2 : 1), 0) % 3).toBe(0);
     if (copy.facts) expect(copy.facts.items).toHaveLength(3);
     expect(sentences(copy.heroSub)).toBeLessThanOrEqual(2);
     expect(words(copy.demo.text)).toBeLessThanOrEqual(40);
@@ -62,7 +62,7 @@ describe.each(pages)('configurator page $slug in $locale', ({ page, locale, copy
   });
 
   it('has its files and leaves a group that exists', () => {
-    const files = [(copy.media ?? page.media).video, (copy.media ?? page.media).poster, ...copy.features.flatMap((f) => (f.image ? [f.image.src] : [])), ...(copy.ownCase?.steps ?? []).map((s) => s.image.src), ...Object.values(page.demo?.posters ?? {})];
+    const files = [(copy.media ?? page.media).video, (copy.media ?? page.media).poster, ...copy.features.flatMap((f) => (f.image ? [f.image.src] : (f.docs ?? []).flatMap((d) => [d.src, d.full ?? d.src]))), ...(copy.documents?.items ?? []).flatMap((d) => [d.src, d.full ?? d.src]), ...(copy.ownCase?.steps ?? []).map((s) => s.image.src), ...Object.values(page.demo?.posters ?? {})];
     for (const f of files) expect(inPublic(f), f).toBe(true);
     if (copy.leavesGroup) expect(groups(locale).map((g) => g.title)).toContain(copy.leavesGroup.title);
   });

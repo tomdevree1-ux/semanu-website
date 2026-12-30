@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { Feature } from '@/content/configurators/types';
+import { DocScroll } from './DocScroll';
 
 // Look of the landing pages, shared by the product pages and the client cases.
 
@@ -15,13 +16,21 @@ export const GRID = 'mt-[clamp(28px,3vw,48px)] grid gap-5';
 export const DARK_GRADIENT =
   'radial-gradient(120% 140% at 88% 8%, rgba(147,230,190,0.20), rgba(147,230,190,0) 55%), radial-gradient(90% 120% at 0% 100%, rgba(147,230,190,0.10), rgba(147,230,190,0) 50%)';
 
-export function FeatureCard({ feature }: { feature: Feature }) {
+export function FeatureCard({ feature, locale = 'en' }: { feature: Feature; locale?: string }) {
   const text = (
     <>
       <h3 className={CARD_TITLE}>{feature.title}</h3>
       <p className={CARD_TEXT}>{feature.text}</p>
     </>
   );
+  if (feature.docs) {
+    return (
+      <div className={`${CARD} grid items-center gap-x-10 gap-y-6 md:grid-cols-[2fr_3fr] lg:col-span-2`}>
+        <div>{text}</div>
+        <DocScroll docs={feature.docs} locale={locale} sizes="(min-width:1024px) 38vw, 92vw" />
+      </div>
+    );
+  }
   if (!feature.image) return <div className={`rounded-[24px] bg-mint/20 ${PAD}`}>{text}</div>;
   return (
     <div className="grid overflow-hidden rounded-[24px] border border-[var(--line)] bg-white md:grid-cols-2 lg:col-span-2">

@@ -81,6 +81,18 @@ const nl: ProductPageCopy = {
     text: 'Werkt u met schuifdeuren, met lak in RAL kleuren of met een eigen corpus van 19 mm? Verkoopt u ook boekenkasten of een bureau in de wand? Uw platen, uw beslag en uw toeslagen komen in de configurator zoals u ze vandaag gebruikt.',
     cta: 'Bekijk wat het kost',
   },
+  // One wardrobe, drawn in this demo: freestanding, 320 x 250 x 60 cm, walnut, example price 1,737 euro. English
+  // follows once the documents exist in English.
+  documents: {
+    title: 'Vier documenten uit één ontwerp',
+    text: 'Dit is een vrijstaande kast in notelaar van 320 cm breed uit onze eigen demo. Prijs, onderdelen en zaagmaten komen uit hetzelfde model, dus ze spreken elkaar niet tegen. Op uw documenten staan uw logo, uw platen en uw beslag.',
+    items: [
+      { name: 'Offerte', src: img('doc-quote-nl'), full: `${dir}/doc-quote-full-nl.webp`, alt: 'Voorbeeld van een offerte voor een kast op maat in notelaar met beeld, maten en een totaal van 1.737 euro' },
+      { name: 'Technische tekening', src: img('doc-drawing-nl'), full: `${dir}/doc-drawing-full-nl.webp`, alt: 'Technische tekening van een kast van 3.200 mm breed met vooraanzicht, doorsnede en bovenaanzicht' },
+      { name: 'Stuklijst', src: img('doc-parts-nl'), full: `${dir}/doc-parts-full-nl.webp`, alt: 'Stuklijst van een maatkast met positie, aantal, lengte, breedte en dikte van elk paneel' },
+      { name: 'Zaaglijst', src: img('doc-cutting-nl'), full: `${dir}/doc-cutting-full-nl.webp`, alt: 'Zaagplan van een plaat van 2.800 bij 2.070 mm met genummerde kastonderdelen, 86% benut' },
+    ],
+  },
   integrationTitle: 'Van keuze naar plaatmateriaal',
   integrationText:
     'Elke kast bestaat achter de schermen uit losse onderdelen met een maat. Daar maken we op vraag een stuklijst en een zaaglijst van. Bestelling en klant kunnen door naar uw eigen pakket, zodra dat gegevens van buitenaf aanvaardt.',

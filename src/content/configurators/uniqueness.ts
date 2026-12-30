@@ -14,16 +14,16 @@ const clean = (s: string) => s.toLowerCase().replace(/[\u2010\u2011]/g, '-').rep
 export function ownTitles(c: ProductPageCopy): string[] {
   return [
     c.metaTitle, c.metaDescription, c.h1, c.heroSub, c.facts?.title, c.demo.title, c.painTitle, ...c.pains.map((p) => p.title),
-    c.featuresTitle, ...c.features.map((f) => f.title), c.custom.title, c.integrationTitle, c.ownerTitle, c.ownCase?.title, ...(c.ownCase?.steps ?? []).map((s) => s.title),
+    c.featuresTitle, ...c.features.map((f) => f.title), c.custom.title, c.documents?.title, c.integrationTitle, c.ownerTitle, c.ownCase?.title, ...(c.ownCase?.steps ?? []).map((s) => s.title),
     c.caseStudy?.title, c.faqTitle, ...c.faq.map((f) => f.q), c.finalTitle,
   ].flatMap((t) => (t ? [clean(t)] : []));
 }
 
-const images = (c: ProductPageCopy) => [...c.features.flatMap((f) => (f.image ? [f.image.src] : [])), ...(c.ownCase?.steps ?? []).map((s) => s.image.src)];
+const images = (c: ProductPageCopy) => [...c.features.flatMap((f) => (f.image ? [f.image.src] : (f.docs ?? []).map((d) => d.src))), ...(c.documents?.items ?? []).map((d) => d.src), ...(c.ownCase?.steps ?? []).map((s) => s.image.src)];
 
 function groups(c: ProductPageCopy): Set<string> {
   const texts = [
-    c.heroSub, c.demo.text, ...c.pains.flatMap((p) => [p.today, p.solution]), c.featuresText, ...c.features.map((f) => f.text), c.custom.text,
+    c.heroSub, c.demo.text, ...c.pains.flatMap((p) => [p.today, p.solution]), c.featuresText, ...c.features.map((f) => f.text), c.custom.text, c.documents?.text,
     c.integrationText, c.ownerText, c.ownCase?.text, ...(c.ownCase?.steps ?? []).map((s) => s.text), c.caseStudy?.text, ...c.faq.map((f) => f.a), c.finalText,
   ];
   return new Set(texts.flatMap((t) => {

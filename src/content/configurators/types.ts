@@ -11,8 +11,11 @@
 /** What goes wrong today and what the configurator does about it. */
 export type Pain = { title: string; today: string; solution: string };
 
+/** A document the configurator exports: a readable cut in 3:2 and, when there is more, the full page. */
+export type ExportDoc = { name: string; src: string; alt: string; full?: string };
+
 /** With an image the card takes two of the three columns. A device needs room: its photo keeps the 7:5 it was cut to. */
-export type Feature = { title: string; text: string; image?: { src: string; alt: string; device?: boolean } };
+export type Feature = { title: string; text: string; image?: { src: string; alt: string; device?: boolean }; /** Exported documents in place of the image, also two columns. */ docs?: ExportDoc[] };
 
 export type ProductPageCopy = {
   /** Hero picture and video with the texts of this language in it; without it those of the page. */
@@ -40,6 +43,8 @@ export type ProductPageCopy = {
   features: Feature[];
   /** Under the features: we build what is not in the list as well. */
   custom: { title: string; text: string; cta: string };
+  /** What the workshop receives, as wide documents. Only documents of our own demo, in the language of the page. */
+  documents?: { title: string; text: string; items: ExportDoc[] };
   /** 6. Integrations and ownership */
   integrationTitle: string;
   integrationText: string;

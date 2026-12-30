@@ -10,6 +10,7 @@ import { demoHref } from '@/content/demo';
 import { pageNav } from '@/content/pageNav';
 import type { ProductPage, ProductPageCopy } from '@/content/configurators/types';
 import { CARD, CARD_H2, CARD_TEXT, CARD_TITLE, DARK_GRADIENT, FeatureCard, GRID, H2, LEAD, PAD, SECTION } from './landingParts';
+import { DocScroll } from './DocScroll';
 import { ProductDemo } from './ProductDemo';
 
 // The nine sections of a configurator landing page: large rounded cards, large
@@ -120,7 +121,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
           <p className={LEAD}>{c.featuresText}</p>
           <div className={`${GRID} lg:grid-cols-3`}>
             {c.features.map((f) => (
-              <FeatureCard key={f.title} feature={f} />
+              <FeatureCard key={f.title} feature={f} locale={locale} />
             ))}
           </div>
           <div className={`mt-5 grid items-center gap-x-12 gap-y-6 rounded-[24px] bg-navy text-white lg:grid-cols-[1fr_auto] ${PAD}`} style={{ backgroundImage: DARK_GRADIENT }}>
@@ -134,6 +135,21 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
           </div>
         </div>
       </section>
+
+      {/* What comes out for the workshop */}
+      {c.documents && (
+        <section id="documents" className={`${SECTION} scroll-mt-16`}>
+          <div className="container-site">
+            <div className={`${CARD} grid items-center gap-x-14 gap-y-8 lg:grid-cols-[2fr_3fr]`}>
+              <div>
+                <h2 className={CARD_H2}>{c.documents.title}</h2>
+                <p className={LEAD}>{c.documents.text}</p>
+              </div>
+              <DocScroll docs={c.documents.items} locale={locale} sizes="(min-width:1024px) 55vw, 92vw" />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 6. Integrations and ownership */}
       <section id="integrations" className={`${SECTION} scroll-mt-16`}>

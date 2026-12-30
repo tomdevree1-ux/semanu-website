@@ -70,9 +70,13 @@ const nl: ProductPageCopy = {
       image: { src: img('facades-2'), alt: 'Vier rolluiken in wit, antraciet, zwart en brons op rode baksteen, crepi, hout en donkere baksteen' },
     },
     {
-      title: 'Technische tekening met maatlijnen',
-      text: 'Vooraanzicht en zijdoorsnede staan klaar op basis van de dagmaat. Uw technieker kijkt na in plaats van te tekenen.',
-      image: { src: img('drawing-3-nl'), alt: 'Technische tekening van een voorzetrolluik met een dagmaat van 1.800 bij 1.600 mm en de as en opgerolde lamellen in een kast van 165 mm' },
+      title: 'Tekening, stuklijst en zaaglijst',
+      text: 'Alle maten volgen uit de dagmaat. Uw technieker kijkt na in plaats van te tekenen en uw werkplaats kan meteen verder.',
+      docs: [
+        { name: 'Technische tekening', src: img('drawing-3-nl'), alt: 'Technische tekening van een voorzetrolluik met een dagmaat van 1.800 bij 1.600 mm en de as en opgerolde lamellen in een kast van 165 mm' },
+        { name: 'Stuklijst', src: img('parts-nl'), alt: 'Stuklijst van een rolluik met kast, geleiders, as, 42 lamellen, eindlat en motor van 15 Nm' },
+        { name: 'Zaaglijst', src: img('cutting-list-nl'), alt: 'Zaaglijst met de profielen van een project per staaf van 6.000 mm' },
+      ],
     },
     { title: 'Insectenhor en zonnepaneel', text: 'Opties die uw klant vaak te laat vraagt, komen vanzelf aan bod. U beslist bij welk systeem ze mogelijk zijn.' },
   ],
@@ -220,9 +224,13 @@ const en: ProductPageCopy = {
       image: { src: img('facades-2'), alt: 'Four roller shutters in white, anthracite, black and bronze on red brick, render, timber and dark brick' },
     },
     {
-      title: 'Technical drawing with dimensions',
-      text: 'Front view and side section are ready, based on the opening. Your technician checks instead of draws.',
-      image: { src: img('drawing-3-en'), alt: 'Technical drawing of a surface mounted shutter for an opening of 1,800 by 1,600 mm with the shaft and rolled slats in a 165 mm box' },
+      title: 'Drawing, parts list and cutting list',
+      text: 'Every size follows from the opening. Your technician checks instead of draws and your workshop can start right away.',
+      docs: [
+        { name: 'Technical drawing', src: img('drawing-3-en'), alt: 'Technical drawing of a surface mounted shutter for an opening of 1,800 by 1,600 mm with the shaft and rolled slats in a 165 mm box' },
+        { name: 'Parts list', src: img('parts-en'), alt: 'Parts list of a roller shutter with box, guide rails, shaft, 42 slats, bottom slat and 15 Nm motor' },
+        { name: 'Cutting list', src: img('cutting-list-en'), alt: 'Cutting list with the profiles of a project per 6,000 mm bar' },
+      ],
     },
     { title: 'Insect screen and solar panel', text: 'Options that customers often ask for too late now come up by themselves. You decide for which system they are possible.' },
   ],
