@@ -81,8 +81,7 @@ const nl: ProductPageCopy = {
     text: 'Werkt u met schuifdeuren, met lak in RAL kleuren of met een eigen corpus van 19 mm? Verkoopt u ook boekenkasten of een bureau in de wand? Uw platen, uw beslag en uw toeslagen komen in de configurator zoals u ze vandaag gebruikt.',
     cta: 'Bekijk wat het kost',
   },
-  // One wardrobe, drawn in this demo: freestanding, 320 x 250 x 60 cm, walnut, example price 1,737 euro. English
-  // follows once the documents exist in English.
+  // One wardrobe, drawn in this demo: freestanding, 320 x 250 x 60 cm, walnut, example price 1,737 euro.
   documents: {
     title: 'Vier documenten uit één ontwerp',
     text: 'Dit is een vrijstaande kast in notelaar van 320 cm breed uit onze eigen demo. Prijs, onderdelen en zaagmaten komen uit hetzelfde model, dus ze spreken elkaar niet tegen. Op uw documenten staan uw logo, uw platen en uw beslag.',
@@ -244,6 +243,16 @@ const en: ProductPageCopy = {
     title: 'Walk in closets, media units and kitchen walls too',
     text: 'Do you work with sliding doors, with lacquer in RAL colours or with your own 19 mm carcass? Do you sell bookcases or a desk in the wall as well? Your boards, your fittings and your surcharges go into the configurator the way you use them today.',
     cta: 'See what it costs',
+  },
+  documents: {
+    title: 'Four documents from one design',
+    text: 'This is a freestanding walnut wardrobe, 320 cm wide, from our own demo. Price, parts and cutting sizes come from the same model, so they never contradict each other. Your documents carry your logo, your boards and your hardware.',
+    items: [
+      { name: 'Quote', src: img('doc-quote-en'), full: `${dir}/doc-quote-full-en.webp`, alt: 'Example quote for a made to measure walnut wardrobe with picture, sizes and a total of 1,737 euro' },
+      { name: 'Technical drawing', src: img('doc-drawing-en'), full: `${dir}/doc-drawing-full-en.webp`, alt: 'Technical drawing of a wardrobe of 3,200 mm wide with front view, section and plan view' },
+      { name: 'Parts list', src: img('doc-parts-en'), full: `${dir}/doc-parts-full-en.webp`, alt: 'Parts list of a fitted wardrobe with number, quantity, length, width and thickness of every panel' },
+      { name: 'Cutting list', src: img('doc-cutting-en'), full: `${dir}/doc-cutting-full-en.webp`, alt: 'Cutting plan of a 2,800 by 2,070 mm board with numbered wardrobe parts, 86% used' },
+    ],
   },
   integrationTitle: 'From choice to board material',
   integrationText:
