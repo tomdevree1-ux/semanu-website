@@ -75,8 +75,8 @@ export function DocScroll({ docs, locale, sizes }: { docs: ExportDoc[]; locale: 
           <li key={d.src} className="w-full shrink-0 snap-start snap-always">
             <button type="button" onClick={() => enlarge(d)} aria-label={`${t.enlarge}: ${d.name}`} className="relative block aspect-[3/2] w-full cursor-zoom-in">
               {d.wholePage && d.full ? (
-                <span className="absolute inset-0 grid place-items-center bg-paper">
-                  <Image src={d.full} alt={d.alt} width={1500} height={2121} sizes={sizes} className="h-[94%] w-auto max-w-none rounded-[4px] bg-white shadow-[0_10px_30px_rgb(22_35_61/0.14)]" />
+                <span className="absolute inset-0 flex items-center justify-center bg-paper">
+                  <Image src={d.full} alt={d.alt} width={1500} height={2121} sizes={sizes} className="h-[94%] w-auto max-w-none shrink-0 rounded-[4px] bg-white shadow-[0_10px_30px_rgb(22_35_61/0.14)]" />
                 </span>
               ) : (
                 <Image src={d.src} alt={d.alt} fill sizes={sizes} className="object-contain" />
