@@ -5,8 +5,8 @@ date: "2027-01-28"
 updated: "2027-01-28"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/sell-custom-products-online-cover.jpg"
-coverAlt: "Buitenstal van vier boxen in een 3D-configurator, met het dak eraf en de keuzes voor planken en dakbedekking"
+cover: "/blog/sell-custom-products-online-cover-2.jpg"
+coverAlt: "Laptop op een houten werkbank in een paardenstal, met de 3D-configurator van Geert en Henk op het scherm"
 ---
 
 Een schroef of een stoel leg je in een winkelmandje. Een stal, een poort of een kast op maat niet zomaar. De prijs hangt af van de maten, het land en het adres en een fout zie je pas als het product er staat. Toch kan het. In dit artikel lees je wanneer je dat toelaat en wanneer je beter eerst een offerte stuurt.

@@ -5,8 +5,8 @@ date: "2027-01-28"
 updated: "2027-01-28"
 author: "Tom de Vree"
 authorImage: "/team/tom.png"
-cover: "/blog/sell-custom-products-online-cover.jpg"
-coverAlt: "Outdoor stable of four boxes in a 3D configurator, with the roof taken off and the choices for planks and roofing"
+cover: "/blog/sell-custom-products-online-cover-2.jpg"
+coverAlt: "Laptop on a wooden workbench in a horse stable, showing the 3D configurator of Geert en Henk"
 ---
 
 A screw or a chair goes into a shopping basket. A stable, a gate or a fitted wardrobe does not go there so easily. The price depends on the sizes, the country and the address and you only see a mistake once the product is standing there. Still, it can be done. This article explains when to allow it and when to send a quote first.
