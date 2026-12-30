@@ -12,7 +12,7 @@ type Texts = (typeof DEMO_ROW)[string];
 // The first card starts at the page margin; the band itself runs from edge to edge.
 const EDGE = 'max(clamp(20px, 4vw, 56px), calc((100vw - var(--container-site)) / 2 + 56px))';
 const CARD_VW = 74;
-const CARD_MAX = 480;
+const CARD_MAX = 408;
 const CARD = `min(${CARD_VW}vw, ${CARD_MAX}px)`;
 const GAP = 16;
 // Beside the page menu (PageNav: marks from 1200 px, names from 1760 px) the band starts to the
@@ -32,10 +32,10 @@ function Card({ card: c, t, copy }: { card: DemoCard; t: Texts; copy: boolean })
   return (
     <li aria-hidden={copy || undefined} style={{ width: CARD }} className="group relative flex shrink-0 flex-col overflow-hidden rounded-[20px] border border-[var(--line)] bg-white">
       <div className="relative aspect-[16/10] overflow-hidden">
-        <Image src={c.image} alt="" fill draggable={false} sizes="(min-width:650px) 480px, 74vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
+        <Image src={c.image} alt="" fill draggable={false} sizes="(min-width:550px) 408px, 74vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
       </div>
-      <div className="flex grow flex-col p-[clamp(18px,1.6vw,24px)]">
-        <h3 className="font-display text-[clamp(20px,1.5vw,23px)] font-semibold leading-tight tracking-[-0.02em] text-navy">{c.name}</h3>
+      <div className="flex grow flex-col p-[clamp(18px,1.4vw,20px)]">
+        <h3 className="font-display text-[20px] font-semibold leading-tight tracking-[-0.02em] text-navy">{c.name}</h3>
         <p className="mt-1.5 text-[16px] leading-relaxed text-ink-soft">{c.text}</p>
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
           {/* The whole card starts the demo; the link to the landing page lies on top of it. */}
