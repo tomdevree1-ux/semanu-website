@@ -3,6 +3,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { env } from '@/lib/env';
+import { today } from '@/lib/publish';
 
 /**
  * Minimal file-based blog: Markdown with frontmatter in `content/blog/`.
@@ -44,10 +45,6 @@ export type PostMeta = {
  * page answers 404 until a build on or after that date (Europe/Brussels).
  * Staging (acc.semanu.eu, noindex) shows scheduled posts so they can be checked.
  */
-function today(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date());
-}
-
 function isPublishedDate(date: string): boolean {
   return !env.isProduction || !date || date <= today();
 }

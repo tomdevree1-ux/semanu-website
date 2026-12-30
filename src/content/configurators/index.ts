@@ -1,4 +1,5 @@
 import { env } from '@/lib/env';
+import { today } from '@/lib/publish';
 import { CABINETS } from './cabinets';
 import { SHUTTERS } from './shutters';
 import { SOFA } from './sofa';
@@ -11,8 +12,11 @@ export const PRODUCT_PAGES: ProductPage[] = [SOFA, SHUTTERS, CABINETS];
 export const CONFIGURATORS_PATH = '/services/3d-configurators';
 export const productPath = (slug: string) => `${CONFIGURATORS_PATH}/${slug}`;
 
-/** Languages a page can be shown in right now; none on production until approved. */
-export const productLocales = (page: ProductPage): string[] => (page.approved || !env.isProduction ? Object.keys(page.copy) : []);
+/** Staging shows every page; production only an approved one whose planned date has come. */
+export const isProductLive = (page: ProductPage): boolean => !env.isProduction || (page.approved && (!page.liveFrom || page.liveFrom <= today()));
+
+/** Languages a page can be shown in right now. */
+export const productLocales = (page: ProductPage): string[] => (isProductLive(page) ? Object.keys(page.copy) : []);
 
 export function getProductPage(slug: string, locale: string): { page: ProductPage; copy: ProductPageCopy } | null {
   const page = PRODUCT_PAGES.find((p) => p.slug === slug);

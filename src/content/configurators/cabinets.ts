@@ -320,7 +320,8 @@ const en: ProductPageCopy = {
 
 export const CABINETS: ProductPage = {
   slug: 'fitted-wardrobes',
-  approved: false, // on staging only until Tom approves
+  approved: true, // Tom, 30 December 2026
+  liveFrom: '2027-01-18',
   media: { video: `${dir}/loop.mp4`, poster: img('poster') },
   // Part of this site, in all five languages (src/app/[locale]/demo/cabinets).
   demo: { src: '/[locale]/demo/cabinets', posters: { wide: `${dir}/demo.webp`, phone: `${dir}/demo-phone.webp` } },

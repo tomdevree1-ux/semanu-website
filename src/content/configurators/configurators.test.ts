@@ -129,4 +129,19 @@ describe('where the configurator pages show', () => {
     vi.stubEnv('SITE_ENV', 'production');
     for (const p of PRODUCT_PAGES) if (!p.approved) expect(productLocales(p)).toEqual([]);
   });
+
+  it('shows an approved page from its planned date', () => {
+    vi.stubEnv('SITE_ENV', 'production');
+    vi.useFakeTimers();
+    try {
+      const page = { ...PRODUCT_PAGES[0], approved: true, liveFrom: '2027-01-18' };
+      vi.setSystemTime(new Date('2027-01-17T12:00:00Z'));
+      expect(productLocales(page)).toEqual([]);
+      vi.setSystemTime(new Date('2027-01-18T06:00:00Z'));
+      expect(productLocales(page)).toEqual(Object.keys(page.copy));
+      expect(productLocales({ ...page, approved: false })).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

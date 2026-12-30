@@ -1,4 +1,4 @@
-import { getProductPage, productPath } from './configurators';
+import { getProductPage, isProductLive, productPath } from './configurators';
 import { CABINETS } from './configurators/cabinets';
 import { SHUTTERS } from './configurators/shutters';
 import { SOFA } from './configurators/sofa';
@@ -116,7 +116,7 @@ export type DemoCard = { id: string; href: string; image: string; name: string; 
 /** The demos a visitor may see now, with a link to the landing page where that one exists. */
 export function demoCards(locale: string): DemoCard[] {
   const l = (locale in DEMO_ROW ? locale : 'en') as keyof Text;
-  return DEMOS.filter((d) => !d.hidden || d.page?.approved || !env.isProduction).map((d) => ({
+  return DEMOS.filter((d) => !d.hidden || !env.isProduction || (d.page && isProductLive(d.page))).map((d) => ({
     id: d.id,
     href: demoHref(d.src, l),
     image: d.image,

@@ -86,6 +86,8 @@ export type ProductPage = {
    * staging only: on production it answers 404 and stays out of every list.
    */
   approved: boolean;
+  /** Planned date (YYYY-MM-DD) of an approved page: live from the first deploy on or after that day. */
+  liveFrom?: string;
   media: { video: string; poster: string };
   /**
    * Live configurator, opened in its own tab. Demos live in
