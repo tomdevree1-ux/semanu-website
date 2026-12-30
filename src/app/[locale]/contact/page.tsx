@@ -68,7 +68,7 @@ export default async function KontaktPage({
     <SiteShell>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       {/* Form left (read first, left to right), heading and contact details right.
           Compact vertical rhythm so the whole form fits one desktop screen. */}

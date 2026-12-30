@@ -1,3 +1,4 @@
+import { readText } from '@/lib/security/read-json';
 import { NextResponse, type NextRequest } from 'next/server';
 import { verifyTurnstile } from '@/lib/security/turnstile';
 import { clientIp } from '@/lib/security/client-ip';
@@ -18,8 +19,8 @@ const NO_STORE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
  * stored or logged here; the request body holds only ciphertext.
  */
 export async function POST(req: NextRequest) {
-  const raw = await req.text().catch(() => '');
-  if (!raw || raw.length > MAX_BODY) return NextResponse.json({ ok: false, error: 'generic' }, { status: 413, headers: NO_STORE });
+  const raw = await readText(req, MAX_BODY);
+  if (!raw) return NextResponse.json({ ok: false, error: 'generic' }, { status: 413, headers: NO_STORE });
   let body: Record<string, unknown>;
   try {
     body = JSON.parse(raw);

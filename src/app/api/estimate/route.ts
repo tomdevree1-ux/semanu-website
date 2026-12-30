@@ -1,3 +1,4 @@
+import { readJson } from '@/lib/security/read-json';
 import { NextResponse, type NextRequest } from 'next/server';
 import { estimate, requestMarket } from '@/lib/pricing/estimate';
 import { estimateSchema } from '@/lib/pricing/request';
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
   if (!hitRateLimit(`estimate:${ip}`, 90, 60) || !hitRateLimit(`estimate-day:${ip}`, 600, 86_400)) {
     return NextResponse.json({ error: 'rate_limited' }, { status: 429, headers });
   }
-  const body = (await req.json().catch(() => null)) as { locale?: unknown; choices?: unknown } | null;
+  const body = (await readJson(req)) as { locale?: unknown; choices?: unknown } | null;
   const parsed = estimateSchema.safeParse(body?.choices);
   if (!parsed.success) return NextResponse.json({ error: 'validation' }, { status: 422, headers });
   const result = await estimate(parsed.data, requestMarket(req), typeof body?.locale === 'string' ? body.locale : 'en');

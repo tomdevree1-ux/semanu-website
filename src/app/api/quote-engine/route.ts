@@ -1,3 +1,4 @@
+import { readJson } from '@/lib/security/read-json';
 import { timingSafeEqual } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
@@ -33,7 +34,7 @@ function trusted(req: NextRequest): boolean {
 /** POST /api/quote-engine: only for the edge functions of SEMANU OPS. */
 export async function POST(req: NextRequest) {
   if (!trusted(req)) return NextResponse.json({ error: 'not_found' }, { status: 404, headers });
-  const parsed = schema.safeParse(await req.json().catch(() => null));
+  const parsed = schema.safeParse(await readJson(req, 512_000));
   if (!parsed.success) return NextResponse.json({ error: 'validation', issues: parsed.error.flatten() }, { status: 422, headers });
   const body = parsed.data;
   if (body.action === 'catalog') return NextResponse.json(quoteCatalog(), { headers });

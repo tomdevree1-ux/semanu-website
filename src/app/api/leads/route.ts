@@ -1,3 +1,4 @@
+import { readJson } from '@/lib/security/read-json';
 import { NextResponse, type NextRequest } from 'next/server';
 import { leadSchema } from '@/lib/validation';
 import { verifyTurnstile } from '@/lib/security/turnstile';
@@ -15,10 +16,8 @@ export const runtime = 'nodejs';
  * creates company + person + card on the SEMANU leads board. Nothing is stored here.
  */
 export async function POST(req: NextRequest) {
-  let payload: unknown;
-  try {
-    payload = await req.json();
-  } catch {
+  const payload = await readJson(req);
+  if (payload === null) {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
   }
 
