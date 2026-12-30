@@ -159,7 +159,9 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
             <div className={`${GRID} lg:grid-cols-2`}>
               <div className={`${CARD} flex flex-col`}>
                 <h3 className={COMPARE_TITLE}>{c.ownCase.before.title}</h3>
-                <p className={`${COMPARE_LEAD} bg-paper font-medium text-navy`}>“{c.ownCase.before.quote}”</p>
+                <div className={`${COMPARE_LEAD} flex items-center bg-paper`}>
+                  <p className="-rotate-1 font-normal italic text-[#2b4a8b]">“{c.ownCase.before.quote}”</p>
+                </div>
                 {/* The open questions, jotted down by hand: same pen as the whiteboard on the ERP page. */}
                 <ul className={`${COMPARE_ROWS} divide-[var(--line)] italic`}>
                   {c.ownCase.before.rows.map((r) => (
