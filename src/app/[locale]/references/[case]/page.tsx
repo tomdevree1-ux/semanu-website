@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
+import { CasePictures } from '@/components/CasePictures';
 import { BrandText } from '@/components/BrandText';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteShell } from '@/components/SiteShell';
@@ -83,9 +84,13 @@ export default async function CasePage({ params }: Props) {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <div className="relative aspect-[3/2] overflow-hidden rounded-[24px] shadow-[var(--shadow-device)]">
-              <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
-            </div>
+            {study.moreImages ? (
+              <CasePictures images={[study.image, ...study.moreImages]} alt={c.imageAlt} locale={locale} sizes="(min-width:1024px) 55vw, 100vw" />
+            ) : (
+              <div className="relative aspect-[3/2] overflow-hidden rounded-[24px] shadow-[var(--shadow-device)]">
+                <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -188,7 +193,7 @@ export default async function CasePage({ params }: Props) {
       <section className={SECTION}>
         <div className="container-site">
           <h2 className={H2}>{c.projectTitle}</h2>
-          <dl className={`${GRID} md:grid-cols-2`}>
+          <dl className={`${GRID} ${c.project.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
             {c.project.map((f) => (
               <div key={f.label} className={CARD}>
                 <dt className={CARD_TITLE}>{f.label}</dt>

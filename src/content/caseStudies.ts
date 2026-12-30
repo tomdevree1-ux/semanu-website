@@ -33,6 +33,8 @@ export type CaseCopy = {
 export type CaseLocale = 'nl' | 'en' | 'de' | 'fr' | 'es';
 export type CaseStudy = {
   slug: string; image: string;
+  /** More pictures from the same viewpoint: the hero fades from one to the next. */
+  moreImages?: string[];
   /** Page behind the second button. */
   service: string;
   /** Only on staging until the client is live. */
