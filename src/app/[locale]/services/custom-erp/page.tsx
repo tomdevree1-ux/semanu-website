@@ -247,7 +247,7 @@ export default async function CustomErpPage({ params }: Props) {
             <BrandText>{c.faqTitle}</BrandText>
           </h2>
           <FaqAccordion items={c.faq} />
-          <ReadNext locale={locale} slugs={['erp-total-cost-of-ownership', 'erp-integration-mistakes']} />
+          <ReadNext locale={locale} page="customErp" />
         </div>
       </section>
 

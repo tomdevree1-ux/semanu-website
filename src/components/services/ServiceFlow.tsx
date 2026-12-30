@@ -369,7 +369,7 @@ export function ServiceFlow({ service, detail, content, navServicesLabel, locale
             <BrandText>{detail.faqTitle.replace(/3D-/g, '3D\u2011')}</BrandText>
           </h2>
           <FaqAccordion items={detail.faq} />
-          {isConfigurator && <ReadNext locale={locale} slugs={['3d-configurator-cost', 'configurator-to-production']} />}
+          {isConfigurator && <ReadNext locale={locale} page="configurators" />}
         </div>
       </section>
 

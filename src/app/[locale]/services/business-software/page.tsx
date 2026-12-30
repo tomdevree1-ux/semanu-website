@@ -377,7 +377,7 @@ export default async function AiNativePage({
             {faq.title}
           </h2>
           <FaqAccordion items={faq.items} />
-          <ReadNext locale={locale} slugs={['erp-integration-mistakes', 'ai-roadmap']} />
+          <ReadNext locale={locale} page="businessSoftware" />
           {isPostPublished(locale, STUDY_SLUG) && STUDY_LINK[locale] ? (
             <p className="mt-10 text-[clamp(16px,1.2vw,18px)] text-ink-soft">
               {STUDY_LINK[locale].lead}{' '}

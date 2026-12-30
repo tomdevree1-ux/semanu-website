@@ -96,6 +96,10 @@ Controle na wijzigingen: `npx tsc --noEmit`, `npm test`, pariteit van de vijf be
   verwante blog en krijgt zelf een link vanuit minstens twee oudere blogs, telkens op een plaats waar het de lezer helpt en
   met een ankertekst die de bestemming beschrijft. Zet een link naar een geplande blog in een eigen alinea: die alinea blijft
   verborgen tot de publicatiedatum. `src/content/blogLinks.test.ts` bewaakt dit in elke taal.
+- **Blogs op de pagina's (Tom, 30 december 2026):** bij elke nieuwe blog ga je na op welke pagina hij de lezer helpt en zet je hem in
+  `src/content/readNext.ts` (of in `NO_PAGE` met de reden). "Lees ook" toont telkens twee kaarten met de coverfoto van de blog over de
+  volle breedte van de kaart; zijn er meer dan twee, dan toont elke verversing de volgende twee. `readNext.test.ts` faalt bij een blog
+  zonder plaats of zonder foto. Geplande blogs verschijnen vanzelf bij de eerste deploy op of na hun datum.
 - **IndexNow:** de sleutel staat in `public/<sleutel>.txt` (publiek by design). `deploy.sh live` pingt na elke live
   deploy alle URL's uit de sitemap.
 

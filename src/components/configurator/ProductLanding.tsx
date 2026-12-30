@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { BrandText } from '@/components/BrandText';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { LogoBand } from '@/components/LogoBand';
+import { ReadNext } from '@/components/services/ReadNext';
 import { PageNav } from '@/components/PageNav';
 import { TrackedLink } from '@/components/TrackedLink';
 import { CONFIGURATORS_PATH } from '@/content/configurators';
@@ -239,6 +240,7 @@ export function ProductLanding({ page, copy: c, locale }: { page: ProductPage; c
         <div className="container-site">
           <h2 className={H2}>{c.faqTitle}</h2>
           <FaqAccordion items={c.faq} />
+          <ReadNext locale={locale} page="product" />
         </div>
       </section>
 
