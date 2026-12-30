@@ -108,7 +108,7 @@ const nl: ProductPageCopy = {
         { name: 'Inhoud', value: '18 planken, 3 laden' },
         { name: 'Deuren', value: '5 in lichte eik' },
       ],
-      result: 'Uw klant kent de richtprijs al. U komt langs om op te meten, niet om te beginnen.',
+      result: 'Uw klant kent de richtprijs al. U komt langs om finaal op te meten. De finale offerte, stuklijst en technische tekening zijn in enkele seconden klaar.',
     },
     steps: [
       {
@@ -260,7 +260,7 @@ const en: ProductPageCopy = {
         { name: 'Inside', value: '18 shelves, 3 drawers' },
         { name: 'Doors', value: '5 in light oak' },
       ],
-      result: 'The customer already knows the indicative price. You come to measure, not to start.',
+      result: 'The customer already knows the indicative price. You visit once for the final measurements. The final quote, parts list and technical drawing are ready in seconds.',
     },
     steps: [
       {
