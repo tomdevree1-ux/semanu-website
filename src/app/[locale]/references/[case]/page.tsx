@@ -85,7 +85,7 @@ export default async function CasePage({ params }: Props) {
           </div>
           <div className="lg:col-span-7">
             {study.moreImages ? (
-              <CasePictures images={[study.image, ...study.moreImages]} alt={c.imageAlt} locale={locale} sizes="(min-width:1024px) 55vw, 100vw" />
+              <CasePictures images={[study.image, ...study.moreImages]} alt={c.imageAlt} sizes="(min-width:1024px) 55vw, 100vw" />
             ) : (
               <div className="relative aspect-[3/2] overflow-hidden rounded-[24px] shadow-[var(--shadow-device)]">
                 <Image src={study.image} alt={c.imageAlt} fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
