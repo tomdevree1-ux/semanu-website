@@ -76,7 +76,7 @@ describe('what the client typed himself', () => {
   const siteConf = { ...typed, parts: [...typed.parts] };
   const selection = { crm: [modules.find((m) => m.id === 'crm')!.parts[0], 'Klantenkaart met punten'], stock: [modules.find((m) => m.id === 'stock')!.parts[0], 'Tellen met een drone'], configurator: [] };
   const cases = {
-    configurator: { choices: confChoices(siteConf, true), names: ['Montagehandleiding', 'Bestelling via WhatsApp'] },
+    configurator: { choices: confChoices(siteConf, 'essential'), names: ['Montagehandleiding', 'Bestelling via WhatsApp'] },
     erp: { choices: erpChoices(modules, selection, siteConf, 'essential'), names: ['Klantenkaart met punten', 'Tellen met een drone', 'Montagehandleiding', 'Bestelling via WhatsApp'] },
   };
   it.each(['configurator', 'erp'] as const)('stands under not included in every document: %s', async (kind) => {

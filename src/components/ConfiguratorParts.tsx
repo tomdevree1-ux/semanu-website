@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { Check } from '@/components/ErpSteps';
+import { Check } from '@/components/HostingStep';
 import { HEAD, Stepper, type SetChoice } from '@/components/ConfiguratorOptions';
 import { InfoTip } from '@/components/InfoTip';
 import { PartDrawing } from '@/components/ConfiguratorDrawings';

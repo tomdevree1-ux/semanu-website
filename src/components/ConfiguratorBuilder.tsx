@@ -19,6 +19,8 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
   const locale = useLocale();
   const [choice, setChoice] = useState<ConfChoice>(CONF_START);
   const [hosting, setHosting] = useState<ConfHosting>('');
+  // Asked for a quote without an answer about hosting: point it out.
+  const [tried, setTried] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   // From the first time on the form stays mounted, so closing the window loses nothing.
   const [asked, setAsked] = useState(false);
@@ -32,13 +34,18 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
   const log = useCalcMeasure({ tool: 'configurator', root: rootRef, step, items: confItems(choice, hosting), band });
 
   function openForm(step: number) {
+    if (!hosting) {
+      setTried(true);
+      log('blocked', { step: 'hosting' });
+      return;
+    }
     if (!asked) track('configurator_builder_form_opened', { step });
     log('form_open', { step: 'contact' });
     setAsked(true);
     setFormOpen(true);
   }
 
-  const nl = CONFIGURATOR_COPY.nl;
+  const hosted = hosting === 'essential' || hosting === 'premium';
 
   return (
     <CalcLogProvider value={log}>
@@ -54,6 +61,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
         finishLabel={copy.openForm}
         onFinish={openForm}
         finished={sent}
+        problem={tried && !hosting ? copy.needHosting : undefined}
       >
         {children}
       </ConfiguratorWizard>
@@ -76,7 +84,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
           priceNote: copy.priceVat,
           extra: [
             ...(needsModels(choice) ? [{ text: copy.priceModels }] : []),
-            ...(price && hosting === 'yes' ? [{ text: copy.priceHosting.replace('{price}', price.monthly), mint: true }] : []),
+            ...(price && hosted ? [{ text: copy.priceHosting.replace('{price}', (hosting === 'premium' && price.premium) || price.monthly), mint: true }] : []),
           ],
         }}
       >
@@ -84,8 +92,8 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
           <QuoteForm
             copy={{ next: copy.next, back: copy.back, formText: copy.formText, software: copy.productField, softwarePlaceholder: copy.productPlaceholder, extra: copy.extra, extraPlaceholder: copy.extraPlaceholder, submit: copy.openForm }}
             interest="3d-configurators"
-            estimate={request && { ...request, hosted: hosting === 'yes' }}
-            quote={confChoices(choice, hosting === 'yes')}
+            estimate={request && { ...request, hosted, premium: hosting === 'premium' }}
+            quote={confChoices(choice, hosting)}
             onRequest={confOnRequest(choice)}
             onSent={() => {
               setSent(true);
@@ -95,7 +103,7 @@ export function ConfiguratorBuilder({ copy, children }: { copy: ConfCopy; childr
               confNote(choice, {
                 product: a.software,
                 wishes: a.extra,
-                hosting: hosting === 'yes' ? nl.hostYes.name : hosting === 'no' ? nl.hostNo.name : undefined,
+                hosting: CONFIGURATOR_COPY.nl.hostingOptions.find((o) => o.id === hosting)?.name,
                 language: locale,
               })
             }

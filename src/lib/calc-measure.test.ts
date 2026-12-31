@@ -9,8 +9,9 @@ const modules = ERP_BUILDER_NL.phases.flatMap((p) => p.modules);
 
 describe('use of the price calculators', () => {
   it('names the choices of the configurator, never what somebody typed', () => {
-    const items = confItems(conf, 'yes');
+    const items = confItems(conf, 'premium');
     expect(items.quote.module).toBe('Documenten');
+    expect(items.hosting).toEqual({ module: 'Hosting en SLA', choice: 'Ja, met SLA Premium' });
     expect(items['documents.own'].choice).toBe('eigen wens');
     expect(JSON.stringify(items)).not.toMatch(/Janssens|0470/);
     expect(confItems(CONF_START)).toEqual({});

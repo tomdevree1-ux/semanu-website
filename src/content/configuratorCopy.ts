@@ -1,4 +1,5 @@
 // Texts of the 3D configurator price builder in the five site languages.
+import { SLA_OPTIONS, type HostingOption } from './slaOptions';
 import type { ConfGroup, ConfPart, ConfSize } from './configuratorBuilder';
 
 type Option = { name: string; text: string };
@@ -34,8 +35,9 @@ export type ConfCopy = {
   more: string;
   hostingTitle: string;
   hostingText: string;
-  hostYes: Option;
-  hostNo: Option;
+  /** Both service levels and hosting it themselves. */
+  hostingOptions: HostingOption[];
+  needHosting: string;
   perMonth: string;
   noMonthly: string;
   next: string;
@@ -87,9 +89,9 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     integrations: 'Koppelingen met webshop, CRM of ERP',
     less: 'Minder', more: 'Meer',
     hostingTitle: 'Wenst u een SLA, onderhoud en serverhosting via SEMANU?',
-    hostingText: 'U wordt in beide gevallen eigenaar van uw configurator. Later wisselen kan ook.',
-    hostYes: { name: 'Ja, SEMANU regelt het', text: 'Hosting in de EU, back-ups, beveiligingsupdates, onderhoud en een SLA.' },
-    hostNo: { name: 'Nee, wij regelen het zelf', text: 'U host de configurator in uw eigen omgeving en zorgt zelf voor het onderhoud.' },
+    hostingText: 'U wordt altijd eigenaar van uw configurator. Later wisselen kan ook.',
+    hostingOptions: [...SLA_OPTIONS.nl, { id: 'self', name: 'Nee, wij regelen het zelf', text: 'U host de configurator in uw eigen omgeving en zorgt zelf voor het onderhoud.' }],
+    needHosting: 'Kies wie de hosting en het onderhoud regelt.',
     perMonth: '{price} per maand', noMonthly: 'Geen maandbedrag',
     next: 'Volgende', back: 'Vorige', openForm: 'Offerte aanvragen',
     summaryTitle: 'Uw configurator',
@@ -135,9 +137,9 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     integrations: 'Integrations with webshop, CRM or ERP',
     less: 'Fewer', more: 'More',
     hostingTitle: 'Would you like SEMANU to handle the SLA, maintenance and hosting?',
-    hostingText: 'Either way you own your configurator. You can switch later.',
-    hostYes: { name: 'Yes, SEMANU takes care of it', text: 'Hosting in the EU, backups, security updates, maintenance and an SLA.' },
-    hostNo: { name: 'No, we do it ourselves', text: 'You host the configurator in your own environment and look after the maintenance.' },
+    hostingText: 'You always own your configurator. You can switch later.',
+    hostingOptions: [...SLA_OPTIONS.en, { id: 'self', name: 'No, we do it ourselves', text: 'You host the configurator in your own environment and look after the maintenance.' }],
+    needHosting: 'Choose who takes care of hosting and maintenance.',
     perMonth: '{price} per month', noMonthly: 'No monthly fee',
     next: 'Next', back: 'Back', openForm: 'Request a quote',
     summaryTitle: 'Your configurator',
@@ -183,9 +185,9 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     integrations: 'Schnittstellen zu Webshop, CRM oder ERP',
     less: 'Weniger', more: 'Mehr',
     hostingTitle: 'Wünschen Sie SLA, Wartung und Serverhosting über SEMANU?',
-    hostingText: 'In beiden Fällen gehört der Konfigurator Ihnen. Ein späterer Wechsel ist möglich.',
-    hostYes: { name: 'Ja, SEMANU übernimmt das', text: 'Hosting in der EU, Backups, Sicherheitsupdates, Wartung und ein SLA.' },
-    hostNo: { name: 'Nein, wir machen das selbst', text: 'Sie hosten den Konfigurator in Ihrer eigenen Umgebung und kümmern sich selbst um die Wartung.' },
+    hostingText: 'Der Konfigurator gehört immer Ihnen. Ein späterer Wechsel ist möglich.',
+    hostingOptions: [...SLA_OPTIONS.de, { id: 'self', name: 'Nein, wir machen das selbst', text: 'Sie hosten den Konfigurator in Ihrer eigenen Umgebung und kümmern sich selbst um die Wartung.' }],
+    needHosting: 'Wählen Sie, wer sich um Hosting und Wartung kümmert.',
     perMonth: '{price} pro Monat', noMonthly: 'Kein Monatsbetrag',
     next: 'Weiter', back: 'Zurück', openForm: 'Angebot anfragen',
     summaryTitle: 'Ihr Konfigurator',
@@ -231,9 +233,9 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     integrations: 'Connexions avec webshop, CRM ou ERP',
     less: 'Moins', more: 'Plus',
     hostingTitle: 'Souhaitez-vous confier le SLA, la maintenance et l’hébergement à SEMANU ?',
-    hostingText: 'Dans les deux cas, le configurateur vous appartient. Vous pouvez changer plus tard.',
-    hostYes: { name: 'Oui, SEMANU s’en occupe', text: 'Hébergement dans l’UE, sauvegardes, mises à jour de sécurité, maintenance et un SLA.' },
-    hostNo: { name: 'Non, nous le faisons nous-mêmes', text: 'Vous hébergez le configurateur dans votre propre environnement et assurez la maintenance.' },
+    hostingText: 'Le configurateur vous appartient toujours. Vous pouvez changer plus tard.',
+    hostingOptions: [...SLA_OPTIONS.fr, { id: 'self', name: 'Non, nous le faisons nous-mêmes', text: 'Vous hébergez le configurateur dans votre propre environnement et assurez la maintenance.' }],
+    needHosting: 'Choisissez qui s’occupe de l’hébergement et de la maintenance.',
     perMonth: '{price} par mois', noMonthly: 'Aucun montant mensuel',
     next: 'Suivant', back: 'Précédent', openForm: 'Demander un devis',
     summaryTitle: 'Votre configurateur',
@@ -279,9 +281,9 @@ export const CONFIGURATOR_COPY: Record<'nl' | 'en' | 'de' | 'fr' | 'es', ConfCop
     integrations: 'Conexiones con tienda en línea, CRM o ERP',
     less: 'Menos', more: 'Más',
     hostingTitle: '¿Desea que SEMANU se ocupe del SLA, el mantenimiento y el alojamiento?',
-    hostingText: 'En ambos casos el configurador es suyo. Puede cambiar más adelante.',
-    hostYes: { name: 'Sí, SEMANU se ocupa', text: 'Alojamiento en la UE, copias de seguridad, actualizaciones de seguridad, mantenimiento y un SLA.' },
-    hostNo: { name: 'No, lo hacemos nosotros', text: 'Usted aloja el configurador en su propio entorno y se encarga del mantenimiento.' },
+    hostingText: 'El configurador siempre es suyo. Puede cambiar más adelante.',
+    hostingOptions: [...SLA_OPTIONS.es, { id: 'self', name: 'No, lo hacemos nosotros', text: 'Usted aloja el configurador en su propio entorno y se encarga del mantenimiento.' }],
+    needHosting: 'Elija quién se ocupa del alojamiento y el mantenimiento.',
     perMonth: '{price} al mes', noMonthly: 'Sin cuota mensual',
     next: 'Siguiente', back: 'Anterior', openForm: 'Solicitar presupuesto',
     summaryTitle: 'Su configurador',

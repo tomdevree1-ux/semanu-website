@@ -5,7 +5,8 @@ import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import { QuoteForm } from '@/components/ErpQuoteForm';
 import { QuoteDialog } from '@/components/QuoteDialog';
-import { BaseList, HostingStep, ModuleCard, PartsStep } from '@/components/ErpSteps';
+import { BaseList, ModuleCard, PartsStep } from '@/components/ErpSteps';
+import { HostingStep } from '@/components/HostingStep';
 import { ErpSlots, flyToSlot, hopRow } from '@/components/ErpSystem';
 import {
   chosenConf,

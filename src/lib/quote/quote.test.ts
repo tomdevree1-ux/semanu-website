@@ -10,7 +10,7 @@ import { estimate } from '@/lib/pricing/estimate';
 import { resetRates } from '@/lib/pricing/markets';
 import { resetRateLimits } from '@/lib/security/memory-ratelimit';
 import { customerLines, quoteContent, quoteFacts, sentence } from './content';
-import { inCurrency, makeQuote, quoteAmounts } from './engine';
+import { inCurrency, makeQuote, priceWithLevels, quoteAmounts } from './engine';
 import { confChoices, erpChoices, QUOTE_LANGS, quoteInputSchema, toEstimate, type QuoteInput } from './input';
 
 const SECRET = 's'.repeat(40);
@@ -49,6 +49,11 @@ describe('amounts', () => {
     const of = async (hosting: string) => (await quoteAmounts(input({ choices: { kind: 'configurator', conf, hosting } })))!.amounts;
     const [essential, premium] = [await of('essential'), await of('premium')];
     expect(premium).toEqual({ once: essential.once, monthly: Math.round(essential.monthly * 1.25) });
+    // The wizard in OPS shows both, also when the client hosts it or the amount is set by hand.
+    for (const extra of [{}, { monthly: 5 }]) {
+      const r = await priceWithLevels(input({ choices: { kind: 'configurator', conf, hosting: 'self' }, ...extra }));
+      expect(r).toMatchObject({ levels: { essential: essential.monthly, premium: premium.monthly } });
+    }
   });
   it('the hourly rate comes from OPS: without one the documents do not name it', async () => {
     expect(quoteFacts(input({ doc: 'offer' }), { once: '', monthly: '' }).join()).not.toContain('Meerwerk');
@@ -114,7 +119,7 @@ describe('pdf and mail', () => {
     expect(Buffer.from(r.pdf, 'base64').subarray(0, 5).toString()).toBe('%PDF-');
     expect(pages(r.pdf)).toBeGreaterThanOrEqual(3);
     expect(r.subject).toContain('2026-001');
-    expect(r.filename).toMatch(/2026-001 - SEMANU\.pdf$/);
+    expect(r.filename).toMatch(/^SEMANU - .+ \S*2026-001 - .+\.pdf$/);
   });
   it('holds the biggest ERP with every wish typed', async () => {
     const all = fullErp();
@@ -135,8 +140,9 @@ describe('pdf and mail', () => {
 
 describe('from the calculators', () => {
   it('takes the state of both builders', () => {
-    expect(confChoices(CONF_START, true)).toBeNull();
-    expect(confChoices({ ...CONF_START, size: 'free' }, false)).toMatchObject({ hosting: 'self' });
+    expect(confChoices(CONF_START, 'essential')).toBeNull();
+    expect(confChoices({ ...CONF_START, size: 'free' }, '')).toMatchObject({ hosting: 'self' });
+    expect(confChoices({ ...CONF_START, size: 'free' }, 'premium')).toMatchObject({ hosting: 'premium' });
     const crm = modules.find((m) => m.id === 'crm')!;
     expect(erpChoices(modules, { crm: [crm.parts[2], 'Beurscontacten'], configurator: [] }, CONF_START, 'premium')).toEqual({ kind: 'erp', modules: { crm: { parts: [2], own: ['Beurscontacten'] } }, conf: null, hosting: 'premium' });
   });

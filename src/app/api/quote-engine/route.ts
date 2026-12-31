@@ -6,7 +6,7 @@ import { placesOf } from '@/lib/address/places';
 import { streetsLike } from '@/lib/address/streets';
 import { env } from '@/lib/env';
 import { CURRENCIES } from '@/lib/pricing/markets';
-import { inCurrency, makeOrder, makeQuote, quoteAmounts, quoteCatalog } from '@/lib/quote/engine';
+import { inCurrency, makeOrder, makeQuote, priceWithLevels, quoteCatalog } from '@/lib/quote/engine';
 import { quoteInputSchema } from '@/lib/quote/input';
 import { lookupVat } from '@/lib/vat/vies';
 
@@ -44,6 +44,6 @@ export async function POST(req: NextRequest) {
     const { country, postcode, city, street } = body;
     return NextResponse.json(street === undefined ? { places: placesOf(country, postcode) } : { streets: await streetsLike(country, street, postcode, city) }, { headers });
   }
-  const result = body.action === 'price' ? await quoteAmounts(body.input) : body.action === 'order' ? await makeOrder(body.input, body.meta) : await makeQuote(body.input, body.meta);
+  const result = body.action === 'price' ? await priceWithLevels(body.input) : body.action === 'order' ? await makeOrder(body.input, body.meta) : await makeQuote(body.input, body.meta);
   return result ? NextResponse.json(result, { headers }) : NextResponse.json({ error: 'no_price' }, { status: 422, headers });
 }

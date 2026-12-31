@@ -187,13 +187,13 @@ describe('currencies', () => {
 
   it('shows one market price and tells OPS the price in euro too', async () => {
     const r = confRequest({ ...CONF_START, size: 'fixed' })!;
-    expect(await estimate(r, 'CH', 'nl')).toEqual({ band: '0-10k', once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126' });
-    expect(await estimateNote({ ...r, hosted: true }, 'CH')).toBe('Getoonde richtprijs: CHF\u00a02’030 (€2.000) exclusief btw\nHosting en SLA via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
+    expect(await estimate(r, 'CH', 'nl')).toEqual({ band: '0-10k', once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126', premium: 'CHF\u00a0157' });
+    expect(await estimateNote({ ...r, hosted: true }, 'CH')).toBe('Getoonde richtprijs: CHF\u00a02’030 (€2.000) exclusief btw\nHosting en SLA Essential via SEMANU: CHF\u00a0126 (€124) per maand\nLand van de bezoeker: CH');
     expect(await estimateNote({ ...r, hosted: false }, null)).toBe('Getoonde richtprijs: €2.000 exclusief btw');
   });
 });
 
-describe('SLA of the ERP', () => {
+describe('SLA levels', () => {
   it('asks 1.5 times as much for Premium, and tells OPS the level', async () => {
     const r = erpRequest(modules, { crm: [] }, CONF_START)!;
     expect(await estimate(r, null, 'nl')).toEqual({ band: '0-10k', once: '€2.500', monthly: '€109', premium: '€164' });
@@ -209,7 +209,7 @@ describe('/api/estimate', () => {
 
   it('answers with finished amounts and nothing else', async () => {
     const res = await ask({ locale: 'en', choices });
-    expect(await res.json()).toEqual({ band: '0-10k', once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126' });
+    expect(await res.json()).toEqual({ band: '0-10k', once: 'CHF\u00a02’030', monthly: 'CHF\u00a0126', premium: 'CHF\u00a0157' });
     expect((await ask({ locale: 'en', choices: { kind: 'configurator', conf: { size: 'huge' } } })).status).toBe(422);
   });
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useBooking } from '@/components/BookingPanel';
-import { Check } from '@/components/ErpSteps';
+import { Check } from '@/components/HostingStep';
 import { InfoTip } from '@/components/InfoTip';
 import { Reveal } from '@/components/Reveal';
 import { CONF_MAX, productAnswered, type ConfChoice } from '@/content/configuratorBuilder';

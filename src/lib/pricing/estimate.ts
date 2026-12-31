@@ -35,9 +35,8 @@ export async function estimate(r: EstimateRequest, market: Market | null, locale
     monthly: await localAmount(a.monthly, currency, 1, locale),
   });
   const band = priceBand(e.once);
-  if (r.kind !== 'erp') return { band, ...(await show(e)) };
-  const total = { band, ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly, 'erp'), currency, 1, locale) };
-  return r.modules.configurator ? { ...total, conf: await show({ once: confPrice(r.conf), monthly: confMonthly(r.conf) }) } : total;
+  const total = { band, ...(await show(e)), premium: await localAmount(premiumMonthly(e.monthly, r.kind), currency, 1, locale) };
+  return r.kind === 'erp' && r.modules.configurator ? { ...total, conf: await show({ once: confPrice(r.conf), monthly: confMonthly(r.conf) }) } : total;
 }
 
 /** The amounts of a quote: exactly what the calculator shows for the same choices. */
@@ -53,7 +52,7 @@ export async function estimateNote(r: EstimateRequest, market: Market | null): P
   const [shown, base] = await Promise.all([estimate(r, market, 'nl'), estimate(r, null, 'nl')]);
   if (!shown || !base) return '';
   const both = (k: 'once' | 'monthly' | 'premium') => (market ? `${shown[k]} (${base[k]})` : base[k]);
-  const premium = r.kind === 'erp' && !!r.premium;
-  const level = r.kind !== 'erp' ? '' : premium ? ' Premium' : ' Essential';
+  const premium = !!r.premium;
+  const level = premium ? ' Premium' : ' Essential';
   return [`Getoonde richtprijs: ${both('once')} exclusief btw`, r.hosted && `Hosting en SLA${level} via SEMANU: ${both(premium ? 'premium' : 'monthly')} per maand`, market && `Land van de bezoeker: ${market}`].filter(Boolean).join('\n');
 }

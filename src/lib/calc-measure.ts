@@ -21,7 +21,7 @@ const PRODUCT = 'Product';
 export const HOSTING = 'Hosting en SLA';
 
 /** Everything chosen in the configurator, by a fixed code. */
-export function confItems(c: ConfChoice, hosting = '', prefix = ''): CalcItems {
+export function confItems(c: ConfChoice, hosting: ErpHosting | '' = '', prefix = ''): CalcItems {
   if (!c.size) return {};
   const nl = CONFIGURATOR_COPY.nl;
   const out: CalcItems = {};
@@ -33,7 +33,7 @@ export function confItems(c: ConfChoice, hosting = '', prefix = ''): CalcItems {
   for (const o of c.own) put(`${o.group}.own`, nl.groups[o.group], OWN);
   if (c.languages) put('languages', nl.languages, `${c.languages} extra`);
   if (c.integrations) put('integrations', nl.integrations, String(c.integrations));
-  if (hosting) put('hosting', HOSTING, hosting === 'yes' ? nl.hostYes.name : nl.hostNo.name);
+  if (hosting) put('hosting', HOSTING, nl.hostingOptions.find((o) => o.id === hosting)?.name ?? hosting);
   return out;
 }
 

@@ -17,6 +17,7 @@ import { QUOTE_LANGS, toEstimate, type QuoteChoices, type QuoteInput, type Quote
 import { quoteMail } from './mail';
 import { defaultPlanning, type Milestone } from './planning';
 import { orderPdf } from './orderPdf';
+import { docFileName } from './fileName';
 import { quoteAmountText, quotePdf, type QuoteAmounts, type QuoteMeta } from './pdf';
 
 // One place that makes a quote, for the website and for the wizard in SEMANU OPS. The
@@ -69,6 +70,15 @@ export async function quoteAmounts(input: QuoteInput): Promise<Priced | null> {
   return { open: quoteContent(input).onRequest, planning: defaultPlanning(input, euros), lines, calculated, amounts };
 }
 
+/** The price for the wizard in OPS, with what each service level costs per month. */
+export async function priceWithLevels(input: QuoteInput) {
+  const priced = await quoteAmounts(input);
+  if (!priced || input.choices.kind === 'custom') return priced;
+  const monthly = async (hosting: 'essential' | 'premium') =>
+    (await quoteAmounts({ ...input, monthly: null, choices: { ...input.choices, hosting } as QuoteInput['choices'] }))?.amounts.monthly ?? null;
+  return { ...priced, levels: { essential: await monthly('essential'), premium: await monthly('premium') } };
+}
+
 /** Monthly amount of the service level that was not chosen. Null: no price list for it, or an amount set by hand. */
 async function otherLevel(input: QuoteInput): Promise<number | null> {
   const { choices } = input;
@@ -83,13 +93,12 @@ export async function makeQuote(input: QuoteInput, meta: QuoteMeta) {
   const { amounts } = priced;
   const pdf = await quotePdf(input, amounts, meta, input.terms.planning.length ? input.terms.planning : priced.planning, await otherLevel(input));
   const text = { once: quoteAmountText(amounts.once, input), monthly: quoteAmountText(amounts.monthly, input) };
-  const version = meta.version > 1 ? ` v${meta.version}` : '';
   return {
     ...priced,
     text,
     facts: quoteFacts(input, text),
     ...quoteMail(input, amounts, meta),
-    filename: `${quoteContent(input).copy.file} ${meta.number}${version} - SEMANU.pdf`,
+    filename: docFileName(`${quoteContent(input).copy.file} ${meta.number}`, input.customer.company, meta.version),
     pdf: pdf.toString('base64'),
   };
 }
@@ -107,7 +116,7 @@ export async function makeOrder(input: QuoteInput, meta: { number: string; issue
   const terms = orderTerms(input.choices.kind, input.lang, env.isProduction);
   const c = ORDER_COPY[lang];
   const subject = input.terms.subject || fill(c.defaultSubject, { product: quoteContent({ ...input, lang }).product });
-  const base = { ...priced, subject, title: `${TITLES[input.lang]} ${meta.number} - ${subject}`, filename: `${TITLES[input.lang]} ${meta.number} - SEMANU.pdf` };
+  const base = { ...priced, subject, title: `${TITLES[input.lang]} ${meta.number} - ${subject}`, filename: docFileName(`${TITLES[input.lang]} ${meta.number}`, input.customer.company) };
   if (!terms) return { ...base, pdf: null, fields: null };
   const { pdf, fields } = await orderPdf(input, priced.amounts, meta, terms, lang);
   return { ...base, pdf: pdf.toString('base64'), fields };

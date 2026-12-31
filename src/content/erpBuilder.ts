@@ -1,3 +1,4 @@
+import { SLA_OPTIONS, type Hosting, type HostingOption } from './slaOptions';
 import { CONF_NOT_IN_ERP, CONF_START, confFacts, confOnRequest, type ConfChoice, type ConfPart } from './configuratorBuilder';
 
 // Modules of the ERP builder on /services/custom-erp: the visitor picks what
@@ -24,7 +25,7 @@ export type ErpBuilderCopy = {
   hostingTitle: string;
   hostingText: string;
   /** `points`: what the SLA promises. */
-  hostingOptions: { id: ErpHosting; name: string; text: string; points?: string[] }[];
+  hostingOptions: HostingOption[];
   /** "{price}" is the monthly amount. */
   perMonth: string;
   noMonthly: string;
@@ -95,7 +96,7 @@ export type ErpBuilderCopy = {
 
 export type ErpSelection = Record<string, string[]>;
 /** The two SLA levels of SEMANU, or the client takes care of it. */
-export type ErpHosting = 'essential' | 'premium' | 'self';
+export type ErpHosting = Hosting;
 export type ErpAnswers = { users: string; software: string; extra: string; hosting?: string };
 
 /** The module that asks its own questions. */
@@ -352,18 +353,7 @@ export const ERP_BUILDER_NL: ErpBuilderCopy = {
   hostingTitle: 'Wenst u een SLA, onderhoud en serverhosting via SEMANU?',
   hostingText: 'U wordt altijd eigenaar van uw software. Later wisselen kan ook.',
   hostingOptions: [
-    {
-      id: 'essential',
-      name: 'Ja, met SLA Essential',
-      text: 'Hosting in de EU, back-ups, beveiligingsupdates en onderhoud.',
-      points: ['Bereikbaar op werkdagen van 9:00 tot 16:00', 'Reactie binnen 48 uur', 'Oplossing binnen 5 werkdagen'],
-    },
-    {
-      id: 'premium',
-      name: 'Ja, met SLA Premium',
-      text: 'Alles van Essential, met snellere hulp en ook in het weekend.',
-      points: ['Bereikbaar 7 op 7 van 9:00 tot 18:00', 'Reactie binnen 4 uur', 'Oplossing binnen 24 uur'],
-    },
+    ...SLA_OPTIONS.nl,
     { id: 'self', name: 'Nee, wij regelen het zelf', text: 'U host het systeem in uw eigen omgeving en zorgt zelf voor het onderhoud.' },
   ],
   perMonth: '{price} per maand',

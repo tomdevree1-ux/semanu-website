@@ -146,8 +146,8 @@ export function toEstimate(c: QuoteChoices): EstimateRequest | null {
 const confOf = (c: ConfChoice) => ({ ...c, size: c.size || ('fixed' as const) });
 
 /** From the state of the calculators on the website. */
-export const confChoices = (conf: ConfChoice, hosted: boolean): QuoteChoices | null =>
-  conf.size ? { kind: 'configurator', conf: confOf(conf), hosting: hosted ? 'essential' : 'self' } : null;
+export const confChoices = (conf: ConfChoice, hosting: ErpHosting | ''): QuoteChoices | null =>
+  conf.size ? { kind: 'configurator', conf: confOf(conf), hosting: hosting || 'self' } : null;
 
 export function erpChoices(modules: ErpModule[], selection: ErpSelection, conf: ConfChoice, hosting: ErpHosting | ''): QuoteChoices | null {
   const chosen = modules.filter((m) => selection[m.id] && (m.id !== CONFIGURATOR || conf.size));

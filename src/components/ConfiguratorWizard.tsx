@@ -2,18 +2,20 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
-import { OptionCard, ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import { ProductQuestions, type SetChoice } from '@/components/ConfiguratorOptions';
+import { HostingStep } from '@/components/HostingStep';
 import { Reveal } from '@/components/Reveal';
 import { TrashIcon } from '@/components/ErpSystem';
 import { PartQuestions } from '@/components/ConfiguratorParts';
 import { StepButtons } from '@/components/StepButtons';
 import { confLines, needsModels, productAnswered, type ConfChoice, type ConfLine } from '@/content/configuratorBuilder';
+import type { Hosting } from '@/content/slaOptions';
 import type { ConfCopy } from '@/content/configuratorCopy';
 import { useCalcLog } from '@/components/useCalcMeasure';
 import { useEstimate } from '@/components/useEstimate';
 import { confRequest } from '@/lib/pricing/request';
 
-export type ConfHosting = 'yes' | 'no' | '';
+export type ConfHosting = Hosting | '';
 
 /**
  * The questions and the price of a 3D configurator: the product, what it should do
@@ -43,7 +45,6 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
   const [step, setStep] = useState(1);
   const rootRef = useRef<HTMLDivElement>(null);
   const { price, busy } = useEstimate(confRequest(choice));
-  const monthly = price ? copy.perMonth.replace('{price}', price.monthly) : '\u00a0';
   const last = onHosting ? 3 : 2;
   const log = useCalcLog();
   const stepName = (n: number) => (inErp ? 'configurator_' : '') + ['product', 'parts', 'hosting'][n - 1];
@@ -92,10 +93,8 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
           {onHosting && <div data-conf-step={3} hidden={step !== 3}>
             <h3 tabIndex={-1} className={title}>{copy.hostingTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">{copy.hostingText}</p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <OptionCard on={hosting === 'yes'} name={copy.hostYes.name} text={copy.hostYes.text} foot={monthly} onClick={() => onHosting('yes')} />
-              <OptionCard on={hosting === 'no'} name={copy.hostNo.name} text={copy.hostNo.text} foot={copy.noMonthly} onClick={() => onHosting('no')} />
-            </div>
+            {problem && <p className="mt-3 text-[16px] font-semibold text-danger">{problem}</p>}
+            <HostingStep copy={copy} value={hosting} missing={!!problem} monthly={{ essential: price?.monthly, premium: price?.premium }} onChange={onHosting} />
           </div>}
         </div>
 
@@ -124,7 +123,7 @@ export function ConfiguratorWizard({ copy, choice, set, inErp = false, hosting =
                   {price && <span className="text-[16px] text-paper/85">{copy.priceVat}</span>}
                 </p>
                 {needsModels(choice) && <p className="mt-1 text-[16px] text-paper/85">{copy.priceModels}</p>}
-                {price && hosting === 'yes' && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', price.monthly)}</p>}
+                {price && (hosting === 'essential' || hosting === 'premium') && <p className="mt-1 text-[16px] text-mint">{copy.priceHosting.replace('{price}', (hosting === 'premium' && price.premium) || price.monthly)}</p>}
               </div>
             </>
           ) : (
