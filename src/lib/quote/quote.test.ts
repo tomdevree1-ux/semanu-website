@@ -119,7 +119,7 @@ describe('pdf and mail', () => {
     expect(Buffer.from(r.pdf, 'base64').subarray(0, 5).toString()).toBe('%PDF-');
     expect(pages(r.pdf)).toBeGreaterThanOrEqual(3);
     expect(r.subject).toContain('2026-001');
-    expect(r.filename).toMatch(/^SEMANU - .+ \S*2026-001 - .+\.pdf$/);
+    expect(r.filename).toMatch(/^Voorbeeld NV - .+ \S*2026-001 - SEMANU\.pdf$/);
   });
   it('holds the biggest ERP with every wish typed', async () => {
     const all = fullErp();
