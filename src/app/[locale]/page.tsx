@@ -43,7 +43,7 @@ export async function generateMetadata({
 // A case that is still a draft stays away on the live site.
 const CASE_MEDIA = [
   { img: '/portfolio/poortland-mockup.jpg', href: '/references/poortland' },
-  { img: '/portfolio/geert-en-henk-laptop.jpg', href: '/references/geert-en-henk' },
+  { img: '/portfolio/geert-en-henk-laptop-close.jpg', href: '/references/geert-en-henk' },
   { img: '/portfolio/kastenconfigurator-kiosk.jpg', href: '/references' },
 ];
 
