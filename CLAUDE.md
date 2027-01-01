@@ -153,7 +153,7 @@ Hetzner, server 2.31.50.26, één server met twee omgevingen: live (www.semanu.e
 Portaal (`/app`), Stripe en facturatie, de lokale Supabase-tabellen en migraties, Resend-mails,
 cron/outbox, website-rapporten met AI, de Google-marketing-API's, Playwright-e2e, prijspagina's,
 de voorbeeldrapporten van het vorige merk en ongebruikte componenten. Twijfelgevallen staan in `_archive/`
-(docs en merkkits van het vorige merk, oude Supabase-map, configurator-engine, Claude-outputs). `_archive/` hoort
+(configurator-engine, Claude-outputs; het materiaal van het vorige merk is op 1 januari 2027 verwijderd). `_archive/` hoort
 niet bij de site.
 
 ## Niet doen
